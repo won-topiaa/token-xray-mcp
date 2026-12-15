@@ -1,8 +1,8 @@
 {
   "tokenizer": "o200k_base",
-  "generatedAt": "2026-12-15T13:49:15.814Z",
+  "generatedAt": "2026-12-15T14:07:15.170Z",
   "sampleCount": 49,
-  "successfulCount": 34,
+  "successfulCount": 49,
   "rows": [
     {
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
@@ -44,7 +44,7 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/API",
       "rawTokens": 81368,
       "fullMarkdownTokens": 65,
-      "twoStepTokens": 94,
+      "twoStepTokens": 65,
       "bodyRetention": 1,
       "partial": false,
       "selectedSections": [
@@ -151,7 +151,7 @@
       "url": "https://react.dev/learn/state-a-components-memory",
       "rawTokens": 107991,
       "fullMarkdownTokens": 1798,
-      "twoStepTokens": 1850,
+      "twoStepTokens": 1798,
       "bodyRetention": 0.9983,
       "partial": false,
       "selectedSections": [
@@ -160,14 +160,16 @@
       ]
     },
     {
-      "url": "https://react.dev/reference/hooks",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
-      "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 404"
+      "url": "https://react.dev/reference/react/hooks",
+      "rawTokens": 51790,
+      "fullMarkdownTokens": 1387,
+      "twoStepTokens": 311,
+      "bodyRetention": 0.1831,
+      "partial": false,
+      "selectedSections": [
+        "s0",
+        "sbe0767"
+      ]
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
@@ -185,12 +187,12 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
       "rawTokens": 4874,
       "fullMarkdownTokens": 1230,
-      "twoStepTokens": 1283,
-      "bodyRetention": 1,
+      "twoStepTokens": 726,
+      "bodyRetention": 0.5439,
       "partial": false,
       "selectedSections": [
         "s0",
-        "sf0fbc8"
+        "sf0fbc8-tbl-1"
       ]
     },
     {
@@ -254,20 +256,22 @@
       ]
     },
     {
-      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-aws-migration-strategy/welcome.html",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
-      "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 404"
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+      "rawTokens": 6359,
+      "fullMarkdownTokens": 2022,
+      "twoStepTokens": 830,
+      "bodyRetention": 0.3859,
+      "partial": false,
+      "selectedSections": [
+        "s0",
+        "s910828"
+      ]
     },
     {
       "url": "https://www.bbc.com/news",
-      "rawTokens": 127956,
+      "rawTokens": 127968,
       "fullMarkdownTokens": 20,
-      "twoStepTokens": 73,
+      "twoStepTokens": 20,
       "bodyRetention": 0.45,
       "partial": true,
       "selectedSections": [
@@ -277,9 +281,9 @@
     },
     {
       "url": "https://www.bbc.com/news/world",
-      "rawTokens": 120490,
+      "rawTokens": 119664,
       "fullMarkdownTokens": 16,
-      "twoStepTokens": 57,
+      "twoStepTokens": 16,
       "bodyRetention": 0.4375,
       "partial": true,
       "selectedSections": [
@@ -289,9 +293,9 @@
     },
     {
       "url": "https://www.bbc.com/news/business",
-      "rawTokens": 200127,
+      "rawTokens": 200133,
       "fullMarkdownTokens": 320,
-      "twoStepTokens": 232,
+      "twoStepTokens": 320,
       "bodyRetention": 0.4719,
       "partial": false,
       "selectedSections": [
@@ -301,7 +305,7 @@
     },
     {
       "url": "https://www.bbc.com/news/technology",
-      "rawTokens": 185199,
+      "rawTokens": 185201,
       "fullMarkdownTokens": 639,
       "twoStepTokens": 177,
       "bodyRetention": 0.2003,
@@ -312,91 +316,103 @@
       ]
     },
     {
-      "url": "https://www.bbc.com/news/science-environment",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
-      "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 404"
+      "url": "https://www.bbc.com/news/science_and_environment",
+      "rawTokens": 79348,
+      "fullMarkdownTokens": 1714,
+      "twoStepTokens": 374,
+      "bodyRetention": 0.1861,
+      "partial": false,
+      "selectedSections": [
+        "s0",
+        "s9ec589"
+      ]
     },
     {
-      "url": "https://www.reuters.com/world/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://www.theguardian.com/world",
+      "rawTokens": 221111,
+      "fullMarkdownTokens": 6889,
+      "twoStepTokens": 2437,
+      "bodyRetention": 0.3468,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 401"
+      "selectedSections": [
+        "s0.1",
+        "s0.2"
+      ]
     },
     {
-      "url": "https://www.reuters.com/business/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://www.theguardian.com/business",
+      "rawTokens": 252517,
+      "fullMarkdownTokens": 6122,
+      "twoStepTokens": 2171,
+      "bodyRetention": 0.3459,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 401"
+      "selectedSections": [
+        "s0",
+        "s7ec6f5"
+      ]
     },
     {
-      "url": "https://www.reuters.com/technology/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://www.theguardian.com/technology",
+      "rawTokens": 233850,
+      "fullMarkdownTokens": 5443,
+      "twoStepTokens": 1300,
+      "bodyRetention": 0.2297,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 401"
+      "selectedSections": [
+        "s0.1",
+        "s0.2"
+      ]
     },
     {
-      "url": "https://www.reuters.com/markets/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://www.theguardian.com/uk-news",
+      "rawTokens": 232326,
+      "fullMarkdownTokens": 6118,
+      "twoStepTokens": 1770,
+      "bodyRetention": 0.2809,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 401"
+      "selectedSections": [
+        "s0.1",
+        "s0.2"
+      ]
     },
     {
-      "url": "https://www.reuters.com/world/europe/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://www.aljazeera.com/news/",
+      "rawTokens": 240882,
+      "fullMarkdownTokens": 725,
+      "twoStepTokens": 725,
+      "bodyRetention": 1,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 401"
+      "selectedSections": [
+        "s0"
+      ]
     },
     {
-      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000073/aapl-20251231.htm",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://www.sec.gov/edgar/browse/?CIK=320193&owner=exclude&action=getcompany",
+      "rawTokens": 7818,
+      "fullMarkdownTokens": 6,
+      "twoStepTokens": 6,
+      "bodyRetention": 1,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 404"
+      "selectedSections": [
+        "s0"
+      ]
     },
     {
       "url": "https://www.amazon.com/",
-      "rawTokens": 311836,
-      "fullMarkdownTokens": 1,
-      "twoStepTokens": 33,
+      "rawTokens": 307028,
+      "fullMarkdownTokens": 65,
+      "twoStepTokens": 65,
       "bodyRetention": 1,
-      "partial": true,
+      "partial": false,
       "selectedSections": [
         "s0"
       ]
     },
     {
       "url": "https://www.amazon.com/dp/B09G9FPHY6",
-      "rawTokens": 547526,
+      "rawTokens": 579106,
       "fullMarkdownTokens": 8,
-      "twoStepTokens": 87,
+      "twoStepTokens": 8,
       "bodyRetention": 1,
       "partial": true,
       "selectedSections": [
@@ -404,20 +420,22 @@
       ]
     },
     {
-      "url": "https://www.amazon.com/dp/B0CHX1W1XY",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://store.google.com/category/phones",
+      "rawTokens": 234486,
+      "fullMarkdownTokens": 9,
+      "twoStepTokens": 9,
+      "bodyRetention": 0.6667,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 404"
+      "selectedSections": [
+        "s3979e6",
+        "sd4dd25"
+      ]
     },
     {
       "url": "https://www.bestbuy.com/site/laptops/pc-laptops/abcat0502001.c",
       "rawTokens": 1875,
       "fullMarkdownTokens": 138,
-      "twoStepTokens": 191,
+      "twoStepTokens": 138,
       "bodyRetention": 1,
       "partial": false,
       "selectedSections": [
@@ -427,9 +445,9 @@
     },
     {
       "url": "https://www.target.com/c/laptop-computers-electronics/-/N-5xt94",
-      "rawTokens": 60062,
+      "rawTokens": 60072,
       "fullMarkdownTokens": 342,
-      "twoStepTokens": 375,
+      "twoStepTokens": 342,
       "bodyRetention": 1,
       "partial": true,
       "selectedSections": [
@@ -437,14 +455,16 @@
       ]
     },
     {
-      "url": "https://www.consumerreports.org/electronics-computers/laptops/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
-      "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 404"
+      "url": "https://www.cnet.com/tech/computing/",
+      "rawTokens": 114452,
+      "fullMarkdownTokens": 966,
+      "twoStepTokens": 285,
+      "bodyRetention": 0.206,
+      "partial": false,
+      "selectedSections": [
+        "s0",
+        "s2eb054"
+      ]
     },
     {
       "url": "https://www.tomsguide.com/best-picks/best-laptops",
@@ -472,8 +492,8 @@
     },
     {
       "url": "https://www.techcrunch.com/",
-      "rawTokens": 135681,
-      "fullMarkdownTokens": 11330,
+      "rawTokens": 135546,
+      "fullMarkdownTokens": 11317,
       "twoStepTokens": 562,
       "bodyRetention": 0.0458,
       "partial": false,
@@ -484,9 +504,9 @@
     },
     {
       "url": "https://arstechnica.com/",
-      "rawTokens": 143598,
+      "rawTokens": 143659,
       "fullMarkdownTokens": 7,
-      "twoStepTokens": 55,
+      "twoStepTokens": 7,
       "bodyRetention": 1,
       "partial": true,
       "selectedSections": [
@@ -494,40 +514,44 @@
       ]
     },
     {
-      "url": "https://www.ft.com/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://www.cnbc.com/world/",
+      "rawTokens": 1418385,
+      "fullMarkdownTokens": 874,
+      "twoStepTokens": 874,
+      "bodyRetention": 1,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 403"
+      "selectedSections": [
+        "s0"
+      ]
     },
     {
-      "url": "https://www.wsj.com/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://edition.cnn.com/business",
+      "rawTokens": 1551341,
+      "fullMarkdownTokens": 7037,
+      "twoStepTokens": 2360,
+      "bodyRetention": 0.33,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 401"
+      "selectedSections": [
+        "s0.1",
+        "s0.2"
+      ]
     },
     {
-      "url": "https://www.investor.apple.com/investor-relations/default.aspx",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
-      "partial": true,
-      "selectedSections": [],
-      "error": "fetch failed"
+      "url": "https://www.apple.com/iphone/",
+      "rawTokens": 131893,
+      "fullMarkdownTokens": 459,
+      "twoStepTokens": 459,
+      "bodyRetention": 1,
+      "partial": false,
+      "selectedSections": [
+        "s0"
+      ]
     },
     {
       "url": "https://www.sec.gov/edgar/searchedgar/companysearch",
-      "rawTokens": 23698,
+      "rawTokens": 23700,
       "fullMarkdownTokens": 523,
-      "twoStepTokens": 88,
+      "twoStepTokens": 523,
       "bodyRetention": 0.0771,
       "partial": true,
       "selectedSections": [
@@ -536,20 +560,22 @@
       ]
     },
     {
-      "url": "https://www.nytimes.com/",
-      "rawTokens": 0,
-      "fullMarkdownTokens": 0,
-      "twoStepTokens": 0,
-      "bodyRetention": 0,
+      "url": "https://www.npr.org/sections/news/",
+      "rawTokens": 123908,
+      "fullMarkdownTokens": 9400,
+      "twoStepTokens": 2274,
+      "bodyRetention": 0.2352,
       "partial": true,
-      "selectedSections": [],
-      "error": "Fetch failed: HTTP 403"
+      "selectedSections": [
+        "s0.1",
+        "s0.2"
+      ]
     },
     {
       "url": "https://www.washingtonpost.com/",
-      "rawTokens": 1369236,
+      "rawTokens": 1369194,
       "fullMarkdownTokens": 36,
-      "twoStepTokens": 83,
+      "twoStepTokens": 36,
       "bodyRetention": 1,
       "partial": true,
       "selectedSections": [

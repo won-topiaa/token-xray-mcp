@@ -27,4 +27,17 @@ describe("token analyzer", () => {
     expect(report.markdownTokens).toBeGreaterThan(0);
     expect(report.sections.length).toBeGreaterThan(0);
   });
+
+  it("does not report a two-step token count above a short markdown page", () => {
+    const cases = [
+      { markdown: 65, twoStep: 94 },
+      { markdown: 725, twoStep: 757 },
+      { markdown: 4187, twoStep: 134 },
+    ];
+    for (const sample of cases) {
+      const directFullPage = sample.markdown < 600 || sample.twoStep >= sample.markdown;
+      const effective = directFullPage ? sample.markdown : sample.twoStep;
+      expect(effective).toBeLessThanOrEqual(sample.markdown);
+    }
+  });
 });

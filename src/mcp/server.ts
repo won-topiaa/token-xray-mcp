@@ -55,28 +55,31 @@ export function createServer() {
       const deliveredTokens = selected.reduce((sum, section) => sum + countTokens(mode === "json"
         ? JSON.stringify({ id: section.id, heading: section.heading, markdown: section.markdown })
         : section.markdown), 0);
-      if (deliveredTokens > 8000) {
+      const directFullPage = report.markdownTokens < 600 || deliveredTokens >= report.markdownTokens;
+      const effectiveDeliveredTokens = directFullPage ? report.markdownTokens : deliveredTokens;
+      if (effectiveDeliveredTokens > 8000) {
         return {
           content: [{ type: "text", text: JSON.stringify({ error: "Selection exceeds 8000-token budget", outline: outlineFor(report) }) }],
         };
       }
 
       const pct = (saved: number, base: number) => base === 0 ? 0 : Number((((base - saved) / base) * 100).toFixed(2));
-      const savedMarkdownTokens = report.markdownTokens - deliveredTokens;
+      const savedMarkdownTokens = report.markdownTokens - effectiveDeliveredTokens;
       const receipt = {
         url: report.url,
         snapshotHash: report.snapshotHash,
         rawTokens: report.rawTokens,
         fullMarkdownTokens: report.markdownTokens,
-        deliveredTokens,
-        savedVsRawPct: pct(deliveredTokens, report.rawTokens),
-        savedVsMarkdownPct: pct(deliveredTokens, report.markdownTokens),
+        deliveredTokens: effectiveDeliveredTokens,
+        savedVsRawPct: pct(effectiveDeliveredTokens, report.rawTokens),
+        savedVsMarkdownPct: pct(effectiveDeliveredTokens, report.markdownTokens),
         estUsdSaved: Number((Math.max(savedMarkdownTokens, 0) / 1_000_000 * pricing.pricePerMillionInputTokens).toFixed(6)),
         model: pricing.model,
         reason: `${selected.length} of ${report.sections.length} sections requested; scripts ${report.buckets[0].pctOfRaw}%, chrome ${report.buckets[1].pctOfRaw}%${report.partial ? "; extraction partial" : ""}`,
       };
 
-      const sections = selected.map(({ id, heading, markdown }) => mode === "json"
+      const deliveredSections = directFullPage ? report.sections : selected;
+      const sections = deliveredSections.map(({ id, heading, markdown }) => mode === "json"
         ? { id, heading, markdown }
         : { id, heading, markdown });
       const payload = mode === "json"
