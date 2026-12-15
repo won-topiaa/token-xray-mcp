@@ -19,7 +19,7 @@ URL ──fetch(static HTML)──▶ normalize ──▶ 4-bucket decomposition
 1. **Fetch** — server-side `fetch` with a browser-like UA, 10 s timeout, size cap, redirect chain logged. No headless browser in v1.
 2. **Normalize** — parse with `linkedom`/`jsdom`, strip comments, collapse whitespace, resolve nothing (relative links stay as-is in v1).
 3. **Decompose** — assign every top-level block to one of four buckets (below). Buckets are **disjoint and exhaustive**: the four token counts add up to the raw token count, so the X-Ray bar chart is a real partition, not a sample.
-4. **Extract** — `main_content` → Defuddle (fallback: `@mozilla/readability`) → Turndown Markdown.
+4. **Extract** — convert cleaned main landmarks and accompanying notes (or the cleaned body) with Turndown; independent Readability extraction is the benchmark comparator.
 5. **Split** — cut the extracted Markdown by heading structure and tables into sections with stable IDs.
 6. **Serve** — `inspect_outline` returns the outline; `read_sections` returns the requested bodies plus a receipt.
 
@@ -89,20 +89,20 @@ Server: `@modelcontextprotocol/sdk`, stdio transport for `npx token-xray-mcp`, p
 
 | | |
 |---|---|
-| Input | `{ url: string, maxSections?: number }` (default 40) |
-| Output | `{ title, rawTokens, markdownTokens, sections: [{ id, heading, tokenCount, preview }], partial }` |
-| Budget | **target ≤ 150 tokens** for a typical page (measured with the same tokenizer; a page with 40 sections at ~3 tokens per line fits) |
+| Input | `{ url, offset?, query?, maxSections?, snapshotHash? }` |
+| Output | `{ title, rawTokens, markdownTokens, sections: [{ id, heading, tokenCount }], partial, totalSections, matchedSections, nextOffset, snapshotHash }` |
+| Budget | target ~150 serialized text tokens by default; always return one match even if metadata and heading exceed the target |
 | Cost | one fetch + parse; no model |
 
-Design choices that keep it cheap: no prose, no URLs repeated per section, previews truncated to 200 chars *and* omitted when `maxSections` is exceeded (headings + counts only), numbers rounded to 3 significant digits.
+The outline omits previews. Continue with the same query and `nextOffset` until it is null; repeat `snapshotHash` to pin the document. An explicit `maxSections` overrides the soft token budget.
 
 ### `read_sections`
 
 | | |
 |---|---|
-| Input | `{ url: string, sectionIds: string[], mode: 'markdown' \| 'json' }` |
-| Output | `{ sections: [{ id, heading, markdown }], receipt: Receipt }` |
-| Guard | refuses (and returns the outline instead of the body) when `deliveredTokens > maxTokens` (default 8,000) — the "budget router" behaviour, without the search layer |
+| Input | `{ url, sectionIds, mode?: 'markdown' \| 'json', snapshotHash? }` |
+| Output | compact JSON text with `sections` (joined Markdown string or section objects) and `receipt`; MCP `_meta.responseTextTokens` counts the complete text |
+| Guard | refuses selections above 8,000 actual content tokens; never substitutes the full body |
 
 ```ts
 interface Receipt {
@@ -127,7 +127,7 @@ interface Receipt {
 |---|---|
 | Page not reachable / non-200 | MCP error with status; never an empty success |
 | JS-rendered page | `partial: true`, outline from whatever is in the HTML, explicit note in `receipt.reason` |
-| Unknown `sectionIds` | return the valid outline instead of guessing |
+| Unknown `sectionIds` | reject the entire selection, including mixed known/unknown IDs |
 | Paywall / login wall | `partial: true` plus detected wall markers, no bypass attempt |
 | Very large page (> 5 MB HTML) | truncate at cap, `partial: true` |
 

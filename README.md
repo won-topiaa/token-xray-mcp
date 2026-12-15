@@ -101,6 +101,16 @@ Targets to beat, in order of importance: **no answer loss** (retention ≥ 0.99 
 
 The evaluation replays the same fetched HTML through both systems. It measures each SDK `tools/call` request and response as compact JSON-RPC, plus response text separately, with `o200k_base`; no provider framing, model reasoning, initialization or network timing. Compare round-trip counts with full Readability Markdown **on cases where both preserve the reference**. Every failed, changed or missing reference remains in the denominator. The label manifest is not regenerated on normal runs (`--freeze` refuses to overwrite); hashes identify source snapshots, not a guarantee of live reproducibility.
 
+First locked run ([per-question results](./docs-eval-results.json), implementation `f22726d`):
+
+| Split | MCP complete evidence | Readability complete evidence | Both retained | MCP round trip / direct Markdown on those cases |
+|---|---:|---:|---:|---:|
+| Development FAQ | 80/81 | 61/81 | 61 | 32,738 / 306,663 |
+| Held-out FAQ | 91/93 | 29/93 | 29 | 17,286 / 508,574 |
+| New cross-site questions | 14/15 | 10/15 | 10 | 10,108 / 18,865 |
+
+Two held-out FAQ answers missed the complete-evidence criterion (one heading lookup and one incomplete match); the `slice()` transfer question also missed. All four SQS quota rows passed, including the synchronous-client restriction. Three matched development cases used **more** tokens, not fewer. These are aggregate costs, not median user savings, and the 93 FAQ questions come from just two pages. Neither held-out split reached 99%. Once inspected, failed cases are regressions for future work, not a fresh holdout.
+
 ## 7. Competition alignment
 
 | Requirement | How this repo answers it |
