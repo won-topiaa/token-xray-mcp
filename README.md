@@ -29,7 +29,7 @@ Give it a URL (or paste raw HTML) and it decomposes the page into four buckets w
 | Bucket | What lands in it |
 |---|---|
 | `scripts_styles` | `<script>`, `<style>`, inline SVG, JSON-LD and other non-rendered data |
-| `chrome_nav` | `<nav>`, `<header>`, `<footer>`, `<aside>`, cookie banners, link-dense menus |
+| `chrome_nav` | navigation landmarks, cookie banners, link-dense menus; an `<aside>` alone is not noise |
 | `ads_recommendations` | Ad slots, "related posts", "customers also bought", promo blocks |
 | `main_content` | The body a human would actually read, converted to Markdown |
 
@@ -38,8 +38,8 @@ The X-Ray is the *hook*: "this product page is 84,000 tokens, and only 4,300 of 
 ### (b) 2-Step Section-Selective MCP — an outline first, sections on demand
 Instead of one `fetch(url)` that returns everything, the MCP server exposes two tools:
 
-1. `inspect_outline(url)` → page title, raw / full-Markdown token counts, and a section list with `id`, `heading`, `token_count` and a short preview. **Budget: ~150 tokens.** The agent now knows what is on the page and what each part costs *before* it spends anything.
-2. `read_sections(url, section_ids, mode)` → only the requested sections, as clean Markdown or compact JSON, **plus a `receipt`**: `rawTokens`, `fullMarkdownTokens`, `deliveredTokens`, `savedVsRawPct`, `savedVsMarkdownPct`, `estUsdSaved`.
+1. `inspect_outline({url, query?, offset?, maxSections?, snapshotHash?})` → title, raw/full-Markdown counts and `{id, heading, tokenCount}` entries. `totalSections`, `matchedSections` and nullable `nextOffset` distinguish an exhausted search from an incomplete outline. The default aims for ~150 text tokens but always returns at least one match, even for long titles. An explicit `maxSections` overrides the budget. Search accepts a phrase or a question.
+2. `read_sections({url, sectionIds, mode, snapshotHash?})` returns only requested sections. Reuse the outline's hash on reads and subsequent pages to avoid silently reading changed IDs. `receipt.deliveredTokens` counts the returned Markdown string or compact JSON **section payload**; savings and estimated dollars use that count and may be negative. MCP `_meta.responseTextTokens` counts the entire serialized read text including the receipt. Neither is the total cost of the exchange.
 
 So the difference from every "URL → Markdown" tool is not a better extractor; it is **who decides how much of the page to buy**. Today the tool decides (everything). Here the agent decides, with a price list in hand.
 
@@ -80,7 +80,7 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 
 ## 5. Status
 
-**Stage 1 prototype; accuracy gate not met.** The analyzer, stdio MCP server, fixture tests, and 49-URL benchmark exist, but the original benchmark does not establish answer retention or actual MCP response cost. The separate evidence probe below exposes known retrieval and receipt errors. The `npx` entry point and deployment are not yet verified.
+**Stage 1 prototype; accuracy gate not met.** The original 49-URL benchmark does not establish answer retention or actual MCP response cost. The `npx` entry point and deployment are not yet verified.
 
 ## 6. How we will measure it
 
@@ -96,6 +96,10 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 `npm run benchmark:accuracy` runs a separate, source-checked question probe against the actual MCP tools. It saves `accuracy-probe-results.json` with source hashes, literal evidence-anchor checks, selection, and both tool response text token counts. `npm run benchmark:accuracy -- --jina` also sends the selected public URLs to Jina Reader for a limited comparison. These are small, manually selected samples, not semantic accuracy scores, autonomous-agent tests, or provider billing measurements. Pages may change or block requests.
 
 Targets to beat, in order of importance: **no answer loss** (retention ≥ 0.99 on a hand-labeled sample) before **any** savings claim. Savings quoted without a retention figure are not a result.
+
+`npm run benchmark:docs` evaluates a frozen manifest of 174 publisher-authored Python 3.14 FAQ questions (81 development, 93 held out by page), plus 15 independently phrased questions on six other MDN, AWS and React pages. FAQ retrieval has a substantial advantage: the question is also the heading. The transfer selector receives only the natural question and reads the first two ranked hits, with no answer or reference section ID. The reference is the whole source FAQ answer, or one independently identified **complete** source paragraph/table row, not a few words. Rendered visible text must match contiguously (normalized prose whitespace, exact code hash except one terminal newline, cell boundaries retained). This does not verify link targets, model answer correctness or all surrounding qualifications.
+
+The evaluation replays the same fetched HTML through both systems. It measures each SDK `tools/call` request and response as compact JSON-RPC, plus response text separately, with `o200k_base`; no provider framing, model reasoning, initialization or network timing. Compare round-trip counts with full Readability Markdown **on cases where both preserve the reference**. Every failed, changed or missing reference remains in the denominator. The label manifest is not regenerated on normal runs (`--freeze` refuses to overwrite); hashes identify source snapshots, not a guarantee of live reproducibility.
 
 ## 7. Competition alignment
 

@@ -35,7 +35,7 @@ const cases = [
   { id: "uk-accounts-prior", sector: "disclosure", url: "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2023-to-2024/companies-house-annual-report-and-accounts-2023-to-2024", question: "What period does the prior annual report cover?", anchors: ["1 April 2023", "31 March 2024"], headings: ["Summary / Intro", "Companies House annual report and accounts 2023 to 2024"] },
 ];
 
-type Outline = { title: string; rawTokens: number; markdownTokens: number; partial: boolean; sections: { id: string; heading: string; tokenCount: number }[] };
+type Outline = { title: string; rawTokens: number; markdownTokens: number; partial: boolean; nextOffset: number | null; snapshotHash: string; sections: { id: string; heading: string; tokenCount: number }[] };
 type ReadResult = { sections: string | { id: string; heading: string; markdown: string }[]; receipt: { deliveredTokens: number } };
 
 function text(result: unknown): string {
@@ -105,10 +105,22 @@ async function main() {
         const { fetched, baseline } = snapshot;
         const sourceHasEvidence = containsAnchors(baseline.source, sample.anchors);
         const baselineHasEvidence = containsAnchors(baseline.markdown, sample.anchors);
-        const outlineText = text(await client.callTool({ name: "inspect_outline", arguments: { url: fetched.html } }));
+        const outlineText = text(await client.callTool({ name: "inspect_outline", arguments: { url: fetched.html, maxSections: 40 } }));
         const outline = JSON.parse(outlineText) as Outline;
+        let outlineTokens = countTokens(outlineText);
+        const match = (actual: string, expected: string) => normalizeHeading(actual.split(" — Table:")[0] +
+          (actual.includes(" — Table:") ? " — Table" : "")) === normalizeHeading(expected);
+        while (outline.nextOffset !== null && !sample.headings.every(h => outline.sections.some(s => match(s.heading, h)))) {
+          const nextText = text(await client.callTool({ name: "inspect_outline", arguments: {
+            url: fetched.html, maxSections: 40, offset: outline.nextOffset, snapshotHash: outline.snapshotHash,
+          } }));
+          const next = JSON.parse(nextText) as Outline;
+          outlineTokens += countTokens(nextText);
+          outline.sections.push(...next.sections);
+          outline.nextOffset = next.nextOffset;
+        }
         const chosen = sample.headings.flatMap(heading => {
-          const section = outline.sections.find(item => normalizeHeading(item.heading) === normalizeHeading(heading));
+          const section = outline.sections.find(item => match(item.heading, heading));
           return section ? [section] : [];
         }).filter((section, index, sections) => sections.findIndex(item => item.id === section.id) === index).slice(0, 2);
 
@@ -117,7 +129,7 @@ async function main() {
         if (chosen.length) {
           readText = text(await client.callTool({
             name: "read_sections",
-            arguments: { url: fetched.html, sectionIds: chosen.map(section => section.id), mode: "markdown" },
+            arguments: { url: fetched.html, snapshotHash: outline.snapshotHash, sectionIds: chosen.map(section => section.id), mode: "markdown" },
           }));
           read = JSON.parse(readText) as ReadResult;
         }
@@ -143,7 +155,7 @@ async function main() {
           baselineHasEvidence,
           rawTokens: countTokens(fetched.html),
           baselineTokens: countTokens(baseline.markdown),
-          outlineTokens: countTokens(outlineText),
+          outlineTokens,
           selectedHeadings: chosen.map(section => section.heading),
           outlineSectionCount: outline.sections.length,
           outlinePartial: outline.partial,
@@ -154,7 +166,7 @@ async function main() {
           returnedUnrequestedSections: read === null ? null : outline.sections
             .filter(section => !chosen.some(item => normalize(item.heading) === normalize(section.heading)))
             .some(section => delivered.includes(`## ${section.heading}\n`)),
-          twoStepTokens: readText === null ? null : countTokens(outlineText) + countTokens(readText),
+          twoStepTokens: readText === null ? null : outlineTokens + countTokens(readText),
           jina,
         };
         results.push(record);

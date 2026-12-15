@@ -46,16 +46,27 @@ describe("token analyzer", () => {
     expect(report.sections.length).toBeGreaterThan(0);
   });
 
-  it("does not report a two-step token count above a short markdown page", () => {
-    const cases = [
-      { markdown: 65, twoStep: 94 },
-      { markdown: 725, twoStep: 757 },
-      { markdown: 4187, twoStep: 134 },
-    ];
-    for (const sample of cases) {
-      const directFullPage = sample.markdown < 600 || sample.twoStep >= sample.markdown;
-      const effective = directFullPage ? sample.markdown : sample.twoStep;
-      expect(effective).toBeLessThanOrEqual(sample.markdown);
-    }
+  it("preserves introductory prose, caveats, table headers, units and exceptions", async () => {
+    const report = await analyze(`<main><h1>Limits</h1><p>Only on paid plans.</p>
+      <aside><strong>Warning:</strong> Beta data is unaudited.</aside><h2>Quotas</h2>
+      <table><tr><th>Plan</th><th>Timeout</th></tr>
+      <tr><td><p>Standard</p></td><td><p>30 minutes</p><p>Except during migration.</p></td></tr></table>
+      <table><caption>Legacy</caption><tr><td rowspan="2">Trial</td><td>5 seconds</td></tr><tr><td>Read only</td></tr></table>
+      <p>These are per invocation.</p></main>`);
+    expect(report.sections[0].markdown).toContain("Only on paid plans.");
+    expect(report.sections[0].markdown).toContain("Beta data is unaudited.");
+    const tables = report.sections.filter(s => s.heading.includes("Table"));
+    expect(tables).toHaveLength(2);
+    expect(tables[0].markdown).toMatch(/Plan \| Timeout[\s\S]+Standard \| 30 minutes<br>Except during migration/);
+    expect(tables[1].markdown).toContain('rowspan="2"');
+    expect(tables[1].markdown).toContain("Read only");
+    expect(report.sections.at(-1)?.markdown).toBe("These are per invocation.");
+  });
+
+  it("keeps notes outside the main landmark and exact code inside a highlighted pre", async () => {
+    const report = await analyze(`<aside role="note">Preview release only.</aside><main><h1>Demo</h1>
+      <pre><span>x = 1</span>\nif x:\n    print("### title")\n# \`\`\`\n</pre></main>`);
+    expect(report.sections[0].markdown).toContain("Preview release only.");
+    expect(report.sections[1].markdown).toContain('````\nx = 1\nif x:\n    print("### title")\n# ```\n````');
   });
 });

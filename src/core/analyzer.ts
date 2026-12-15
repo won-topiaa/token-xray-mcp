@@ -1,5 +1,4 @@
 import { JSDOM } from "jsdom";
-import { Readability } from "@mozilla/readability";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import { createHash } from "node:crypto";
@@ -51,20 +50,54 @@ export interface FetchResult {
 
 function markdownForDom(dom: JSDOM): string {
   const document = dom.window.document;
-  const primary = document.querySelector("main, [role=main]");
-  const fallback = primary?.innerHTML || document.body?.innerHTML || "";
-  const readability = new Readability(document.cloneNode(true) as Document, {
-    charThreshold: 20,
-  });
-  const article = readability.parse();
   const turndown = new TurndownService({
     headingStyle: "atx",
     bulletListMarker: "-",
     codeBlockStyle: "fenced",
   });
   turndown.use(gfm);
+  for (const link of document.querySelectorAll("h1 a[href^='#'], h2 a[href^='#'], h3 a[href^='#']")) {
+    if (link.matches(".headerlink") || !link.textContent?.trim()) link.remove();
+  }
+  turndown.addRule("headingBacklink", {
+    filter: node => node.matches("a.toc-backref"),
+    replacement: content => content,
+  });
+  turndown.addRule("sourceCode", {
+    filter: "pre",
+    replacement: (_content, node) => {
+      const code = (node.textContent ?? "").replace(/\n$/, "");
+      const ticks = code.match(/`+/g) ?? [];
+      const fence = "`".repeat(ticks.reduce((n, run) => Math.max(n, run.length + 1), 3));
+      const language = node.querySelector("code")?.className.match(/\blanguage-([\w+-]+)/)?.[1] ?? "";
+      return `\n\n${fence}${language}\n${code}\n${fence}\n\n`;
+    },
+  });
   turndown.remove(node => ["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "SVG"].includes(node.nodeName));
-  const source = article?.content || fallback;
+  // GFM's default row renderer emits blank lines for <td><p>...</p></td>,
+  // splitting data from its header. Keep complex table semantics as inline HTML.
+  turndown.addRule("sourceTable", {
+    filter: "table",
+    replacement: (_content, node) => {
+      const table = node as HTMLTableElement;
+      const rows = Array.from(table.rows);
+      if (!rows[0]?.cells.length || !Array.from(rows[0].cells).every(c => c.tagName === "TH")
+        || table.querySelector("caption, [rowspan], [colspan], pre, table, ul, ol, dl")
+        || rows.some(row => row.cells.length !== rows[0].cells.length)) {
+        return `\n\n${table.outerHTML}\n\n`;
+      }
+      const lines = rows.map(row => "| " + Array.from(row.cells, cell =>
+        turndown.turndown(cell.innerHTML).trim().replace(/\s*\n+\s*/g, "<br>").replace(/\|/g, "\\|")
+      ).join(" | ") + " |");
+      lines.splice(1, 0, "|" + Array(rows[0].cells.length).fill("---").join("|") + "|");
+      return `\n\n${lines.join("\n")}\n\n`;
+    },
+  });
+  const landmarks = "main, [role=main], aside, [role=note], [role=alert]";
+  const hasMain = document.querySelector("main, [role=main]")?.textContent?.trim();
+  const source = hasMain ? Array.from(document.querySelectorAll(landmarks))
+    .filter(node => !node.parentElement?.closest(landmarks)).map(node => node.outerHTML).join("\n\n")
+    : document.body?.innerHTML || "";
   return turndown.turndown(source).trim();
 }
 
@@ -72,6 +105,7 @@ const bucketNames = ["scripts_styles", "chrome_nav", "ads_recommendations", "mai
 
 function classifyElement(element: Element): BucketName {
   if (element.matches('script, style, noscript, template, svg, link[rel~="stylesheet"]')) return "scripts_styles";
+  if (element.closest('[role=note], [role=alert], .admonition')) return "main_content";
 
   if (element.matches(
     '[class^="ad-" i], [class*=" ad-" i], [id^="ad_" i], [data-ad], [data-ad-slot], [aria-label*="sponsor" i], [class*="related-" i], .related, [id^="related" i], [class*="recommendation" i], [id^="recommendation" i]'
@@ -81,11 +115,11 @@ function classifyElement(element: Element): BucketName {
     return "ads_recommendations";
   }
   if (element.matches(
-    'nav, footer, aside, [role=navigation], [class*="cookie-banner" i], [id*="cookie-banner" i], [class*="consent-banner" i], [id*="consent-banner" i], [class*="breadcrumb" i]'
+    'nav, [role=navigation], [class*="cookie-banner" i], [id*="cookie-banner" i], [class*="consent-banner" i], [id*="consent-banner" i], [class*="breadcrumb" i]'
   ) || (element.matches("header") && !element.closest("main, article, [role=main]") && !element.querySelector("h1"))) {
     return "chrome_nav";
   }
-  if (element.matches("div, ul, ol, section") && element.children.length >= 2 &&
+  if (!element.closest("main, article, aside, [role=main]") && element.matches("div, ul, ol, section") && element.children.length >= 2 &&
       !element.querySelector("p, h1, h2, h3, table, article, main, pre")) {
     const textLength = element.textContent?.trim().length ?? 0;
     if (textLength > 0 && textLength < 400) {
@@ -190,6 +224,10 @@ export function splitMarkdown(markdown: string): SectionOutline[] {
     appendBlock();
     emit(chunk, heading, level);
   };
+  const tableName = (firstLine: string) => {
+    const caption = firstLine.replace(/<[^>]+>/g, " ").replace(/\|/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+    return `${level ? `${heading} — ` : ""}Table${caption ? `: ${caption}` : ""}`;
+  };
   for (let i = 0; i < lines.length; i++) {
     const wasFenced = fence !== undefined;
     fence = updateFence(lines[i], fence);
@@ -198,24 +236,39 @@ export function splitMarkdown(markdown: string): SectionOutline[] {
     const match = /^(#{1,3})[ \t]+(.+)$/.exec(lines[i]);
     if (match) {
       emitText(i);
-      heading = match[2].replace(/[ \t]+#+[ \t]*$/, "").trim();
+      heading = match[2].replace(/[ \t]+#+[ \t]*$/, "").replace(/\[([^\]]*)\]\(#[^)]*\)/g, "$1")
+        .replace(/`([^`]+)`/g, "$1").replace(/\\([_*[\]])/g, "$1").trim();
       level = match[1] === "#" ? 1 : match[1] === "##" ? 2 : 3;
       start = i;
     } else if (/^\|.*\|$/.test(lines[i]) && /^\|\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|$/.test(lines[i + 1] ?? "")) {
       emitText(i);
       const tableStart = i;
       while (/^\|.*\|$/.test(lines[i + 1] ?? "")) i++;
-      emit(lines.slice(tableStart, i + 1).join("\n"), level ? `${heading} — Table` : "Table", 0);
+      emit(lines.slice(tableStart, i + 1).join("\n"), tableName(lines[tableStart]), 0);
       start = i + 1;
     } else if (/^<table\b/i.test(lines[i])) {
       emitText(i);
       const tableStart = i;
-      while (i + 1 < lines.length && !/<\/table>/i.test(lines[i])) i++;
-      emit(lines.slice(tableStart, i + 1).join("\n"), level ? `${heading} — Table` : "Table", 0);
+      let nested = 0;
+      do {
+        nested += (lines[i].match(/<table\b/gi) || []).length - (lines[i].match(/<\/table>/gi) || []).length;
+        if (!nested || i + 1 === lines.length) break;
+        i++;
+      } while (true);
+      emit(lines.slice(tableStart, i + 1).join("\n"), tableName(lines[tableStart]), 0);
       start = i + 1;
     }
   }
   emitText(lines.length);
+  const counts = new Map<string, number>();
+  const seen = new Map<string, number>();
+  for (const { heading } of sections) counts.set(heading, (counts.get(heading) ?? 0) + 1);
+  for (const section of sections) {
+    const name = section.heading;
+    const part = (seen.get(name) ?? 0) + 1;
+    seen.set(name, part);
+    if (counts.get(name)! > 1) section.heading = `${name} (${part}/${counts.get(name)})`;
+  }
   return sections;
 }
 
@@ -274,7 +327,10 @@ export async function fetchHtml(input: string, timeoutMs = 10_000): Promise<Fetc
 }
 
 export async function analyze(input: string): Promise<XRayReport> {
-  const fetched = await fetchHtml(input);
+  return analyzeFetched(await fetchHtml(input));
+}
+
+export function analyzeFetched(fetched: FetchResult): XRayReport {
   const dom = new JSDOM(fetched.html, {
     url: fetched.url === "raw-html" ? "https://local.invalid/" : fetched.url,
     includeNodeLocations: true,

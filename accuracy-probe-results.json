@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T14:55:40.331Z",
+  "generatedAt": "2026-12-15T15:41:15.835Z",
   "nodeVersion": "v24.19.0",
   "sourceHashes": {
-    "src/core/analyzer.ts": "0358342824844fac1e26b0b361faa06066f7039e7b3925b0f40665db1dd82123",
+    "src/core/analyzer.ts": "162f2b8df6cb7bdd071c7011ce20e31b37f6f9346edced8121e5f158b715d91d",
     "src/core/tokens.ts": "454edc2cdacd343a3cf1bfb75c25a9652d93a9cf5bc1f574ce88188d097aa2cf",
-    "src/mcp/server.ts": "07e2b30d76fd50cdc93813224773d6be21c1d77d0a1b3a3635966c87956dfbfb",
-    "scripts/accuracy-probe.ts": "85160e456430e1d96c0d4e44bfa34aa3cf03bfee3d7051eb3fc8ca56978ff842"
+    "src/mcp/server.ts": "2d358b387d9b274981f1f134b442f9f0c6598c7739d3a0bed0704c691730ad03",
+    "scripts/accuracy-probe.ts": "dc76cc76b9138e716173eba376170189f73114012c3c3836063794ababe2c4e2"
   },
   "methodology": "Predetermined source-checked evidence anchors and heading choices; anchor co-occurrence is a proxy, not a semantic accuracy score. Full two-call MCP text token count excludes provider message framing; raw HTML snapshot reused for both calls; optional Jina baseline fetched separately; no answer generation or autonomous agent evaluated.",
   "cases": [
@@ -23,29 +23,25 @@
         "404 Not Found"
       ],
       "snapshotHash": "72237ae0053740aa2075871db03e49b8f5441b8e1911f98984bc4569aee273ef",
-      "fetchedAt": "2026-12-15T14:55:24.579Z",
+      "fetchedAt": "2026-12-15T15:41:07.527Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 57332,
       "baselineTokens": 782,
-      "outlineTokens": 337,
+      "outlineTokens": 200,
       "selectedHeadings": [
-        "Summary / Intro"
+        "404 Not Found"
       ],
       "outlineSectionCount": 9,
       "outlinePartial": false,
-      "readTokens": 379,
-      "deliveredContentTokens": 238,
-      "receiptDeliveredTokens": 233,
+      "readTokens": 334,
+      "deliveredContentTokens": 230,
+      "receiptDeliveredTokens": 230,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 716,
-      "jina": {
-        "status": 200,
-        "tokens": 16277,
-        "hasEvidence": true
-      }
+      "twoStepTokens": 534,
+      "jina": null
     },
     {
       "id": "mdn-429",
@@ -61,24 +57,24 @@
         "429 Too Many Requests"
       ],
       "snapshotHash": "769c033531208e6449e77276b55cdd75dcc2ddf9ed0ea76df70f94c15b55af50",
-      "fetchedAt": "2026-12-15T14:55:25.391Z",
+      "fetchedAt": "2026-12-15T15:41:07.786Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 56888,
       "baselineTokens": 601,
-      "outlineTokens": 305,
+      "outlineTokens": 187,
       "selectedHeadings": [
-        "Summary / Intro"
+        "429 Too Many Requests"
       ],
       "outlineSectionCount": 8,
       "outlinePartial": false,
-      "readTokens": 766,
-      "deliveredContentTokens": 572,
-      "receiptDeliveredTokens": 499,
+      "readTokens": 295,
+      "deliveredContentTokens": 189,
+      "receiptDeliveredTokens": 189,
       "deliveredHasEvidence": true,
-      "returnedUnrequestedSections": true,
-      "twoStepTokens": 1071,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 482,
       "jina": null
     },
     {
@@ -94,24 +90,24 @@
         "Description"
       ],
       "snapshotHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
-      "fetchedAt": "2026-12-15T14:55:25.664Z",
+      "fetchedAt": "2026-12-15T15:41:07.989Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 48227,
       "baselineTokens": 3112,
-      "outlineTokens": 720,
+      "outlineTokens": 392,
       "selectedHeadings": [
-        "[Description](#description)"
+        "Description"
       ],
-      "outlineSectionCount": 19,
+      "outlineSectionCount": 20,
       "outlinePartial": false,
-      "readTokens": 446,
-      "deliveredContentTokens": 299,
-      "receiptDeliveredTokens": 292,
+      "readTokens": 381,
+      "deliveredContentTokens": 274,
+      "receiptDeliveredTokens": 274,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1166,
+      "twoStepTokens": 773,
       "jina": null
     },
     {
@@ -128,24 +124,24 @@
         "Description"
       ],
       "snapshotHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
-      "fetchedAt": "2026-12-15T14:55:25.664Z",
+      "fetchedAt": "2026-12-15T15:41:07.989Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": false,
       "rawTokens": 48227,
       "baselineTokens": 3112,
-      "outlineTokens": 720,
+      "outlineTokens": 392,
       "selectedHeadings": [
-        "[Description](#description)"
+        "Description"
       ],
-      "outlineSectionCount": 19,
+      "outlineSectionCount": 20,
       "outlinePartial": false,
-      "readTokens": 446,
-      "deliveredContentTokens": 299,
-      "receiptDeliveredTokens": 292,
+      "readTokens": 381,
+      "deliveredContentTokens": 274,
+      "receiptDeliveredTokens": 274,
       "deliveredHasEvidence": false,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1166,
+      "twoStepTokens": 773,
       "jina": null
     },
     {
@@ -161,24 +157,24 @@
         "Return value"
       ],
       "snapshotHash": "dc6350a2483e9a4b74bcb44101e7c8efaecc0c54456288e1c99b24ffdae478c2",
-      "fetchedAt": "2026-12-15T14:55:26.122Z",
+      "fetchedAt": "2026-12-15T15:41:08.287Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 46877,
       "baselineTokens": 2240,
-      "outlineTokens": 672,
+      "outlineTokens": 371,
       "selectedHeadings": [
-        "[Return value](#return_value)"
+        "Return value"
       ],
-      "outlineSectionCount": 18,
+      "outlineSectionCount": 19,
       "outlinePartial": false,
-      "readTokens": 208,
-      "deliveredContentTokens": 64,
-      "receiptDeliveredTokens": 55,
+      "readTokens": 156,
+      "deliveredContentTokens": 52,
+      "receiptDeliveredTokens": 52,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 880,
+      "twoStepTokens": 527,
       "jina": null
     },
     {
@@ -196,24 +192,24 @@
         "POST request method"
       ],
       "snapshotHash": "ce39958b1632178ebc9d41586e47c83bc531311075bd69aa9751548ff3765608",
-      "fetchedAt": "2026-12-15T14:55:26.368Z",
+      "fetchedAt": "2026-12-15T15:41:08.465Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 59075,
       "baselineTokens": 1656,
-      "outlineTokens": 397,
+      "outlineTokens": 245,
       "selectedHeadings": [
-        "Summary / Intro"
+        "POST request method"
       ],
       "outlineSectionCount": 11,
       "outlinePartial": false,
-      "readTokens": 918,
-      "deliveredContentTokens": 758,
-      "receiptDeliveredTokens": 753,
+      "readTokens": 841,
+      "deliveredContentTokens": 719,
+      "receiptDeliveredTokens": 719,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1315,
+      "twoStepTokens": 1086,
       "jina": null
     },
     {
@@ -230,25 +226,25 @@
         "Description"
       ],
       "snapshotHash": "f8926d8674cfd738e3ac19d8c904c636d78b8d97465068fff77cf371b598e0d7",
-      "fetchedAt": "2026-12-15T14:55:26.655Z",
+      "fetchedAt": "2026-12-15T15:41:08.669Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 46825,
       "baselineTokens": 3127,
-      "outlineTokens": 595,
+      "outlineTokens": 332,
       "selectedHeadings": [
-        "[Return value](#return_value)",
-        "[Description](#description)"
+        "Return value",
+        "Description"
       ],
-      "outlineSectionCount": 16,
+      "outlineSectionCount": 17,
       "outlinePartial": false,
-      "readTokens": 624,
-      "deliveredContentTokens": 466,
-      "receiptDeliveredTokens": 450,
+      "readTokens": 557,
+      "deliveredContentTokens": 441,
+      "receiptDeliveredTokens": 441,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1219,
+      "twoStepTokens": 889,
       "jina": null
     },
     {
@@ -265,24 +261,25 @@
         "useState"
       ],
       "snapshotHash": "cee32a12c7f21768921ff03de3a77694d41c445f95afccb3e28b9f65bf39ed92",
-      "fetchedAt": "2026-12-15T14:55:27.109Z",
+      "fetchedAt": "2026-12-15T15:41:09.134Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 142406,
       "baselineTokens": 6755,
-      "outlineTokens": 961,
+      "outlineTokens": 418,
       "selectedHeadings": [
-        "`useState(initialState)`[](#usestate \"Link for this heading\")"
+        "useState(initialState)",
+        "useState"
       ],
-      "outlineSectionCount": 18,
+      "outlineSectionCount": 19,
       "outlinePartial": false,
-      "readTokens": 709,
-      "deliveredContentTokens": 530,
-      "receiptDeliveredTokens": 513,
+      "readTokens": 1066,
+      "deliveredContentTokens": 902,
+      "receiptDeliveredTokens": 902,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1670,
+      "twoStepTokens": 1484,
       "jina": null
     },
     {
@@ -300,24 +297,25 @@
         "useEffect"
       ],
       "snapshotHash": "4ff1976ace3467ff42dbcb14873e9de8952f1f3b43034aa2ac4ae8de4845eda3",
-      "fetchedAt": "2026-12-15T14:55:28.066Z",
+      "fetchedAt": "2026-12-15T15:41:09.767Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 190476,
       "baselineTokens": 10844,
-      "outlineTokens": 1210,
+      "outlineTokens": 500,
       "selectedHeadings": [
-        "`useEffect(setup, dependencies?)`[](#useeffect \"Link for this heading\")"
+        "useEffect(setup, dependencies?)",
+        "useEffect"
       ],
-      "outlineSectionCount": 23,
+      "outlineSectionCount": 24,
       "outlinePartial": false,
-      "readTokens": 1319,
-      "deliveredContentTokens": 1121,
-      "receiptDeliveredTokens": 1101,
+      "readTokens": 1717,
+      "deliveredContentTokens": 1530,
+      "receiptDeliveredTokens": 1530,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 2529,
+      "twoStepTokens": 2217,
       "jina": null
     },
     {
@@ -333,24 +331,24 @@
         "Storage management"
       ],
       "snapshotHash": "beabfdd16607937eea375b51365ca4b620774bc83b647612f0515e7a8170196e",
-      "fetchedAt": "2026-12-15T14:55:29.166Z",
+      "fetchedAt": "2026-12-15T15:41:10.323Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 15733,
       "baselineTokens": 8697,
-      "outlineTokens": 930,
+      "outlineTokens": 578,
       "selectedHeadings": [
         "Storage management"
       ],
-      "outlineSectionCount": 31,
+      "outlineSectionCount": 32,
       "outlinePartial": false,
-      "readTokens": 489,
-      "deliveredContentTokens": 341,
+      "readTokens": 446,
+      "deliveredContentTokens": 337,
       "receiptDeliveredTokens": 337,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1419,
+      "twoStepTokens": 1024,
       "jina": null
     },
     {
@@ -368,30 +366,26 @@
         "Function configuration, deployment, and execution"
       ],
       "snapshotHash": "f90c553cb5f8779bbd029b67c61006fd70e1c58c2c535e3d4f5537b39ffef05a",
-      "fetchedAt": "2026-12-15T14:55:29.501Z",
+      "fetchedAt": "2026-12-15T15:41:10.451Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 13917,
       "baselineTokens": 5451,
-      "outlineTokens": 1198,
+      "outlineTokens": 739,
       "selectedHeadings": [
-        "Function configuration, deployment, and execution — Table",
+        "Function configuration, deployment, and execution — Table: Resource Quota",
         "Function configuration, deployment, and execution"
       ],
-      "outlineSectionCount": 39,
+      "outlineSectionCount": 35,
       "outlinePartial": false,
-      "readTokens": 241,
-      "deliveredContentTokens": 92,
-      "receiptDeliveredTokens": 72,
-      "deliveredHasEvidence": false,
+      "readTokens": 935,
+      "deliveredContentTokens": 811,
+      "receiptDeliveredTokens": 811,
+      "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1439,
-      "jina": {
-        "status": 200,
-        "tokens": 5458,
-        "hasEvidence": true
-      }
+      "twoStepTokens": 1674,
+      "jina": null
     },
     {
       "id": "aws-iam",
@@ -406,24 +400,24 @@
         "Identities"
       ],
       "snapshotHash": "6c04e6e1b17ac871a477acfb7d5defe4fae7ab6274cf4268467a62268cf398f2",
-      "fetchedAt": "2026-12-15T14:55:30.351Z",
+      "fetchedAt": "2026-12-15T15:41:10.685Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 4192,
       "baselineTokens": 899,
-      "outlineTokens": 221,
+      "outlineTokens": 176,
       "selectedHeadings": [
         "Identities"
       ],
-      "outlineSectionCount": 6,
+      "outlineSectionCount": 7,
       "outlinePartial": false,
-      "readTokens": 282,
-      "deliveredContentTokens": 139,
+      "readTokens": 240,
+      "deliveredContentTokens": 135,
       "receiptDeliveredTokens": 135,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 503,
+      "twoStepTokens": 416,
       "jina": null
     },
     {
@@ -442,29 +436,25 @@
         "Summary / Intro"
       ],
       "snapshotHash": "904b4321a2b157634f42b9238bab7ed78572dea99b057acb49be429f2027c288",
-      "fetchedAt": "2026-12-15T14:55:30.604Z",
+      "fetchedAt": "2026-12-15T15:41:10.827Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 78575,
       "baselineTokens": 4240,
-      "outlineTokens": 442,
+      "outlineTokens": 311,
       "selectedHeadings": [
-        "Summary / Intro"
+        "iPhone 16 Technical Specifications (1/4)"
       ],
       "outlineSectionCount": 13,
       "outlinePartial": false,
-      "readTokens": 1199,
-      "deliveredContentTokens": 1028,
-      "receiptDeliveredTokens": 1023,
+      "readTokens": 1304,
+      "deliveredContentTokens": 1138,
+      "receiptDeliveredTokens": 1138,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1641,
-      "jina": {
-        "status": 200,
-        "tokens": 4533,
-        "hasEvidence": true
-      }
+      "twoStepTokens": 1615,
+      "jina": null
     },
     {
       "id": "apple-weight",
@@ -481,24 +471,24 @@
         "Summary / Intro"
       ],
       "snapshotHash": "904b4321a2b157634f42b9238bab7ed78572dea99b057acb49be429f2027c288",
-      "fetchedAt": "2026-12-15T14:55:30.604Z",
+      "fetchedAt": "2026-12-15T15:41:10.827Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
       "rawTokens": 78575,
       "baselineTokens": 4240,
-      "outlineTokens": 442,
+      "outlineTokens": 311,
       "selectedHeadings": [
-        "Summary / Intro"
+        "iPhone 16 Technical Specifications (1/4)"
       ],
       "outlineSectionCount": 13,
       "outlinePartial": false,
-      "readTokens": 1199,
-      "deliveredContentTokens": 1028,
-      "receiptDeliveredTokens": 1023,
+      "readTokens": 1304,
+      "deliveredContentTokens": 1138,
+      "receiptDeliveredTokens": 1138,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1641,
+      "twoStepTokens": 1615,
       "jina": null
     },
     {
@@ -513,30 +503,26 @@
       "headings": [
         "A trade truce with an expiry date"
       ],
-      "snapshotHash": "2f3581947aff1d16c4002350e142d37b20f8aa006475667907299ba0582dfb02",
-      "fetchedAt": "2026-12-15T14:55:32.563Z",
+      "snapshotHash": "dfd908df9b2180f4b5ba7b7241825ed2ced7e1f3ae7f9f8a3f53f61e79e01b71",
+      "fetchedAt": "2026-12-15T15:41:11.330Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
-      "rawTokens": 102697,
+      "rawTokens": 102696,
       "baselineTokens": 1581,
-      "outlineTokens": 184,
+      "outlineTokens": 432,
       "selectedHeadings": [
         "A trade truce with an expiry date"
       ],
-      "outlineSectionCount": 4,
+      "outlineSectionCount": 14,
       "outlinePartial": false,
-      "readTokens": 604,
-      "deliveredContentTokens": 444,
+      "readTokens": 556,
+      "deliveredContentTokens": 434,
       "receiptDeliveredTokens": 434,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 788,
-      "jina": {
-        "status": 200,
-        "tokens": 1573,
-        "hasEvidence": true
-      }
+      "twoStepTokens": 988,
+      "jina": null
     },
     {
       "id": "bbc-exchange",
@@ -551,25 +537,23 @@
         "Summary / Intro",
         "Russia and Ukraine to swap 3,000 prisoners in largest exchange of war"
       ],
-      "snapshotHash": "81849f2083c9c9a31d1a3e3b8ed9951650ffd21b6e63a4cd67255657ed6c18d3",
-      "fetchedAt": "2026-12-15T14:55:33.207Z",
-      "sourceHasEvidence": true,
+      "snapshotHash": "9b46392fcc4c8124ef70eefe9412ce72c763659af0203d1869222a6cb0b2f915",
+      "fetchedAt": "2026-12-15T15:41:11.545Z",
+      "sourceHasEvidence": false,
       "sourceTruncated": false,
-      "baselineHasEvidence": true,
-      "rawTokens": 93048,
-      "baselineTokens": 514,
-      "outlineTokens": 82,
-      "selectedHeadings": [
-        "Summary / Intro"
-      ],
-      "outlineSectionCount": 1,
+      "baselineHasEvidence": false,
+      "rawTokens": 93361,
+      "baselineTokens": 558,
+      "outlineTokens": 353,
+      "selectedHeadings": [],
+      "outlineSectionCount": 11,
       "outlinePartial": false,
-      "readTokens": 670,
-      "deliveredContentTokens": 510,
-      "receiptDeliveredTokens": 505,
-      "deliveredHasEvidence": true,
-      "returnedUnrequestedSections": false,
-      "twoStepTokens": 752,
+      "readTokens": null,
+      "deliveredContentTokens": null,
+      "receiptDeliveredTokens": null,
+      "deliveredHasEvidence": false,
+      "returnedUnrequestedSections": null,
+      "twoStepTokens": null,
       "jina": null
     },
     {
@@ -585,25 +569,25 @@
         "Summary / Intro",
         "Russia confirms Christmas and New Year ceasefires in Ukraine"
       ],
-      "snapshotHash": "f1629721576ddcd478bef274d2f1182d1274a13197a61e9ce1ac955b8db3e098",
-      "fetchedAt": "2026-12-15T14:55:33.480Z",
+      "snapshotHash": "8137045e89972a880637160d6405349385f7313f2c6478123c2e3d70e7c53807",
+      "fetchedAt": "2026-12-15T15:41:11.735Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
-      "rawTokens": 96403,
+      "rawTokens": 96390,
       "baselineTokens": 833,
-      "outlineTokens": 77,
+      "outlineTokens": 348,
       "selectedHeadings": [
-        "Summary / Intro"
+        "Russia confirms Christmas and New Year ceasefires in Ukraine"
       ],
-      "outlineSectionCount": 1,
+      "outlineSectionCount": 11,
       "outlinePartial": false,
-      "readTokens": 999,
-      "deliveredContentTokens": 823,
-      "receiptDeliveredTokens": 818,
+      "readTokens": 1021,
+      "deliveredContentTokens": 868,
+      "receiptDeliveredTokens": 868,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1076,
+      "twoStepTokens": 1369,
       "jina": null
     },
     {
@@ -619,25 +603,26 @@
         "Summary / Intro",
         "Companies House annual report and accounts 2024 to 2025"
       ],
-      "snapshotHash": "7fc066fe5d92e43085b85d34ca35157516b9e1c8956ae6e73db3fabe36203643",
-      "fetchedAt": "2026-12-15T14:55:34.153Z",
+      "snapshotHash": "cceffdd2fa2a76e8e7c8f638f6f31b5b5ca3ff66bad3fab3ffe6f64521d47205",
+      "fetchedAt": "2026-12-15T15:41:12.160Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
-      "rawTokens": 268683,
+      "rawTokens": 268672,
       "baselineTokens": 57376,
-      "outlineTokens": 1304,
+      "outlineTokens": 1108,
       "selectedHeadings": [
-        "Summary / Intro"
+        "Summary / Intro",
+        "Companies House annual report and accounts 2024 to 2025"
       ],
       "outlineSectionCount": 40,
       "outlinePartial": false,
-      "readTokens": 265,
-      "deliveredContentTokens": 123,
-      "receiptDeliveredTokens": 118,
+      "readTokens": 514,
+      "deliveredContentTokens": 393,
+      "receiptDeliveredTokens": 393,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1569,
+      "twoStepTokens": 1622,
       "jina": null
     },
     {
@@ -652,25 +637,25 @@
       "headings": [
         "Performance highlights 2024 to 2025"
       ],
-      "snapshotHash": "7fc066fe5d92e43085b85d34ca35157516b9e1c8956ae6e73db3fabe36203643",
-      "fetchedAt": "2026-12-15T14:55:34.153Z",
+      "snapshotHash": "cceffdd2fa2a76e8e7c8f638f6f31b5b5ca3ff66bad3fab3ffe6f64521d47205",
+      "fetchedAt": "2026-12-15T15:41:12.160Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
-      "rawTokens": 268683,
+      "rawTokens": 268672,
       "baselineTokens": 57376,
-      "outlineTokens": 1304,
+      "outlineTokens": 1108,
       "selectedHeadings": [
         "Performance highlights 2024 to 2025"
       ],
       "outlineSectionCount": 40,
       "outlinePartial": false,
-      "readTokens": 670,
-      "deliveredContentTokens": 508,
+      "readTokens": 622,
+      "deliveredContentTokens": 497,
       "receiptDeliveredTokens": 497,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1974,
+      "twoStepTokens": 1730,
       "jina": null
     },
     {
@@ -687,23 +672,25 @@
         "GIAA audit opinion",
         "Governance statement"
       ],
-      "snapshotHash": "7fc066fe5d92e43085b85d34ca35157516b9e1c8956ae6e73db3fabe36203643",
-      "fetchedAt": "2026-12-15T14:55:34.153Z",
+      "snapshotHash": "cceffdd2fa2a76e8e7c8f638f6f31b5b5ca3ff66bad3fab3ffe6f64521d47205",
+      "fetchedAt": "2026-12-15T15:41:12.160Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
-      "rawTokens": 268683,
+      "rawTokens": 268672,
       "baselineTokens": 57376,
-      "outlineTokens": 1304,
-      "selectedHeadings": [],
-      "outlineSectionCount": 40,
+      "outlineTokens": 7356,
+      "selectedHeadings": [
+        "Governance statement (1/5)"
+      ],
+      "outlineSectionCount": 226,
       "outlinePartial": false,
-      "readTokens": null,
-      "deliveredContentTokens": null,
-      "receiptDeliveredTokens": null,
+      "readTokens": 1317,
+      "deliveredContentTokens": 1176,
+      "receiptDeliveredTokens": 1176,
       "deliveredHasEvidence": false,
-      "returnedUnrequestedSections": null,
-      "twoStepTokens": null,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 8673,
       "jina": null
     },
     {
@@ -719,25 +706,26 @@
         "Summary / Intro",
         "Companies House annual report and accounts 2023 to 2024"
       ],
-      "snapshotHash": "388a7158bd54fc5af2ba819e413084ff9c74c943ae47eb63c3865ce508192418",
-      "fetchedAt": "2026-12-15T14:55:38.374Z",
+      "snapshotHash": "5ccece16616ee3cb17128eb2d13c1c43acc78d011969516c991f2ce38e376341",
+      "fetchedAt": "2026-12-15T15:41:14.898Z",
       "sourceHasEvidence": true,
       "sourceTruncated": false,
       "baselineHasEvidence": true,
-      "rawTokens": 292494,
+      "rawTokens": 292501,
       "baselineTokens": 64710,
-      "outlineTokens": 1391,
+      "outlineTokens": 1102,
       "selectedHeadings": [
-        "Summary / Intro"
+        "Summary / Intro",
+        "Companies House annual report and accounts 2023 to 2024"
       ],
       "outlineSectionCount": 40,
       "outlinePartial": false,
-      "readTokens": 272,
-      "deliveredContentTokens": 128,
-      "receiptDeliveredTokens": 123,
+      "readTokens": 519,
+      "deliveredContentTokens": 398,
+      "receiptDeliveredTokens": 398,
       "deliveredHasEvidence": true,
       "returnedUnrequestedSections": false,
-      "twoStepTokens": 1663,
+      "twoStepTokens": 1621,
       "jina": null
     }
   ]

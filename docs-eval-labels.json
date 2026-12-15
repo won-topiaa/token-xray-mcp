@@ -1,0 +1,920 @@
+[
+  {
+    "url": "https://docs.python.org/3.14/faq/general.html",
+    "split": "dev",
+    "labels": [
+      {
+        "id": "what-is-python",
+        "question": "What is Python?",
+        "evidenceHash": "2123d23f257c3a0f0bf50b055d2f6a7c70f32f776a30098b32a1c0b6998257d7"
+      },
+      {
+        "id": "what-is-the-python-software-foundation",
+        "question": "What is the Python Software Foundation?",
+        "evidenceHash": "7ea65ebdb10116cd192a1089f80c2035b57bab9213182076e231cc596518ca4c"
+      },
+      {
+        "id": "are-there-copyright-restrictions-on-the-use-of-python",
+        "question": "Are there copyright restrictions on the use of Python?",
+        "evidenceHash": "9dcb394f158f7a31bd6c494b257a7d2b901c8c9de51b638c1d4e322cd948e220"
+      },
+      {
+        "id": "why-was-python-created-in-the-first-place",
+        "question": "Why was Python created in the first place?",
+        "evidenceHash": "309eb2162c1af8fc0508dd1f569787968d88a999f23df839577651350ffd41a6"
+      },
+      {
+        "id": "what-is-python-good-for",
+        "question": "What is Python good for?",
+        "evidenceHash": "624dcba6a77f941d213b195e79398f7b8108dee2fbbd5fd84fdf9e06bec4eac1"
+      },
+      {
+        "id": "how-does-the-python-version-numbering-scheme-work",
+        "question": "How does the Python version numbering scheme work?",
+        "evidenceHash": "6a3d8b35eb249ff70de3524583a5962b30a2873c3d184c002e5f6d97fbf4a162"
+      },
+      {
+        "id": "how-do-i-obtain-a-copy-of-the-python-source",
+        "question": "How do I obtain a copy of the Python source?",
+        "evidenceHash": "eaa7e7f48b8989c7c5110b46907faa6471b5ce97e8efd054518de0f6163131f6"
+      },
+      {
+        "id": "how-do-i-get-documentation-on-python",
+        "question": "How do I get documentation on Python?",
+        "evidenceHash": "0c27bfc68bce1e7c9e7f5346a44bc9a49639a568185435c2c97e1d72bdc08eb8"
+      },
+      {
+        "id": "i-ve-never-programmed-before-is-there-a-python-tutorial",
+        "question": "I’ve never programmed before. Is there a Python tutorial?",
+        "evidenceHash": "9ecd3ac5b50ee4018fc066e6988ac35bc062a71380888ffb219b288fb4782fa3"
+      },
+      {
+        "id": "is-there-a-newsgroup-or-mailing-list-devoted-to-python",
+        "question": "Is there a newsgroup or mailing list devoted to Python?",
+        "evidenceHash": "bbd35d28560475148afbabfcb64510872e0a38fa87e297bdbab582fc71f2176c"
+      },
+      {
+        "id": "how-do-i-get-a-beta-test-version-of-python",
+        "question": "How do I get a beta test version of Python?",
+        "evidenceHash": "1778ae18b85c5c288d87573137e7dd8baedb1b321f0c51c7ce321870e728dc17"
+      },
+      {
+        "id": "how-do-i-submit-bug-reports-and-patches-for-python",
+        "question": "How do I submit bug reports and patches for Python?",
+        "evidenceHash": "e9a90a9640992096ccebc393539b4e77c4fcaf402e7b1ef30c4d1dd7a3bbaf1d"
+      },
+      {
+        "id": "are-there-any-published-articles-about-python-that-i-can-reference",
+        "question": "Are there any published articles about Python that I can reference?",
+        "evidenceHash": "ce768979b0e9107ba58ba915ce3bc7740af99ec7cdd5f15cdba0e1e120318123"
+      },
+      {
+        "id": "are-there-any-books-on-python",
+        "question": "Are there any books on Python?",
+        "evidenceHash": "28b79671e4b79172a3fd3eab36b53f693c6a3ee0d737afcff03f0e32fff9ccaf"
+      },
+      {
+        "id": "where-in-the-world-is-www-python-org-located",
+        "question": "Where in the world is www.python.org located?",
+        "evidenceHash": "d549eb75f4694987347d1fff2d7d82bb8046bb2ff80ee1e5cc99438d652cce2c"
+      },
+      {
+        "id": "why-is-it-called-python",
+        "question": "Why is it called Python?",
+        "evidenceHash": "b3c23032595f67ee0c50a9a2f03e0b62fade6cca0e669e7264121128bcf6b200"
+      },
+      {
+        "id": "do-i-have-to-like-monty-python-s-flying-circus",
+        "question": "Do I have to like “Monty Python’s Flying Circus”?",
+        "evidenceHash": "4083d1b6944d86d22db7cbb59ef8cc40f0690dd053707dd56e0a7ee4a7410acd"
+      },
+      {
+        "id": "how-stable-is-python",
+        "question": "How stable is Python?",
+        "evidenceHash": "4e26f05b23bfea76d15825d95bcfc1f9506057328e55825c171ccaeb53d0a11a"
+      },
+      {
+        "id": "how-many-people-are-using-python",
+        "question": "How many people are using Python?",
+        "evidenceHash": "6f1c830aa2d66b4048fff4f101434c57306671fb242ef0d181e7a0bda7c8bf8e"
+      },
+      {
+        "id": "have-any-significant-projects-been-done-in-python",
+        "question": "Have any significant projects been done in Python?",
+        "evidenceHash": "b6fdcc32c609aa85ef29f2d290853f022b77b2276c55ef7bcd810dde82848cbe"
+      },
+      {
+        "id": "what-new-developments-are-expected-for-python-in-the-future",
+        "question": "What new developments are expected for Python in the future?",
+        "evidenceHash": "bec51fbbec093c16d4d5872984b298b73354f5327814aa9400510a70ad6d848e"
+      },
+      {
+        "id": "is-it-reasonable-to-propose-incompatible-changes-to-python",
+        "question": "Is it reasonable to propose incompatible changes to Python?",
+        "evidenceHash": "e4cc63fb01b7ee822b07e8ee143ca220c28a3bd41f8670f389a0ed843d4f04ea"
+      },
+      {
+        "id": "is-python-a-good-language-for-beginning-programmers",
+        "question": "Is Python a good language for beginning programmers?",
+        "evidenceHash": "e59367434062cde78f310565783636ed3f4f96c5970684e0c5b7e4d99a5c5f1d"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.python.org/3.14/faq/library.html",
+    "split": "dev",
+    "labels": [
+      {
+        "id": "how-do-i-find-a-module-or-application-to-perform-task-x",
+        "question": "How do I find a module or application to perform task X?",
+        "evidenceHash": "ed4dbd3ec607a7e0b80cc940d0ae333151ac9c4033a70a8b267a894234219a14"
+      },
+      {
+        "id": "where-is-the-math-py-socket-py-regex-py-etc-source-file",
+        "question": "Where is the math.py (socket.py, regex.py, etc.) source file?",
+        "evidenceHash": "f421bb236cd91bc52d784fd0085ce34384a4e59ceb52b16ead54ae7fb98a35be"
+      },
+      {
+        "id": "how-do-i-make-a-python-script-executable-on-unix",
+        "question": "How do I make a Python script executable on Unix?",
+        "evidenceHash": "c9058acc9fe019abb2c70be166b3162cae9db8bcad7187b2c8e65a2813a37259"
+      },
+      {
+        "id": "is-there-a-curses-termcap-package-for-python",
+        "question": "Is there a curses/termcap package for Python?",
+        "evidenceHash": "ed541ab7d5539fcb6e4295d1b37a64a0771b9ed657f90b9d331e263cdf826a03"
+      },
+      {
+        "id": "is-there-an-equivalent-to-c-s-onexit-in-python",
+        "question": "Is there an equivalent to C’s onexit() in Python?",
+        "evidenceHash": "575f3f0d2d52b3ced1384b8252fc6d4ab9b48aed3cdffc6fb16658d144e7b684"
+      },
+      {
+        "id": "why-don-t-my-signal-handlers-work",
+        "question": "Why don’t my signal handlers work?",
+        "evidenceHash": "801499ee026c3ff21a16efdf934062b1a7539de769bf8d6d2b0aa40679d89a88"
+      },
+      {
+        "id": "how-do-i-test-a-python-program-or-component",
+        "question": "How do I test a Python program or component?",
+        "evidenceHash": "3e306d74fcf869018cba89bc26940a242f1b5f648171a8a39e4c89cdcb8117bf"
+      },
+      {
+        "id": "how-do-i-create-documentation-from-doc-strings",
+        "question": "How do I create documentation from doc strings?",
+        "evidenceHash": "de9a54203a3044ab7fb707dc316b400316a1fbd14f8ebaa225ab7a3167981276"
+      },
+      {
+        "id": "how-do-i-get-a-single-keypress-at-a-time",
+        "question": "How do I get a single keypress at a time?",
+        "evidenceHash": "3a5ec8d69fb06683e143237de9706f992327d5360c80879706977e999f21b833"
+      },
+      {
+        "id": "how-do-i-program-using-threads",
+        "question": "How do I program using threads?",
+        "evidenceHash": "cc3aaa284b1539b1d22f1618476f6c28354e4ae7b356fc47217141f7eebd6f3e"
+      },
+      {
+        "id": "how-do-i-parcel-out-work-among-a-bunch-of-worker-threads",
+        "question": "How do I parcel out work among a bunch of worker threads?",
+        "evidenceHash": "ff7dd090af998041fad5293a7632275901faa6975319058fe7f6f7cf1f7eb1c9"
+      },
+      {
+        "id": "what-kinds-of-global-value-mutation-are-thread-safe",
+        "question": "What kinds of global value mutation are thread-safe?",
+        "evidenceHash": "895ceb6619d7d4a0db2d1b4cac1b5f00b68f06a78bf203dec3504c4493903ec6"
+      },
+      {
+        "id": "can-t-we-get-rid-of-the-global-interpreter-lock",
+        "question": "Can’t we get rid of the Global Interpreter Lock?",
+        "evidenceHash": "8be271b91ac8347564ed8b5c3eaf6314f926495b857bea7e047bf2dc4fca8b63"
+      },
+      {
+        "id": "how-do-i-copy-a-file",
+        "question": "How do I copy a file?",
+        "evidenceHash": "ed94db21d46b117c95e10feb8a53a3db6efafd24741bbe9a4ba7e85c861e19b1"
+      },
+      {
+        "id": "how-do-i-read-or-write-binary-data",
+        "question": "How do I read (or write) binary data?",
+        "evidenceHash": "d35bd00ffe87a6d2ba725eec38424afc08a82f2aeebecdccdca91e807ee304d9"
+      },
+      {
+        "id": "i-can-t-seem-to-use-os-read-on-a-pipe-created-with-os-popen-why",
+        "question": "I can’t seem to use os.read() on a pipe created with os.popen(); why?",
+        "evidenceHash": "f945412a8629fa4a8aceb6c2f84cbfa1694424f7ed5a0d5eb3f580539e80df46"
+      },
+      {
+        "id": "how-do-i-access-the-serial-rs232-port",
+        "question": "How do I access the serial (RS232) port?",
+        "evidenceHash": "4eca2d99e35f620879394e185690e7b57557dcfb903b3e525bd27fd42dc032e6"
+      },
+      {
+        "id": "why-doesn-t-closing-sys-stdout-stdin-stderr-really-close-it",
+        "question": "Why doesn’t closing sys.stdout (stdin, stderr) really close it?",
+        "evidenceHash": "2f2c7f176b18859ed230075f0a787841ea262ada3f1e9bd4b30337e6e105e772"
+      },
+      {
+        "id": "what-www-tools-are-there-for-python",
+        "question": "What WWW tools are there for Python?",
+        "evidenceHash": "c2ce7a7c215b4036cd3ae6544a49453cdcb177428f82f529e62f1bf4a2022da0"
+      },
+      {
+        "id": "what-module-should-i-use-to-help-with-generating-html",
+        "question": "What module should I use to help with generating HTML?",
+        "evidenceHash": "f21980e9a48a9fa292931198dbccffacf2a202387491e026374f76c2c395670f"
+      },
+      {
+        "id": "how-do-i-send-mail-from-a-python-script",
+        "question": "How do I send mail from a Python script?",
+        "evidenceHash": "462e887d67dd46ed392703bcbe2fe5245ccc85322acd60610ccf901dffbb93e4"
+      },
+      {
+        "id": "how-do-i-avoid-blocking-in-the-connect-method-of-a-socket",
+        "question": "How do I avoid blocking in the connect() method of a socket?",
+        "evidenceHash": "fa1ff4a225f0f3f16c129cdaae533709891a1c9a6b9942c9710dd989c315692d"
+      },
+      {
+        "id": "are-there-any-interfaces-to-database-packages-in-python",
+        "question": "Are there any interfaces to database packages in Python?",
+        "evidenceHash": "74714141f4b532bd2974eee3aeee5c464f901034007912a6a5372d99579020b1"
+      },
+      {
+        "id": "how-do-you-implement-persistent-objects-in-python",
+        "question": "How do you implement persistent objects in Python?",
+        "evidenceHash": "c19ce5d94362bd8f8e300dcf523e95b7495667b7b68b4da0e8310c64ab3cb9ae"
+      },
+      {
+        "id": "how-do-i-generate-random-numbers-in-python",
+        "question": "How do I generate random numbers in Python?",
+        "evidenceHash": "03eb9ceee7fcb9f240fb9d4b1dee15f798f996cc4f0f127c07d0eff118bf51ee"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.python.org/3.14/faq/windows.html",
+    "split": "dev",
+    "labels": [
+      {
+        "id": "how-do-i-run-a-python-program-under-windows",
+        "question": "How do I run a Python program under Windows?",
+        "evidenceHash": "445fdd767e98fd7ee1817fbec12db396654bf1ba9dcd1192b7a7f3b270a674d4"
+      },
+      {
+        "id": "how-do-i-make-python-scripts-executable",
+        "question": "How do I make Python scripts executable?",
+        "evidenceHash": "a96be8372bac8a880ee759b5adddd04ddc2171623b47ef4b6d7e899646eb435a"
+      },
+      {
+        "id": "why-does-python-sometimes-take-so-long-to-start",
+        "question": "Why does Python sometimes take so long to start?",
+        "evidenceHash": "1fc3b6c06fb1e355918db47d0fb3e9c2a7f7c4aac2529f5daebf1a51f9725ea7"
+      },
+      {
+        "id": "how-do-i-make-an-executable-from-a-python-script",
+        "question": "How do I make an executable from a Python script?",
+        "evidenceHash": "337594717633a604f09ab9b8e02890522eaa7a4c3050635bc59fb76e9fb39be6"
+      },
+      {
+        "id": "is-a-pyd-file-the-same-as-a-dll",
+        "question": "Is a *.pyd file the same as a DLL?",
+        "evidenceHash": "e776f17a17dd9b47c01cec5fffb7cc472eda6d309c9c99c3b016a1237641fe1a"
+      },
+      {
+        "id": "how-can-i-embed-python-into-a-windows-application",
+        "question": "How can I embed Python into a Windows application?",
+        "evidenceHash": "55521c531a55ec25dc3b83d4e1376fec98e063fec0ce589ac3f5f27e5e36eb6b"
+      },
+      {
+        "id": "how-do-i-keep-editors-from-inserting-tabs-into-my-python-source",
+        "question": "How do I keep editors from inserting tabs into my Python source?",
+        "evidenceHash": "bab59e8d6166439637afba56b6107b80e00f6dba0be2b7c0cf2e1c5cd1ec3381"
+      },
+      {
+        "id": "how-do-i-check-for-a-keypress-without-blocking",
+        "question": "How do I check for a keypress without blocking?",
+        "evidenceHash": "1035a917511e54b6dcd93fba0af84bb6ff9bfceedd1a4576ee03e246ae5aa5e1"
+      },
+      {
+        "id": "how-do-i-solve-the-missing-api-ms-win-crt-runtime-l1-1-0-dll-error",
+        "question": "How do I solve the missing api-ms-win-crt-runtime-l1-1-0.dll error?",
+        "evidenceHash": "e5bd43b4c169d96c7d75e408ca3331f0d3a55ee56b1071069728d1197bbc9504"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.python.org/3.14/faq/gui.html",
+    "split": "dev",
+    "labels": [
+      {
+        "id": "what-gui-toolkits-exist-for-python",
+        "question": "What GUI toolkits exist for Python?",
+        "evidenceHash": "6ad41569e2dbd514c95408bb4a536a5e3c030e15cb3f1cf89ff92991c55a030d"
+      },
+      {
+        "id": "how-do-i-freeze-tkinter-applications",
+        "question": "How do I freeze Tkinter applications?",
+        "evidenceHash": "3f45a09e01296a8cd407ccbbd0371d38808639a08904996cba17bb9a3e5c5a13"
+      },
+      {
+        "id": "can-i-have-tk-events-handled-while-waiting-for-i-o",
+        "question": "Can I have Tk events handled while waiting for I/O?",
+        "evidenceHash": "a540de181e71d0ce649a3a03277a12647c54f7d5f4290dfcd2fe29ecd7e6e725"
+      },
+      {
+        "id": "i-can-t-get-key-bindings-to-work-in-tkinter-why",
+        "question": "I can’t get key bindings to work in Tkinter: why?",
+        "evidenceHash": "25a4eb6699fa26afe681d955c911488ad9c9109cca900cb787fb5ef9904b9b70"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.python.org/3.14/faq/extending.html",
+    "split": "dev",
+    "labels": [
+      {
+        "id": "can-i-create-my-own-functions-in-c",
+        "question": "Can I create my own functions in C?",
+        "evidenceHash": "6eeefcbb7291309fd49b18867482df973a6081a020b44429f1143bd136a3134a"
+      },
+      {
+        "id": "id1",
+        "question": "Can I create my own functions in C++?",
+        "evidenceHash": "fde7bc7d0e35bd9570cfeac2f11ba22e562f95848634ffd672e06c6cb1c0b773"
+      },
+      {
+        "id": "writing-c-is-hard-are-there-any-alternatives",
+        "question": "Writing C is hard; are there any alternatives?",
+        "evidenceHash": "035106647d0eb8fe46f9a1bb098a8102c4cc96f5270e0fe5328a8edc5fdde687"
+      },
+      {
+        "id": "how-can-i-execute-arbitrary-python-statements-from-c",
+        "question": "How can I execute arbitrary Python statements from C?",
+        "evidenceHash": "4a2da912803ec726958114fd9f85eee6b48f8905dc46ff638b44363564dee158"
+      },
+      {
+        "id": "how-can-i-evaluate-an-arbitrary-python-expression-from-c",
+        "question": "How can I evaluate an arbitrary Python expression from C?",
+        "evidenceHash": "ebcd21f36ef15a12d84ec8727c3e1c46a9d746233a3e651b3985b4b91a701a58"
+      },
+      {
+        "id": "how-do-i-extract-c-values-from-a-python-object",
+        "question": "How do I extract C values from a Python object?",
+        "evidenceHash": "f42cc6dbe7b267aabaca21cc823eee899c3abb343c742bc26b08b6f3f52b92a9"
+      },
+      {
+        "id": "how-do-i-use-py-buildvalue-to-create-a-tuple-of-arbitrary-length",
+        "question": "How do I use Py_BuildValue() to create a tuple of arbitrary length?",
+        "evidenceHash": "a8a6c7e180be71e0da1a080ed0973dc55a1cddec8401279970c32c600d7a0e81"
+      },
+      {
+        "id": "how-do-i-call-an-object-s-method-from-c",
+        "question": "How do I call an object’s method from C?",
+        "evidenceHash": "19dfd32bd4f294692a85993b25840471763d5177937e55792fed868c2ae5fe2f"
+      },
+      {
+        "id": "how-do-i-catch-the-output-from-pyerr-print-or-anything-that-prints-to-stdout-stderr",
+        "question": "How do I catch the output from PyErr_Print() (or anything that prints to stdout/stderr)?",
+        "evidenceHash": "20b74002642e1f54c293196ea8355f21a0d0d8bd815db221a04d06177143ef83"
+      },
+      {
+        "id": "how-do-i-access-a-module-written-in-python-from-c",
+        "question": "How do I access a module written in Python from C?",
+        "evidenceHash": "67b244efafbd2285df431fcb3b4856859c3d6ac5beee8a61bdb5ba7bc147c815"
+      },
+      {
+        "id": "how-do-i-interface-to-c-objects-from-python",
+        "question": "How do I interface to C++ objects from Python?",
+        "evidenceHash": "5f45fbc5ba345da72b0418d04576b564d5b1b0df83602ced6db98527a096f39c"
+      },
+      {
+        "id": "i-added-a-module-using-the-setup-file-and-the-make-fails-why",
+        "question": "I added a module using the Setup file and the make fails; why?",
+        "evidenceHash": "1433fb04e7cc1df77d574672782a3637b68551a2707218dced0fcce2f7c319b6"
+      },
+      {
+        "id": "how-do-i-debug-an-extension",
+        "question": "How do I debug an extension?",
+        "evidenceHash": "26d91aa8ef6dd8ef76efdd15d86c65648163352b2f849ad7adc52726081e5f4b"
+      },
+      {
+        "id": "i-want-to-compile-a-python-module-on-my-linux-system-but-some-files-are-missing-why",
+        "question": "I want to compile a Python module on my Linux system, but some files are missing. Why?",
+        "evidenceHash": "a0086a53a20c7e654f4f8ac27ce5d6c148551307c8dfc4d74fe6062d956548c6"
+      },
+      {
+        "id": "how-do-i-tell-incomplete-input-from-invalid-input",
+        "question": "How do I tell “incomplete input” from “invalid input”?",
+        "evidenceHash": "c1c29df937f9217c0a3de424d58a1e23d6708ae2abe9e26d09ef924a839c4b43"
+      },
+      {
+        "id": "how-do-i-find-undefined-g-symbols-builtin-new-or-pure-virtual",
+        "question": "How do I find undefined g++ symbols __builtin_new or __pure_virtual?",
+        "evidenceHash": "d09cded65cbef95530347d7e8df9ea0d05061c6fa72059238f4964652dc1651b"
+      },
+      {
+        "id": "can-i-create-an-object-class-with-some-methods-implemented-in-c-and-others-in-python-e-g-through-inheritance",
+        "question": "Can I create an object class with some methods implemented in C and others in Python (e.g. through inheritance)?",
+        "evidenceHash": "a83c09316f7151865ecf0f53a5fa5015c262993cdb270ff348d2e59c775b1b4f"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.python.org/3.14/faq/installed.html",
+    "split": "dev",
+    "labels": [
+      {
+        "id": "what-is-python",
+        "question": "What is Python?",
+        "evidenceHash": "797dbf5cc8eb5f10c745adbc4ec3763011b36bfdc09e3932ace828198ef3dc99"
+      },
+      {
+        "id": "why-is-python-installed-on-my-machine",
+        "question": "Why is Python installed on my machine?",
+        "evidenceHash": "cb3096ac7b70a7c04789d1c9aa30f0f92edee997763edb95010ec837618b175c"
+      },
+      {
+        "id": "can-i-delete-python",
+        "question": "Can I delete Python?",
+        "evidenceHash": "c2ae936cf22561a56550d09a28956c47ddece6175027da5c686252dd910b923b"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.python.org/3.14/faq/programming.html",
+    "split": "heldout",
+    "labels": [
+      {
+        "id": "is-there-a-source-code-level-debugger-with-breakpoints-and-single-stepping",
+        "question": "Is there a source code-level debugger with breakpoints and single-stepping?",
+        "evidenceHash": "3861e3d4f2a5eead54f44467ce7aa4e322d1ee5ee17afaff496ea6732737e9cc"
+      },
+      {
+        "id": "are-there-tools-to-help-find-bugs-or-perform-static-analysis",
+        "question": "Are there tools to help find bugs or perform static analysis?",
+        "evidenceHash": "7b03151349c3d59cac9c89bf6031a4cdb763545e57428c7bf505687b8f4af9b5"
+      },
+      {
+        "id": "how-can-i-create-a-stand-alone-binary-from-a-python-script",
+        "question": "How can I create a stand-alone binary from a Python script?",
+        "evidenceHash": "582da0d7f58f050030166df4b49af0a9c1dd02f76767dc2627e2d19e8e967746"
+      },
+      {
+        "id": "are-there-coding-standards-or-a-style-guide-for-python-programs",
+        "question": "Are there coding standards or a style guide for Python programs?",
+        "evidenceHash": "d91ce2cb1d0acc0073842f5c580e431ecbb15019f79847aa004eab22b51ffc2f"
+      },
+      {
+        "id": "why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value",
+        "question": "Why am I getting an UnboundLocalError when the variable has a value?",
+        "evidenceHash": "0260940aa647714f18de566b2afea047ad1aa2d5e4a47a159c6b23157748bb1d"
+      },
+      {
+        "id": "what-are-the-rules-for-local-and-global-variables-in-python",
+        "question": "What are the rules for local and global variables in Python?",
+        "evidenceHash": "94057661fa75616375bec4ed827a2555d1b31a3b060e94bfee0bce1bc8f44cb3"
+      },
+      {
+        "id": "why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result",
+        "question": "Why do lambdas defined in a loop with different values all return the same result?",
+        "evidenceHash": "0c044bd74c23a3738c5abed934cb78c2236ec652ce3cdff513d24d5c96980307"
+      },
+      {
+        "id": "how-do-i-share-global-variables-across-modules",
+        "question": "How do I share global variables across modules?",
+        "evidenceHash": "aea20e481c6a675317610829cb71c4de20c337392dab9545f41fd1bfed427265"
+      },
+      {
+        "id": "what-are-the-best-practices-for-using-import-in-a-module",
+        "question": "What are the “best practices” for using import in a module?",
+        "evidenceHash": "39b60553853b629ed55725849f15dea40768634db89e1b99535ef598726a6b23"
+      },
+      {
+        "id": "why-are-default-values-shared-between-objects",
+        "question": "Why are default values shared between objects?",
+        "evidenceHash": "38f6f48c016c8c28f3672cd58031198991a1e2a4e68d0fa84e5bf73a09e7b673"
+      },
+      {
+        "id": "how-can-i-pass-optional-or-keyword-parameters-from-one-function-to-another",
+        "question": "How can I pass optional or keyword parameters from one function to another?",
+        "evidenceHash": "ccb6b16de6072b0444ffa13b9f0e511900c643a0be36031170fe79020f76feb3"
+      },
+      {
+        "id": "what-is-the-difference-between-arguments-and-parameters",
+        "question": "What is the difference between arguments and parameters?",
+        "evidenceHash": "e85be71de9da215ae9e730c9c78945d451d310c7f676eceb1ea80c1b9b1d41c3"
+      },
+      {
+        "id": "why-did-changing-list-y-also-change-list-x",
+        "question": "Why did changing list ‘y’ also change list ‘x’?",
+        "evidenceHash": "738421e867c029e661b63051fec7e13a7d053cf02d5ac7081b894ff444de12f1"
+      },
+      {
+        "id": "how-do-i-write-a-function-with-output-parameters-call-by-reference",
+        "question": "How do I write a function with output parameters (call by reference)?",
+        "evidenceHash": "17a6df18922ad3533f2d31961008852bbe2ac4912d571ae8ffc76bd525ed1241"
+      },
+      {
+        "id": "how-do-you-make-a-higher-order-function-in-python",
+        "question": "How do you make a higher order function in Python?",
+        "evidenceHash": "c302d133ca1d2dc2075b5f7caabc2a2a173fccdb9ed5c73c66b022034722d9b6"
+      },
+      {
+        "id": "how-do-i-copy-an-object-in-python",
+        "question": "How do I copy an object in Python?",
+        "evidenceHash": "3f433d8ad3b1c3a71a55254f82a246b0eeea2b42f82a6ddaa0bffa468825ad06"
+      },
+      {
+        "id": "how-can-i-find-the-methods-or-attributes-of-an-object",
+        "question": "How can I find the methods or attributes of an object?",
+        "evidenceHash": "7ac1246720004baddb7313f9af5cf3b22841d25834d41690b58af65fe16b089a"
+      },
+      {
+        "id": "how-can-my-code-discover-the-name-of-an-object",
+        "question": "How can my code discover the name of an object?",
+        "evidenceHash": "6cd04684af856c50ffddfaf00c2ec49d0b4c3824b605a677371987550eb0557c"
+      },
+      {
+        "id": "what-s-up-with-the-comma-operator-s-precedence",
+        "question": "What’s up with the comma operator’s precedence?",
+        "evidenceHash": "612265fd8c14e9519c84684441c49fd10fc52824232e44e804bb4b786ae6f306"
+      },
+      {
+        "id": "is-there-an-equivalent-of-c-s-ternary-operator",
+        "question": "Is there an equivalent of C’s “?:” ternary operator?",
+        "evidenceHash": "f146e9c6b44f44f86e4c89929885927885063c928bd4ece055fdd2cfe0e24c0d"
+      },
+      {
+        "id": "is-it-possible-to-write-obfuscated-one-liners-in-python",
+        "question": "Is it possible to write obfuscated one-liners in Python?",
+        "evidenceHash": "d3ea459fa6a118c49139dffe372a11652b8675ea2c174fe7428ed64010a62fe7"
+      },
+      {
+        "id": "what-does-the-slash-in-the-parameter-list-of-a-function-mean",
+        "question": "What does the slash(/) in the parameter list of a function mean?",
+        "evidenceHash": "ab60425733f87bf1e5ccf8e0160526c139c68742f41f146e4d95617c31668c8b"
+      },
+      {
+        "id": "how-do-i-specify-hexadecimal-and-octal-integers",
+        "question": "How do I specify hexadecimal and octal integers?",
+        "evidenceHash": "be8be5fc33dfe0b378f012668cc0e9777185ec8c47e67f0ee48053ba7dc48be6"
+      },
+      {
+        "id": "why-does-22-10-return-3",
+        "question": "Why does -22 // 10 return -3?",
+        "evidenceHash": "27516dc9fcd9467f649a9492e09a88e0e26267f2209f392d2e6f77cd405c990a"
+      },
+      {
+        "id": "how-do-i-get-int-literal-attribute-instead-of-syntaxerror",
+        "question": "How do I get int literal attribute instead of SyntaxError?",
+        "evidenceHash": "6acfb45655c522d344a52c06afbb78308354a03ae40614d4ee5aa678c9d69f89"
+      },
+      {
+        "id": "how-do-i-convert-a-string-to-a-number",
+        "question": "How do I convert a string to a number?",
+        "evidenceHash": "5d79297ba9b28e6f231dce70f503f55ec3bbfa03ad231cfeb72642fbf485f5ac"
+      },
+      {
+        "id": "how-do-i-convert-a-number-to-a-string",
+        "question": "How do I convert a number to a string?",
+        "evidenceHash": "4936775c1b65004dc2a8e0f4efb91cfd44893e4c3c32250c67b81fd15fe7c4f2"
+      },
+      {
+        "id": "how-do-i-modify-a-string-in-place",
+        "question": "How do I modify a string in place?",
+        "evidenceHash": "61ac6a51fb9d1bcee9aba1ca1ace02dc7c05faf14e670a727501dbb796e7dc4c"
+      },
+      {
+        "id": "how-do-i-use-strings-to-call-functions-methods",
+        "question": "How do I use strings to call functions/methods?",
+        "evidenceHash": "ebed6703703b036e55f989bb9c4eb221b53ef674d90bbcddd48a492a81cfa064"
+      },
+      {
+        "id": "is-there-an-equivalent-to-perl-s-chomp-for-removing-trailing-newlines-from-strings",
+        "question": "Is there an equivalent to Perl’s chomp() for removing trailing newlines from strings?",
+        "evidenceHash": "3c9ce872b2b38a6dfdcbfe2b2485f5685b33c93b6fc212f6b61177819b828bb9"
+      },
+      {
+        "id": "is-there-a-scanf-or-sscanf-equivalent",
+        "question": "Is there a scanf() or sscanf() equivalent?",
+        "evidenceHash": "031968852471059879f03d16224d3253e0928564cb469ffc8006bd30f1c441a7"
+      },
+      {
+        "id": "what-does-unicodedecodeerror-or-unicodeencodeerror-error-mean",
+        "question": "What does UnicodeDecodeError or UnicodeEncodeError error mean?",
+        "evidenceHash": "04d8453e0742dc29a11dcbfdf482ede5eeeeec2fb816dc66f42dc7f18537e02c"
+      },
+      {
+        "id": "can-i-end-a-raw-string-with-an-odd-number-of-backslashes",
+        "question": "Can I end a raw string with an odd number of backslashes?",
+        "evidenceHash": "8c1932d905972a446bf5ab174d3f22076f8a760d09e65a65400b83a24e9002ec"
+      },
+      {
+        "id": "my-program-is-too-slow-how-do-i-speed-it-up",
+        "question": "My program is too slow. How do I speed it up?",
+        "evidenceHash": "f3082c6d71e46b2a81596517ba1df559475533baf15636e0af760c8929e29b12"
+      },
+      {
+        "id": "what-is-the-most-efficient-way-to-concatenate-many-strings-together",
+        "question": "What is the most efficient way to concatenate many strings together?",
+        "evidenceHash": "f59328611ab3a3211653d1418a0e1b045716163a3a8396c0edf931419bd96e10"
+      },
+      {
+        "id": "how-do-i-convert-between-tuples-and-lists",
+        "question": "How do I convert between tuples and lists?",
+        "evidenceHash": "b3a616c7f02846f9b3a053815f393067b6862b98742fdf3b3fb323b70089ac5a"
+      },
+      {
+        "id": "what-s-a-negative-index",
+        "question": "What’s a negative index?",
+        "evidenceHash": "9e536c661eac95a0bdf302d1e9943829567d18912be44f1d2f20e37cdc8bb4eb"
+      },
+      {
+        "id": "how-do-i-iterate-over-a-sequence-in-reverse-order",
+        "question": "How do I iterate over a sequence in reverse order?",
+        "evidenceHash": "544d91042e937ae997223786f15e1e2bc1871cfeff543a43d28ca9b06e2612e7"
+      },
+      {
+        "id": "how-do-you-remove-duplicates-from-a-list",
+        "question": "How do you remove duplicates from a list?",
+        "evidenceHash": "b22de8526cb36ae2e1337a94158cf22987a58bb99ad8d95cad6fe8bea8bf09a7"
+      },
+      {
+        "id": "how-do-you-remove-multiple-items-from-a-list",
+        "question": "How do you remove multiple items from a list?",
+        "evidenceHash": "86d39dac1d42a8846517cd7c2564a029e36278f669d09c6369f1ede93fad5c9c"
+      },
+      {
+        "id": "how-do-you-make-an-array-in-python",
+        "question": "How do you make an array in Python?",
+        "evidenceHash": "3e779a9e96eef1e701cd8d8d93b2619a636d65bb12ffb340304cf586a488c240"
+      },
+      {
+        "id": "how-do-i-create-a-multidimensional-list",
+        "question": "How do I create a multidimensional list?",
+        "evidenceHash": "2713b993f3be50e5593cf9d10be709d8882cc9adcd9e34c4e326f83bc79c4ca9"
+      },
+      {
+        "id": "how-do-i-apply-a-method-or-function-to-a-sequence-of-objects",
+        "question": "How do I apply a method or function to a sequence of objects?",
+        "evidenceHash": "0baa07fc48e3bc7d7e22ef8d24438101865cb2745428d3e09082f4dd328cf291"
+      },
+      {
+        "id": "why-does-a-tuple-i-item-raise-an-exception-when-the-addition-works",
+        "question": "Why does a_tuple[i] += [‘item’] raise an exception when the addition works?",
+        "evidenceHash": "6924a43aaf42abbea9b9769dbeeb27d464a7a72f873ef56dcd616c5dc0459e2f"
+      },
+      {
+        "id": "i-want-to-do-a-complicated-sort-can-you-do-a-schwartzian-transform-in-python",
+        "question": "I want to do a complicated sort: can you do a Schwartzian Transform in Python?",
+        "evidenceHash": "7c722c34392fd65526b159770c6bf45121ee839fe8de15666739c5281b0554fb"
+      },
+      {
+        "id": "how-can-i-sort-one-list-by-values-from-another-list",
+        "question": "How can I sort one list by values from another list?",
+        "evidenceHash": "2e75a2d72b9a1ee1d867092623ab98e9bd00b9e7f76d97a87c6fba3f9c4ba3cd"
+      },
+      {
+        "id": "what-is-a-class",
+        "question": "What is a class?",
+        "evidenceHash": "40675e1234b6ba339ea1c134bdfe5e1f4e3c3e5ad91ea181a05ddc50d4cdce7e"
+      },
+      {
+        "id": "what-is-a-method",
+        "question": "What is a method?",
+        "evidenceHash": "af7112fefd40323c5f3916c70a7a1759aa555b483d0a9177551c313355417d59"
+      },
+      {
+        "id": "what-is-self",
+        "question": "What is self?",
+        "evidenceHash": "4e847ee5666fb589f34513ac07d73b8f4ba966e980cf9a924f64e5f7fe174123"
+      },
+      {
+        "id": "how-do-i-check-if-an-object-is-an-instance-of-a-given-class-or-of-a-subclass-of-it",
+        "question": "How do I check if an object is an instance of a given class or of a subclass of it?",
+        "evidenceHash": "a482eabfc9f4cd3e79ebbe6952d323e3275579f67e910a052b811d170300d475"
+      },
+      {
+        "id": "what-is-delegation",
+        "question": "What is delegation?",
+        "evidenceHash": "61f649bc171bfe7bbb70f6d6f5ac7d271b85d4d93bf2da9dce72e19a0d04f413"
+      },
+      {
+        "id": "how-do-i-call-a-method-defined-in-a-base-class-from-a-derived-class-that-extends-it",
+        "question": "How do I call a method defined in a base class from a derived class that extends it?",
+        "evidenceHash": "c595c525da9a5c944192059474b82e0c3aba69583fc987eee486b72bcf2ff830"
+      },
+      {
+        "id": "how-can-i-organize-my-code-to-make-it-easier-to-change-the-base-class",
+        "question": "How can I organize my code to make it easier to change the base class?",
+        "evidenceHash": "7accdf7544b1689dbcfeb0ab5d9e2aa8565ed9c48e35d65b36549431b8b4b308"
+      },
+      {
+        "id": "how-do-i-create-static-class-data-and-static-class-methods",
+        "question": "How do I create static class data and static class methods?",
+        "evidenceHash": "c51605727106763a7fb4bf9bb95fcc63abd8644bfd2f69c80b9dbe5980615f5c"
+      },
+      {
+        "id": "how-can-i-overload-constructors-or-methods-in-python",
+        "question": "How can I overload constructors (or methods) in Python?",
+        "evidenceHash": "047bb68d07d3cfaa759f5ed331f35554920b22cc4ac714c5e517d5fa11e5a8dc"
+      },
+      {
+        "id": "how-do-i-get-a-list-of-all-instances-of-a-given-class",
+        "question": "How do I get a list of all instances of a given class?",
+        "evidenceHash": "e017f7dd9a10829a2aa5b27b0deb6ca37bc4d350dd0556ceddd913d2b5367ca8"
+      },
+      {
+        "id": "why-does-the-result-of-id-appear-to-be-not-unique",
+        "question": "Why does the result of id() appear to be not unique?",
+        "evidenceHash": "4a3804175d6a26d6cadf875ebf4ab242f3c4ed340e9eda59620b92dec2471129"
+      },
+      {
+        "id": "when-can-i-rely-on-identity-tests-with-the-is-operator",
+        "question": "When can I rely on identity tests with the is operator?",
+        "evidenceHash": "a0db26296b7c2bc4311380cc263c03c965879da260516309c04d2f58cb49700b"
+      },
+      {
+        "id": "how-can-a-subclass-control-what-data-is-stored-in-an-immutable-instance",
+        "question": "How can a subclass control what data is stored in an immutable instance?",
+        "evidenceHash": "ed33f4415fd73580d765202793af6e58f568a10b6af1eb7aeecab89636d64c84"
+      },
+      {
+        "id": "how-do-i-cache-method-calls",
+        "question": "How do I cache method calls?",
+        "evidenceHash": "e751fdc77fbf5fb472c736b700ff2c6ba456680090d9742fe2094b254175e317"
+      },
+      {
+        "id": "how-do-i-create-a-pyc-file",
+        "question": "How do I create a .pyc file?",
+        "evidenceHash": "669fb5d1ab26e7ee7b714dabf7ca48df5abded4329c75eb1b1bc41388975fb65"
+      },
+      {
+        "id": "how-do-i-find-the-current-module-name",
+        "question": "How do I find the current module name?",
+        "evidenceHash": "93bc1a7cf863cf4ca745be76e4f13b9e92f01095977008a65744c7882901830f"
+      },
+      {
+        "id": "how-can-i-have-modules-that-mutually-import-each-other",
+        "question": "How can I have modules that mutually import each other?",
+        "evidenceHash": "47dff2b1ed111c79499b4528fd78894aeb786324354c124a73bc49c9f33749ea"
+      },
+      {
+        "id": "import-x-y-z-returns-module-x-how-do-i-get-z",
+        "question": "__import__(‘x.y.z’) returns <module ‘x’>; how do I get z?",
+        "evidenceHash": "0b714ffc180832e01c64063f4613e76f8fbec7c81bcbb36eb84d788721bd5179"
+      },
+      {
+        "id": "when-i-edit-an-imported-module-and-reimport-it-the-changes-don-t-show-up-why-does-this-happen",
+        "question": "When I edit an imported module and reimport it, the changes don’t show up. Why does this happen?",
+        "evidenceHash": "1a426c1e2b98cf23bc8dc12da2673112a8c8eeacdc9055a6bf1f929984f5275c"
+      }
+    ]
+  },
+  {
+    "url": "https://docs.python.org/3.14/faq/design.html",
+    "split": "heldout",
+    "labels": [
+      {
+        "id": "why-does-python-use-indentation-for-grouping-of-statements",
+        "question": "Why does Python use indentation for grouping of statements?",
+        "evidenceHash": "ffcbdade0ca132f2ac5e7703105c85dd8b559a5dcd9357a3e3298f1f1d00e86d"
+      },
+      {
+        "id": "why-am-i-getting-strange-results-with-simple-arithmetic-operations",
+        "question": "Why am I getting strange results with simple arithmetic operations?",
+        "evidenceHash": "a7569de3fbb810eed867eb13f922cb0d636844a0ac440a255f1ffc56a52b3b62"
+      },
+      {
+        "id": "why-are-floating-point-calculations-so-inaccurate",
+        "question": "Why are floating-point calculations so inaccurate?",
+        "evidenceHash": "1896be9cd15bda8f9752f6266d75d8d412a891eeb4a0a9de18f3732984277683"
+      },
+      {
+        "id": "why-are-python-strings-immutable",
+        "question": "Why are Python strings immutable?",
+        "evidenceHash": "f522118f01d607b863c1e28b98546c3c92cfb477ff487effdeade50398cb4665"
+      },
+      {
+        "id": "why-must-self-be-used-explicitly-in-method-definitions-and-calls",
+        "question": "Why must ‘self’ be used explicitly in method definitions and calls?",
+        "evidenceHash": "152bedab181bc162ef21338385f45002df85a96ae2d15c3a535d2a2c85b74052"
+      },
+      {
+        "id": "why-can-t-i-use-an-assignment-in-an-expression",
+        "question": "Why can’t I use an assignment in an expression?",
+        "evidenceHash": "f9560f9b365433b81379f7c3cae08714977719a640fcb890f79947733ef4c6d3"
+      },
+      {
+        "id": "why-does-python-use-methods-for-some-functionality-e-g-list-index-but-functions-for-other-e-g-len-list",
+        "question": "Why does Python use methods for some functionality (e.g. list.index()) but functions for other (e.g. len(list))?",
+        "evidenceHash": "0d358970c6433ad748e55d53444668e78a2f5caa73379dd5aef1bd8c65226784"
+      },
+      {
+        "id": "why-is-join-a-string-method-instead-of-a-list-or-tuple-method",
+        "question": "Why is join() a string method instead of a list or tuple method?",
+        "evidenceHash": "503e4eaa295c47b0b05ce4592cc43dafd5721b0902f341aeb9266b28bc62c82b"
+      },
+      {
+        "id": "how-fast-are-exceptions",
+        "question": "How fast are exceptions?",
+        "evidenceHash": "6758e8b2fd4cb8a6c09332f6720ef0cc2b2fa21fd037d2d51e8230e7fecb0f09"
+      },
+      {
+        "id": "why-isn-t-there-a-switch-or-case-statement-in-python",
+        "question": "Why isn’t there a switch or case statement in Python?",
+        "evidenceHash": "bf727dd277e6862b203e24ed0cef907570d52c806f22240b6ee429a295411b02"
+      },
+      {
+        "id": "can-t-you-emulate-threads-in-the-interpreter-instead-of-relying-on-an-os-specific-thread-implementation",
+        "question": "Can’t you emulate threads in the interpreter instead of relying on an OS-specific thread implementation?",
+        "evidenceHash": "bb7a122edf4e1b3ced8feee8e439392167d0f4687488a75c54d5f6942cf3a9ed"
+      },
+      {
+        "id": "why-can-t-lambda-expressions-contain-statements",
+        "question": "Why can’t lambda expressions contain statements?",
+        "evidenceHash": "98ed6db589ae34750816e863814d3c8bc647b17458bf657004e18f5a44635dca"
+      },
+      {
+        "id": "can-python-be-compiled-to-machine-code-c-or-some-other-language",
+        "question": "Can Python be compiled to machine code, C or some other language?",
+        "evidenceHash": "397f14363e72c7d52a6ef6af4127e75eacde047ee154b7ac1557268c517076fc"
+      },
+      {
+        "id": "how-does-python-manage-memory",
+        "question": "How does Python manage memory?",
+        "evidenceHash": "bdf1c110375f7a74d6e157321cf6812e82018be1180d10612988e3e74830f92f"
+      },
+      {
+        "id": "why-doesn-t-cpython-use-a-more-traditional-garbage-collection-scheme",
+        "question": "Why doesn’t CPython use a more traditional garbage collection scheme?",
+        "evidenceHash": "3debb41a264411b466708d059bf72855242afb6ae2c1758569b0b7d7a0633772"
+      },
+      {
+        "id": "why-isn-t-all-memory-freed-when-cpython-exits",
+        "question": "Why isn’t all memory freed when CPython exits?",
+        "evidenceHash": "394ec433c8d25375684f71e48a272d879029780e5737ed9821ba1709c1de4426"
+      },
+      {
+        "id": "why-are-there-separate-tuple-and-list-data-types",
+        "question": "Why are there separate tuple and list data types?",
+        "evidenceHash": "bac17993cd740918895f8c2e9fc7e0e4b38d3c4a799331312367ac4c6f78aee6"
+      },
+      {
+        "id": "how-are-lists-implemented-in-cpython",
+        "question": "How are lists implemented in CPython?",
+        "evidenceHash": "3c0776480b11302047891a95b6e9321ae47479f2180850578409bb0ca612e522"
+      },
+      {
+        "id": "how-are-dictionaries-implemented-in-cpython",
+        "question": "How are dictionaries implemented in CPython?",
+        "evidenceHash": "58f9cfb45217c21f4b9d14d49af76efa160603944429f0e51de9ae4810a6167b"
+      },
+      {
+        "id": "why-must-dictionary-keys-be-immutable",
+        "question": "Why must dictionary keys be immutable?",
+        "evidenceHash": "7ba3cd520a6bf1bd3fd646745d277b46eccaf7d40c3fb7a07c5d70dd6e2d4662"
+      },
+      {
+        "id": "why-doesn-t-list-sort-return-the-sorted-list",
+        "question": "Why doesn’t list.sort() return the sorted list?",
+        "evidenceHash": "0b016a288f05e138900f9b8530ad7d421b640e42c9c1c9d340e7d9caf72aba07"
+      },
+      {
+        "id": "how-do-you-specify-and-enforce-an-interface-spec-in-python",
+        "question": "How do you specify and enforce an interface spec in Python?",
+        "evidenceHash": "6be1fafd2b62f8365a2524a96a7fc4861766657f0ced1e73e2a568405c3d933e"
+      },
+      {
+        "id": "why-is-there-no-goto",
+        "question": "Why is there no goto?",
+        "evidenceHash": "3c78a3446f9ce73588847d0f6e73b32ceaa28f0782934357b7d49f522c1c81e9"
+      },
+      {
+        "id": "why-can-t-raw-strings-r-strings-end-with-a-backslash",
+        "question": "Why can’t raw strings (r-strings) end with a backslash?",
+        "evidenceHash": "b8969f98d41f9180c2ceca54e6539577fe1b9af761ad5814ce3dbfc73e87d598"
+      },
+      {
+        "id": "why-doesn-t-python-have-a-with-statement-for-attribute-assignments",
+        "question": "Why doesn’t Python have a “with” statement for attribute assignments?",
+        "evidenceHash": "2d160801b95062b3edeaa092cb59cef33d9e1621f4cc4a2b071c20ee7f89d33c"
+      },
+      {
+        "id": "why-don-t-generators-support-the-with-statement",
+        "question": "Why don’t generators support the with statement?",
+        "evidenceHash": "27df1c85b00c2ad3bc1d820918c22710ec6d913004d4d947e978681e363626ec"
+      },
+      {
+        "id": "why-are-colons-required-for-the-if-while-def-class-statements",
+        "question": "Why are colons required for the if/while/def/class statements?",
+        "evidenceHash": "62e4ccc6de1fe96d4e298d49ff5e1631b2336c6f00576e0d8212e6f7cc70ecb9"
+      },
+      {
+        "id": "why-does-python-allow-commas-at-the-end-of-lists-and-tuples",
+        "question": "Why does Python allow commas at the end of lists and tuples?",
+        "evidenceHash": "f64f9d3b82bde92b092de1a51cb7cff701748e19066decd4a38b58f97dd5fed4"
+      }
+    ]
+  }
+]
