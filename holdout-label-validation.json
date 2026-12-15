@@ -1,0 +1,1002 @@
+{
+  "generatedAt": "2026-12-15T15:59:25.247Z",
+  "questions": 110,
+  "uniquePages": 22,
+  "sourceHashes": {
+    "scripts/holdout-questions.ts": "09b99b519c22b8cac7fcb6731516966670bcdd22d1b85223b668c1bcb99e1af6",
+    "scripts/validate-holdout.ts": "ef8b285bdf237552b159150cec3b33aa9b66d364f11594d438e087661bd19d14"
+  },
+  "labels": [
+    {
+      "id": "holdout-0",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "What does reduce use to start when no initial value is given?",
+      "cue": "The array element at index 0 is used as the initial value",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e11d7d84665a77b27bda6c35e2a6078238266cf929dd01df69610bd6d9794232"
+    },
+    {
+      "id": "holdout-1",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "What error does reduce throw on an empty array without an initial value?",
+      "cue": "If the array is empty (so that there's no first value to return as accumulator), an error is thrown",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "e11d7d84665a77b27bda6c35e2a6078238266cf929dd01df69610bd6d9794232"
+    },
+    {
+      "id": "holdout-2",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "What value does the callback return for the next iteration?",
+      "cue": "Its return value becomes the value of the accumulator parameter on the next invocation",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "e11d7d84665a77b27bda6c35e2a6078238266cf929dd01df69610bd6d9794232"
+    },
+    {
+      "id": "holdout-3",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "In what order does reduce process array elements?",
+      "cue": "in order, passing in the return value",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e11d7d84665a77b27bda6c35e2a6078238266cf929dd01df69610bd6d9794232"
+    },
+    {
+      "id": "holdout-4",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "What does reduce return after processing all elements?",
+      "cue": "The final result of running the reducer across all elements of the array is a single value",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e11d7d84665a77b27bda6c35e2a6078238266cf929dd01df69610bd6d9794232"
+    },
+    {
+      "id": "holdout-5",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "Does sort mutate the array and what does it return?",
+      "cue": "sorts the elements of an array in place and returns the reference to the same array",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e34e66c02aa5fe1e6eb8eb60c668bfe1fea0138890bf78340a777595c6cfbfe7"
+    },
+    {
+      "id": "holdout-6",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "How are values ordered by sort when no comparator is supplied?",
+      "cue": "converting the elements into strings, then comparing their sequences of UTF-16 code unit values",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e34e66c02aa5fe1e6eb8eb60c668bfe1fea0138890bf78340a777595c6cfbfe7"
+    },
+    {
+      "id": "holdout-7",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "What comparator expression sorts numbers in ascending order?",
+      "cue": "(a, b) => a - b sorts numbers in ascending order",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "e34e66c02aa5fe1e6eb8eb60c668bfe1fea0138890bf78340a777595c6cfbfe7"
+    },
+    {
+      "id": "holdout-8",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "What method should be used to sort without mutating the original?",
+      "cue": "To sort the elements in an array without mutating the original array, use toSorted()",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e34e66c02aa5fe1e6eb8eb60c668bfe1fea0138890bf78340a777595c6cfbfe7"
+    },
+    {
+      "id": "holdout-9",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "Can sort's time and space complexity be guaranteed?",
+      "cue": "The time and space complexity of the sort cannot be guaranteed",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e34e66c02aa5fe1e6eb8eb60c668bfe1fea0138890bf78340a777595c6cfbfe7"
+    },
+    {
+      "id": "holdout-10",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "What does findIndex return if no element matches?",
+      "cue": "If no elements satisfy the testing function, -1 is returned",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "73ec886d5538323d6695c32c538a3c94372ec9aa3b49af0a962b4111d79ea171"
+    },
+    {
+      "id": "holdout-11",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "Which matching element's index does findIndex return?",
+      "cue": "returns the index of the first element in an array that satisfies",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "73ec886d5538323d6695c32c538a3c94372ec9aa3b49af0a962b4111d79ea171"
+    },
+    {
+      "id": "holdout-12",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "What kind of callback result signals a match?",
+      "cue": "return a truthy value to indicate a matching element has been found",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "73ec886d5538323d6695c32c538a3c94372ec9aa3b49af0a962b4111d79ea171"
+    },
+    {
+      "id": "holdout-13",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "What does find return instead of findIndex?",
+      "cue": "returns the first element that satisfies the testing function",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "73ec886d5538323d6695c32c538a3c94372ec9aa3b49af0a962b4111d79ea171"
+    },
+    {
+      "id": "holdout-14",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "Which callback argument gives the current element's index?",
+      "cue": "The index of the current element being processed in the array",
+      "cueCount": 3,
+      "criterionSupport": true,
+      "sourceHash": "73ec886d5538323d6695c32c538a3c94372ec9aa3b49af0a962b4111d79ea171"
+    },
+    {
+      "id": "holdout-15",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "How many levels does flatMap flatten the mapped result?",
+      "cue": "flattening the result by one level",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "98670badfd7b80e5a6dfae6a50111e2874441013dcaacaf38921cf96c94876f9"
+    },
+    {
+      "id": "holdout-16",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "Which two array operations is flatMap equivalent to?",
+      "cue": "It is identical to a map() followed by a flat() of depth 1",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "98670badfd7b80e5a6dfae6a50111e2874441013dcaacaf38921cf96c94876f9"
+    },
+    {
+      "id": "holdout-17",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "What should the callback return to add multiple output elements?",
+      "cue": "It should return an array containing new elements",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "98670badfd7b80e5a6dfae6a50111e2874441013dcaacaf38921cf96c94876f9"
+    },
+    {
+      "id": "holdout-18",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "What does flatMap return?",
+      "cue": "A new array with each element being the result of the callback function and flattened by a depth of 1",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "98670badfd7b80e5a6dfae6a50111e2874441013dcaacaf38921cf96c94876f9"
+    },
+    {
+      "id": "holdout-19",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "How does flatMap compare in efficiency to map followed by flat?",
+      "cue": "slightly more efficient than calling those two methods separately",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "98670badfd7b80e5a6dfae6a50111e2874441013dcaacaf38921cf96c94876f9"
+    },
+    {
+      "id": "holdout-20",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "Does concat mutate its source arrays?",
+      "cue": "This method does not change the existing arrays, but instead returns a new array",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "be1d866a1ba795993f3b5e2f46bba1ee7a4d4a0e87a879593edef77e9490e067"
+    },
+    {
+      "id": "holdout-21",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "What does concat with no arguments return?",
+      "cue": "returns a shallow copy of the existing array",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "be1d866a1ba795993f3b5e2f46bba1ee7a4d4a0e87a879593edef77e9490e067"
+    },
+    {
+      "id": "holdout-22",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "How does concat handle empty slots in sparse input arrays?",
+      "cue": "preserves empty slots if any of the source arrays is sparse",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "be1d866a1ba795993f3b5e2f46bba1ee7a4d4a0e87a879593edef77e9490e067"
+    },
+    {
+      "id": "holdout-23",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "How many levels are copied by concat?",
+      "cue": "returns a shallow copy that contains the same elements",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "be1d866a1ba795993f3b5e2f46bba1ee7a4d4a0e87a879593edef77e9490e067"
+    },
+    {
+      "id": "holdout-24",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "Does concat recursively flatten nested array arguments?",
+      "cue": "concat method does not recurse into nested array arguments",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "be1d866a1ba795993f3b5e2f46bba1ee7a4d4a0e87a879593edef77e9490e067"
+    },
+    {
+      "id": "holdout-25",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "Does copyWithin change array length?",
+      "cue": "returns this array without modifying its length",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "384f87e8d91b2d6302e4d11ea01169ec6102a761024ef59f1571ec3528908bd7"
+    },
+    {
+      "id": "holdout-26",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "Is the end position included in the copied range?",
+      "cue": "copies up to but not including end",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "384f87e8d91b2d6302e4d11ea01169ec6102a761024ef59f1571ec3528908bd7"
+    },
+    {
+      "id": "holdout-27",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "How is a negative start index interpreted?",
+      "cue": "Negative index counts back from the end of the array",
+      "cueCount": 6,
+      "criterionSupport": true,
+      "sourceHash": "384f87e8d91b2d6302e4d11ea01169ec6102a761024ef59f1571ec3528908bd7"
+    },
+    {
+      "id": "holdout-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "What happens when the target position reaches array length?",
+      "cue": "If target >= array.length, nothing is copied",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "384f87e8d91b2d6302e4d11ea01169ec6102a761024ef59f1571ec3528908bd7"
+    },
+    {
+      "id": "holdout-29",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "Where are copied elements placed?",
+      "cue": "index at which to copy the sequence to",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "384f87e8d91b2d6302e4d11ea01169ec6102a761024ef59f1571ec3528908bd7"
+    },
+    {
+      "id": "holdout-30",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "Does fill return the modified array?",
+      "cue": "It returns the modified array",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "eb2ed0863c7214da92eda8b9a191b4a56a7c0728afc64d4b987ebef6b2e195c2"
+    },
+    {
+      "id": "holdout-31",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "What is special about filling an array with an object?",
+      "cue": "each slot in the array will reference that object",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "eb2ed0863c7214da92eda8b9a191b4a56a7c0728afc64d4b987ebef6b2e195c2"
+    },
+    {
+      "id": "holdout-32",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "Is the end index included in the range filled?",
+      "cue": "fill() fills up to but not including end",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "eb2ed0863c7214da92eda8b9a191b4a56a7c0728afc64d4b987ebef6b2e195c2"
+    },
+    {
+      "id": "holdout-33",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "What does fill do when start is past the array length?",
+      "cue": "If start >= array.length, no index is filled",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "eb2ed0863c7214da92eda8b9a191b4a56a7c0728afc64d4b987ebef6b2e195c2"
+    },
+    {
+      "id": "holdout-34",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "Does fill change or copy the existing array?",
+      "cue": "changes all elements within a range of indices in an array",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "eb2ed0863c7214da92eda8b9a191b4a56a7c0728afc64d4b987ebef6b2e195c2"
+    },
+    {
+      "id": "holdout-35",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "What value does push return?",
+      "cue": "returns the new length of the array",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "aedb2bd2de63cb2ed608a15a6a7af640eec4eb350f84b6aaf00859530316e1d0"
+    },
+    {
+      "id": "holdout-36",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "Where does push add elements?",
+      "cue": "adds the specified elements to the end of an array",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "aedb2bd2de63cb2ed608a15a6a7af640eec4eb350f84b6aaf00859530316e1d0"
+    },
+    {
+      "id": "holdout-37",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "Can push be used on array-like objects?",
+      "cue": "The push() method is generic",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "aedb2bd2de63cb2ed608a15a6a7af640eec4eb350f84b6aaf00859530316e1d0"
+    },
+    {
+      "id": "holdout-38",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "Why is push unsuitable for strings?",
+      "cue": "strings are immutable",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "aedb2bd2de63cb2ed608a15a6a7af640eec4eb350f84b6aaf00859530316e1d0"
+    },
+    {
+      "id": "holdout-39",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "What happens if multiple elements are pushed?",
+      "cue": "the total variable contains the new length of the array",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "aedb2bd2de63cb2ed608a15a6a7af640eec4eb350f84b6aaf00859530316e1d0"
+    },
+    {
+      "id": "holdout-40",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "When does Promise.allSettled fulfill?",
+      "cue": "when all of the input's promises settle",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "87f533173b155c65316e27fa699e4fe7068c72d17f229f37a898e5ebb5daf45b"
+    },
+    {
+      "id": "holdout-41",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "In what order are outcome objects returned?",
+      "cue": "in the order of the promises passed, regardless of completion order",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "87f533173b155c65316e27fa699e4fe7068c72d17f229f37a898e5ebb5daf45b"
+    },
+    {
+      "id": "holdout-42",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "Which status strings can an outcome object contain?",
+      "cue": "either \"fulfilled\" or \"rejected\"",
+      "cueCount": 4,
+      "criterionSupport": true,
+      "sourceHash": "87f533173b155c65316e27fa699e4fe7068c72d17f229f37a898e5ebb5daf45b"
+    },
+    {
+      "id": "holdout-43",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "How does allSettled handle an empty iterable?",
+      "cue": "including when an empty iterable is passed",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "87f533173b155c65316e27fa699e4fe7068c72d17f229f37a898e5ebb5daf45b"
+    },
+    {
+      "id": "holdout-44",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "What information does each result object describe?",
+      "cue": "each describing the outcome of one promise",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "87f533173b155c65316e27fa699e4fe7068c72d17f229f37a898e5ebb5daf45b"
+    },
+    {
+      "id": "holdout-45",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "Does Promise.race wait for all inputs to settle?",
+      "cue": "settles with the eventual state of the first promise that settles",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42aa94a99247d4d26ca357fe498cb81175e28f7282526e0690450a3003009eff"
+    },
+    {
+      "id": "holdout-46",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "What happens when the iterable passed to race is empty?",
+      "cue": "The returned promise remains pending forever if the iterable passed is empty",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42aa94a99247d4d26ca357fe498cb81175e28f7282526e0690450a3003009eff"
+    },
+    {
+      "id": "holdout-47",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "Can a non-promise input win a race?",
+      "cue": "settle to the first of these values found in the iterable",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42aa94a99247d4d26ca357fe498cb81175e28f7282526e0690450a3003009eff"
+    },
+    {
+      "id": "holdout-48",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "How does race settle depending on whether the first promise fulfills or rejects?",
+      "cue": "it fulfills if the first promise to settle is fulfilled, and rejects if the first promise to settle is rejected",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42aa94a99247d4d26ca357fe498cb81175e28f7282526e0690450a3003009eff"
+    },
+    {
+      "id": "holdout-49",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "Does race cancel the losing operations?",
+      "cue": "Settling the returned promise does not cancel the losing operations",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42aa94a99247d4d26ca357fe498cb81175e28f7282526e0690450a3003009eff"
+    },
+    {
+      "id": "holdout-50",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "What does Map.get return for a missing key?",
+      "cue": "undefined if there is none",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "876cf64e303635a77a8429943d7935b6576573763101845e76df38b22ef9b601"
+    },
+    {
+      "id": "holdout-51",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "Are object keys compared by value or by reference?",
+      "cue": "Object keys are compared by reference, not by value",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "876cf64e303635a77a8429943d7935b6576573763101845e76df38b22ef9b601"
+    },
+    {
+      "id": "holdout-52",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "Does get copy an object value stored in the Map?",
+      "cue": "returned as the same reference that was originally stored, not as a copy",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "876cf64e303635a77a8429943d7935b6576573763101845e76df38b22ef9b601"
+    },
+    {
+      "id": "holdout-53",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "Where do mutations to the returned object appear?",
+      "cue": "mutations to the returned object will be reflected anywhere that reference is held",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "876cf64e303635a77a8429943d7935b6576573763101845e76df38b22ef9b601"
+    },
+    {
+      "id": "holdout-54",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "What value does get return for a key it finds?",
+      "cue": "The value associated with the specified key",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "876cf64e303635a77a8429943d7935b6576573763101845e76df38b22ef9b601"
+    },
+    {
+      "id": "holdout-55",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "What happens when set receives a key already in the Map?",
+      "cue": "adds a new entry with a specified key and value to this Map, or updates an existing entry",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "8a623ef578e95af5cee6531c759192e01ba060bdbb3c715723f0ad7200ad8e2e"
+    },
+    {
+      "id": "holdout-56",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "What kinds of values may be used as Map keys?",
+      "cue": "Can be any value",
+      "cueCount": 4,
+      "criterionSupport": true,
+      "sourceHash": "8a623ef578e95af5cee6531c759192e01ba060bdbb3c715723f0ad7200ad8e2e"
+    },
+    {
+      "id": "holdout-57",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "How are object keys matched?",
+      "cue": "Object keys are compared by reference, not by value",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "8a623ef578e95af5cee6531c759192e01ba060bdbb3c715723f0ad7200ad8e2e"
+    },
+    {
+      "id": "holdout-58",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "What does set do with the specified value?",
+      "cue": "The value of the entry to add to or modify within the Map object",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "8a623ef578e95af5cee6531c759192e01ba060bdbb3c715723f0ad7200ad8e2e"
+    },
+    {
+      "id": "holdout-59",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "Does set add entries or only update them?",
+      "cue": "adds a new entry",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "8a623ef578e95af5cee6531c759192e01ba060bdbb3c715723f0ad7200ad8e2e"
+    },
+    {
+      "id": "holdout-60",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "What does Set.has return?",
+      "cue": "returns a boolean indicating whether the specified value exists",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "699e5a1adebc135a72c7e0c540a418d542fa6b0d9ed913ef8e273efa37a45edf"
+    },
+    {
+      "id": "holdout-61",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "What does has return when the value is absent?",
+      "cue": "otherwise false",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "699e5a1adebc135a72c7e0c540a418d542fa6b0d9ed913ef8e273efa37a45edf"
+    },
+    {
+      "id": "holdout-62",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "What argument does has check?",
+      "cue": "the specified value exists in this Set",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "699e5a1adebc135a72c7e0c540a418d542fa6b0d9ed913ef8e273efa37a45edf"
+    },
+    {
+      "id": "holdout-63",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "Does has return the matching value or a boolean?",
+      "cue": "Returns true if the specified value exists",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "699e5a1adebc135a72c7e0c540a418d542fa6b0d9ed913ef8e273efa37a45edf"
+    },
+    {
+      "id": "holdout-64",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "Which collection does the method inspect?",
+      "cue": "in the Set object",
+      "cueCount": 3,
+      "criterionSupport": true,
+      "sourceHash": "699e5a1adebc135a72c7e0c540a418d542fa6b0d9ed913ef8e273efa37a45edf"
+    },
+    {
+      "id": "holdout-65",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "What does add do if the value is already present?",
+      "cue": "if it is not already present",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "f44a9dbc674557bb177ebeee67cfdcbfc500aebc5d099ae90d3930a1fc49faf7"
+    },
+    {
+      "id": "holdout-66",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "How are object values compared for insertion?",
+      "cue": "Objects are compared by reference, not by value",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "f44a9dbc674557bb177ebeee67cfdcbfc500aebc5d099ae90d3930a1fc49faf7"
+    },
+    {
+      "id": "holdout-67",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "Which value does add insert?",
+      "cue": "inserts the specified value into this set",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "f44a9dbc674557bb177ebeee67cfdcbfc500aebc5d099ae90d3930a1fc49faf7"
+    },
+    {
+      "id": "holdout-68",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "What type of object values are compared?",
+      "cue": "Objects are compared by reference",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "f44a9dbc674557bb177ebeee67cfdcbfc500aebc5d099ae90d3930a1fc49faf7"
+    },
+    {
+      "id": "holdout-69",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "Does adding an existing value create a duplicate?",
+      "cue": "if it is not already present",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "f44a9dbc674557bb177ebeee67cfdcbfc500aebc5d099ae90d3930a1fc49faf7"
+    },
+    {
+      "id": "holdout-70",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Does string slice modify the original string?",
+      "cue": "without modifying the original string",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8"
+    },
+    {
+      "id": "holdout-71",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Is the end position included in the returned substring?",
+      "cue": "up to but not including indexEnd",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8"
+    },
+    {
+      "id": "holdout-72",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "What does slice return?",
+      "cue": "returns it as a new string",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8"
+    },
+    {
+      "id": "holdout-73",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Which character does an end index designate?",
+      "cue": "The index of the first character to exclude",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8"
+    },
+    {
+      "id": "holdout-74",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "How can an index count backward from the string's end?",
+      "cue": "counts backwards from the end of the string",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8"
+    },
+    {
+      "id": "holdout-75",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "Is the search performed case-sensitively?",
+      "cue": "performs a case-sensitive search",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "464f5399c092cff5afbc0ccd9e294acf43964c288cf025a62953df24cd165821"
+    },
+    {
+      "id": "holdout-76",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "What does includes return when the substring is present?",
+      "cue": "returning true or false as appropriate",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "464f5399c092cff5afbc0ccd9e294acf43964c288cf025a62953df24cd165821"
+    },
+    {
+      "id": "holdout-77",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "Can the search argument be a regular expression?",
+      "cue": "Cannot be a regex",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "464f5399c092cff5afbc0ccd9e294acf43964c288cf025a62953df24cd165821"
+    },
+    {
+      "id": "holdout-78",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "What does omitting the search argument cause it to search for?",
+      "cue": "passing undefined causes includes() to search for the string \"undefined\"",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "464f5399c092cff5afbc0ccd9e294acf43964c288cf025a62953df24cd165821"
+    },
+    {
+      "id": "holdout-79",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "What is the default starting search position?",
+      "cue": "Defaults to 0",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "464f5399c092cff5afbc0ccd9e294acf43964c288cf025a62953df24cd165821"
+    },
+    {
+      "id": "holdout-80",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "Which properties are included by Object.keys?",
+      "cue": "own enumerable string-keyed property names",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "fe4f02f4043f3b6225a6769dc2a8a71261526c03c840b0c5038b6ce87850b414"
+    },
+    {
+      "id": "holdout-81",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "Does Object.keys include properties from the prototype chain?",
+      "cue": "a for...in loop enumerates properties in the prototype chain as well",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "fe4f02f4043f3b6225a6769dc2a8a71261526c03c840b0c5038b6ce87850b414"
+    },
+    {
+      "id": "holdout-82",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "What happens when null or undefined is passed?",
+      "cue": "undefined and null cannot be coerced to objects and throw a TypeError",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "fe4f02f4043f3b6225a6769dc2a8a71261526c03c840b0c5038b6ce87850b414"
+    },
+    {
+      "id": "holdout-83",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "Which primitive types may have enumerable own properties?",
+      "cue": "Only strings may have own enumerable properties",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "fe4f02f4043f3b6225a6769dc2a8a71261526c03c840b0c5038b6ce87850b414"
+    },
+    {
+      "id": "holdout-84",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "What should be used to get values rather than keys?",
+      "cue": "If you need the property values, use Object.values() instead",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "fe4f02f4043f3b6225a6769dc2a8a71261526c03c840b0c5038b6ce87850b414"
+    },
+    {
+      "id": "holdout-85",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "What does each returned entry contain?",
+      "cue": "Each key-value pair is an array with two elements",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42228079b4921f74956160b0603914fe0bdac9400685e960417ab8ee33dacba8"
+    },
+    {
+      "id": "holdout-86",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "What type is the key in an entry pair?",
+      "cue": "the property key (which is always a string)",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42228079b4921f74956160b0603914fe0bdac9400685e960417ab8ee33dacba8"
+    },
+    {
+      "id": "holdout-87",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "Are inherited enumerable properties included?",
+      "cue": "a for...in loop enumerates properties in the prototype chain as well",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42228079b4921f74956160b0603914fe0bdac9400685e960417ab8ee33dacba8"
+    },
+    {
+      "id": "holdout-88",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "What happens when null or undefined is passed?",
+      "cue": "undefined and null cannot be coerced to objects and throw a TypeError",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42228079b4921f74956160b0603914fe0bdac9400685e960417ab8ee33dacba8"
+    },
+    {
+      "id": "holdout-89",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "How can an object be converted to a Map?",
+      "cue": "With Object.entries, you can easily convert from Object to Map",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "42228079b4921f74956160b0603914fe0bdac9400685e960417ab8ee33dacba8"
+    },
+    {
+      "id": "holdout-90",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "Which property values does Object.values return?",
+      "cue": "own enumerable string-keyed property values",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "e228b8e132fcdf095a688c783d94c44c594619a65334be3d5d157d6885d332b7"
+    },
+    {
+      "id": "holdout-91",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "Are inherited properties included in Object.values?",
+      "cue": "properties found directly upon object",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e228b8e132fcdf095a688c783d94c44c594619a65334be3d5d157d6885d332b7"
+    },
+    {
+      "id": "holdout-92",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "What happens when null or undefined is passed?",
+      "cue": "undefined and null cannot be coerced to objects and throw a TypeError",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e228b8e132fcdf095a688c783d94c44c594619a65334be3d5d157d6885d332b7"
+    },
+    {
+      "id": "holdout-93",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "How are returned values ordered?",
+      "cue": "The order of the array returned by Object.values() is the same as that provided by a for...in loop",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e228b8e132fcdf095a688c783d94c44c594619a65334be3d5d157d6885d332b7"
+    },
+    {
+      "id": "holdout-94",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "Which method returns both keys and values?",
+      "cue": "use Object.entries() instead",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "e228b8e132fcdf095a688c783d94c44c594619a65334be3d5d157d6885d332b7"
+    },
+    {
+      "id": "holdout-95",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "When does Promise.any fulfill?",
+      "cue": "fulfills when any of the input's promises fulfills",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "f17ae469f498ec76fdb1b71565c0c9130eebf2b4dd961e9d2f2cc35cd78687f2"
+    },
+    {
+      "id": "holdout-96",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "What happens if every input promise rejects?",
+      "cue": "rejects when all of the input's promises reject",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "f17ae469f498ec76fdb1b71565c0c9130eebf2b4dd961e9d2f2cc35cd78687f2"
+    },
+    {
+      "id": "holdout-97",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "Does Promise.any return the first settled or first fulfilled result?",
+      "cue": "returns the first fulfilled value",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "f17ae469f498ec76fdb1b71565c0c9130eebf2b4dd961e9d2f2cc35cd78687f2"
+    },
+    {
+      "id": "holdout-98",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "Does Promise.any cancel unfinished operations after fulfillment?",
+      "cue": "does not cancel the remaining operations",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "f17ae469f498ec76fdb1b71565c0c9130eebf2b4dd961e9d2f2cc35cd78687f2"
+    },
+    {
+      "id": "holdout-99",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "What error contains the rejection reasons?",
+      "cue": "an AggregateError containing an array of rejection reasons",
+      "cueCount": 2,
+      "criterionSupport": true,
+      "sourceHash": "f17ae469f498ec76fdb1b71565c0c9130eebf2b4dd961e9d2f2cc35cd78687f2"
+    },
+    {
+      "id": "holdout-100",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "What does Date.now measure?",
+      "cue": "number of milliseconds elapsed since the epoch",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "9b8e395c8a76e468f7a60f06a639a756d48e58da6f12957c0504e41ca197452a"
+    },
+    {
+      "id": "holdout-101",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "When is the epoch defined to begin?",
+      "cue": "midnight at the beginning of January 1, 1970, UTC",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "9b8e395c8a76e468f7a60f06a639a756d48e58da6f12957c0504e41ca197452a"
+    },
+    {
+      "id": "holdout-102",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "What is the usual resolution of the timestamp?",
+      "cue": "resolution is limited to 1 ms in all contexts",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "9b8e395c8a76e468f7a60f06a639a756d48e58da6f12957c0504e41ca197452a"
+    },
+    {
+      "id": "holdout-103",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "Why might browser timer precision be reduced?",
+      "cue": "protection against timing attacks and fingerprinting",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "9b8e395c8a76e468f7a60f06a639a756d48e58da6f12957c0504e41ca197452a"
+    },
+    {
+      "id": "holdout-104",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "How can elapsed time between two calls be calculated?",
+      "cue": "subtract a previous time to find out how much time elapsed",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "9b8e395c8a76e468f7a60f06a639a756d48e58da6f12957c0504e41ca197452a"
+    },
+    {
+      "id": "holdout-105",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "Does Array.isArray work across JavaScript realms?",
+      "cue": "it works across realms",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "3bfb07cc2532c80dac5453a4ebff363f0dff1fdb747efb5b1df70ab13f30afc0"
+    },
+    {
+      "id": "holdout-106",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "What does Array.isArray return for a TypedArray?",
+      "cue": "false is always returned if value is a TypedArray instance",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "3bfb07cc2532c80dac5453a4ebff363f0dff1fdb747efb5b1df70ab13f30afc0"
+    },
+    {
+      "id": "holdout-107",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "What kind of check does Array.isArray perform?",
+      "cue": "It performs a branded check",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "3bfb07cc2532c80dac5453a4ebff363f0dff1fdb747efb5b1df70ab13f30afc0"
+    },
+    {
+      "id": "holdout-108",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "Why is it more robust than instanceof Array?",
+      "cue": "avoids false positives and false negatives",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "3bfb07cc2532c80dac5453a4ebff363f0dff1fdb747efb5b1df70ab13f30afc0"
+    },
+    {
+      "id": "holdout-109",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "What value does Array.isArray test?",
+      "cue": "determines whether the passed value is an Array",
+      "cueCount": 1,
+      "criterionSupport": true,
+      "sourceHash": "3bfb07cc2532c80dac5453a4ebff363f0dff1fdb747efb5b1df70ab13f30afc0"
+    }
+  ],
+  "methodology": "Before selector evaluation: fetched each official page, checked every cue and all answer-criterion groups against source paragraphs/definition lists, and recorded full HTML SHA-256. Cue uniqueness is reported; this validates source presence, not the semantic correctness of the question or policy outcome."
+}

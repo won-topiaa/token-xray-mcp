@@ -19,6 +19,11 @@
     "benchmark": "tsx scripts/benchmark.ts",
     "benchmark:accuracy": "tsx scripts/accuracy-probe.ts",
     "benchmark:docs": "tsx scripts/docs-eval.ts",
+    "benchmark:strategies": "tsx scripts/compare-read-strategies.ts",
+    "benchmark:pilot": "tsx scripts/compare-read-strategies.ts --pilot",
+    "benchmark:pilot:validate": "tsx scripts/validate-holdout.ts",
+    "benchmark:pilot:blocks": "tsx scripts/validate-evidence-blocks.ts",
+    "benchmark:pilot:blocks:score": "tsx scripts/compare-read-strategies.ts --pilot --blocks",
     "dev": "tsx src/mcp/server.ts"
   },
   "keywords": [],
@@ -29,12 +34,12 @@
     "@mozilla/readability": "^0.6.0",
     "js-tiktoken": "^1.0.21",
     "jsdom": "^31.3.0",
+    "marked": "^17.0.0",
     "turndown": "^7.2.5",
     "turndown-plugin-gfm": "^1.0.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "marked": "^17.0.0",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/turndown": "^5.0.6",

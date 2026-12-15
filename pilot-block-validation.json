@@ -1,0 +1,889 @@
+{
+  "generatedAt": "2026-12-15T16:14:00.587Z",
+  "questions": 110,
+  "sourceValidationHash": "ae8c18817195465177404bef6a784d04690349890d603e8b07344f415d42769e",
+  "questionHash": "7f644ac9d69affad76cd22488d218cb6da344ab86452e4d854045c9b26466ad5",
+  "labels": [
+    {
+      "id": "pilot-0",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "What does reduce use to start when no initial value is given?",
+      "blockHash": "77f066c741d9e28efa7b6944e70c854eb34fe076ec192f6775e90665f558c77d",
+      "blockLength": 292,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-1",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "What error does reduce throw on an empty array without an initial value?",
+      "blockHash": "ebc635fa25a82a153489960b16613bdc094e735a69f8b1f72e5c4d9a2f5d4065",
+      "blockLength": 484,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-2",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "What value does the callback return for the next iteration?",
+      "blockHash": "42210caa8dc4bf12667011db7b507898e97000dd51396379f6f99214bf9d0664",
+      "blockLength": 287,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-3",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "In what order does reduce process array elements?",
+      "blockHash": "1bc5dbc4835f1dbe2cf7095802c4403d3357b565b801632b9ee06492951f78dd",
+      "blockLength": 298,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-4",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "question": "What does reduce return after processing all elements?",
+      "blockHash": "1bc5dbc4835f1dbe2cf7095802c4403d3357b565b801632b9ee06492951f78dd",
+      "blockLength": 298,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-5",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "Does sort mutate the array and what does it return?",
+      "blockHash": "48ef94c7324d5abb9fcedacd6c2495a406c151f131ad48067596b3ceef798bb1",
+      "blockLength": 278,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-6",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "How are values ordered by sort when no comparator is supplied?",
+      "blockHash": "48ef94c7324d5abb9fcedacd6c2495a406c151f131ad48067596b3ceef798bb1",
+      "blockLength": 278,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-7",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "What comparator expression sorts numbers in ascending order?",
+      "blockHash": "961328ff1378818c1edff77547e8276ce628d3ac0af0c164d55c1ce0a0f348a8",
+      "blockLength": 81,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-8",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "What method should be used to sort without mutating the original?",
+      "blockHash": "7d13e96f955154fc086931678f4e138f67fcc60a06b09910646f6998f051b438",
+      "blockLength": 85,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-9",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "question": "Can sort's time and space complexity be guaranteed?",
+      "blockHash": "980638c0cd3dceede836f73f46168c38bf81a206817a4aab6f5883149d95b42d",
+      "blockLength": 99,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-10",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "What does findIndex return if no element matches?",
+      "blockHash": "215fba110eb5301c9b4d4c805693d239e765e73bb935038553c17f34d43fbb91",
+      "blockLength": 199,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-11",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "Which matching element's index does findIndex return?",
+      "blockHash": "215fba110eb5301c9b4d4c805693d239e765e73bb935038553c17f34d43fbb91",
+      "blockLength": 199,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-12",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "What kind of callback result signals a match?",
+      "blockHash": "2c3d8776ae827e1af81270c40cd6abfa09d981c8df1ed6b7537b10d805316a2c",
+      "blockLength": 213,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-13",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "What does find return instead of findIndex?",
+      "blockHash": "d055a16c0ef4a978b3d50c08ebe38dbb38f6bf8e82245b050c7626f7967dd9ca",
+      "blockLength": 120,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-14",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+      "question": "Which callback argument gives the current element's index?",
+      "blockHash": "cbf91a3700d46424f8f7bd8dd553a07378d1a767a877f09037ec4ccda6b14169",
+      "blockLength": 62,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-15",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "How many levels does flatMap flatten the mapped result?",
+      "blockHash": null,
+      "blockLength": null,
+      "candidateCount": 0
+    },
+    {
+      "id": "pilot-16",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "Which two array operations is flatMap equivalent to?",
+      "blockHash": "ab50b9cedc94c93133b06cedbb32b8b24eb03c6e92ee77b79298d935118ab407",
+      "blockLength": 336,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-17",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "What should the callback return to add multiple output elements?",
+      "blockHash": "c7408f9e52ebc3c711c56a145e2037d54a993c665406b2905d9383fb00dd4852",
+      "blockLength": 231,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-18",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "What does flatMap return?",
+      "blockHash": "5695b945ee0cc522eb9d4fadffd6909530bd21255c215874840a257971a3bb69",
+      "blockLength": 102,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-19",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+      "question": "How does flatMap compare in efficiency to map followed by flat?",
+      "blockHash": "ab50b9cedc94c93133b06cedbb32b8b24eb03c6e92ee77b79298d935118ab407",
+      "blockLength": 336,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-20",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "Does concat mutate its source arrays?",
+      "blockHash": "bdfd15537ac3cb8b1010c3683a87ffc62666cb404c6ee956bc531f375a4f794b",
+      "blockLength": 157,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-21",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "What does concat with no arguments return?",
+      "blockHash": "ccb38967c06a06e29879ca7b379fa90178e5b5ad0faa55b8a3e623909ac67575",
+      "blockLength": 210,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-22",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "How does concat handle empty slots in sparse input arrays?",
+      "blockHash": "852fc94ee1b5ae16ae1a93abb24d6ba4c232e59a4ef1930cfb60fdfab8195958",
+      "blockLength": 80,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-23",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "How many levels are copied by concat?",
+      "blockHash": "148707d0c1089f61766511f21153c98d5c63553c9a1ce0e4f3a18e29ae5a42d6",
+      "blockLength": 211,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-24",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+      "question": "Does concat recursively flatten nested array arguments?",
+      "blockHash": "e526d84ac6d34043da8a61e2adb1ed8c19cce90c6ee3e35ad38505116f54a463",
+      "blockLength": 536,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-25",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "Does copyWithin change array length?",
+      "blockHash": "c8d44be78ceb9b9ec5f256c9aadc55e97effbfc08741a4c71b86a4e7fc312a75",
+      "blockLength": 167,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-26",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "Is the end position included in the copied range?",
+      "blockHash": "d2927d0f7b45210c052db7679a445efe789d3abb366f7c625605a38988d980e9",
+      "blockLength": 129,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-27",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "How is a negative start index interpreted?",
+      "blockHash": "ac9a85b3f65b5223beeebe434c5e3f8da9e7876072dc4c2ca5ab013c97d5c7c8",
+      "blockLength": 111,
+      "candidateCount": 6
+    },
+    {
+      "id": "pilot-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "What happens when the target position reaches array length?",
+      "blockHash": "b316901428283b4d628a98437827ad60cd5fa16693ebb3315af3b589f8f4f65d",
+      "blockLength": 45,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-29",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+      "question": "Where are copied elements placed?",
+      "blockHash": "936d6e5704a25496b948396e16de7bedc1250449538291b5a0a0628e9d4fe25a",
+      "blockLength": 214,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-30",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "Does fill return the modified array?",
+      "blockHash": "816052a7c37963d0f9510d43a3fedaef16002343c90abb77bd0f87dba39000be",
+      "blockLength": 145,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-31",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "What is special about filling an array with an object?",
+      "blockHash": "c04c6db1a93d3b60f6fc401445055aeab7105eb9f34939995bed575170e9d425",
+      "blockLength": 160,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-32",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "Is the end index included in the range filled?",
+      "blockHash": "74a1bf1558db447a46aa7ad57423e7693f1ca359ef0f15557d95f98ac072d746",
+      "blockLength": 108,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-33",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "What does fill do when start is past the array length?",
+      "blockHash": "7564c914efce76c587ff4202b3df773cddec1db7870b705a3b80cd39206191b1",
+      "blockLength": 45,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-34",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+      "question": "Does fill change or copy the existing array?",
+      "blockHash": "816052a7c37963d0f9510d43a3fedaef16002343c90abb77bd0f87dba39000be",
+      "blockLength": 145,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-35",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "What value does push return?",
+      "blockHash": "e511a4b29efa0169d0cea10e8fdba118d5ec441a75b14e0af94964b771431a02",
+      "blockLength": 128,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-36",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "Where does push add elements?",
+      "blockHash": "e511a4b29efa0169d0cea10e8fdba118d5ec441a75b14e0af94964b771431a02",
+      "blockLength": 128,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-37",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "Can push be used on array-like objects?",
+      "blockHash": "ddfd24e541881ef400608a7ecb8b90a8387d3af7fb68e3c362bf85492466eed6",
+      "blockLength": 231,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-38",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "Why is push unsuitable for strings?",
+      "blockHash": "ddfd24e541881ef400608a7ecb8b90a8387d3af7fb68e3c362bf85492466eed6",
+      "blockLength": 231,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-39",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
+      "question": "What happens if multiple elements are pushed?",
+      "blockHash": "a890c79669f2e2c77b8e583e93fddd0ef324cfbf392169cdc6fe15954eb3deb3",
+      "blockLength": 158,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-40",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "When does Promise.allSettled fulfill?",
+      "blockHash": null,
+      "blockLength": null,
+      "candidateCount": 0
+    },
+    {
+      "id": "pilot-41",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "In what order are outcome objects returned?",
+      "blockHash": "157dd9d8a95a6092027111dc8a2e056f208fdf5cae93bbd97cf3edf8354ebb50",
+      "blockLength": 335,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-42",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "Which status strings can an outcome object contain?",
+      "blockHash": "b4b854398682b0e806bd0446aeea70e602231cd5d16655864e8d36dfdc7b1919",
+      "blockLength": 89,
+      "candidateCount": 3
+    },
+    {
+      "id": "pilot-43",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "How does allSettled handle an empty iterable?",
+      "blockHash": "c646f997099db317cb9292ba85663a96d6727ef7a5047f5a8d7b7b7a1eb49a25",
+      "blockLength": 292,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-44",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "question": "What information does each result object describe?",
+      "blockHash": "157dd9d8a95a6092027111dc8a2e056f208fdf5cae93bbd97cf3edf8354ebb50",
+      "blockLength": 335,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-45",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "Does Promise.race wait for all inputs to settle?",
+      "blockHash": "56fe2d278924690304214f291a61058dc0a003d33b23c7d7d5386378ff0fb804",
+      "blockLength": 190,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-46",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "What happens when the iterable passed to race is empty?",
+      "blockHash": null,
+      "blockLength": null,
+      "candidateCount": 0
+    },
+    {
+      "id": "pilot-47",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "Can a non-promise input win a race?",
+      "blockHash": "5102832d2486b45e92cfd87409bac435164df8196c9451d7e91dfa7ede297564",
+      "blockLength": 174,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-48",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "How does race settle depending on whether the first promise fulfills or rejects?",
+      "blockHash": "893fafd921d2d95d1e6137d023cc7f6b8bb40c25575ac07668fad7e928c61093",
+      "blockLength": 467,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-49",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "question": "Does race cancel the losing operations?",
+      "blockHash": "1c127a0122adf9eaea2c00e6046eb60c0143d10f96f501758470933ea7683e2b",
+      "blockLength": 282,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-50",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "What does Map.get return for a missing key?",
+      "blockHash": "dacd3ff570440e15fa942e4b4fbcb6d5e64ca33b285e1d2c892016f0aad24740",
+      "blockLength": 325,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-51",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "Are object keys compared by value or by reference?",
+      "blockHash": "3da63ce34637c3ac7cf94f3342faf22c85d8cddc52f1415002bb06603a7fb794",
+      "blockLength": 104,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-52",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "Does get copy an object value stored in the Map?",
+      "blockHash": "dacd3ff570440e15fa942e4b4fbcb6d5e64ca33b285e1d2c892016f0aad24740",
+      "blockLength": 325,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-53",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "Where do mutations to the returned object appear?",
+      "blockHash": "dacd3ff570440e15fa942e4b4fbcb6d5e64ca33b285e1d2c892016f0aad24740",
+      "blockLength": 325,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-54",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "question": "What value does get return for a key it finds?",
+      "blockHash": "8122c7b790d93cd544786a0ea5d0ec01f720b86b14ef36858797f11b52d7dcbb",
+      "blockLength": 112,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-55",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "What happens when set receives a key already in the Map?",
+      "blockHash": "0ee2276f9adaac8dc8b9509094c42bb4bfac5b188e06f79f4c079c7ce6ebab9d",
+      "blockLength": 150,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-56",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "What kinds of values may be used as Map keys?",
+      "blockHash": "eb47eb6a8050806dcb795bacf308f20236f610521788999b1d7a0df6eb4519a5",
+      "blockLength": 83,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-57",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "How are object keys matched?",
+      "blockHash": "11045e531e9760d3aa9da2e33637725b12967e3ad9b5548e06b761cd88982687",
+      "blockLength": 134,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-58",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "What does set do with the specified value?",
+      "blockHash": "eb47eb6a8050806dcb795bacf308f20236f610521788999b1d7a0df6eb4519a5",
+      "blockLength": 83,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-59",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "question": "Does set add entries or only update them?",
+      "blockHash": "0ee2276f9adaac8dc8b9509094c42bb4bfac5b188e06f79f4c079c7ce6ebab9d",
+      "blockLength": 150,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-60",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "What does Set.has return?",
+      "blockHash": "4246b0df0819eff66bc14900ee335eef8cea78f1305f63016440f7412f244e76",
+      "blockLength": 117,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-61",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "What does has return when the value is absent?",
+      "blockHash": "02e9ce3a52098aaf9ae77b5aaf10e6673be1b320d60d1b81415c5087f9039b2a",
+      "blockLength": 78,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-62",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "What argument does has check?",
+      "blockHash": "4246b0df0819eff66bc14900ee335eef8cea78f1305f63016440f7412f244e76",
+      "blockLength": 117,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-63",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "Does has return the matching value or a boolean?",
+      "blockHash": null,
+      "blockLength": null,
+      "candidateCount": 0
+    },
+    {
+      "id": "pilot-64",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "question": "Which collection does the method inspect?",
+      "blockHash": "8585644abf7f4718ee0c190da3d4f9aeb0b387621c9b97d4fc4bfa8a20175fd7",
+      "blockLength": 49,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-65",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "What does add do if the value is already present?",
+      "blockHash": "bbaf90c8a04991dc3a313c84c0324375cefdf917cbe07c83afd8ff9dfc124305",
+      "blockLength": 106,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-66",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "How are object values compared for insertion?",
+      "blockHash": "74ca7457d63b877c1702c303704c2dcb94b9ce28ebd59e095875d825439507f7",
+      "blockLength": 84,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-67",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "Which value does add insert?",
+      "blockHash": "bbaf90c8a04991dc3a313c84c0324375cefdf917cbe07c83afd8ff9dfc124305",
+      "blockLength": 106,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-68",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "What type of object values are compared?",
+      "blockHash": "74ca7457d63b877c1702c303704c2dcb94b9ce28ebd59e095875d825439507f7",
+      "blockLength": 84,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-69",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "question": "Does adding an existing value create a duplicate?",
+      "blockHash": "bbaf90c8a04991dc3a313c84c0324375cefdf917cbe07c83afd8ff9dfc124305",
+      "blockLength": 106,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-70",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Does string slice modify the original string?",
+      "blockHash": "3a7456b04f8d6373ccf58de14338ccf6235b7b30aebdbed38ff01ac918b65297",
+      "blockLength": 140,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-71",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Is the end position included in the returned substring?",
+      "blockHash": "e058c5ed0cd679c89f217268486b9c962700b75f4f30be1004a9fbf709637cc9",
+      "blockLength": 174,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-72",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "What does slice return?",
+      "blockHash": "3a7456b04f8d6373ccf58de14338ccf6235b7b30aebdbed38ff01ac918b65297",
+      "blockLength": 140,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-73",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Which character does an end index designate?",
+      "blockHash": "80ede3bfeb136ee191bfb3d4ef15f39666ccb355624c56ce1ae37b02b8059907",
+      "blockLength": 72,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-74",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "How can an index count backward from the string's end?",
+      "blockHash": "c909dc7eb7909ef83c030c125a88cc03a3802ba0391559a124ad66735c7a1b80",
+      "blockLength": 157,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-75",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "Is the search performed case-sensitively?",
+      "blockHash": "985984d928f86b575d6c67f09077fffaddf1997d5ee18c2a9602bbf28a414b60",
+      "blockLength": 180,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-76",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "What does includes return when the substring is present?",
+      "blockHash": "985984d928f86b575d6c67f09077fffaddf1997d5ee18c2a9602bbf28a414b60",
+      "blockLength": 180,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-77",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "Can the search argument be a regular expression?",
+      "blockHash": "611fe84a7f68e2eb6746fb61220350da09a427bfa3b14c870a42dc336b6b3923",
+      "blockLength": 237,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-78",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "What does omitting the search argument cause it to search for?",
+      "blockHash": "611fe84a7f68e2eb6746fb61220350da09a427bfa3b14c870a42dc336b6b3923",
+      "blockLength": 237,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-79",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+      "question": "What is the default starting search position?",
+      "blockHash": "6d3d2d4ae36ca59c8aab15dace5f3a8e01d809c9d534f604e8ab2f8d7a345807",
+      "blockLength": 93,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-80",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "Which properties are included by Object.keys?",
+      "blockHash": "62a807468d658192ac841473ab7d80a83a332eb84728f5cc3493f9cfd3f88faa",
+      "blockLength": 112,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-81",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "Does Object.keys include properties from the prototype chain?",
+      "blockHash": "844a472d62b395e447b2787f4fb026f3f021ad424d116704eb3f4e6ba3f938c0",
+      "blockLength": 377,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-82",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "What happens when null or undefined is passed?",
+      "blockHash": "4ac5a2712dde45fb9683dda56de67831933dfe8b28ce5a7991a3f5a185eafff1",
+      "blockLength": 222,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-83",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "Which primitive types may have enumerable own properties?",
+      "blockHash": "4ac5a2712dde45fb9683dda56de67831933dfe8b28ce5a7991a3f5a185eafff1",
+      "blockLength": 222,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-84",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "question": "What should be used to get values rather than keys?",
+      "blockHash": "3edb62d1e58727f5c5ebd30640c7a98ff0f2ce09f4f14871a69b6e79a7ca6c2c",
+      "blockLength": 138,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-85",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "What does each returned entry contain?",
+      "blockHash": "ad657e3c6f162dbf28988b14398b979234dc3f166be6538ae4cb69e72e484c6a",
+      "blockLength": 247,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-86",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "What type is the key in an entry pair?",
+      "blockHash": "ad657e3c6f162dbf28988b14398b979234dc3f166be6538ae4cb69e72e484c6a",
+      "blockLength": 247,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-87",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "Are inherited enumerable properties included?",
+      "blockHash": "1dc9709cbfae09f3515f2465f19b4afe4739a721a10c0e3a98c0dfa8cd5b8b24",
+      "blockLength": 392,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-88",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "What happens when null or undefined is passed?",
+      "blockHash": "4ac5a2712dde45fb9683dda56de67831933dfe8b28ce5a7991a3f5a185eafff1",
+      "blockLength": 222,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-89",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "question": "How can an object be converted to a Map?",
+      "blockHash": "7d82c90d6dbdc2d7a689bddf80b6c786e74855f2982d403615760964263d7f1b",
+      "blockLength": 117,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-90",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "Which property values does Object.values return?",
+      "blockHash": "0d49cdb978b2ddba0dbe5cd0889bca5729fe28bcfcf2a641e79c4fbf367d76f2",
+      "blockLength": 83,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-91",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "Are inherited properties included in Object.values?",
+      "blockHash": "ad91b3c3c955e86c4da0aed0406883336a89abf7bdfc45d4e59a778292f9f05d",
+      "blockLength": 370,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-92",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "What happens when null or undefined is passed?",
+      "blockHash": "4ac5a2712dde45fb9683dda56de67831933dfe8b28ce5a7991a3f5a185eafff1",
+      "blockLength": 222,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-93",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "How are returned values ordered?",
+      "blockHash": "ad91b3c3c955e86c4da0aed0406883336a89abf7bdfc45d4e59a778292f9f05d",
+      "blockLength": 370,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-94",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values",
+      "question": "Which method returns both keys and values?",
+      "blockHash": "bfaa338eb5c0159c41530af6c30ab946b3c078f91fdde8d46c26f576d68afe47",
+      "blockLength": 134,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-95",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "When does Promise.any fulfill?",
+      "blockHash": "fbfc1b3a205887f8bd3db8f61b80ba32b3201ed6887600165cce21735dc75b70",
+      "blockLength": 371,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-96",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "What happens if every input promise rejects?",
+      "blockHash": "fbfc1b3a205887f8bd3db8f61b80ba32b3201ed6887600165cce21735dc75b70",
+      "blockLength": 371,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-97",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "Does Promise.any return the first settled or first fulfilled result?",
+      "blockHash": "c9f0d3ce27269422926862ebebbf1c3b2522465bba916d9407fe68273403396b",
+      "blockLength": 232,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-98",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "Does Promise.any cancel unfinished operations after fulfillment?",
+      "blockHash": "cb6d6e08624f9925ab4f01feb80ca56bb1453e018283f18874401b0249e5e899",
+      "blockLength": 277,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-99",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+      "question": "What error contains the rejection reasons?",
+      "blockHash": "fbfc1b3a205887f8bd3db8f61b80ba32b3201ed6887600165cce21735dc75b70",
+      "blockLength": 371,
+      "candidateCount": 2
+    },
+    {
+      "id": "pilot-100",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "What does Date.now measure?",
+      "blockHash": "06f736a8dcc045f55b494329ef0abb7e1bac5421efb757fefe96147fb9d42140",
+      "blockLength": 163,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-101",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "When is the epoch defined to begin?",
+      "blockHash": "06f736a8dcc045f55b494329ef0abb7e1bac5421efb757fefe96147fb9d42140",
+      "blockLength": 163,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-102",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "What is the usual resolution of the timestamp?",
+      "blockHash": "e5db80c1ca3bb12ee82716ca989880f846e775f29a861d4569424864675dc441",
+      "blockLength": 177,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-103",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "Why might browser timer precision be reduced?",
+      "blockHash": "d56a0e01807532ca3272eb0055b5f449d181ebc0a04a25ef53368b064c0d144a",
+      "blockLength": 136,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-104",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now",
+      "question": "How can elapsed time between two calls be calculated?",
+      "blockHash": "64e7ddc79a33b54c5c0e48d9b3ee6a706b1048a6a3efa8b8089b1a88ca3b6fac",
+      "blockLength": 150,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-105",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "Does Array.isArray work across JavaScript realms?",
+      "blockHash": "e4a854d03dd880ad44c30b3dc7ccad1e16df1f2745366b010eb59d393a102e3f",
+      "blockLength": 110,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-106",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "What does Array.isArray return for a TypedArray?",
+      "blockHash": "c3826751d943315eccfb7bcfad1bc8ecece99696fae5757c5cd5fb81317a9fb8",
+      "blockLength": 104,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-107",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "What kind of check does Array.isArray perform?",
+      "blockHash": "932fe24f1b8438606884d7251573aa7237ddccc0f9ac004600eafa34ce70100e",
+      "blockLength": 172,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-108",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "Why is it more robust than instanceof Array?",
+      "blockHash": "e5d7e3155e88cea85e7618b0ddcf0c936f365ca9e8f207062c37e2e311e48a7a",
+      "blockLength": 106,
+      "candidateCount": 1
+    },
+    {
+      "id": "pilot-109",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      "question": "What value does Array.isArray test?",
+      "blockHash": "3feb2be99246eeed3a433f0c96685410d207423d6011a74abe9b59cf4371e319",
+      "blockLength": 82,
+      "candidateCount": 1
+    }
+  ],
+  "methodology": "Pilot-only post-hoc criterion: each cue and all manually authored terms must co-occur within a single source p/dd/li/dt block. If multiple distinct blocks qualify, the shortest is selected and candidateCount records ambiguity. A null hash is an unscorable label, not a pass. The block text is not persisted; the hash and length let a same-snapshot replay verify it."
+}

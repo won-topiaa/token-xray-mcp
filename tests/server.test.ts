@@ -50,4 +50,12 @@ describe("section tools", () => {
     else expect(receipt.savedVsMarkdownPct).toBeLessThan(0);
     await expect(call("read_sections", { ...args, sectionIds: ["s0", "missing"] })).rejects.toThrow(/Unknown section/);
   });
+
+  it("finds formatted headings by their visible text", async () => {
+    const url = "<title>Identity</title><main><h1>Identity</h1><h2>When is <em>identity</em> safe?</h2><p>Use caution.</p></main>";
+    const outline = await call("inspect_outline", { url, query: "When is identity safe?" });
+    expect(outline.sections[0].heading).toBe("When is identity safe?");
+    const read = await call("read_sections", { url, sectionIds: [outline.sections[0].id], snapshotHash: outline.snapshotHash });
+    expect(read.sections).toContain("Use caution.");
+  });
 });

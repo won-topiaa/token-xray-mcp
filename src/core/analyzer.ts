@@ -2,6 +2,7 @@ import { JSDOM } from "jsdom";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import { createHash } from "node:crypto";
+import { marked } from "marked";
 import type { Token } from "parse5";
 import { countTokens, encodeTokens, tokenByteLength } from "./tokens.js";
 
@@ -55,6 +56,8 @@ function markdownForDom(dom: JSDOM): string {
     bulletListMarker: "-",
     codeBlockStyle: "fenced",
   });
+  const escape = turndown.escape.bind(turndown);
+  turndown.escape = value => escape(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   turndown.use(gfm);
   for (const link of document.querySelectorAll("h1 a[href^='#'], h2 a[href^='#'], h3 a[href^='#']")) {
     if (link.matches(".headerlink") || !link.textContent?.trim()) link.remove();
@@ -71,6 +74,16 @@ function markdownForDom(dom: JSDOM): string {
       const fence = "`".repeat(ticks.reduce((n, run) => Math.max(n, run.length + 1), 3));
       const language = node.querySelector("code")?.className.match(/\blanguage-([\w+-]+)/)?.[1] ?? "";
       return `\n\n${fence}${language}\n${code}\n${fence}\n\n`;
+    },
+  });
+  turndown.addRule("inlineCode", {
+    filter: node => node.nodeName === "CODE" && node.parentElement?.nodeName !== "PRE",
+    replacement: (_content, node) => {
+      const code = (node.textContent ?? "").replace(/\r\n?|\n/g, " ");
+      if (!code) return "";
+      const delimiter = "`".repeat((code.match(/`+/g) ?? []).reduce((n, run) => Math.max(n, run.length + 1), 1));
+      const padding = /^`|^ .*?[^ ].* $|`$/.test(code) ? " " : "";
+      return `${delimiter}${padding}${code}${padding}${delimiter}`;
     },
   });
   turndown.remove(node => ["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "SVG"].includes(node.nodeName));
@@ -236,8 +249,8 @@ export function splitMarkdown(markdown: string): SectionOutline[] {
     const match = /^(#{1,3})[ \t]+(.+)$/.exec(lines[i]);
     if (match) {
       emitText(i);
-      heading = match[2].replace(/[ \t]+#+[ \t]*$/, "").replace(/\[([^\]]*)\]\(#[^)]*\)/g, "$1")
-        .replace(/`([^`]+)`/g, "$1").replace(/\\([_*[\]])/g, "$1").trim();
+      const headingHtml = marked.parseInline(match[2].replace(/[ \t]+#+[ \t]*$/, ""), { async: false });
+      heading = (JSDOM.fragment(headingHtml).textContent ?? "").trim();
       level = match[1] === "#" ? 1 : match[1] === "##" ? 2 : 3;
       start = i;
     } else if (/^\|.*\|$/.test(lines[i]) && /^\|\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|$/.test(lines[i + 1] ?? "")) {

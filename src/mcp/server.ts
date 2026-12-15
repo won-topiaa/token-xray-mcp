@@ -21,6 +21,9 @@ function search(report: XRayReport, term: string) {
     const hits = scores.filter(s => s.body.includes(word) || s.title.includes(word));
     const weight = Math.log(1 + scores.length / (1 + hits.length));
     for (const hit of hits) hit.score += weight * (hit.title.includes(word) ? 2 : 1);
+    // The top-level page introduction often defines the named API and its limits.
+    const intro = scores.find(s => s.section.level === 1 && s.title.includes(word));
+    if (intro && report.title.toLowerCase().includes(word)) intro.score += 2 * weight;
   }
   return scores.filter(s => s.score > 0).sort((a, b) => b.score - a.score).map(s => s.section);
 }

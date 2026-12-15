@@ -10,6 +10,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { analyzeFetched, countTokens, fetchHtml } from "../src/core/analyzer.js";
 import { createServer } from "../src/mcp/server.js";
 import { transferQuestions } from "./transfer-questions.js";
+import { freshQuestions } from "./fresh-questions.js";
 
 // Partition whole documents before collecting labels or inspecting retrieval outputs.
 const dev = ["general", "library", "windows", "gui", "extending", "installed"];
@@ -61,6 +62,11 @@ function reference(html: string, url: string) {
       if (url !== sourceUrl) continue;
       const blocks = [...doc.querySelectorAll(selector)].filter(n => normalize(n.textContent ?? "").includes(cue));
       if (blocks.length === 1) answers.set(`transfer-${i}`, { question, evidence: cue, visible: normalize(visible(blocks[0])) });
+    }
+    for (const [i, [sourceUrl, question, selector, cue]] of freshQuestions.entries()) {
+      if (url !== sourceUrl) continue;
+      const blocks = [...doc.querySelectorAll(selector)].filter(n => normalize(n.textContent ?? "").includes(cue));
+      if (blocks.length === 1) answers.set(`fresh-${i}`, { question, evidence: cue, visible: normalize(visible(blocks[0])) });
     }
     const article = new Readability(doc, { charThreshold: 20 }).parse();
     return { answers, baseline: md.turndown(article?.content ?? "") };
@@ -132,10 +138,10 @@ async function evaluate(pages: Page[]) {
               throw new Error("Reference block missing, ambiguous or changed");
             row.baselineRetained = normalizedBaseline.includes(answer.visible);
             // Selector receives only the question, never the source ID, answer or heading labels.
-            let page = await call("inspect_outline", { query: label.question, ...(split === "transfer" ? { maxSections: 2 } : {}) });
+            let page = await call("inspect_outline", { query: label.question, ...(["transfer", "fresh"].includes(split) ? { maxSections: 2 } : {}) });
             const ids: string[] = [];
             while (true) {
-              if (split === "transfer") {
+              if (split === "transfer" || split === "fresh") {
                 ids.push(...page.sections.map((v: { id: string }) => v.id));
                 break;
               }
@@ -167,8 +173,15 @@ async function evaluate(pages: Page[]) {
       errors: cases.filter(r => r.error).length, matchedWireTokens: wire, matchedBaselineTokens: full,
       increasedCost: retained.filter(r => r.requestTokens + r.responseTokens > r.baselineTokens).length };
   });
-  await writeFile(process.argv.includes("--dev") ? "docs-eval-dev.json" : "docs-eval-results.json", JSON.stringify({ generatedAt: new Date().toISOString(),
+  const output = process.argv.includes("--fresh") ? "docs-eval-fresh.json" : process.argv.includes("--dev") ? "docs-eval-dev.json" : "docs-eval-regression.json";
+  const files = ["src/core/analyzer.ts", "src/core/tokens.ts", "src/mcp/server.ts", "scripts/docs-eval.ts",
+    "scripts/transfer-questions.ts", "scripts/fresh-questions.ts", "package-lock.json"];
+  const sourceHashes: Record<string, string> = {};
+  for (const file of files) sourceHashes[file] = hash(await readFile(file, "utf8"));
+  await writeFile(output, JSON.stringify({ generatedAt: new Date().toISOString(),
+    nodeVersion: process.version, sourceHashes,
     manifestHash: hash(await readFile(manifestPath, "utf8")), transferHash: hash(JSON.stringify(transferQuestions)),
+    freshHash: hash(JSON.stringify(freshQuestions)),
     sources, summary, rows }, null, 2) + "\n");
   console.table(summary);
 }
@@ -181,5 +194,11 @@ else {
     if (!page) { page = { url, split: "transfer", labels: [] }; pages.push(page); }
     page.labels.push({ id: `transfer-${i}`, question });
   }
-  await evaluate(pages.filter(p => !process.argv.includes("--dev") || p.split === "dev"));
+  for (const [i, [url, question]] of freshQuestions.entries()) {
+    let page = pages.find(p => p.url === url);
+    if (!page) { page = { url, split: "fresh", labels: [] }; pages.push(page); }
+    page.labels.push({ id: `fresh-${i}`, question });
+  }
+  await evaluate(pages.filter(p => process.argv.includes("--fresh") ? p.split === "fresh" :
+    process.argv.includes("--dev") ? p.split === "dev" : p.split !== "fresh"));
 }

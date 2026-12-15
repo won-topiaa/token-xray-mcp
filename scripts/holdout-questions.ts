@@ -1,0 +1,136 @@
+// Source-checked natural questions for new API reference pages. The cue locates one
+// complete source paragraph for scoring; criteria are manually authored answer checks.
+const mdn = "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/";
+export const holdoutQuestions = [
+  [mdn+"Array/reduce", "What does reduce use to start when no initial value is given?", "The array element at index 0 is used as the initial value", [["index 0", "array[0]"], ["initial value"], ["index 1", "next element"]]],
+  [mdn+"Array/reduce", "What error does reduce throw on an empty array without an initial value?", "If the array is empty (so that there's no first value to return as accumulator), an error is thrown", [["array is empty"], ["initialvalue is not specified", "initialvalue is not provided"], ["error is thrown"]]],
+  [mdn+"Array/reduce", "What value does the callback return for the next iteration?", "Its return value becomes the value of the accumulator parameter on the next invocation", [["return value"], ["accumulator"], ["next invocation"]]],
+  [mdn+"Array/reduce", "In what order does reduce process array elements?", "in order, passing in the return value", [["in order"], ["return value"], ["preceding element"]]],
+  [mdn+"Array/reduce", "What does reduce return after processing all elements?", "The final result of running the reducer across all elements of the array is a single value", [["final result"], ["single value"]]],
+
+  [mdn+"Array/sort", "Does sort mutate the array and what does it return?", "sorts the elements of an array in place and returns the reference to the same array", [["in place"], ["reference to the same array"]]],
+  [mdn+"Array/sort", "How are values ordered by sort when no comparator is supplied?", "converting the elements into strings, then comparing their sequences of UTF-16 code unit values", [["converting the elements into strings"], ["utf 16"], ["ascending"]]],
+  [mdn+"Array/sort", "What comparator expression sorts numbers in ascending order?", "(a, b) => a - b sorts numbers in ascending order", [["a b"], ["ascending order"]]],
+  [mdn+"Array/sort", "What method should be used to sort without mutating the original?", "To sort the elements in an array without mutating the original array, use toSorted()", [["tosorted"], ["without mutating"]]],
+  [mdn+"Array/sort", "Can sort's time and space complexity be guaranteed?", "The time and space complexity of the sort cannot be guaranteed", [["time and space complexity"], ["cannot be guaranteed"], ["implementation"]]],
+
+  [mdn+"Array/findIndex", "What does findIndex return if no element matches?", "If no elements satisfy the testing function, -1 is returned", [["no elements satisfy"], ["-1"]]],
+  [mdn+"Array/findIndex", "Which matching element's index does findIndex return?", "returns the index of the first element in an array that satisfies", [["index"], ["first element"], ["satisfies"]]],
+  [mdn+"Array/findIndex", "What kind of callback result signals a match?", "return a truthy value to indicate a matching element has been found", [["truthy"], ["matching element"]]],
+  [mdn+"Array/findIndex", "What does find return instead of findIndex?", "returns the first element that satisfies the testing function", [["first element"], ["testing function"]]],
+  [mdn+"Array/findIndex", "Which callback argument gives the current element's index?", "The index of the current element being processed in the array", [["index"], ["current element"]]],
+
+  [mdn+"Array/flatMap", "How many levels does flatMap flatten the mapped result?", "flattening the result by one level", [["one level"], ["depth of 1"]]],
+  [mdn+"Array/flatMap", "Which two array operations is flatMap equivalent to?", "It is identical to a map() followed by a flat() of depth 1", [["map"], ["flat"], ["depth 1", "depth of 1"]]],
+  [mdn+"Array/flatMap", "What should the callback return to add multiple output elements?", "It should return an array containing new elements", [["return an array"], ["new elements"]]],
+  [mdn+"Array/flatMap", "What does flatMap return?", "A new array with each element being the result of the callback function and flattened by a depth of 1", [["new array"], ["callback function"], ["depth of 1"]]],
+  [mdn+"Array/flatMap", "How does flatMap compare in efficiency to map followed by flat?", "slightly more efficient than calling those two methods separately", [["more efficient"], ["separately"]]],
+
+  [mdn+"Array/concat", "Does concat mutate its source arrays?", "This method does not change the existing arrays, but instead returns a new array", [["does not change"], ["new array"]]],
+  [mdn+"Array/concat", "What does concat with no arguments return?", "returns a shallow copy of the existing array", [["all valuen parameters are omitted"], ["shallow copy"]]],
+  [mdn+"Array/concat", "How does concat handle empty slots in sparse input arrays?", "preserves empty slots if any of the source arrays is sparse", [["preserves empty slots"], ["sparse"]]],
+  [mdn+"Array/concat", "How many levels are copied by concat?", "returns a shallow copy that contains the same elements", [["shallow copy"], ["same elements"]]],
+  [mdn+"Array/concat", "Does concat recursively flatten nested array arguments?", "concat method does not recurse into nested array arguments", [["does not recurse"], ["nested array arguments"]]],
+
+  [mdn+"Array/copyWithin", "Does copyWithin change array length?", "returns this array without modifying its length", [["returns this array"], ["without modifying its length"]]],
+  [mdn+"Array/copyWithin", "Is the end position included in the copied range?", "copies up to but not including end", [["up to"], ["not including end"]]],
+  [mdn+"Array/copyWithin", "How is a negative start index interpreted?", "Negative index counts back from the end of the array", [["negative index"], ["back from the end"]]],
+  [mdn+"Array/copyWithin", "What happens when the target position reaches array length?", "If target >= array.length, nothing is copied", [["target"], ["array length"], ["nothing is copied"]]],
+  [mdn+"Array/copyWithin", "Where are copied elements placed?", "index at which to copy the sequence to", [["index"], ["copy the sequence to"]]],
+
+  [mdn+"Array/fill", "Does fill return the modified array?", "It returns the modified array", [["returns the modified array"]]],
+  [mdn+"Array/fill", "What is special about filling an array with an object?", "each slot in the array will reference that object", [["each slot"], ["reference that object"]]],
+  [mdn+"Array/fill", "Is the end index included in the range filled?", "fill() fills up to but not including end", [["up to"], ["not including end"]]],
+  [mdn+"Array/fill", "What does fill do when start is past the array length?", "If start >= array.length, no index is filled", [["start"], ["array length"], ["no index is filled"]]],
+  [mdn+"Array/fill", "Does fill change or copy the existing array?", "changes all elements within a range of indices in an array", [["changes all elements"], ["in an array"]]],
+
+  [mdn+"Array/push", "What value does push return?", "returns the new length of the array", [["returns the new length"]]],
+  [mdn+"Array/push", "Where does push add elements?", "adds the specified elements to the end of an array", [["specified elements"], ["end of an array"]]],
+  [mdn+"Array/push", "Can push be used on array-like objects?", "The push() method is generic", [["generic"], ["length property"], ["integer keyed properties"]]],
+  [mdn+"Array/push", "Why is push unsuitable for strings?", "strings are immutable", [["strings"], ["immutable"]]],
+  [mdn+"Array/push", "What happens if multiple elements are pushed?", "the total variable contains the new length of the array", [["new length"], ["appends two elements"]]],
+
+  [mdn+"Promise/allSettled", "When does Promise.allSettled fulfill?", "when all of the input's promises settle", [["all"], ["promises settle"], ["fulfilled"]]],
+  [mdn+"Promise/allSettled", "In what order are outcome objects returned?", "in the order of the promises passed, regardless of completion order", [["order of the promises passed"], ["regardless of completion order"]]],
+  [mdn+"Promise/allSettled", "Which status strings can an outcome object contain?", "either \"fulfilled\" or \"rejected\"", [["fulfilled"], ["rejected"]]],
+  [mdn+"Promise/allSettled", "How does allSettled handle an empty iterable?", "including when an empty iterable is passed", [["empty iterable"], ["fulfills"]]],
+  [mdn+"Promise/allSettled", "What information does each result object describe?", "each describing the outcome of one promise", [["outcome"], ["promise"]]],
+
+  [mdn+"Promise/race", "Does Promise.race wait for all inputs to settle?", "settles with the eventual state of the first promise that settles", [["first promise"], ["settles"]]],
+  [mdn+"Promise/race", "What happens when the iterable passed to race is empty?", "The returned promise remains pending forever if the iterable passed is empty", [["iterable is empty"], ["pending forever"]]],
+  [mdn+"Promise/race", "Can a non-promise input win a race?", "settle to the first of these values found in the iterable", [["non promise"], ["first"], ["iterable"]]],
+  [mdn+"Promise/race", "How does race settle depending on whether the first promise fulfills or rejects?", "it fulfills if the first promise to settle is fulfilled, and rejects if the first promise to settle is rejected", [["first promise to settle"], ["fulfills"], ["rejects"]]],
+  [mdn+"Promise/race", "Does race cancel the losing operations?", "Settling the returned promise does not cancel the losing operations", [["does not cancel"], ["losing operations"]]],
+
+  [mdn+"Map/get", "What does Map.get return for a missing key?", "undefined if there is none", [["undefined"], ["key"]]],
+  [mdn+"Map/get", "Are object keys compared by value or by reference?", "Object keys are compared by reference, not by value", [["by reference"], ["not by value"]]],
+  [mdn+"Map/get", "Does get copy an object value stored in the Map?", "returned as the same reference that was originally stored, not as a copy", [["same reference"], ["not as a copy"]]],
+  [mdn+"Map/get", "Where do mutations to the returned object appear?", "mutations to the returned object will be reflected anywhere that reference is held", [["mutations"], ["reflected"], ["reference is held"]]],
+  [mdn+"Map/get", "What value does get return for a key it finds?", "The value associated with the specified key", [["value associated"], ["specified key"]]],
+
+  [mdn+"Map/set", "What happens when set receives a key already in the Map?", "adds a new entry with a specified key and value to this Map, or updates an existing entry", [["updates an existing entry"], ["key already exists"]]],
+  [mdn+"Map/set", "What kinds of values may be used as Map keys?", "Can be any value", [["any value"]]],
+  [mdn+"Map/set", "How are object keys matched?", "Object keys are compared by reference, not by value", [["object keys"], ["by reference"], ["not by value"]]],
+  [mdn+"Map/set", "What does set do with the specified value?", "The value of the entry to add to or modify within the Map object", [["value"], ["add to or modify"]]],
+  [mdn+"Map/set", "Does set add entries or only update them?", "adds a new entry", [["adds a new entry"], ["updates an existing entry"]]],
+
+  [mdn+"Set/has", "What does Set.has return?", "returns a boolean indicating whether the specified value exists", [["boolean"], ["value exists"]]],
+  [mdn+"Set/has", "What does has return when the value is absent?", "otherwise false", [["otherwise false"], ["returns true"]]],
+  [mdn+"Set/has", "What argument does has check?", "the specified value exists in this Set", [["specified value"], ["this set"]]],
+  [mdn+"Set/has", "Does has return the matching value or a boolean?", "Returns true if the specified value exists", [["returns true"], ["boolean"]]],
+  [mdn+"Set/has", "Which collection does the method inspect?", "in the Set object", [["set object"]]],
+
+  [mdn+"Set/add", "What does add do if the value is already present?", "if it is not already present", [["not already present"], ["inserts the specified value"]]],
+  [mdn+"Set/add", "How are object values compared for insertion?", "Objects are compared by reference, not by value", [["objects"], ["by reference"], ["not by value"]]],
+  [mdn+"Set/add", "Which value does add insert?", "inserts the specified value into this set", [["specified value"], ["this set"]]],
+  [mdn+"Set/add", "What type of object values are compared?", "Objects are compared by reference", [["objects"], ["reference"]]],
+  [mdn+"Set/add", "Does adding an existing value create a duplicate?", "if it is not already present", [["not already present"]]],
+
+  [mdn+"String/slice", "Does string slice modify the original string?", "without modifying the original string", [["without modifying"], ["original string"]]],
+  [mdn+"String/slice", "Is the end position included in the returned substring?", "up to but not including indexEnd", [["up to"], ["not including indexend"]]],
+  [mdn+"String/slice", "What does slice return?", "returns it as a new string", [["new string"], ["extracts a section"]]],
+  [mdn+"String/slice", "Which character does an end index designate?", "The index of the first character to exclude", [["first character"], ["exclude"]]],
+  [mdn+"String/slice", "How can an index count backward from the string's end?", "counts backwards from the end of the string", [["backwards"], ["end of the string"]]],
+
+  [mdn+"String/includes", "Is the search performed case-sensitively?", "performs a case-sensitive search", [["case sensitive"], ["search"]]],
+  [mdn+"String/includes", "What does includes return when the substring is present?", "returning true or false as appropriate", [["true"], ["false"]]],
+  [mdn+"String/includes", "Can the search argument be a regular expression?", "Cannot be a regex", [["cannot be a regex"]]],
+  [mdn+"String/includes", "What does omitting the search argument cause it to search for?", "passing undefined causes includes() to search for the string \"undefined\"", [["undefined"], ["search for the string"]]],
+  [mdn+"String/includes", "What is the default starting search position?", "Defaults to 0", [["defaults to 0"], ["position"]]],
+
+  [mdn+"Object/keys", "Which properties are included by Object.keys?", "own enumerable string-keyed property names", [["own"], ["enumerable"], ["string keyed"]]],
+  [mdn+"Object/keys", "Does Object.keys include properties from the prototype chain?", "a for...in loop enumerates properties in the prototype chain as well", [["for in"], ["prototype chain"], ["except"]]],
+  [mdn+"Object/keys", "What happens when null or undefined is passed?", "undefined and null cannot be coerced to objects and throw a TypeError", [["undefined"], ["null"], ["typeerror"]]],
+  [mdn+"Object/keys", "Which primitive types may have enumerable own properties?", "Only strings may have own enumerable properties", [["only strings"], ["empty array"]]],
+  [mdn+"Object/keys", "What should be used to get values rather than keys?", "If you need the property values, use Object.values() instead", [["property values"], ["object values"]]],
+
+  [mdn+"Object/entries", "What does each returned entry contain?", "Each key-value pair is an array with two elements", [["key value pair"], ["two elements"], ["property key"], ["property value"]]],
+  [mdn+"Object/entries", "What type is the key in an entry pair?", "the property key (which is always a string)", [["always a string"], ["property key"]]],
+  [mdn+"Object/entries", "Are inherited enumerable properties included?", "a for...in loop enumerates properties in the prototype chain as well", [["prototype chain"], ["found directly upon object"]]],
+  [mdn+"Object/entries", "What happens when null or undefined is passed?", "undefined and null cannot be coerced to objects and throw a TypeError", [["undefined"], ["null"], ["typeerror"]]],
+  [mdn+"Object/entries", "How can an object be converted to a Map?", "With Object.entries, you can easily convert from Object to Map", [["object entries"], ["object to map"]]],
+
+  [mdn+"Object/values", "Which property values does Object.values return?", "own enumerable string-keyed property values", [["own"], ["enumerable"], ["string keyed"], ["property values"]]],
+  [mdn+"Object/values", "Are inherited properties included in Object.values?", "properties found directly upon object", [["directly upon object"], ["prototype chain"]]],
+  [mdn+"Object/values", "What happens when null or undefined is passed?", "undefined and null cannot be coerced to objects and throw a TypeError", [["undefined"], ["null"], ["typeerror"]]],
+  [mdn+"Object/values", "How are returned values ordered?", "The order of the array returned by Object.values() is the same as that provided by a for...in loop", [["order"], ["for in loop"]]],
+  [mdn+"Object/values", "Which method returns both keys and values?", "use Object.entries() instead", [["object entries"], ["keys and values"]]],
+
+  [mdn+"Promise/any", "When does Promise.any fulfill?", "fulfills when any of the input's promises fulfills", [["any"], ["fulfills"], ["first fulfillment value"]]],
+  [mdn+"Promise/any", "What happens if every input promise rejects?", "rejects when all of the input's promises reject", [["all"], ["promises reject"], ["aggregateerror"]]],
+  [mdn+"Promise/any", "Does Promise.any return the first settled or first fulfilled result?", "returns the first fulfilled value", [["first fulfilled"], ["unlike promise race"]]],
+  [mdn+"Promise/any", "Does Promise.any cancel unfinished operations after fulfillment?", "does not cancel the remaining operations", [["does not cancel"], ["remaining operations"]]],
+  [mdn+"Promise/any", "What error contains the rejection reasons?", "an AggregateError containing an array of rejection reasons", [["aggregateerror"], ["array of rejection reasons"]]],
+
+  [mdn+"Date/now", "What does Date.now measure?", "number of milliseconds elapsed since the epoch", [["milliseconds"], ["epoch"]]],
+  [mdn+"Date/now", "When is the epoch defined to begin?", "midnight at the beginning of January 1, 1970, UTC", [["january 1 1970"], ["utc"]]],
+  [mdn+"Date/now", "What is the usual resolution of the timestamp?", "resolution is limited to 1 ms in all contexts", [["resolution"], ["1 ms"]]],
+  [mdn+"Date/now", "Why might browser timer precision be reduced?", "protection against timing attacks and fingerprinting", [["timing attacks"], ["fingerprinting"]]],
+  [mdn+"Date/now", "How can elapsed time between two calls be calculated?", "subtract a previous time to find out how much time elapsed", [["subtract"], ["elapsed"]]],
+
+  [mdn+"Array/isArray", "Does Array.isArray work across JavaScript realms?", "it works across realms", [["across realms"], ["preferred over instanceof"]]],
+  [mdn+"Array/isArray", "What does Array.isArray return for a TypedArray?", "false is always returned if value is a TypedArray instance", [["false"], ["typedarray"]]],
+  [mdn+"Array/isArray", "What kind of check does Array.isArray perform?", "It performs a branded check", [["branded check"]]],
+  [mdn+"Array/isArray", "Why is it more robust than instanceof Array?", "avoids false positives and false negatives", [["false positives"], ["false negatives"]]],
+  [mdn+"Array/isArray", "What value does Array.isArray test?", "determines whether the passed value is an Array", [["passed value"], ["array"]]],
+] as const;

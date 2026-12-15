@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { analyze, countTokens, splitMarkdown } from "../src/core/analyzer.js";
 import { encodeTokens, tokenByteLength } from "../src/core/tokens.js";
+import { JSDOM } from "jsdom";
+import { marked } from "marked";
 
 const fixture = readFileSync(new URL("./fixtures/sample.html", import.meta.url), "utf8");
 
@@ -68,5 +70,13 @@ describe("token analyzer", () => {
       <pre><span>x = 1</span>\nif x:\n    print("### title")\n# \`\`\`\n</pre></main>`);
     expect(report.sections[0].markdown).toContain("Preview release only.");
     expect(report.sections[1].markdown).toContain('````\nx = 1\nif x:\n    print("### title")\n# ```\n````');
+  });
+
+  it("preserves literal angle brackets and nested emphasis in inline code and headings", async () => {
+    const report = await analyze(`<main><h2>When is <em>identity</em> safe?</h2>
+      <p>Use “import &lt;module&gt;” with <code>python<em>NN</em>.dll</code> and <code>a\`b</code>.</p></main>`);
+    expect(report.sections[0].heading).toBe("When is identity safe?");
+    const output = JSDOM.fragment(marked.parse(report.sections[0].markdown, { async: false })).textContent;
+    expect(output).toContain("Use “import <module>” with pythonNN.dll and a`b.");
   });
 });

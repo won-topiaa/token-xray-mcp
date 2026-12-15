@@ -1,0 +1,221 @@
+{
+  "generatedAt": "2026-12-15T15:49:08.707Z",
+  "nodeVersion": "v24.19.0",
+  "sourceHashes": {
+    "src/core/analyzer.ts": "73e6c40e70a671051d648cdc7d94da47af3dca10d5799f9bdaaf4a7c1bcbec90",
+    "src/core/tokens.ts": "454edc2cdacd343a3cf1bfb75c25a9652d93a9cf5bc1f574ce88188d097aa2cf",
+    "src/mcp/server.ts": "7628903bba8a883a418abbbc73c9704448182c7b5b58e34aacf28a67269081c9",
+    "scripts/docs-eval.ts": "809720195607d29f7826c3848c5b088b7ff72100ba7fa2983aeec1c96c486466",
+    "scripts/transfer-questions.ts": "f257512eff5e78d11a03b3f7d16d0532515e114b6be0437d0ab9e7a17a146e3a",
+    "scripts/fresh-questions.ts": "40d5e2cfdbbbc9bed68509d76e5768c43c23364cebfb0eb706041b2ee213a158",
+    "package-lock.json": "8c801a0af9d5089016dc7bc67c7c6276fb4f9fc921a26881fe6ffef59b55d2e4"
+  },
+  "manifestHash": "4312737c117ce9747f8d02231c3bd21811fa0c58ce04782c7af25e4b9bae8240",
+  "transferHash": "86e6e9738a6f47fee2d2ff40b49af715a394569aaee4f40edc2f07248a1fc06e",
+  "freshHash": "56e415d145751d1e19915386e25b4a738c7bbd0e0647da1adbfd53c5cb6e368d",
+  "sources": {
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find": "062cba2fd0501427e22c203f9217347af40fb383f72d16f264310deda0332f46",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some": "d7beb946ae71c04f2c9a1982da0d01114b520b528fc565003ceefa9d2fe0504c",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat": "4fcef5af0446a1de3a9a26843383a0125983641b3ee0dac47593fb8a704a8929",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join": "d95d746e3ed92f4d5c4816e3355d17cb58fc24714f42b8c878dd80c59c697e33",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf": "a00e0395c52c28dbc787a76b028958b08cbda751b649daf54c19373aeee5e727",
+    "https://react.dev/reference/react/useMemo": "55140305beec58fe5b3215ea9789ea5c85b71384351bdadcad19bede1374c638",
+    "https://react.dev/reference/react/useCallback": "cd204a0c2245142ca283b66be99d54fd55a62b270abe34a187b10a2b5a053ee7",
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html": "3a65ed69f78481ede11296d2a6f7f7a85038ca9151265cca722c5549033640b2"
+  },
+  "summary": [
+    {
+      "split": "fresh",
+      "questions": 15,
+      "retained": 12,
+      "baselineRetained": 14,
+      "bothRetained": 11,
+      "errors": 0,
+      "matchedWireTokens": 12604,
+      "matchedBaselineTokens": 26919,
+      "increasedCost": 0
+    }
+  ],
+  "rows": [
+    {
+      "id": "fresh-0",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": false,
+      "requestTokens": 141,
+      "responseTokens": 889,
+      "responseTextTokens": 793,
+      "baselineTokens": 2329
+    },
+    {
+      "id": "fresh-1",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find",
+      "split": "fresh",
+      "calls": 2,
+      "retained": false,
+      "baselineRetained": true,
+      "requestTokens": 145,
+      "responseTokens": 1164,
+      "responseTextTokens": 1035,
+      "baselineTokens": 2329
+    },
+    {
+      "id": "fresh-2",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some",
+      "split": "fresh",
+      "calls": 2,
+      "retained": false,
+      "baselineRetained": true,
+      "requestTokens": 146,
+      "responseTokens": 544,
+      "responseTextTokens": 459,
+      "baselineTokens": 2119
+    },
+    {
+      "id": "fresh-3",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 146,
+      "responseTokens": 932,
+      "responseTextTokens": 839,
+      "baselineTokens": 2119
+    },
+    {
+      "id": "fresh-4",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 145,
+      "responseTokens": 664,
+      "responseTextTokens": 579,
+      "baselineTokens": 1461
+    },
+    {
+      "id": "fresh-5",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 149,
+      "responseTokens": 799,
+      "responseTextTokens": 693,
+      "baselineTokens": 1461
+    },
+    {
+      "id": "fresh-6",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 148,
+      "responseTokens": 889,
+      "responseTextTokens": 784,
+      "baselineTokens": 1254
+    },
+    {
+      "id": "fresh-7",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 148,
+      "responseTokens": 486,
+      "responseTextTokens": 405,
+      "baselineTokens": 1254
+    },
+    {
+      "id": "fresh-8",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 151,
+      "responseTokens": 665,
+      "responseTextTokens": 577,
+      "baselineTokens": 1550
+    },
+    {
+      "id": "fresh-9",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 148,
+      "responseTokens": 562,
+      "responseTextTokens": 483,
+      "baselineTokens": 1550
+    },
+    {
+      "id": "fresh-10",
+      "url": "https://react.dev/reference/react/useMemo",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 123,
+      "responseTokens": 2374,
+      "responseTextTokens": 2236,
+      "baselineTokens": 7152
+    },
+    {
+      "id": "fresh-11",
+      "url": "https://react.dev/reference/react/useMemo",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 118,
+      "responseTokens": 2204,
+      "responseTextTokens": 2077,
+      "baselineTokens": 7152
+    },
+    {
+      "id": "fresh-12",
+      "url": "https://react.dev/reference/react/useCallback",
+      "split": "fresh",
+      "calls": 2,
+      "retained": false,
+      "baselineRetained": true,
+      "requestTokens": 123,
+      "responseTokens": 831,
+      "responseTextTokens": 747,
+      "baselineTokens": 5405
+    },
+    {
+      "id": "fresh-13",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 138,
+      "responseTokens": 737,
+      "responseTextTokens": 654,
+      "baselineTokens": 983
+    },
+    {
+      "id": "fresh-14",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "split": "fresh",
+      "calls": 2,
+      "retained": true,
+      "baselineRetained": true,
+      "requestTokens": 141,
+      "responseTokens": 737,
+      "responseTextTokens": 654,
+      "baselineTokens": 983
+    }
+  ]
+}
