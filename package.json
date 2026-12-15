@@ -17,6 +17,7 @@
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
     "benchmark": "tsx scripts/benchmark.ts",
+    "benchmark:accuracy": "tsx scripts/accuracy-probe.ts",
     "dev": "tsx src/mcp/server.ts"
   },
   "keywords": [],

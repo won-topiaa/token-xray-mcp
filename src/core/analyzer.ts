@@ -1,9 +1,12 @@
 import { JSDOM } from "jsdom";
 import { Readability } from "@mozilla/readability";
-import { getEncoding } from "js-tiktoken";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import { createHash } from "node:crypto";
+import type { Token } from "parse5";
+import { countTokens, encodeTokens, tokenByteLength } from "./tokens.js";
+
+export { countTokens } from "./tokens.js";
 
 export type BucketName = "scripts_styles" | "chrome_nav" | "ads_recommendations" | "main_content";
 
@@ -29,6 +32,7 @@ export interface XRayReport {
   title: string;
   rawTokens: number;
   buckets: BucketReport[];
+  markdown: string;
   markdownTokens: number;
   sections: SectionOutline[];
   partial: boolean;
@@ -45,208 +49,181 @@ export interface FetchResult {
   warning?: string;
 }
 
-const encoding = getEncoding("o200k_base");
-
-export function countTokens(text: string): number {
-  return encoding.encode(text ?? "").length;
-}
-
-function hashId(text: string, index: number): string {
-  return createHash("sha1").update(`${text}|${index}`).digest("hex").slice(0, 6);
-}
-
 function markdownForDom(dom: JSDOM): string {
-  const readability = new Readability(dom.window.document, {
+  const document = dom.window.document;
+  const primary = document.querySelector("main, [role=main]");
+  const fallback = primary?.innerHTML || document.body?.innerHTML || "";
+  const readability = new Readability(document.cloneNode(true) as Document, {
     charThreshold: 20,
   });
   const article = readability.parse();
-  const source = article?.content ?? dom.window.document.body?.innerHTML ?? "";
-  const articleDom = new JSDOM(source);
   const turndown = new TurndownService({
     headingStyle: "atx",
     bulletListMarker: "-",
     codeBlockStyle: "fenced",
   });
   turndown.use(gfm);
-  return turndown.turndown(articleDom.window.document.body.innerHTML).trim();
+  turndown.remove(node => ["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "SVG"].includes(node.nodeName));
+  const source = article?.content || fallback;
+  return turndown.turndown(source).trim();
 }
 
-function classifyElement(element: Element): BucketName | null {
-  const tag = element.tagName.toLowerCase();
-  if (["script", "style", "noscript", "template", "svg", "link"].includes(tag) ||
-      element.matches('script[type="application/ld+json"]')) return "scripts_styles";
+const bucketNames = ["scripts_styles", "chrome_nav", "ads_recommendations", "main_content"] as const;
+
+function classifyElement(element: Element): BucketName {
+  if (element.matches('script, style, noscript, template, svg, link[rel~="stylesheet"]')) return "scripts_styles";
 
   if (element.matches(
-    'nav, header, footer, aside, [class*="cookie"], [id*="cookie"], [class*="consent"], [id*="consent"], [class*="breadcrumb"]'
-  )) return "chrome_nav";
-
+    '[class^="ad-" i], [class*=" ad-" i], [id^="ad_" i], [data-ad], [data-ad-slot], [aria-label*="sponsor" i], [class*="related-" i], .related, [id^="related" i], [class*="recommendation" i], [id^="recommendation" i]'
+  ) || /^(related (articles|posts|products|stories)|customers also bought|you may also like|more from)\b/i.test(
+    element.querySelector(":scope > :is(h2,h3,h4)")?.textContent?.trim() ?? ""
+  ) && element.matches("section, aside, div") && !element.matches("main, article, [role=main]")) {
+    return "ads_recommendations";
+  }
   if (element.matches(
-    '[class*="ad-"], [class*="-ad"], [id*="ad_"], [data-ad], [aria-label*="sponsor"], [class*="related"], [id*="related"], [class*="recommend"], [id*="recommend"]'
-  )) return "ads_recommendations";
-
-  return null;
+    'nav, footer, aside, [role=navigation], [class*="cookie-banner" i], [id*="cookie-banner" i], [class*="consent-banner" i], [id*="consent-banner" i], [class*="breadcrumb" i]'
+  ) || (element.matches("header") && !element.closest("main, article, [role=main]") && !element.querySelector("h1"))) {
+    return "chrome_nav";
+  }
+  if (element.matches("div, ul, ol, section") && element.children.length >= 2 &&
+      !element.querySelector("p, h1, h2, h3, table, article, main, pre")) {
+    const textLength = element.textContent?.trim().length ?? 0;
+    if (textLength > 0 && textLength < 400) {
+      const links = Array.from(element.querySelectorAll("a[href]"));
+      if (links.length >= 3 && links.reduce((sum, link) => sum + (link.textContent?.trim().length ?? 0), 0) > textLength * 0.6) {
+        return "chrome_nav";
+      }
+    }
+  }
+  return "main_content";
 }
 
-function collectBucketEstimates(dom: JSDOM): Record<BucketName, { tokens: number; blocks: number; selectors: Set<string> }> {
-  const result: Record<BucketName, { tokens: number; blocks: number; selectors: Set<string> }> = {
-    scripts_styles: { tokens: 0, blocks: 0, selectors: new Set() },
-    chrome_nav: { tokens: 0, blocks: 0, selectors: new Set() },
-    ads_recommendations: { tokens: 0, blocks: 0, selectors: new Set() },
-    main_content: { tokens: 0, blocks: 0, selectors: new Set() },
+function decompose(dom: JSDOM, html: string, tokens: number[]): BucketReport[] {
+  const reports = bucketNames.map(bucket => ({ bucket, tokens: 0, pctOfRaw: 0, blocks: 0, sampleSelectors: [] as string[] }));
+  const events: { offset: number; index: number; delta: number }[] = [];
+  function addSpan(index: number, start: number, end: number, selector: string) {
+    events.push({ offset: start, index, delta: 1 }, { offset: end, index, delta: -1 });
+    const report = reports[index];
+    report.blocks++;
+    if (report.sampleSelectors.length < 5 && !report.sampleSelectors.includes(selector)) report.sampleSelectors.push(selector);
+  }
+  const removals: Element[] = [];
+  for (const element of dom.window.document.querySelectorAll("*")) {
+    if (element.hasAttribute("style")) {
+      const location = (dom.nodeLocation(element) as Token.ElementLocation | null | undefined)?.attrs?.style;
+      if (location) addSpan(0, location.startOffset, location.endOffset, "[style]");
+    }
+    const bucket = classifyElement(element);
+    if (bucket === "main_content") continue;
+    const location = dom.nodeLocation(element);
+    if (location) addSpan(bucketNames.indexOf(bucket), location.startOffset, location.endOffset, element.localName);
+    removals.push(element);
+  }
+  for (const element of removals) element.remove();
+
+  // Attribute each original BPE token once, by the bucket containing its first UTF-8 byte.
+  events.sort((a, b) => a.offset - b.offset);
+  const active = [0, 0, 0];
+  let tokenIndex = 0;
+  let tokenStart = 0;
+  let byteBoundary = 0;
+  let lastOffset = 0;
+  for (const { offset, index, delta } of [...events, { offset: html.length, index: 0, delta: 0 }]) {
+    byteBoundary += Buffer.byteLength(html.slice(lastOffset, offset));
+    const bucket = active[0] > 0 ? 0 : active[2] > 0 ? 2 : active[1] > 0 ? 1 : 3;
+    while (tokenIndex < tokens.length && tokenStart < byteBoundary) {
+      reports[bucket].tokens++;
+      tokenStart += tokenByteLength(tokens[tokenIndex++]);
+    }
+    active[index] += delta;
+    lastOffset = offset;
+  }
+  for (const report of reports) {
+    report.pctOfRaw = tokens.length ? Number((100 * report.tokens / tokens.length).toFixed(2)) : 0;
+  }
+  return reports;
+}
+
+export function splitMarkdown(markdown: string): SectionOutline[] {
+  const sections: SectionOutline[] = [];
+  const lines = markdown.split("\n");
+  let heading = "Summary / Intro";
+  let level: SectionOutline["level"] = 0;
+  let start = 0;
+  let fence: string | undefined;
+  const emit = (text: string, label: string, depth: SectionOutline["level"]) => {
+    const markdown = text.trim();
+    if (!markdown) return;
+    sections.push({
+      id: `s${sections.length.toString(36)}`,
+      heading: label,
+      level: depth,
+      tokenCount: countTokens(markdown),
+      preview: markdown.replace(/^#{1,6}\s+/gm, "").replace(/\s+/g, " ").slice(0, 200),
+      markdown,
+    });
   };
-  const root = dom.window.document.documentElement;
-  const elements = [root, ...Array.from(root.querySelectorAll("*"))];
+  const emitText = (end: number) => {
+    const text = lines.slice(start, end).join("\n").trim();
+    if (!text) return;
+    if (countTokens(text) <= 1200) {
+      emit(text, heading, level);
+      return;
+    }
+    // Break only at safe Markdown block boundaries; never cut a fenced block.
+    let chunk = "";
+    let block = "";
+    let blockFence: string | undefined;
+    function appendBlock() {
+      if (chunk && countTokens(chunk + block) > 1200) {
+        emit(chunk, heading, level);
+        chunk = "";
+      }
+      chunk += block;
+      block = "";
+    }
+    for (const line of lines.slice(start, end)) {
+      blockFence = updateFence(line, blockFence);
+      block += `${line}\n`;
+      if (!blockFence && !line.trim()) appendBlock();
+    }
+    appendBlock();
+    emit(chunk, heading, level);
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const wasFenced = fence !== undefined;
+    fence = updateFence(lines[i], fence);
+    if (wasFenced || fence) continue;
 
-  for (const element of elements) {
-    const classification = classifyElement(element);
-    if (!classification) continue;
-    if (elements.some(parent => parent !== element && classifyElement(parent) === classification && parent.contains(element))) continue;
-    const source = element.outerHTML ?? "";
-    result[classification].tokens += countTokens(source);
-    result[classification].blocks += 1;
-    result[classification].selectors.add(`${element.tagName.toLowerCase()}.${element.classList?.[0] ?? ""}`.replace(/\.$/, ""));
+    const match = /^(#{1,3})[ \t]+(.+)$/.exec(lines[i]);
+    if (match) {
+      emitText(i);
+      heading = match[2].replace(/[ \t]+#+[ \t]*$/, "").trim();
+      level = match[1] === "#" ? 1 : match[1] === "##" ? 2 : 3;
+      start = i;
+    } else if (/^\|.*\|$/.test(lines[i]) && /^\|\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|$/.test(lines[i + 1] ?? "")) {
+      emitText(i);
+      const tableStart = i;
+      while (/^\|.*\|$/.test(lines[i + 1] ?? "")) i++;
+      emit(lines.slice(tableStart, i + 1).join("\n"), level ? `${heading} — Table` : "Table", 0);
+      start = i + 1;
+    } else if (/^<table\b/i.test(lines[i])) {
+      emitText(i);
+      const tableStart = i;
+      while (i + 1 < lines.length && !/<\/table>/i.test(lines[i])) i++;
+      emit(lines.slice(tableStart, i + 1).join("\n"), level ? `${heading} — Table` : "Table", 0);
+      start = i + 1;
+    }
   }
-
-  return result;
-}
-
-function normalizeBuckets(rawTokens: number, estimates: Record<BucketName, { tokens: number; blocks: number; selectors: Set<string> }>, html: string): BucketReport[] {
-  const names: BucketName[] = ["scripts_styles", "chrome_nav", "ads_recommendations", "main_content"];
-  const rawPartitions = names.map(name => estimates[name].tokens);
-  let assigned = rawPartitions.reduce((sum, value) => sum + value, 0);
-
-  if (assigned === 0) {
-    rawPartitions[names.indexOf("main_content")] = rawTokens;
-  } else {
-    const rawMain = countTokens(html);
-    const mainIndex = names.indexOf("main_content");
-    const missingTextEstimate = rawTokens - assigned;
-    rawPartitions[mainIndex] = Math.max(0, rawPartitions[mainIndex] + missingTextEstimate);
-  }
-
-  const totalEstimate = rawPartitions.reduce((sum, value) => sum + value, 0);
-  const integerCounts = rawPartitions.map(value => totalEstimate > 0 ? Math.floor(rawTokens * value / totalEstimate) : 0);
-  let remainder = rawTokens - integerCounts.reduce((sum, value) => sum + value, 0);
-  const fractions = rawPartitions
-    .map((value, index) => ({ index, fraction: totalEstimate > 0 ? (rawTokens * value / totalEstimate) - integerCounts[index] : 0 }))
-    .sort((a, b) => b.fraction - a.fraction);
-  for (let i = 0; remainder > 0; i++, remainder--) {
-    integerCounts[fractions[i % fractions.length].index]++;
-  }
-
-  return names.map((bucket, index) => ({
-    bucket,
-    tokens: integerCounts[index],
-    pctOfRaw: rawTokens === 0 ? 0 : Number(((integerCounts[index] / rawTokens) * 100).toFixed(2)),
-    blocks: estimates[bucket].blocks,
-    sampleSelectors: Array.from(estimates[bucket].selectors).slice(0, 5),
-  }));
-}
-
-export function splitMarkdown(markdown: string): Omit<SectionOutline, "markdown">[] & SectionOutline[] {
-  const sections: SectionOutline[] = [];
-  const headingRegex = /^(#{1,3})\s+(.+?)\s*$/gm;
-  const matches = Array.from(markdown.matchAll(headingRegex));
-  if (matches.length === 0) {
-    const markdownSections = splitLongText(markdown, "Summary / Intro", "s0");
-    return markdownSections as SectionOutline[];
-  }
-
-  if ((matches[0].index ?? 0) > 0) {
-    const intro = markdown.slice(0, matches[0].index).trim();
-    if (intro) sections.push(...splitLongText(intro, "Summary / Intro", "s0"));
-  }
-
-  matches.forEach((match, index) => {
-    const start = match.index ?? 0;
-    const end = index + 1 < matches.length ? (matches[index + 1].index ?? markdown.length) : markdown.length;
-    const body = markdown.slice(start, end).trim();
-    const heading = match[2].replace(/[#*_`]/g, "").trim();
-    const level = match[1].length as 1 | 2 | 3;
-    const baseId = hashId(heading, index);
-    const split = splitSectionBody(body, heading, `s${baseId}`, level);
-    sections.push(...split);
-  });
-
-  for (let i = 0; i < sections.length; i++) {
-    sections[i].preview = sections[i].markdown
-      .replace(/^#{1,6}\s+/gm, "")
-      .replace(/\|/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 200);
-  }
+  emitText(lines.length);
   return sections;
 }
 
-function splitSectionBody(text: string, heading: string, idPrefix: string, level: 1 | 2 | 3): SectionOutline[] {
-  const lines = text.split("\n");
-  const chunks: { heading: string; markdown: string; table: boolean }[] = [];
-  let textChunk = "";
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i];
-    if (/^\|.*\|/.test(line) && i + 1 < lines.length && /^\|?(?:\s*:?-+:?\s*\|)+/.test(lines[i + 1])) {
-      if (textChunk.trim()) chunks.push({ heading, markdown: textChunk.trim(), table: false });
-      const tableLines = [line];
-      i++;
-      while (i < lines.length && /^\|.*\|/.test(lines[i])) {
-        tableLines.push(lines[i]);
-        i++;
-      }
-      if (tableLines.length > 0) {
-        chunks.push({ heading: `${heading} Table`, markdown: tableLines.join("\n"), table: true });
-      }
-      textChunk = "";
-      continue;
-    }
-    textChunk += `${line}\n`;
-    i++;
-  }
-  if (textChunk.trim()) chunks.push({ heading, markdown: textChunk.trim(), table: false });
-  if (chunks.length === 0) return [];
-
-  const sections: SectionOutline[] = [];
-  chunks.forEach((chunk, index) => {
-    const chunkId = chunks.length === 1 ? idPrefix : `${idPrefix}-tbl-${index + 1}`;
-    sections.push(...splitLongText(chunk.markdown, chunk.heading, chunkId, chunk.table ? 0 : level));
-  });
-  return sections;
-}
-
-function splitLongText(text: string, heading: string, idPrefix: string, level: 1 | 2 | 3 | 0 = 0): SectionOutline[] {
-  if (!text.trim()) return [];
-  if (countTokens(text) <= 1200) {
-    return [{
-      id: idPrefix,
-      level,
-      heading,
-      tokenCount: countTokens(text),
-      preview: "",
-      markdown: text.trim(),
-    }];
-  }
-
-  const paragraphs = text.split(/\n\s*\n/).filter(Boolean);
-  const chunks: string[] = [];
-  let current = "";
-  for (const paragraph of paragraphs) {
-    if (current && countTokens(`${current}\n\n${paragraph}`) > 1200) {
-      chunks.push(current);
-      current = paragraph;
-    } else {
-      current = current ? `${current}\n\n${paragraph}` : paragraph;
-    }
-  }
-  if (current) chunks.push(current);
-  return chunks.map((chunk, index) => ({
-    id: `${idPrefix}.${index + 1}`,
-    level,
-    heading: chunks.length > 1 ? `${heading} (${index + 1}/${chunks.length})` : heading,
-    tokenCount: countTokens(chunk),
-    preview: "",
-    markdown: chunk.trim(),
-  }));
+function updateFence(line: string, fence: string | undefined): string | undefined {
+  const match = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+  if (!match) return fence;
+  if (!fence) return match[1];
+  return match[1][0] === fence[0] && match[1].length >= fence.length && !match[2].trim() ? undefined : fence;
 }
 
 export async function fetchHtml(input: string, timeoutMs = 10_000): Promise<FetchResult> {
@@ -270,11 +247,27 @@ export async function fetchHtml(input: string, timeoutMs = 10_000): Promise<Fetc
       signal: controller.signal,
     });
     if (!response.ok) throw new Error(`Fetch failed: HTTP ${response.status}`);
-    const html = await response.text();
-    if (Buffer.byteLength(html, "utf8") > 5 * 1024 * 1024) {
-      return { html: html.slice(0, 5 * 1024 * 1024), url: url.toString(), status: response.status, partial: true, warning: "HTML truncated at 5 MB" };
+    const limit = 5 * 1024 * 1024;
+    const decoder = new TextDecoder();
+    const reader = response.body?.getReader();
+    const chunks: string[] = [];
+    let size = 0;
+    let partial = false;
+    while (reader) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(decoder.decode(value.subarray(0, limit - size), { stream: true }));
+      size += value.byteLength;
+      if (size > limit) {
+        partial = true;
+        await reader.cancel();
+        break;
+      }
     }
-    return { html, url: url.toString(), status: response.status, partial: false };
+    chunks.push(decoder.decode());
+    const html = chunks.join("");
+    if (!html.trim()) throw new Error("Fetch returned no HTML");
+    return { html, url: response.url || url.toString(), status: response.status, partial };
   } finally {
     clearTimeout(timer);
   }
@@ -282,29 +275,38 @@ export async function fetchHtml(input: string, timeoutMs = 10_000): Promise<Fetc
 
 export async function analyze(input: string): Promise<XRayReport> {
   const fetched = await fetchHtml(input);
-  const dom = new JSDOM(fetched.html, { url: fetched.url === "raw-html" ? "https://local.invalid/" : fetched.url });
+  const dom = new JSDOM(fetched.html, {
+    url: fetched.url === "raw-html" ? "https://local.invalid/" : fetched.url,
+    includeNodeLocations: true,
+  });
+  try {
   const title = dom.window.document.querySelector("title")?.textContent?.trim()
     || dom.window.document.querySelector("h1")?.textContent?.trim()
     || "Untitled";
-  const rawTokens = countTokens(fetched.html);
+  const tokens = encodeTokens(fetched.html);
+  const rawTokens = tokens.length;
+  const buckets = decompose(dom, fetched.html, tokens);
   const markdown = markdownForDom(dom);
-  const estimates = collectBucketEstimates(dom);
-  const buckets = normalizeBuckets(rawTokens, estimates, fetched.html);
   const sections = splitMarkdown(markdown);
   const markdownTokens = countTokens(markdown);
   const snapshotHash = createHash("sha256").update(fetched.html).digest("hex").slice(0, 16);
 
-  const hasLoginWall = /login|sign in|paywall|subscribe/i.test(fetched.html.slice(0, 100_000));
+  const hasLoginWall = /^(?:access denied|sign in|log in|subscribe|just a moment|robot check)\b/i.test(title)
+    || dom.window.document.querySelector('main form input[type="password"], [data-paywall], [id="paywall"]') !== null;
   return {
     url: fetched.url,
     title,
     rawTokens,
     buckets,
+    markdown,
     markdownTokens,
     sections,
-    partial: fetched.partial || hasLoginWall || markdown.length < 100,
+    partial: fetched.partial || hasLoginWall || markdownTokens < 30 || buckets[3].pctOfRaw < 3,
     fetchedAt: new Date().toISOString(),
     snapshotHash,
     tokenizer: "o200k_base",
   };
+  } finally {
+    dom.window.close();
+  }
 }

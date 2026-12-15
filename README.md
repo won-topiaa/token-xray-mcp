@@ -80,18 +80,20 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 
 ## 5. Status
 
-**Stage 1 implemented (2026-12-15).** The core analyzer, stdio MCP server, fixture tests, and 49-URL benchmark script are available. Run `npm test` and `npm run benchmark`; live results are stored in `benchmark-results.json`. These are raw implementation measurements, not a 99% retention claim.
+**Stage 1 prototype; accuracy gate not met.** The analyzer, stdio MCP server, fixture tests, and 49-URL benchmark exist, but the original benchmark does not establish answer retention or actual MCP response cost. The separate evidence probe below exposes known retrieval and receipt errors. The `npx` entry point and deployment are not yet verified.
 
 ## 6. How we will measure it
 
-`scripts/benchmark.ts` runs 30–50 real URLs across four families (technical docs: MDN / AWS Docs / React Docs; news: Reuters, BBC; product & review pages incl. saved e-commerce snapshots; finance & disclosure pages) and records, per URL:
+`scripts/benchmark.ts` samples live URLs from several families. Its original measurements are exploratory:
 
 | Metric | Meaning |
 |---|---|
 | `rawTokens` | tokens of the raw HTML (`o200k_base`) |
 | `fullMarkdownTokens` | tokens after Defuddle/Readability → Turndown |
-| `twoStepTokens` | `inspect_outline` + `read_sections` for the 1–2 sections containing the answer |
-| `bodyRetention` | share of reference body text preserved by the two-step path |
+| `twoStepTokens` | simulated outline and first two sections, capped at the full-Markdown count; **not** actual MCP response tokens |
+| `bodyRetention` | selected-section token count divided by extracted-body token count; **not** factual or answer retention |
+
+`npm run benchmark:accuracy` runs a separate, source-checked question probe against the actual MCP tools. It saves `accuracy-probe-results.json` with source hashes, literal evidence-anchor checks, selection, and both tool response text token counts. `npm run benchmark:accuracy -- --jina` also sends the selected public URLs to Jina Reader for a limited comparison. These are small, manually selected samples, not semantic accuracy scores, autonomous-agent tests, or provider billing measurements. Pages may change or block requests.
 
 Targets to beat, in order of importance: **no answer loss** (retention ≥ 0.99 on a hand-labeled sample) before **any** savings claim. Savings quoted without a retention figure are not a result.
 

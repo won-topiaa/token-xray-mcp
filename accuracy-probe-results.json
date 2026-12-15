@@ -1,0 +1,744 @@
+{
+  "generatedAt": "2026-12-15T14:55:40.331Z",
+  "nodeVersion": "v24.19.0",
+  "sourceHashes": {
+    "src/core/analyzer.ts": "0358342824844fac1e26b0b361faa06066f7039e7b3925b0f40665db1dd82123",
+    "src/core/tokens.ts": "454edc2cdacd343a3cf1bfb75c25a9652d93a9cf5bc1f574ce88188d097aa2cf",
+    "src/mcp/server.ts": "07e2b30d76fd50cdc93813224773d6be21c1d77d0a1b3a3635966c87956dfbfb",
+    "scripts/accuracy-probe.ts": "85160e456430e1d96c0d4e44bfa34aa3cf03bfee3d7051eb3fc8ca56978ff842"
+  },
+  "methodology": "Predetermined source-checked evidence anchors and heading choices; anchor co-occurrence is a proxy, not a semantic accuracy score. Full two-call MCP text token count excludes provider message framing; raw HTML snapshot reused for both calls; optional Jina baseline fetched separately; no answer generation or autonomous agent evaluated.",
+  "cases": [
+    {
+      "id": "mdn-404",
+      "sector": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404",
+      "question": "What status is recommended when a resource is permanently removed?",
+      "anchors": [
+        "permanently removed",
+        "410"
+      ],
+      "headings": [
+        "Summary / Intro",
+        "404 Not Found"
+      ],
+      "snapshotHash": "72237ae0053740aa2075871db03e49b8f5441b8e1911f98984bc4569aee273ef",
+      "fetchedAt": "2026-12-15T14:55:24.579Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 57332,
+      "baselineTokens": 782,
+      "outlineTokens": 337,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 9,
+      "outlinePartial": false,
+      "readTokens": 379,
+      "deliveredContentTokens": 238,
+      "receiptDeliveredTokens": 233,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 716,
+      "jina": {
+        "status": 200,
+        "tokens": 16277,
+        "hasEvidence": true
+      }
+    },
+    {
+      "id": "mdn-429",
+      "sector": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+      "question": "Which header can say how long to wait before retrying?",
+      "anchors": [
+        "Retry-After",
+        "wait"
+      ],
+      "headings": [
+        "Summary / Intro",
+        "429 Too Many Requests"
+      ],
+      "snapshotHash": "769c033531208e6449e77276b55cdd75dcc2ddf9ed0ea76df70f94c15b55af50",
+      "fetchedAt": "2026-12-15T14:55:25.391Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 56888,
+      "baselineTokens": 601,
+      "outlineTokens": 305,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 8,
+      "outlinePartial": false,
+      "readTokens": 766,
+      "deliveredContentTokens": 572,
+      "receiptDeliveredTokens": 499,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": true,
+      "twoStepTokens": 1071,
+      "jina": null
+    },
+    {
+      "id": "mdn-map",
+      "sector": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "question": "Does map invoke the callback for empty slots?",
+      "anchors": [
+        "not invoked",
+        "empty slots"
+      ],
+      "headings": [
+        "Description"
+      ],
+      "snapshotHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
+      "fetchedAt": "2026-12-15T14:55:25.664Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 48227,
+      "baselineTokens": 3112,
+      "outlineTokens": 720,
+      "selectedHeadings": [
+        "[Description](#description)"
+      ],
+      "outlineSectionCount": 19,
+      "outlinePartial": false,
+      "readTokens": 446,
+      "deliveredContentTokens": 299,
+      "receiptDeliveredTokens": 292,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1166,
+      "jina": null
+    },
+    {
+      "id": "mdn-map-purpose",
+      "sector": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "question": "What does map create and which elements does it process?",
+      "anchors": [
+        "creates a new array",
+        "every element"
+      ],
+      "headings": [
+        "Summary / Intro",
+        "Description"
+      ],
+      "snapshotHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
+      "fetchedAt": "2026-12-15T14:55:25.664Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": false,
+      "rawTokens": 48227,
+      "baselineTokens": 3112,
+      "outlineTokens": 720,
+      "selectedHeadings": [
+        "[Description](#description)"
+      ],
+      "outlineSectionCount": 19,
+      "outlinePartial": false,
+      "readTokens": 446,
+      "deliveredContentTokens": 299,
+      "receiptDeliveredTokens": 292,
+      "deliveredHasEvidence": false,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1166,
+      "jina": null
+    },
+    {
+      "id": "mdn-filter",
+      "sector": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "question": "What is returned when nothing passes the filter?",
+      "anchors": [
+        "no elements pass",
+        "empty array"
+      ],
+      "headings": [
+        "Return value"
+      ],
+      "snapshotHash": "dc6350a2483e9a4b74bcb44101e7c8efaecc0c54456288e1c99b24ffdae478c2",
+      "fetchedAt": "2026-12-15T14:55:26.122Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 46877,
+      "baselineTokens": 2240,
+      "outlineTokens": 672,
+      "selectedHeadings": [
+        "[Return value](#return_value)"
+      ],
+      "outlineSectionCount": 18,
+      "outlinePartial": false,
+      "readTokens": 208,
+      "deliveredContentTokens": 64,
+      "receiptDeliveredTokens": 55,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 880,
+      "jina": null
+    },
+    {
+      "id": "mdn-post",
+      "sector": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST",
+      "question": "Why are repeated POST requests different from PUT?",
+      "anchors": [
+        "PUT",
+        "idempotent",
+        "additional effects"
+      ],
+      "headings": [
+        "Summary / Intro",
+        "POST request method"
+      ],
+      "snapshotHash": "ce39958b1632178ebc9d41586e47c83bc531311075bd69aa9751548ff3765608",
+      "fetchedAt": "2026-12-15T14:55:26.368Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 59075,
+      "baselineTokens": 1656,
+      "outlineTokens": 397,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 11,
+      "outlinePartial": false,
+      "readTokens": 918,
+      "deliveredContentTokens": 758,
+      "receiptDeliveredTokens": 753,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1315,
+      "jina": null
+    },
+    {
+      "id": "mdn-promise",
+      "sector": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      "question": "What happens when an input promise rejects?",
+      "anchors": [
+        "rejection reason",
+        "first"
+      ],
+      "headings": [
+        "Return value",
+        "Description"
+      ],
+      "snapshotHash": "f8926d8674cfd738e3ac19d8c904c636d78b8d97465068fff77cf371b598e0d7",
+      "fetchedAt": "2026-12-15T14:55:26.655Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 46825,
+      "baselineTokens": 3127,
+      "outlineTokens": 595,
+      "selectedHeadings": [
+        "[Return value](#return_value)",
+        "[Description](#description)"
+      ],
+      "outlineSectionCount": 16,
+      "outlinePartial": false,
+      "readTokens": 624,
+      "deliveredContentTokens": 466,
+      "receiptDeliveredTokens": 450,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1219,
+      "jina": null
+    },
+    {
+      "id": "react-state",
+      "sector": "docs",
+      "url": "https://react.dev/reference/react/useState",
+      "question": "What two values does useState return?",
+      "anchors": [
+        "current state",
+        "set function"
+      ],
+      "headings": [
+        "useState(initialState)",
+        "useState"
+      ],
+      "snapshotHash": "cee32a12c7f21768921ff03de3a77694d41c445f95afccb3e28b9f65bf39ed92",
+      "fetchedAt": "2026-12-15T14:55:27.109Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 142406,
+      "baselineTokens": 6755,
+      "outlineTokens": 961,
+      "selectedHeadings": [
+        "`useState(initialState)`[](#usestate \"Link for this heading\")"
+      ],
+      "outlineSectionCount": 18,
+      "outlinePartial": false,
+      "readTokens": 709,
+      "deliveredContentTokens": 530,
+      "receiptDeliveredTokens": 513,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1670,
+      "jina": null
+    },
+    {
+      "id": "react-effect",
+      "sector": "docs",
+      "url": "https://react.dev/reference/react/useEffect",
+      "question": "How are cleanup and setup ordered when dependencies change?",
+      "anchors": [
+        "cleanup function",
+        "old values",
+        "new values"
+      ],
+      "headings": [
+        "useEffect(setup, dependencies?)",
+        "useEffect"
+      ],
+      "snapshotHash": "4ff1976ace3467ff42dbcb14873e9de8952f1f3b43034aa2ac4ae8de4845eda3",
+      "fetchedAt": "2026-12-15T14:55:28.066Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 190476,
+      "baselineTokens": 10844,
+      "outlineTokens": 1210,
+      "selectedHeadings": [
+        "`useEffect(setup, dependencies?)`[](#useeffect \"Link for this heading\")"
+      ],
+      "outlineSectionCount": 23,
+      "outlinePartial": false,
+      "readTokens": 1319,
+      "deliveredContentTokens": 1121,
+      "receiptDeliveredTokens": 1101,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 2529,
+      "jina": null
+    },
+    {
+      "id": "aws-s3",
+      "sector": "docs",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "question": "What does S3 Object Lock prevent?",
+      "anchors": [
+        "Object Lock",
+        "deleted or overwritten"
+      ],
+      "headings": [
+        "Storage management"
+      ],
+      "snapshotHash": "beabfdd16607937eea375b51365ca4b620774bc83b647612f0515e7a8170196e",
+      "fetchedAt": "2026-12-15T14:55:29.166Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 15733,
+      "baselineTokens": 8697,
+      "outlineTokens": 930,
+      "selectedHeadings": [
+        "Storage management"
+      ],
+      "outlineSectionCount": 31,
+      "outlinePartial": false,
+      "readTokens": 489,
+      "deliveredContentTokens": 341,
+      "receiptDeliveredTokens": 337,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1419,
+      "jina": null
+    },
+    {
+      "id": "aws-lambda",
+      "sector": "docs",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+      "question": "What is the standard Lambda function timeout?",
+      "anchors": [
+        "Function timeout",
+        "1,800 seconds",
+        "30 minutes"
+      ],
+      "headings": [
+        "Function configuration, deployment, and execution — Table",
+        "Function configuration, deployment, and execution"
+      ],
+      "snapshotHash": "f90c553cb5f8779bbd029b67c61006fd70e1c58c2c535e3d4f5537b39ffef05a",
+      "fetchedAt": "2026-12-15T14:55:29.501Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 13917,
+      "baselineTokens": 5451,
+      "outlineTokens": 1198,
+      "selectedHeadings": [
+        "Function configuration, deployment, and execution — Table",
+        "Function configuration, deployment, and execution"
+      ],
+      "outlineSectionCount": 39,
+      "outlinePartial": false,
+      "readTokens": 241,
+      "deliveredContentTokens": 92,
+      "receiptDeliveredTokens": 72,
+      "deliveredHasEvidence": false,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1439,
+      "jina": {
+        "status": 200,
+        "tokens": 5458,
+        "hasEvidence": true
+      }
+    },
+    {
+      "id": "aws-iam",
+      "sector": "docs",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+      "question": "What access does the AWS account root user have?",
+      "anchors": [
+        "root user",
+        "complete access"
+      ],
+      "headings": [
+        "Identities"
+      ],
+      "snapshotHash": "6c04e6e1b17ac871a477acfb7d5defe4fae7ab6274cf4268467a62268cf398f2",
+      "fetchedAt": "2026-12-15T14:55:30.351Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 4192,
+      "baselineTokens": 899,
+      "outlineTokens": 221,
+      "selectedHeadings": [
+        "Identities"
+      ],
+      "outlineSectionCount": 6,
+      "outlinePartial": false,
+      "readTokens": 282,
+      "deliveredContentTokens": 139,
+      "receiptDeliveredTokens": 135,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 503,
+      "jina": null
+    },
+    {
+      "id": "apple-spec",
+      "sector": "product",
+      "url": "https://www.apple.com/iphone-16/specs/",
+      "question": "What is the water resistance depth and duration of the iPhone 16?",
+      "anchors": [
+        "IP68",
+        "6 meters",
+        "30 minutes"
+      ],
+      "headings": [
+        "Splash, Water, and Dust Resistant",
+        "iPhone 16 Technical Specifications",
+        "Summary / Intro"
+      ],
+      "snapshotHash": "904b4321a2b157634f42b9238bab7ed78572dea99b057acb49be429f2027c288",
+      "fetchedAt": "2026-12-15T14:55:30.604Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 78575,
+      "baselineTokens": 4240,
+      "outlineTokens": 442,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 13,
+      "outlinePartial": false,
+      "readTokens": 1199,
+      "deliveredContentTokens": 1028,
+      "receiptDeliveredTokens": 1023,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1641,
+      "jina": {
+        "status": 200,
+        "tokens": 4533,
+        "hasEvidence": true
+      }
+    },
+    {
+      "id": "apple-weight",
+      "sector": "product",
+      "url": "https://www.apple.com/iphone-16/specs/",
+      "question": "How much does the iPhone 16 weigh?",
+      "anchors": [
+        "Weight",
+        "170 grams"
+      ],
+      "headings": [
+        "Size and Weight",
+        "iPhone 16 Technical Specifications",
+        "Summary / Intro"
+      ],
+      "snapshotHash": "904b4321a2b157634f42b9238bab7ed78572dea99b057acb49be429f2027c288",
+      "fetchedAt": "2026-12-15T14:55:30.604Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 78575,
+      "baselineTokens": 4240,
+      "outlineTokens": 442,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 13,
+      "outlinePartial": false,
+      "readTokens": 1199,
+      "deliveredContentTokens": 1028,
+      "receiptDeliveredTokens": 1023,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1641,
+      "jina": null
+    },
+    {
+      "id": "bbc-truce",
+      "sector": "news",
+      "url": "https://www.bbc.com/news/articles/c6y80zv435k3o",
+      "question": "When does the trade truce expire?",
+      "anchors": [
+        "trade truce",
+        "10 January"
+      ],
+      "headings": [
+        "A trade truce with an expiry date"
+      ],
+      "snapshotHash": "2f3581947aff1d16c4002350e142d37b20f8aa006475667907299ba0582dfb02",
+      "fetchedAt": "2026-12-15T14:55:32.563Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 102697,
+      "baselineTokens": 1581,
+      "outlineTokens": 184,
+      "selectedHeadings": [
+        "A trade truce with an expiry date"
+      ],
+      "outlineSectionCount": 4,
+      "outlinePartial": false,
+      "readTokens": 604,
+      "deliveredContentTokens": 444,
+      "receiptDeliveredTokens": 434,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 788,
+      "jina": {
+        "status": 200,
+        "tokens": 1573,
+        "hasEvidence": true
+      }
+    },
+    {
+      "id": "bbc-exchange",
+      "sector": "news",
+      "url": "https://www.bbc.com/news/articles/cm4gn138dl9wo",
+      "question": "Where will the prisoner exchange take place?",
+      "anchors": [
+        "exchange will take place",
+        "Belarus"
+      ],
+      "headings": [
+        "Summary / Intro",
+        "Russia and Ukraine to swap 3,000 prisoners in largest exchange of war"
+      ],
+      "snapshotHash": "81849f2083c9c9a31d1a3e3b8ed9951650ffd21b6e63a4cd67255657ed6c18d3",
+      "fetchedAt": "2026-12-15T14:55:33.207Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 93048,
+      "baselineTokens": 514,
+      "outlineTokens": 82,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 1,
+      "outlinePartial": false,
+      "readTokens": 670,
+      "deliveredContentTokens": 510,
+      "receiptDeliveredTokens": 505,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 752,
+      "jina": null
+    },
+    {
+      "id": "bbc-ceasefire",
+      "sector": "news",
+      "url": "https://www.bbc.com/news/articles/ckq6e3jy6gv5o",
+      "question": "How long is each ceasefire period?",
+      "anchors": [
+        "three",
+        "48-hour"
+      ],
+      "headings": [
+        "Summary / Intro",
+        "Russia confirms Christmas and New Year ceasefires in Ukraine"
+      ],
+      "snapshotHash": "f1629721576ddcd478bef274d2f1182d1274a13197a61e9ce1ac955b8db3e098",
+      "fetchedAt": "2026-12-15T14:55:33.480Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 96403,
+      "baselineTokens": 833,
+      "outlineTokens": 77,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 1,
+      "outlinePartial": false,
+      "readTokens": 999,
+      "deliveredContentTokens": 823,
+      "receiptDeliveredTokens": 818,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1076,
+      "jina": null
+    },
+    {
+      "id": "uk-accounts",
+      "sector": "disclosure",
+      "url": "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2024-to-2025/companies-house-annual-report-and-accounts-2024-to-2025",
+      "question": "What period does the annual report cover?",
+      "anchors": [
+        "1 April 2024",
+        "31 March 2025"
+      ],
+      "headings": [
+        "Summary / Intro",
+        "Companies House annual report and accounts 2024 to 2025"
+      ],
+      "snapshotHash": "7fc066fe5d92e43085b85d34ca35157516b9e1c8956ae6e73db3fabe36203643",
+      "fetchedAt": "2026-12-15T14:55:34.153Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 268683,
+      "baselineTokens": 57376,
+      "outlineTokens": 1304,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 40,
+      "outlinePartial": false,
+      "readTokens": 265,
+      "deliveredContentTokens": 123,
+      "receiptDeliveredTokens": 118,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1569,
+      "jina": null
+    },
+    {
+      "id": "uk-register",
+      "sector": "disclosure",
+      "url": "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2024-to-2025/companies-house-annual-report-and-accounts-2024-to-2025",
+      "question": "What was the UK register size at 31 March 2025?",
+      "anchors": [
+        "register size",
+        "5.43 million"
+      ],
+      "headings": [
+        "Performance highlights 2024 to 2025"
+      ],
+      "snapshotHash": "7fc066fe5d92e43085b85d34ca35157516b9e1c8956ae6e73db3fabe36203643",
+      "fetchedAt": "2026-12-15T14:55:34.153Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 268683,
+      "baselineTokens": 57376,
+      "outlineTokens": 1304,
+      "selectedHeadings": [
+        "Performance highlights 2024 to 2025"
+      ],
+      "outlineSectionCount": 40,
+      "outlinePartial": false,
+      "readTokens": 670,
+      "deliveredContentTokens": 508,
+      "receiptDeliveredTokens": 497,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1974,
+      "jina": null
+    },
+    {
+      "id": "uk-audit",
+      "sector": "disclosure",
+      "url": "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2024-to-2025/companies-house-annual-report-and-accounts-2024-to-2025",
+      "question": "What assurance opinion did internal audit return?",
+      "anchors": [
+        "HIA",
+        "moderate",
+        "assurance"
+      ],
+      "headings": [
+        "GIAA audit opinion",
+        "Governance statement"
+      ],
+      "snapshotHash": "7fc066fe5d92e43085b85d34ca35157516b9e1c8956ae6e73db3fabe36203643",
+      "fetchedAt": "2026-12-15T14:55:34.153Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 268683,
+      "baselineTokens": 57376,
+      "outlineTokens": 1304,
+      "selectedHeadings": [],
+      "outlineSectionCount": 40,
+      "outlinePartial": false,
+      "readTokens": null,
+      "deliveredContentTokens": null,
+      "receiptDeliveredTokens": null,
+      "deliveredHasEvidence": false,
+      "returnedUnrequestedSections": null,
+      "twoStepTokens": null,
+      "jina": null
+    },
+    {
+      "id": "uk-accounts-prior",
+      "sector": "disclosure",
+      "url": "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2023-to-2024/companies-house-annual-report-and-accounts-2023-to-2024",
+      "question": "What period does the prior annual report cover?",
+      "anchors": [
+        "1 April 2023",
+        "31 March 2024"
+      ],
+      "headings": [
+        "Summary / Intro",
+        "Companies House annual report and accounts 2023 to 2024"
+      ],
+      "snapshotHash": "388a7158bd54fc5af2ba819e413084ff9c74c943ae47eb63c3865ce508192418",
+      "fetchedAt": "2026-12-15T14:55:38.374Z",
+      "sourceHasEvidence": true,
+      "sourceTruncated": false,
+      "baselineHasEvidence": true,
+      "rawTokens": 292494,
+      "baselineTokens": 64710,
+      "outlineTokens": 1391,
+      "selectedHeadings": [
+        "Summary / Intro"
+      ],
+      "outlineSectionCount": 40,
+      "outlinePartial": false,
+      "readTokens": 272,
+      "deliveredContentTokens": 128,
+      "receiptDeliveredTokens": 123,
+      "deliveredHasEvidence": true,
+      "returnedUnrequestedSections": false,
+      "twoStepTokens": 1663,
+      "jina": null
+    }
+  ]
+}
