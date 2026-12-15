@@ -80,7 +80,7 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 
 ## 5. Status
 
-**Week 0 — planning documents only (2026-12-15).** No source yet: the stage-1 implementation (`src/core/analyzer.ts`, `src/mcp/server.ts`, `scripts/benchmark.ts`) starts 2026-12-16 and is scaffolded from [`docs/stage1-claude-prompt.md`](docs/stage1-claude-prompt.md). Numbers in this README are citations from public benchmarks, **not** our own measurements; our own 50-URL benchmark table will replace them when it exists.
+**Stage 1 implemented (2026-12-15).** The core analyzer, stdio MCP server, fixture tests, and 49-URL benchmark script are available. Run `npm test` and `npm run benchmark`; live results are stored in `benchmark-results.json`. These are raw implementation measurements, not a 99% retention claim.
 
 ## 6. How we will measure it
 
@@ -118,4 +118,4 @@ TBD — decided before submission.
 - **문제**: 실제 웹페이지는 스크립트·네비·광고가 전체의 85~94%. 기존 마크다운 변환기(Jina·Readability 등)는 본문을 통째로 넘기기 때문에, 에이전트는 필요 없는 문단까지 토큰을 쓰고 정작 뒤쪽에 있는 표·결론은 놓칩니다.
 - **해결**: ① `inspect_outline(url)`로 **목차와 섹션별 토큰 수만 ~150토큰**으로 먼저 받고 → ② `read_sections(url, ids)`로 **필요한 조각만** 받습니다. 매 호출마다 `receipt`(원본 대비·전체 마크다운 대비 절감률, 예상 비용 절감액)가 함께 나옵니다.
 - **검증**: AWS Amplify에 **로그인 없이 바로 써보는 웹 X-Ray 시뮬레이터**를 배포해, Raw HTML vs 기존 마크다운 vs 2단계 추출의 토큰·비용 차이를 눈으로 비교합니다(브라우저에서 계산 → 서버비 $0).
-- **현재 상태**: 2026-12-15 기획·아키텍처·일정 문서만 있는 상태이며, 코드는 12/16부터 1주차에 구현합니다.
+- **현재 상태**: 코어 분석 엔진, MCP 서버, 픽스처 테스트, 49개 실전 URL 벤치마크 스크립트가 구현됐으며 `npm test`와 `npm run benchmark`로 검증할 수 있습니다.

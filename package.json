@@ -1,0 +1,42 @@
+{
+  "name": "token-xray-mcp",
+  "version": "1.0.0",
+  "description": "**See where a web page burns your AI agent's tokens — then let the agent read only the sections it actually needs.**",
+  "type": "module",
+  "bin": {
+    "token-xray-mcp": "./dist/mcp/server.js"
+  },
+  "main": "./dist/core/analyzer.js",
+  "exports": {
+    ".": "./dist/core/analyzer.js"
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "dev": "tsx src/mcp/server.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@mozilla/readability": "^0.6.0",
+    "js-tiktoken": "^1.0.21",
+    "jsdom": "^31.3.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/turndown": "^5.0.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
