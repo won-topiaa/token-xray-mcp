@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+*.log
+.DS_Store
+coverage/
+# benchmark output that includes raw page dumps stays local
+tmp/
+.cache/

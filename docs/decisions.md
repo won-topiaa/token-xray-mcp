@@ -1,0 +1,38 @@
+# Decisions
+
+Short records of what was decided, when, and why. Append-only; if a decision is reversed, add a new entry that points at the old one.
+
+---
+
+### D1 · Entry direction: token waste in AI web reading (2026-12-15)
+Out of two candidate directions for AWS Amplify Your Ideas — (1) token optimization for AI web research, (2) Amazon shopping pain points — direction 1 was chosen, with an Amazon-style product page kept as the flagship demo sample (the page family where noise and ads are most extreme, so direction 2's pain shows up as a case study rather than a second product).
+**Why:** measurable, technical, demoable without accounts, and it maps to a real daily cost for developers, which fits `#commercial-potential`.
+
+### D2 · Product form A, not B (2026-12-15)
+- **A (chosen) · Token X-Ray & Compressor** — one URL in; where tokens burned, before/after comparison, section-level extraction.
+- **B (rejected) · Search Budget Router** — a query in; picks pages/paragraphs within a token budget.
+**Why A:** no LLM/search API in the request path ⇒ server cost $0, no reliance on third-party crawl quotas, and a demo cannot fail because a search provider blocks it. The "agent wandering across 5 pages" story from B is kept as an in-page simulation instead, at zero cost.
+
+### D3 · Ship as MCP, integrated into existing agents (2026-12-15)
+Not a standalone chatbot. The user attaches the server to Claude Code / Cursor once and every web read afterwards is cheap.
+**Why:** the cost problem belongs to the agent's context window; the fix has to sit where the agent reads pages, not in another chat UI.
+
+### D4 · Two-step protocol: outline first, sections on demand (2026-12-15)
+`inspect_outline` (~150 tokens) → `read_sections(ids)` + `receipt`.
+**Why:** every existing converter decides how much of the page to send; here the agent decides, with a priced table of contents. Receipts turn the savings into something inspectable — by the agent, the dashboard, and a judge.
+
+### D5 · The competition centre of gravity is the Amplify web app (2026-12-15)
+A local `npx` MCP alone would under-use the platform. The deployed Amplify app (no-login X-Ray simulator + remote MCP endpoint + aggregate savings dashboard) is the main product surface; the local package is the developer path.
+**Why:** competition rules require a live free-tier URL and evidence that the `amplify` skill was used; also removes "install first" from the judge's path.
+
+### D6 · Public repository, no secrets, docs first (2026-12-15)
+Public repo on `won-topiaa` because judges must see the code. No API keys, account IDs or personal data — including inside the `amplify` skill session log, which is redacted before commit.
+**Why:** required by the rules; a secret in a public repo's history cannot be un-published.
+
+### D7 · No LLM calls in v1 (2026-12-15)
+Section selection is structural (headings, tables, buckets), not model-ranked.
+**Why:** reproducibility and $0 running cost. An LLM-ranked "section picker" would make every published number dependent on a model version.
+
+### D8 · Honesty rules for numbers (2026-12-15)
+Public benchmark figures are cited as citations. Our own claims wait for `benchmark-results.json`, and every savings claim ships with a `bodyRetention` number next to it. Pages we cannot handle (SPAs, paywalls) are flagged `partial`, never silently returned as clean successes.
+**Why:** the judging criterion most likely to be probed is "how is this different from Jina/Readability?" — the answer has to survive a skeptical check.
