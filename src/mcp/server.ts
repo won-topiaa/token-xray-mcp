@@ -96,13 +96,19 @@ const recirculation = /^(?:recommended(?: stories| for you)?|related(?: stories|
 const pageChromeHeading = /^(?:topics|contents|table of contents|on this page|in this article|submit correction|about us|legal disclaimer|most read|popular(?: stories| articles)?|related (?:stories|articles|content))\b/i;
 const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");
 
+// Docs sites append a "#" permalink to headings (`## Stream[#](#stream)`); it is not part of the title.
+const anchorHeading = /^#{1,6}[ \t].*\[#\]\(#[^)]*\)[ \t]*$/;
+
 function headingGroups(sections: Section[]) {
   const groups: { heading: string; level: Section["level"]; parts: Section[] }[] = [];
   for (const section of sections) {
-    const heading = baseHeading(section.heading).trim();
+    let heading = baseHeading(section.heading).trim();
+    if (anchorHeading.test(section.markdown.split("\n", 1)[0])) heading = heading.replace(/\s*#$/, "");
     const previous = groups.at(-1);
-    if (previous?.heading === heading && previous.level === section.level) previous.parts.push(section);
-    else groups.push({ heading, level: section.level, parts: [section] });
+    // A table (level 0) belongs to the heading it sits under, so split parts around it stay one section.
+    if (previous && (section.level === 0 || (previous.heading === heading && previous.level === section.level))) {
+      previous.parts.push(section);
+    } else groups.push({ heading, level: section.level, parts: [section] });
   }
   return groups;
 }
@@ -119,7 +125,22 @@ const structureOf: [RegExp, Structure][] = [
   [ko("항목|단계|규칙|팁|조건|이유|질문"), "list"],
 ];
 type Structure = "list" | "table" | "section" | "paragraph";
-export type Positional = { index: number | "last"; structure: Structure; ordered: boolean; headingLevel?: 1 | 2 | 3 | 4 | 5 | 6 };
+export type Positional = { index: number | "last"; structure: Structure; ordered: boolean; headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+  contents?: "include" | "unclear" };
+
+// Whether a section-order question counts the page's table of contents, which is otherwise left out as chrome.
+const tocWord = String.raw`(?:table of contents|contents|toc)\b(?!\s+of\b)`;
+const includeToc = new RegExp(String.raw`\b(?:count(?:s|ed|ing)?|includ(?:e|es|ed|ing)|treat(?:s|ed|ing)?)\b[^.?;]{0,30}\b${tocWord}`);
+const excludeToc = new RegExp(String.raw`\b(?:exclud\w*|ignor\w*|not count\w*|without count\w*|skip\w*|other than|besides|apart from)\b[^.?;]{0,30}\b${tocWord}`);
+const mentionsToc = /\b(?:table of contents|toc)\b|\bcontents\s+(?:heading|section|block|list|box)\b/;
+function contentsRule(text: string): Positional["contents"] {
+  const include = includeToc.test(text);
+  const exclude = excludeToc.test(text);
+  if (include && exclude) return "unclear";
+  if (include) return "include";
+  return !exclude && mentionsToc.test(text) ? "unclear" : undefined;
+}
+const levelWords: Record<string, 1 | 2 | 3> = { one: 1, two: 2, three: 3, "1": 1, "2": 2, "3": 3, first: 1, second: 2, third: 3 };
 
 export function positionalIntent(query: string): Positional | undefined {
   const text = query.toLowerCase();
@@ -133,10 +154,16 @@ export function positionalIntent(query: string): Positional | undefined {
     // "last top-level section", "fourth data row": the noun may follow up to three words (hyphens split).
     const following = (after.match(/^[\s\p{L}\p{N}-]*/u)?.[0].match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 5);
     const kind = following.map(structure).find(Boolean);
+    // "Counting the table of contents as the first H2": that ordinal describes the contents, not the target.
+    if (kind === "section" && /\b(?:table of contents|contents|toc)\s+(?:as|is)\s+(?:the\s+)?$/.test(text.slice(0, match.index))) continue;
     if (kind) {
       const heading = following.find(word => /^h[1-6]$/.test(word));
+      const level = /\blevel (one|two|three|[123])\b|\b(first|second|third) level\b/.exec(following.join(" "));
+      const headingLevel = heading ? Number(heading[1]) as Positional["headingLevel"]
+        : kind === "section" && level ? levelWords[level[1] ?? level[2]] : undefined;
+      const contents = kind === "section" ? contentsRule(text) : undefined;
       return { index, structure: kind, ordered,
-        ...(heading ? { headingLevel: Number(heading[1]) as Positional["headingLevel"] } : {}) };
+        ...(headingLevel ? { headingLevel } : {}), ...(contents ? { contents } : {}) };
     }
     // "second of the three assumptions", "listed second among the states", "named third".
     const before = text.slice(0, match.index);
@@ -184,7 +211,8 @@ function rankPositional(report: XRayReport, query: string, intent: Positional): 
   const body = report.sections.filter(s => !backMatter.test(s.heading.trim()) && !recirculation.test(baseHeading(s.heading).trim()));
   const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()];
   if (intent.structure === "section") {
-    const top = topLevelSections(report, intent.headingLevel);
+    if (intent.contents === "unclear") return undefined;
+    const top = topLevelSections(report, intent);
     return (intent.index === "last" ? top.at(-1) : top[intent.index - 1])?.parts;
   }
   const topic = new Map(rankSections(report, query).map(({ section, score }) => [section.id, score]));
@@ -279,20 +307,42 @@ export function summaryBodyMarkdown(report: XRayReport) {
     .map(section => section.markdown).join("\n\n");
 }
 
+const titleKey = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+function sameAsTitle(heading: string, title: string) {
+  const key = titleKey(heading);
+  return !!key && [title, ...title.split(/\s+[|–—-]\s+|:\s+/)].some(part => titleKey(part) === key);
+}
+
 /** Top-level article headings in source order, excluding common navigation and feedback blocks. */
-function topLevelSections(report: XRayReport, requestedLevel?: Positional["headingLevel"]) {
+function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents">) {
+  const requestedLevel = intent.headingLevel;
   const groups = headingGroups(report.sections);
   const excluded = new Set<number>();
+  const countsContents = (heading: string) => intent.contents === "include" && /^(?:contents|table of contents)\b/i.test(heading);
   for (let i = 0; i < groups.length; i++) {
+    if (countsContents(groups[i].heading)) continue;
     if (!pageChromeHeading.test(groups[i].heading) && !recirculation.test(groups[i].heading)) continue;
     const level = groups[i].level;
     for (let j = i; j < groups.length && (j === i || groups[j].level > level); j++) excluded.add(j);
   }
-  const levels = groups.filter((_, i) => !excluded.has(i)).map(group => group.level).filter(level => level > 1);
-  const top = requestedLevel ?? (levels.length ? Math.min(...levels) : 1);
+  const kept = groups.filter((_, i) => !excluded.has(i));
+  const levels = kept.map(group => group.level).filter(level => level > 1);
+  let top = requestedLevel ?? (levels.length ? Math.min(...levels) : 1);
+  // Without an H1, a lone top heading or one repeating the page title is the title; count the level below it.
+  if (!requestedLevel && !kept.some(group => group.level === 1)) {
+    const peers = kept.filter(group => group.level === top);
+    const below = levels.filter(level => level > top);
+    if (peers.length && below.length && (peers.length === 1 || sameAsTitle(peers[0].heading, report.title))) {
+      if (peers.length > 1) return []; // Title-like heading with sibling sections: unclear, send the page.
+      top = Math.min(...below);
+    }
+  }
   const starts = groups.flatMap((group, i) => !excluded.has(i) && group.level === top ? [i] : []);
+  // The question counts the table of contents, but the page has none at this level: numbering would be off.
+  if (intent.contents === "include" && !starts.some(at => countsContents(groups[at].heading))) return [];
   return starts.map((at, k) => ({
     heading: groups[at].heading,
+    level: groups[at].level,
     parts: groups.slice(at, starts[k + 1] ?? groups.length)
       .filter((_, i) => !excluded.has(at + i)).flatMap(group => group.parts),
   }));
@@ -411,9 +461,9 @@ export function relevantReadResult(
   // Section-order answers need the page's section list; the selected section alone cannot show its position.
   let header = "";
   if (positional && position.structure === "section") {
-    const top = topLevelSections(report, position.headingLevel);
+    const top = topLevelSections(report, position);
     const at = position.index === "last" ? top.length : position.index;
-    header = `Page outline (top-level sections in order): ${top.map((t, i) => `${i + 1}. ${t.heading}`).join("; ")}\nSelected: section ${at} of ${top.length}, "${top[at - 1].heading}".`;
+    header = `Page outline (top-level sections in order): ${top.map((t, i) => `${i + 1}. ${t.heading}`).join("; ")}\nSelected: section ${at} of ${top.length}, H${top[at - 1].level} "${top[at - 1].heading}".`;
   }
   const budget = header ? maxTokens - countTokens(header) - 1 : maxTokens;
   const { sections: body, omittedSectionIds, selectedCount } =

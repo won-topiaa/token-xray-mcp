@@ -342,10 +342,10 @@ describe("section tools", () => {
       <h2>Deploy</h2><ol><li>Build.</li><li>Upload.</li><li>Verify the health check.</li></ol>
       <h2>Topics</h2><ul><li>Other guides</li></ul><h2>Submit correction</h2><p>Report a documentation issue.</p></main>`;
     const second = await relevant(url, "What does the second section say?");
-    expect(second.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 2 of 3, "Configure"\.\n\n## Configure[\s\S]*Tune the cache\.$/);
+    expect(second.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 2 of 3, H2 "Configure"\.\n\n## Configure[\s\S]*Tune the cache\.$/);
     expect(second.receipt.deliveredTokens).toBe(countTokens(second.text));
     const explicitH2 = await relevant(url, "What is the heading of the last H2 section below the page title, and what does it explain?");
-    expect(explicitH2.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 3 of 3, "Deploy"\.\n\n## Deploy/);
+    expect(explicitH2.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 3 of 3, H2 "Deploy"\.\n\n## Deploy/);
     expect(explicitH2.receipt).toMatchObject({ intent: "positional", position: "last", structure: "section", headingLevel: 2 });
     const missing = await relevant(url, "What is the fourth H2 section below the page title?");
     expect(missing.text).toContain("Report a documentation issue.");
@@ -355,11 +355,56 @@ describe("section tools", () => {
     expect(korean.text).toContain("Verify the health check");
     expect(korean.receipt).toMatchObject({ intent: "positional", position: "last" });
     expect((await relevant(url, "When was the first release?")).receipt.intent).toBeUndefined();
-    expect((await relevant(url, "What is the heading of the last top-level section below the page title?")).text).toMatch(/Selected: section 3 of 3, "Deploy"\.\n\n## Deploy/);
+    expect((await relevant(url, "What is the heading of the last top-level section below the page title?")).text).toMatch(/Selected: section 3 of 3, H2 "Deploy"\.\n\n## Deploy/);
     for (const [query, index] of [["What is the second of the three deployment steps?", 2], ["Which step is listed third?", 3]] as const) {
       expect((await relevant(url, query)).receipt).toMatchObject({ intent: "positional", position: index });
     }
     expect((await relevant(url, "Who finished first among the candidates?")).receipt.intent).toBeUndefined();
+  });
+
+  it("counts a split section once even when a table sits between its parts", async () => {
+    const para = (k: number) => `<p>${Array.from({ length: 90 }, (_, i) => `Evolution detail sentence ${k}-${i}.`).join(" ")}</p>`;
+    const url = `<main><h1>CRISPR</h1><p>Intro.</p><h2>History</h2><p>Discovered in bacteria.</p>
+      <h2>Evolution</h2>${para(1)}${para(2)}${para(3)}<table><tr><th>Type</th><th>Gene</th></tr><tr><td>I</td><td>cas3</td></tr></table>${para(4)}${para(5)}${para(6)}
+      <h2>Identification</h2><p>Arrays are found by search tools.</p><h2>Applications</h2><p>Genome editing.</p></main>`;
+    const { text } = await relevant(url, "What is the third level-two section and what is it about?");
+    expect(text).toMatch(/^Page outline \(top-level sections in order\): 1\. History; 2\. Evolution; 3\. Identification; 4\. Applications\nSelected: section 3 of 4, H2 "Identification"\./);
+  });
+
+  it("treats a lone title heading as the page title when the page has no H1", async () => {
+    const url = `<title>Stream | Node.js v25 Documentation</title><main><h2>Stream<a href="#stream">#</a></h2><p>A stream is an abstract interface.</p>
+      <h3>Organization of this document<a href="#org">#</a></h3><p>This document has two sections.</p>
+      <h3>Types of streams<a href="#types">#</a></h3><p>There are four fundamental stream types.</p></main>`;
+    const first = await relevant(url, "What is the first highest-level section below the page title?");
+    expect(first.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Organization of this document; 2\. Types of streams\nSelected: section 1 of 2, H3 "Organization of this document"\./);
+    const explicit = await relevant(url, "What is the first H2 section?");
+    expect(explicit.text).toMatch(/Selected: section 1 of 1, H2 "Stream"\./);
+    // A title-like first H2 followed by sibling H2s is ambiguous: send the whole page instead of guessing.
+    const siblings = `<title>Stream | Docs</title><main><h2>Stream</h2><p>Intro.</p><h3>Organization</h3><p>Two parts.</p>
+      <h2>API for stream consumers</h2><p>Consumers read.</p><h3>Writable streams</h3><p>Write data.</p></main>`;
+    expect((await relevant(siblings, "What is the second highest-level section below the page title?")).receipt)
+      .toMatchObject({ strategy: "full", reason: "section-position-needs-full-page" });
+  });
+
+  it("counts the table of contents only when the question says to", async () => {
+    const url = `<main><h1>Deterministic simulation testing</h1><p>Intro.</p><h2>Contents</h2><ul><li>Limitations</li><li>Example</li></ul>
+      <h2>Limitations of conventional tests</h2><p>Flaky.</p><h2>Example Implementation</h2><p>Code.</p>
+      <h2>Trade-offs</h2><p>Costs.</p><h2>Conclusion</h2><p>Done.</p></main>`;
+    const counted = await relevant(url, "Counting the table of contents as the first H2 below the title, what is the fourth H2 heading?");
+    expect(counted.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Contents; 2\. Limitations of conventional tests; 3\. Example Implementation; 4\. Trade-offs; 5\. Conclusion\nSelected: section 4 of 5, H2 "Trade-offs"\./);
+    expect(counted.receipt).toMatchObject({ intent: "positional", position: 4, headingLevel: 2 });
+    expect((await relevant(url, "Excluding the table of contents, what is the fourth H2 heading?")).text).toMatch(/Selected: section 4 of 4, H2 "Conclusion"\./);
+    expect((await relevant(url, "What are the contents of the fourth H2 section?")).text).toMatch(/Selected: section 4 of 4, H2 "Conclusion"\./);
+    expect((await relevant(url, "Where is the table of contents, and what is the second H2 heading?")).receipt)
+      .toMatchObject({ strategy: "full", reason: "section-position-needs-full-page" });
+  });
+
+  it("states the selected section's heading level so nested headings are not mistaken for it", async () => {
+    const url = `<main><h1>Explainers</h1><p>Intro.</p><h2>Inflation</h2><p>Prices rise.</p><h2>Interest rates</h2><p>Bank Rate.</p>
+      <h2>The basics</h2><p>Money and banks.</p><h3>Do you have a question?</h3><p>Contact us.</p></main>`;
+    const { text, receipt } = await relevant(url, "What is the last second-level section?");
+    expect(text).toMatch(/^Page outline \(top-level sections in order\): 1\. Inflation; 2\. Interest rates; 3\. The basics\nSelected: section 3 of 3, H2 "The basics"\.\n\n## The basics[\s\S]*### Do you have a question\?/);
+    expect(receipt).toMatchObject({ intent: "positional", position: "last", headingLevel: 2 });
   });
 
   it("sends the whole page for summaries when it fits, otherwise a condensed page covering every section", async () => {
