@@ -134,6 +134,29 @@ function savings(report: XRayReport, deliveredTokens: number) {
   };
 }
 
+export const relevantReadOptions = z.object({
+  includeImageLinks: z.boolean().default(false),
+  query: z.string().trim().min(1).describe("Question or phrase to match"),
+  maxSections: z.number().int().positive().max(250).default(5),
+  maxTokens: z.number().int().positive().max(8000).default(8000),
+});
+
+export function relevantReadResult(report: XRayReport, { query, maxSections, maxTokens }: z.output<typeof relevantReadOptions>) {
+  const ranked = search(report, query);
+  const { sections, deliveredTokens, omittedSectionIds, selectedCount } =
+    selectPayload(ranked.slice(0, maxSections), "markdown", maxTokens);
+  if (typeof sections !== "string") throw new Error("Expected Markdown sections");
+  const receipt = {
+    ...savings(report, deliveredTokens),
+    model: pricing.model,
+    partial: report.partial,
+    matchedSections: ranked.length,
+    returnedSections: selectedCount,
+    ...(omittedSectionIds.length ? { omittedSectionIds } : {}),
+  };
+  return { content: [{ type: "text" as const, text: sections }, { type: "text" as const, text: JSON.stringify(receipt) }] };
+}
+
 export function createServer(analyzePage: (url: string, options?: AnalyzeOptions) => Promise<XRayReport> = analyze) {
   const server = new McpServer({ name: "token-xray-mcp", version: "1.0.0" });
   let latest: { url: string; includeImageLinks: boolean; report: XRayReport } | undefined;
@@ -197,29 +220,8 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
   server.tool(
     "read_relevant",
     "Read the highest-ranked Markdown sections for a question in one call. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration.",
-    {
-      url: z.string().describe("HTTP(S) URL or raw HTML"),
-      includeImageLinks: z.boolean().default(false),
-      query: z.string().trim().min(1).describe("Question or phrase to match"),
-      maxSections: z.number().int().positive().max(250).default(5),
-      maxTokens: z.number().int().positive().max(8000).default(8000),
-    },
-    async ({ url, includeImageLinks, query, maxSections, maxTokens }) => {
-      const report = await snapshot(url, undefined, includeImageLinks);
-      const ranked = search(report, query);
-      const { sections, deliveredTokens, omittedSectionIds, selectedCount } =
-        selectPayload(ranked.slice(0, maxSections), "markdown", maxTokens);
-      if (typeof sections !== "string") throw new Error("Expected Markdown sections");
-      const receipt = {
-        ...savings(report, deliveredTokens),
-        model: pricing.model,
-        partial: report.partial,
-        matchedSections: ranked.length,
-        returnedSections: selectedCount,
-        ...(omittedSectionIds.length ? { omittedSectionIds } : {}),
-      };
-      return { content: [{ type: "text", text: sections }, { type: "text", text: JSON.stringify(receipt) }] };
-    },
+    { url: z.string().describe("HTTP(S) URL or raw HTML"), ...relevantReadOptions.shape },
+    async ({ url, ...options }) => relevantReadResult(await snapshot(url, undefined, options.includeImageLinks), options),
   );
 
   return server;

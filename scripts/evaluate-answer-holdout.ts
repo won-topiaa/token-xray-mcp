@@ -2,6 +2,7 @@ import { randomInt, randomUUID } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { marked } from "marked";
 import { z } from "zod";
+import { readAdaptive } from "../src/client/adaptive.js";
 import { analyzeFetched, countTokens } from "../src/core/analyzer.js";
 import { containsQuote, evaluationModels, mapConcurrent, retryModel, sourceText } from "./answer-model.js";
 import { sha256 } from "./evidence-block.js";
@@ -12,7 +13,7 @@ const arms = ["full", "one-step", "no-doc"] as const;
 type Arm = typeof arms[number];
 type Frozen = { hash: string; pages: FrozenHoldoutPage[] };
 type Prepared = { hash: string; jobs: { id: string; questionId: string; arm: Arm; prompt: string }[];
-  costs: { id: string; full: number; old: number; optimized: number }[] };
+  costs: { id: string; full: number; old: number; optimized: number; adaptive?: number; adaptiveRoute?: "full" | "sections" }[] };
 type Answers = { hash: string; answers: { id: string; answer: string; model: string }[] };
 const outcomes = z.enum(["correct", "partial", "incorrect", "abstained"]);
 const grade = z.object({ id: z.string(), outcome: outcomes, reason: z.string().min(1) });
@@ -66,9 +67,16 @@ async function main(command: string, dir: string) {
           const old = await meter.twoStep(page.url, q.question);
           const one = await meter.oneStep(page.url, q.question);
           if (old.text !== one.text) throw new Error(`One-step evidence changed: ${q.id}`);
+          const optimized = one.read.request + one.read.response;
+          // The adaptive route sends exactly the full or ranked prompt, so it inherits that arm's blind grade.
+          const adaptive = await readAdaptive(report, { query: q.question });
+          if (adaptive.markdown !== (adaptive.strategy === "full" ? report.markdown : one.text)
+            || (adaptive.strategy === "sections" && adaptive.receipt.selectedCostTokens !== optimized)) {
+            throw new Error(`Adaptive preflight diverged from metered arms: ${q.id}`);
+          }
           prepared.costs.push({ id: q.id, full: report.markdownTokens,
             old: old.outline.request + old.outline.response + old.read.request + old.read.response,
-            optimized: one.read.request + one.read.response });
+            optimized, adaptive: adaptive.receipt.selectedCostTokens, adaptiveRoute: adaptive.strategy });
           const context = { full: report.markdown, "one-step": one.text, "no-doc": undefined };
           for (const arm of arms) prepared.jobs.push({ id: randomUUID(), questionId: q.id, arm, prompt: prompt(q.question, context[arm]) });
         }
@@ -233,13 +241,16 @@ async function main(command: string, dir: string) {
     };
     return { question: q.question, family: q.family, category: q.category,
       valid: !adjudication.invalid.some(x => x.questionId === q.id), cost, quoteCount: q.quotes.length,
-      full: byArm("full"), optimized: byArm("one-step"), noDoc: byArm("no-doc") };
+      full: byArm("full"), optimized: byArm("one-step"), noDoc: byArm("no-doc"),
+      adaptive: cost.adaptiveRoute === undefined ? undefined
+        : { route: cost.adaptiveRoute, ...byArm(cost.adaptiveRoute === "full" ? "full" : "one-step") } };
   });
   const summarize = (r: typeof rows) => ({
     questions: r.length, valid: r.filter(x => x.valid).length,
     fullCorrect: r.filter(x => x.valid && x.full.outcome === "correct").length,
     optimizedCorrect: r.filter(x => x.valid && x.optimized.outcome === "correct").length,
     noDocCorrect: r.filter(x => x.valid && x.noDoc.outcome === "correct").length,
+    adaptiveCorrect: r.filter(x => x.valid && x.adaptive?.outcome === "correct").length,
     pairedLosses: r.filter(x => x.valid && x.full.outcome === "correct" && x.optimized.outcome !== "correct").length,
     pairedGains: r.filter(x => x.valid && x.full.outcome !== "correct" && x.optimized.outcome === "correct").length,
     fullQuotes: r.filter(x => x.valid && x.quoteCount > 0 && x.full.retainedQuotes === x.quoteCount).length,
@@ -250,9 +261,12 @@ async function main(command: string, dir: string) {
   const categories = Object.fromEntries([...new Set(rows.map(r => r.category))].map(c => [c, summarize(rows.filter(r => r.category === c))]));
   const costTotals = (items: typeof rows) => items.reduce((acc, r) => ({
     full: acc.full + r.cost.full, old: acc.old + r.cost.old, optimized: acc.optimized + r.cost.optimized,
+    adaptive: acc.adaptive + (r.cost.adaptive ?? 0),
     oldCostlier: acc.oldCostlier + Number(r.cost.old > r.cost.full),
     optimizedCostlier: acc.optimizedCostlier + Number(r.cost.optimized > r.cost.full),
-  }), { full: 0, old: 0, optimized: 0, oldCostlier: 0, optimizedCostlier: 0 });
+    adaptiveCostlier: acc.adaptiveCostlier + Number((r.cost.adaptive ?? 0) > r.cost.full),
+    adaptiveFullRoutes: acc.adaptiveFullRoutes + Number(r.cost.adaptiveRoute === "full"),
+  }), { full: 0, old: 0, optimized: 0, adaptive: 0, oldCostlier: 0, optimizedCostlier: 0, adaptiveCostlier: 0, adaptiveFullRoutes: 0 });
   const totals = costTotals(rows);
   const answerableRows = rows.filter(r => r.category !== "not-in-source");
   const answerableTotals = costTotals(answerableRows);
@@ -266,7 +280,12 @@ async function main(command: string, dir: string) {
     rubricFlags: flags, invalid: adjudication.invalid, overall, families, categories, totals, savings,
     answerable: { ...summarize(answerableRows), totals: answerableTotals,
       savings: 1 - answerableTotals.optimized / answerableTotals.full },
-    gate };
+    gate,
+    adaptiveGate: rows.every(r => r.adaptive) ? overall.valid >= 100
+      && Object.values(families).every(f => f.valid >= 20 && f.adaptiveCorrect / f.questions >= 0.9)
+      && overall.adaptiveCorrect / overall.questions >= 0.95
+      && overall.fullCorrect - overall.adaptiveCorrect <= overall.questions * 0.05
+      && 1 - totals.adaptive / totals.full >= 0.3 : null };
   await save("results", { ...summary, rows });
   console.log(JSON.stringify(summary, null, 2));
 }

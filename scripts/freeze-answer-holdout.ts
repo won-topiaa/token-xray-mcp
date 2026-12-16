@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { z } from "zod";
-import { fetchHtml } from "../src/core/analyzer.js";
+import { analyzeFetched, fetchHtml } from "../src/core/analyzer.js";
 import { answerQuestions } from "./answer-questions.js";
 import { consumedHoldoutPages, holdoutPages } from "./answer-holdout-pages.js";
 import { containsQuote, evaluationModels, mapConcurrent, modelCall, sourceText } from "./answer-model.js";
@@ -157,7 +157,9 @@ async function freeze(dir: string, resume: boolean) {
       }
     }
     const fetched = await fetchHtml(url);
-    if (fetched.partial || priorPages.has(fetched.url)) throw new Error(`Not a fresh complete source: ${url}`);
+    if (fetched.partial || priorPages.has(fetched.url) || analyzeFetched(fetched).partial) {
+      throw new Error(`Not a fresh complete source: ${url}`);
+    }
     const source = sourceText(fetched.html);
     if (source.length < 500) throw new Error(`Insufficient documentation at ${url} (${source.length} characters)`);
     const instruction = [

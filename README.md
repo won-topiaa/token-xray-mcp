@@ -190,6 +190,19 @@ Use `read_relevant({url, query, maxSections?, maxTokens?})` when the caller alre
 
 `npm run benchmark:cost -- tmp/answer-pilot-v1` replays the frozen 30-question pilot and measures every request and response. All eight cost inversions were caused by MCP overhead: the Markdown bodies alone never exceeded full Markdown. Two AWS alias questions returned the whole body, so any positive RPC overhead makes them costlier than direct full Markdown. The new path removed the outline round trip, duplicate URL/snapshot arguments, and JSON-within-JSON escaping of the body while returning **identical Markdown on all 30 questions**. Total transport went from **64,049 to 51,120** tokens (20.2% less), or **50.7% less** than the 103,626-token direct Markdown baseline. It reversed two of the eight cost inversions and reduced all eight, but six short AWS questions remained costlier than direct Markdown. If the caller already has full Markdown for a short page, it should reuse it instead of invoking either read path.
 
+### Cost-aware Node client
+
+```sh
+npm run build
+npm run --silent read -- https://react.dev/learn "What is a React component?"
+```
+
+The command writes only the selected Markdown to stdout and the route and token receipt to stderr. Node agents can also call `readAdaptive(url, { query, maxSections?, maxTokens? })` from `token-xray-mcp/client` and send only the returned `markdown` to the model. The same API accepts raw HTML or an existing `XRayReport`; pass a report to reuse its extraction and image settings without fetching again.
+
+The client analyzes a URL once, previews `read_relevant` from that snapshot, and counts its JSON-RPC request and response (including the receipt). If full Markdown fits the payload budget and is no costlier, it returns it without opening an MCP session. If no ranked content fits, it uses full Markdown when possible; if neither fits, it reports an error. Otherwise it makes one in-process `read_relevant` call against the same snapshot. `maxTokens` caps the Markdown body on either path (default 8,000); the receipt distinguishes body tokens from the cost used for routing. The comparison excludes MCP initialization, provider framing, and model billing. This is opt-in for client integrations; simply registering the existing MCP tools does not enable automatic routing.
+
+On the consumed 125-question v8 replay, the client chose full Markdown 42 times and ranked sections 83 times. Reads costlier than full Markdown fell from 42/125 to 0/125, and the total routing-meter count fell from 335,887 to 325,427 tokens. Complete quote retention remained 95/100. This replay measures cost and quote retention, not new model-answer accuracy.
+
 ### Expanded answer holdout
 
 `npm run benchmark:answers:holdout:freeze -- tmp/answer-holdout` freezes five questions per page. The author sees frozen source text, never retrieval results. Every answerable item needs verbatim source quotes; the categories are lookup, table/example, exception, multi-fact, and not-in-source. Evaluation calls use the GitHub Copilot CLI with tools and MCP servers disabled; actual response model IDs are checked. Defaults are GPT-6.2 Sol (author), Gemini 4 Neon (rubric reviewer), Grok 4.7 (answerer), MAI Code 2 and Kimi K3 (blind judges), and GPT-6.3 Astra (adjudicator). Override roles with `HOLDOUT_QUESTION_MODEL`, `HOLDOUT_REVIEW_MODEL`, `HOLDOUT_ANSWER_MODEL`, `HOLDOUT_JUDGE_A_MODEL`, `HOLDOUT_JUDGE_B_MODEL`, and `HOLDOUT_ADJUDICATOR_MODEL`. Run `npm run benchmark:answers:holdout -- <phase> tmp/answer-holdout` in order: `prepare`, `answers`, `judge-a`, `judge-b`, `adjudicate`, `score`; use a fresh directory for each run.
@@ -241,6 +254,21 @@ After targeted tuning on an exploratory v7 set, a fresh v8 holdout used 25 previ
 Domain results were technical docs 24/25, news 25/25, engineering blogs 25/25, finance/macro 23/25, and Wikipedia 25/25. The two paired losses were retrieval misses: the GitHub Actions workflow path and a Minneapolis Fed listing range were outside the selected sections. Full Markdown retained 97/100 quoted evidence blocks; ranked Markdown retained 95/100. The two judges disagreed on 22/375 labels before adjudication. No human grading was performed.
 
 MCP transport used 335,887 tokens versus 1,572,555 for direct Markdown (78.6% aggregate savings), but 42/125 individual single-call reads still cost more than full Markdown. **The predefined low-stakes gate passed**: every domain was at least 90%, overall ranked accuracy exceeded 95%, accuracy loss was within 5 points, and aggregate savings exceeded 30%. This supports proceeding to stage 2, not a general or high-stakes accuracy guarantee. The v8 set is now consumed; the two retrieval misses and per-page cost inversions remain explicit limitations. Artifacts are in the Copilot session files under `holdout-wide-v8/`.
+
+### Adaptive-client fresh holdout (v9)
+
+V9 froze 125 new questions on 25 pages unseen in v5–v8 (five per domain), using the same Copilot-only pipeline: GPT-6.2 Sol authored, Gemini 4 Neon audited rubrics, Grok 4.7 answered, MAI Code 2 and Kimi K3 graded blind, and GPT-6.3 Astra adjudicated disagreements. Before any answers were generated, nine candidates were replaced: three failed rubric review or the minimum-length check (Node.js Learn, Rust Book chapter 1, a navigation-only Treasury page), one returned HTTP 403 (IOSCO), one was the oversized page that timed out in v8 (Wikipedia AI), and four extracted partially (SQLite, Elastic, an AWS blog, FSB). Freezing now rejects partially extracted pages before authoring questions.
+
+The evaluator adds an `adaptive` arm: during preparation, `readAdaptive()` chooses a route for each question, and the selected Markdown must exactly match the full or ranked prompt, so that arm inherits the same blind grade.
+
+| Arm | Correct | Transport tokens | Individual reads costlier than full |
+|---|---:|---:|---:|
+| Full Markdown | 122/125 (97.6%) | 1,428,235 | — |
+| Ranked sections | 123/125 (98.4%) | 318,929 (−77.7%) | 46/125 |
+| Adaptive client (46 full, 79 ranked) | 122/125 (97.6%) | 307,019 (−78.5%) | 0/125 |
+| No documentation | 26/125 (20.8%) | — | — |
+
+All 125 rubrics remained valid; judges agreed on 90.1% of labels before adjudication. The full, ranked, and adaptive arms each scored at least 23/25 in every domain (the no-documentation baseline ranged from 0/25 to 12/25), and both the ranked and adaptive arms passed the low-stakes gate. Complete quote retention was 99/100 for full and ranked. Ranked selection had one paired loss (a CFTC question about the "second item" of a numbered checklist, a positional reference that keyword ranking does not resolve) and two gains, where full-page answers added unsupported claims. Grades come from one answer sample per prompt and no human review.
 
 ### Text-only image handling
 

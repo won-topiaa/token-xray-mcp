@@ -8,13 +8,15 @@
   },
   "main": "./dist/core/analyzer.js",
   "exports": {
-    ".": "./dist/core/analyzer.js"
+    ".": "./dist/core/analyzer.js",
+    "./client": "./dist/src/client/adaptive.js"
   },
   "directories": {
     "doc": "docs"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "read": "node dist/src/client/cli.js",
     "test": "vitest run",
     "benchmark": "tsx scripts/benchmark.ts",
     "benchmark:accuracy": "tsx scripts/accuracy-probe.ts",
