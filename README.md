@@ -292,7 +292,22 @@ All 125 rubrics remained valid; judges agreed on 90.1% of labels before adjudica
 | Summary | 6/9 | 4/9 | −66.2% (5/9 routed full) |
 | **Total** | **23/26 (88.5%)** | **19/26 (73.1%)** | **−75.5%**, 0/27 costlier than full |
 
-Fresh v11 wording was detected for 23/27 questions. The misses were two implicit summaries ("how does the page guide a developer from … to …") and two positional nouns ("second topic", "third caption"). Both undetected summaries fell back to keyword ranking and were graded incorrect. Section-order questions now match full Markdown, but this set is small. Positional items and implicit summaries are still **below the 5-point accuracy-loss gate**. For high-accuracy whole-page or position-critical work, request full Markdown. Grades come from one answer sample per prompt and no human review.
+Fresh v11 wording was detected for 23/27 questions. The misses were two implicit summaries ("how does the page guide a developer from … to …") and two positional nouns ("second topic", "third caption"). Both undetected summaries fell back to keyword ranking and were graded incorrect. Section-order questions now match full Markdown, but this set is small. Positional items and implicit summaries were **below the 5-point accuracy-loss gate** on selected text, which led to the full-page routing policy below. Grades come from one answer sample per prompt and no human review.
+
+**Routing policy after v11.** The Node client (`readAdaptive`) now sends the **whole page** for Nth-item/row questions and whole-page summaries, unless the caller sets an explicit `maxTokens` that the page exceeds. It makes no MCP call for these. Section-order questions stay selective. `read_relevant` alone cannot return more than its 8,000-token cap, so for these intents on longer pages its receipt sets `fullPageRecommended: true`. Summary detection also covers "how does the page guide/walk/take … from … to …". That pattern was added after seeing the two v11 misses, so v11 no longer tests it fresh. On v6–v9 (500 questions), only the intended CFTC checklist question routes to the full page.
+
+### Truncated-fetch baseline
+
+Agent fetch tools often return only the first part of a page (Copilot `web_fetch` defaults to 5,000 characters, max 20,000). `npm run benchmark:truncation -- <step> <graded-holdout> <out>` adds those arms to an already graded holdout. Truncated prompts that equal the full prompt reuse its grade. All others were answered by the same model (Grok 4.7), graded blind by MAI Code 2 and Kimi K3, and adjudicated by GPT-6.3 Astra. The truncated input here is this project's clean Markdown, which is already shorter than typical fetch output, so these arms are an optimistic version of a real truncated fetch. The adaptive column reuses the full or ranked grade whose prompt it exactly matches, with the current policy.
+
+| Set | Full Markdown | First 5,000 chars | First 20,000 chars | Adaptive client |
+|---|---:|---:|---:|---:|
+| v9 standard (125 valid) | 122 · 1,428k tokens | 67 · 168k | 102 · 414k | **123 · 308k** |
+| v11 positional item (9) | 9 · 94k | 4 · 12k | 7 · 35k | **9 · 63k** |
+| v11 positional section (8 valid) | 8 · 94k | 0 · 12k | 7 · 35k | **8 · 16k** |
+| v11 summary (9) | 6 · 94k | 0 · 12k | 6 · 35k | 6 · 94k (full page) |
+
+On v9, a 20,000-character fetch used 35% more tokens than the adaptive client and was 21 answers less accurate (81.6% vs 98.4%). It was cut short on 40/125 questions, and its misses came mostly from content after the cut. The 5,000-character default lost nearly half of the answers. For summaries, the adaptive client now costs the same as full Markdown. That is the accepted trade-off: savings come from the other question types. V10 truncation arms are in the session artifacts too, but its section-order arm predates the outline fix, so it is omitted here.
 
 **Tokenizer fix.** A git-scm page contained a 94,395-character whitespace run. js-tiktoken rescans every adjacent pair on each BPE merge, so this one pre-token took 22 minutes. Long pre-tokens now use the same lowest-rank, leftmost merge rule with a heap: identical token IDs (19,977 for that page; 400 randomized comparisons matched) in 129 ms.
 
@@ -334,4 +349,5 @@ TBD — decided before submission.
 - **검증**: AWS Amplify에 **로그인 없이 바로 써보는 웹 X-Ray 시뮬레이터**를 배포해, Raw HTML vs 기존 마크다운 vs 2단계 추출의 토큰·비용 차이를 눈으로 비교합니다(브라우저에서 계산 → 서버비 $0).
 - **현재 상태**: 코어 분석 엔진, MCP 서버, 픽스처 테스트, 49개 실전 URL 벤치마크 스크립트가 구현됐으며 `npm test`와 `npm run benchmark`로 검증할 수 있습니다.
 - **추가 기능**: `read_relevant`는 "두 번째 항목", "마지막 섹션" 같은 위치 질문과 요약 질문을 감지합니다. `rank_pages`는 검색 결과 후보 URL을 본문 기준으로 다시 순위를 매깁니다(1위 적중률 95.0%, 페이지 전체 단어 일치 87.5%). 선택 설치하는 Playwright로 JS 렌더링 페이지와 차단 페이지를 읽고, `TOKEN_XRAY_AUTH_FILE`로 지정한 호스트에만 로그인 정보를 보냅니다.
-- **한계(v11 신규 27문항)**: 섹션 순서 질문 8/8로 전체 Markdown과 같지만, 위치 항목 7/9(전체 9/9), 요약 4/9(전체 6/9)로 정확도 기준에는 아직 못 미칩니다.
+- **위치·요약 정책**: 선택 읽기로는 위치 항목(7/9)과 요약(4/9)이 전체 Markdown(9/9, 6/9)보다 낮았습니다. 그래서 Node 클라이언트는 이 두 유형에 페이지 전체를 보냅니다. 섹션 순서 질문(8/8)은 계속 선택 읽기를 씁니다.
+- **잘라 읽기 비교(v9 125문항)**: 앞 5,000자만 읽으면 67개, 20,000자는 102개, 적응형 클라이언트는 123개를 맞혔습니다. 적응형은 20,000자 방식보다 토큰도 26% 적게 썼습니다.

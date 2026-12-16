@@ -135,8 +135,14 @@ export function positionalIntent(query: string): Positional | undefined {
 
 export function summaryIntent(query: string) {
   // Whole-page requests only; "Summary of Economic Projections" or "overview table" are ordinary lookups.
-  return /\b(?:summari[sz]e|tl;?dr|gist of|main (?:points|ideas|takeaways|arguments)|key (?:points|takeaways))\b|\b(?:give|provide|write)\b.{0,12}\b(?:summary|overview)\b|\b(?:summary|overview) of (?:this|the) (?:page|article|post|document|doc)\b|요약|개요|핵심\s*(?:내용|정리|요점)|전체\s*내용/i
+  return /\b(?:summari[sz]e|tl;?dr|gist of|main (?:points|ideas|takeaways|arguments)|key (?:points|takeaways))\b|\b(?:give|provide|write)\b.{0,12}\b(?:summary|overview)\b|\b(?:summary|overview) of (?:this|the) (?:page|article|post|document|doc)\b|\bhow (?:does|do) (?:the|this) (?:page|article|tutorial|guide|post|document) (?:guide|walk|take|lead|turn|move|progress|build)s?\b|요약|개요|핵심\s*(?:내용|정리|요점)|전체\s*내용/i
     .test(query);
+}
+
+/** Questions whose accuracy needs the whole page: Nth list item or table row, and whole-page summaries. */
+export function fullPageIntent(query: string) {
+  const position = positionalIntent(query);
+  return position ? position.structure !== "section" : summaryIntent(query);
 }
 
 function structureCounts(markdown: string) {
@@ -333,6 +339,7 @@ export function relevantReadResult(report: XRayReport, { query, maxSections, max
       partial: report.partial,
       intent: "summary",
       strategy: full ? "full" : "digest",
+      ...(full ? {} : { fullPageRecommended: true }),
       ...access,
     };
     return { content: [{ type: "text" as const, text }, { type: "text" as const, text: JSON.stringify(receipt) }] };
@@ -362,6 +369,7 @@ export function relevantReadResult(report: XRayReport, { query, maxSections, max
     returnedSections: selectedCount,
     ...(omittedSectionIds.length ? { omittedSectionIds } : {}),
     ...(positional ? { intent: "positional", position: position.index, structure: position.structure } : {}),
+    ...(fullPageIntent(query) ? { fullPageRecommended: true } : {}),
     ...access,
   };
   return { content: [{ type: "text" as const, text: sections }, { type: "text" as const, text: JSON.stringify(receipt) }] };
@@ -465,7 +473,7 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
 
   server.tool(
     "read_relevant",
-    "Read the highest-ranked Markdown sections for a question in one call. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration.",
+    "Read the highest-ranked Markdown sections for a question in one call. If the receipt says fullPageRecommended (Nth-item or whole-page summary questions on long pages), read the complete page with your normal fetch tool when accuracy matters. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration.",
     { url: z.string().describe("HTTP(S) URL or raw HTML"), ...relevantReadOptions.shape, snapshotHash: z.string().optional() },
     async ({ url, snapshotHash, ...options }) => relevantReadResult(await snapshot(url, snapshotHash, options.includeImageLinks), options),
   );

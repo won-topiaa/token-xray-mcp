@@ -3,7 +3,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { CallToolRequest } from "@modelcontextprotocol/sdk/types.js";
 import type { z } from "zod";
 import { analyze, countTokens, type XRayReport } from "../core/analyzer.js";
-import { createServer, relevantReadOptions, relevantReadResult } from "../mcp/server.js";
+import { createServer, fullPageIntent, relevantReadOptions, relevantReadResult } from "../mcp/server.js";
 
 export type AdaptiveReadOptions = z.input<typeof relevantReadOptions>;
 
@@ -41,6 +41,16 @@ export async function readAdaptive(source: string | XRayReport, options: Adaptiv
     tokenizer: report.tokenizer,
   };
 
+  // Nth-item and whole-page summary questions lost accuracy on selected text in fresh tests, so they read the
+  // whole page unless the caller set an explicit budget that the page exceeds.
+  if (fullPageIntent(settings.query) && (options.maxTokens === undefined || fullFits)) {
+    return {
+      strategy: "full",
+      reason: "intent-needs-full-page",
+      markdown: report.markdown,
+      receipt: { ...receipt, deliveredTokens: fullMarkdownTokens, selectedCostTokens: fullMarkdownTokens },
+    } as const;
+  }
   if (fullFits && (!rankedMarkdown || fullMarkdownTokens <= rankedRoundTripTokens)) {
     return {
       strategy: "full",

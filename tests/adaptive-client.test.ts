@@ -27,6 +27,24 @@ describe("adaptive client", () => {
     expect(result.receipt.selectedCostTokens).toBeLessThan(result.receipt.rankedRoundTripTokens);
   });
 
+  it("reads the whole page for Nth-item and summary questions unless an explicit budget forbids it", async () => {
+    const html = "<main><h1>Guide</h1>" + Array.from({ length: 30 }, (_, i) =>
+      `<h2>Part ${i}</h2><p>${"Detail sentence for this part. ".repeat(60)}</p><ol><li>Alpha ${i}</li><li>Beta ${i}</li></ol>`).join("") + "</main>";
+    const report = analyzeFetched({ html, url: "https://example.test/long", partial: false });
+    expect(report.markdownTokens).toBeGreaterThan(8000);
+    const callTool = vi.spyOn(Client.prototype, "callTool");
+    for (const query of ["Summarize this page", "What is the second item in the list under Part 3?"]) {
+      const result = await readAdaptive(report, { query });
+      expect(result).toMatchObject({ strategy: "full", reason: "intent-needs-full-page", markdown: report.markdown });
+    }
+    expect(callTool).not.toHaveBeenCalled();
+    const section = await readAdaptive(report, { query: "What is the third top-level section about?" });
+    expect(section.strategy).toBe("sections");
+    const capped = await readAdaptive(report, { query: "Summarize this page", maxTokens: 2000 });
+    expect(capped.strategy).toBe("sections");
+    expect(capped.receipt.deliveredTokens).toBeLessThanOrEqual(2000);
+  });
+
   it("uses one call for cheaper sections and counts the actual serialized tool exchange", async () => {
     const url = "https://example.test/guide";
     const html = `<main><h1>Guide</h1><p>${"General background. ".repeat(220)}</p>

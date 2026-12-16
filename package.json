@@ -36,7 +36,8 @@
     "benchmark:answers:holdout": "tsx scripts/evaluate-answer-holdout.ts",
     "benchmark:text-only": "tsx scripts/benchmark-text-only.ts",
     "benchmark:text-only:freeze": "tsx scripts/freeze-text-only-questions.ts",
-    "dev": "tsx src/mcp/server.ts"
+    "dev": "tsx src/mcp/server.ts",
+    "benchmark:truncation": "tsx scripts/evaluate-truncation.ts"
   },
   "keywords": [],
   "author": "",
