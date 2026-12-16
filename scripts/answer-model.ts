@@ -68,12 +68,14 @@ export async function modelCall(model: string, prompt: string, schema?: object) 
     ...(jsonSchema ? [`Respond with only one JSON object, without commentary, conforming to this JSON Schema:\n${JSON.stringify(jsonSchema)}`] : []),
   ].join("\n\n");
   if (Buffer.byteLength(fullPrompt) > 900_000) throw new Error(`${model}: prompt exceeds command-line limit`);
+  const timeout = Number(process.env.TOKEN_XRAY_COPILOT_TIMEOUT_MS ?? 300_000);
+  if (!Number.isSafeInteger(timeout) || timeout <= 0) throw new Error("TOKEN_XRAY_COPILOT_TIMEOUT_MS must be a positive integer");
   const cwd = await mkdtemp(join(tmpdir(), "token-xray-eval-"));
   const args = ["-p", fullPrompt, "--model", model, "--output-format", "json", "--available-tools", "",
     "--disable-builtin-mcps", "--no-custom-instructions", "--no-ask-user", "--no-auto-update", "-C", cwd];
   try {
     const output = await new Promise<string>((resolve, reject) => {
-      execFile(copilotBin, args, { cwd, timeout: 300_000, maxBuffer: 32 * 1024 * 1024 }, (error, stdout, stderr) => {
+      execFile(copilotBin, args, { cwd, timeout, maxBuffer: 32 * 1024 * 1024 }, (error, stdout, stderr) => {
         if (!error) return resolve(stdout);
         const text = `${stderr}\n${stdout}`;
         if (/rate.?limit|quota|premium request.*(limit|exceed)/i.test(text)) reject(new Error(`${model} CLI usage limit reached`));

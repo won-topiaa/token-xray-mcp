@@ -39,7 +39,7 @@ function prompt(question: string, context?: string) {
   const task = context === undefined
     ? "Answer using your own knowledge; no documentation is available. If you do not know, say so."
     : "Answer using only the supplied documentation. If it does not support a requested fact, say so rather than guessing.";
-  return `${task} Do not browse or use tools. Be concise but include all requested facts.\n\nQuestion: ${question}`
+  return `${task} Do not browse or use tools. Be concise, but answer every clause explicitly. For multi-part questions, include each requested fact and any requested causal explanation or qualification supported by the documentation; do not stop after the main conclusion. When given selected sections, do not claim the full page omits a topic solely because those sections do not mention it; describe only what the supplied evidence establishes.\n\nQuestion: ${question}`
     + (context === undefined ? "" : `${contextBoundary}${context || "(no sections matched)"}`);
 }
 
@@ -84,7 +84,9 @@ async function main(command: string, dir: string) {
   if (prepared.hash !== frozen.hash || prepared.jobs.length !== arms.length * questions.length) throw new Error("Invalid prompt set");
   const ids = prepared.jobs.map(job => job.id);
   if (command === "answers") {
-    const answers = await mapConcurrent(prepared.jobs, 7, async (job, i) => {
+    const concurrency = Number(process.env.HOLDOUT_ANSWER_CONCURRENCY ?? 7);
+    if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error("HOLDOUT_ANSWER_CONCURRENCY must be a positive integer");
+    const answers = await mapConcurrent(prepared.jobs, concurrency, async (job, i) => {
       const name = `answer-${job.id}`;
       const signature = sha256(job.prompt);
       try {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditRubrics, selectCandidatePages } from "../scripts/freeze-answer-holdout.js";
+import { auditRubrics, selectCandidatePages, urlsFromPriorHoldout } from "../scripts/freeze-answer-holdout.js";
 
 const categories = ["lookup", "table-or-example", "exception", "multi-fact", "not-in-source"] as const;
 const questions = categories.map(category => ({
@@ -64,5 +64,17 @@ describe("candidate URL selection", () => {
   it("fails when a category has too few unseen pages", () => {
     expect(() => selectCandidatePages({ categories: { docs: ["https://a.example/doc"] } },
       new Set(["https://a.example/doc"]), 1)).toThrow(/Not enough unseen URLs/);
+  });
+
+  it("excludes every URL in a prior frozen holdout", () => {
+    const prior = urlsFromPriorHoldout({ pages: [
+      { url: "https://a.example/one" },
+      { url: "https://b.example/two" },
+    ] });
+    const selected = selectCandidatePages({ categories: {
+      docs: ["https://a.example/one", "https://b.example/two", "https://c.example/new"],
+    } }, prior, 1);
+
+    expect(selected).toEqual([{ family: "docs", url: "https://c.example/new" }]);
   });
 });

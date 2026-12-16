@@ -122,6 +122,79 @@ describe("section tools", () => {
     expect(result.sections[0].heading).toBe("Usage notes");
   });
 
+  it("ranks distinct query concepts to retain multi-part runtime evidence", async () => {
+    const url = `<main><h1>TypeScript handbook</h1>
+      <h2>Types for Tooling</h2><p>The type-checker can provide error messages and code completion as you type in an editor.</p>
+      <h2>Static type-checking</h2><p>The checker analyzes static types and reports errors.</p>
+      <h2>Explicit Types</h2><p>Types help the editor suggest properties and catch errors.</p>
+      <h2>Strictness</h2><p>Strict checking catches type errors in a program.</p>
+      <h2>Compiler</h2><p>The compiler checks types and emits JavaScript code.</p>
+      <h2>Erased Types</h2><p>Type annotations never change the runtime behavior of your program.</p></main>`;
+    const result = await client.callTool({ name: "read_relevant", arguments: { url,
+      query: "What can the TypeScript checker provide as you type in an editor, and what effect do type annotations have when the program runs?" } });
+    expect(result.isError).not.toBe(true);
+    expect(result.content[0]).toMatchObject({ type: "text" });
+    expect((result.content[0] as { text: string }).text).toContain("Type annotations never change the runtime behavior");
+    expect((result.content[0] as { text: string }).text).toContain("error messages and code completion");
+  });
+
+  it("ranks exception language for meeting-calendar questions", async () => {
+    const calendarEntries = Array.from({ length: 8 }, (_, i) =>
+      `<h2>Meeting calendar ${i + 1}</h2><p>The March, June, September, and November meetings are associated with a Summary of Economic Projections.</p>`).join("");
+    const url = `<main><h1>Federal Open Market Committee</h1>${calendarEntries}
+      <h2>Calendar qualification</h2><p>The March, June, September, and November meetings are associated with a Summary of Economic Projections unless otherwise decided by the Committee.</p></main>`;
+    const result = await client.callTool({ name: "read_relevant", arguments: { url,
+      query: "What could change whether a starred 2027 meeting is associated with a Summary of Economic Projections?" } });
+    expect(result.isError).not.toBe(true);
+    expect((result.content[0] as { text: string }).text).toContain("unless otherwise decided by the Committee");
+  });
+
+  it("ranks failure and lending language for QE demand questions", async () => {
+    const distractors = Array.from({ length: 8 }, (_, i) =>
+      `<h2>QE discussion ${i + 1}</h2><p>Quantitative easing can affect demand and banks through monetary policy.</p>`).join("");
+    const url = `<main><h1>Quantitative easing</h1>${distractors}
+      <h2>Risks and side-effects</h2><p>QE can fail to spur demand if banks remain reluctant to lend money to businesses and households.</p></main>`;
+    const result = await client.callTool({ name: "read_relevant", arguments: { url,
+      query: "What behavior by commercial banks can prevent quantitative easing from stimulating demand?" } });
+    expect(result.isError).not.toBe(true);
+    expect((result.content[0] as { text: string }).text).toContain("banks remain reluctant to lend");
+  });
+
+  it("prioritizes named entities in body sections over matching reference back matter", async () => {
+    const history = Array.from({ length: 8 }, (_, i) =>
+      `<h2>Gold standard history ${i + 1}</h2><p>Gold reserves and currency policy shaped the standard.</p>`).join("");
+    const references = `<h2>References</h2><p>${"Zimbabwe ZiG 2024 gold reserves independent audits. ".repeat(1200)}</p>`;
+    const url = `<main><h1>Gold standard</h1>${history}
+      <h2>Reintroduction</h2><p>In 2024, Zimbabwe introduced the ZiG as a gold-backed currency.</p>${references}</main>`;
+    const result = await client.callTool({ name: "read_relevant", arguments: { url,
+      query: "When Zimbabwe introduced the ZiG in 2024, how often were independent audits of its gold reserves required?" } });
+    expect(result.isError).not.toBe(true);
+    expect((result.content[0] as { text: string }).text).toContain("Zimbabwe introduced the ZiG");
+    expect((result.content[0] as { text: string }).text).not.toContain("## References");
+  });
+
+  it("matches caveat questions to definition qualifications", async () => {
+    const distractors = Array.from({ length: 8 }, (_, i) =>
+      `<h2>Mortgage data ${i + 1}</h2><p>Subprime mortgages accounted for a share of new originations.</p>`).join("");
+    const url = `<main><h1>Financial crisis</h1>${distractors}
+      <h2>Subprime lending</h2><p>Depending on how "subprime" mortgages are defined, they remained below 10% of all mortgage originations until 2004.</p>
+      <h2>References</h2><p>${"Subprime mortgages, originations, reported share, mortgage caveat. ".repeat(500)}</p></main>`;
+    const result = await client.callTool({ name: "read_relevant", arguments: { url,
+      query: "What caveat does the page give about the reported share of new mortgages classified as subprime?" } });
+    expect(result.isError).not.toBe(true);
+    expect((result.content[0] as { text: string }).text).toContain("Depending on how");
+  });
+
+  it("uses a compact reference section when it contains the queried named entity", async () => {
+    const url = `<main><h1>InferenceX analysis</h1>
+      <h2>Results</h2><p>The analysis compares energy use across models.</p>
+      <h2>References</h2><p>B300 data from December 1, 2026, was used for the InferenceX analysis.</p></main>`;
+    const result = await client.callTool({ name: "read_relevant", arguments: { url,
+      query: "What date were the B300 data from for the InferenceX analysis?" } });
+    expect(result.isError).not.toBe(true);
+    expect((result.content[0] as { text: string }).text).toContain("December 1, 2026");
+  });
+
   it("treats ordinary JavaScript property names as literal search terms", async () => {
     const url = "<main><h1>Constructor</h1><p>The constructor creates a new observer.</p></main>";
     const result = await call("inspect_outline", { url, query: "What does the constructor do?" });

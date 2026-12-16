@@ -76,6 +76,13 @@ export type FrozenHoldoutPage = {
 const candidateManifestSchema = z.object({
   categories: z.record(z.string(), z.array(z.string().url())),
 });
+const priorHoldoutSchema = z.object({
+  pages: z.array(z.object({ url: z.string().url() })),
+});
+
+export function urlsFromPriorHoldout(value: unknown) {
+  return new Set(priorHoldoutSchema.parse(value).pages.map(page => page.url));
+}
 
 export function selectCandidatePages(manifest: unknown, priorPages: Set<string>, perCategory = 5) {
   if (!Number.isInteger(perCategory) || perCategory < 1) throw new Error("Pages per category must be a positive integer");
@@ -111,6 +118,10 @@ async function freeze(dir: string, resume: boolean) {
     throw new Error("Question author and rubric reviewer models must be different");
   }
   const manifestPath = process.env.HOLDOUT_URLS_FILE;
+  const priorHoldoutPath = process.env.HOLDOUT_EXCLUDE_URLS_FILE;
+  const extraPriorPages = priorHoldoutPath
+    ? urlsFromPriorHoldout(JSON.parse(await readFile(priorHoldoutPath, "utf8")))
+    : new Set<string>();
   const priorPages = new Set([
     ...Object.values(consumedHoldoutPages).flat(),
     ...answerQuestions.map(q => q.url),
@@ -119,6 +130,7 @@ async function freeze(dir: string, resume: boolean) {
     ...holdoutQuestions.map(q => q[0]),
     ...transferQuestions.map(q => q[0]),
     ...(manifestPath ? Object.values(holdoutPages).flat() : []),
+    ...extraPriorPages,
   ]);
   const perCategory = Number(process.env.HOLDOUT_PAGES_PER_CATEGORY ?? 5);
   const urls = manifestPath

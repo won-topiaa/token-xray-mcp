@@ -5,32 +5,56 @@ import { z } from "zod";
 import pricing from "../../config/pricing.json" with { type: "json" };
 import { analyze, countTokens, type AnalyzeOptions, type XRayReport } from "../core/analyzer.js";
 
-const stopWord = /^(?:a|an|in|of|if|to|is|it|the|on|and|or|for|by|as|at|be|what|when|where|why|which|how|do|does|with|are|can|that|from)$/;
+const stopWord = /^(?:a|an|and|are|as|at|be|by|can|could|do|does|for|from|how|if|in|is|it|of|on|or|the|that|to|was|were|what|when|where|whether|which|who|why|with)$/;
 const words = (text: string) => text.match(/[\p{L}\p{N}_]+/gu) ?? [];
 const queryWords = (text: string) => [...new Set(words(text))].filter(word => word.length > 1 && !stopWord.test(word));
 const querySynonyms = new Map<string, string[]>([
   ["accessibility", ["accessible"]],
+  ["behavior", ["conduct", "reluctant"]],
+  ["change", ["alter", "unless", "otherwise", "decided"]],
   ["browser", ["user", "agent"]],
+  ["caveat", ["depending", "defined", "definition"]],
   ["choose", ["decide", "select"]],
   ["concern", ["caveat", "issue", "pitfall"]],
+  ["effect", ["impact", "runtime", "behavior"]],
   ["evaluate", ["examine"]],
   ["field", ["attribute"]],
+  ["prevent", ["fail", "block", "stop"]],
   ["suitable", ["appropriate"]],
+  ["stimulate", ["spur", "boost"]],
+  ["stimulating", ["spur", "boost"]],
 ]);
 const termsFor = (text: string) => {
   return [...new Set(queryWords(text).flatMap(word => [word, ...(querySynonyms.get(word) ?? [])]))];
 };
+const entityTermsFor = (text: string) => [...new Set(words(text)
+  .filter(word => (/\p{Lu}/u.test(word) || /\p{N}/u.test(word)) && !stopWord.test(word.toLowerCase()))
+  .map(word => word.toLowerCase()))];
+const phrasesFor = (text: string) => {
+  const tokens = words(text.toLowerCase());
+  return [...new Set(tokens.slice(0, -1).flatMap((word, index) =>
+    word.length > 1 && !stopWord.test(word)
+      && tokens[index + 1].length > 1 && !stopWord.test(tokens[index + 1])
+      ? [`${word} ${tokens[index + 1]}`] : []))];
+};
 
 function search(report: XRayReport, term: string) {
   if (!term) return report.sections;
+  const query = term.trim().toLowerCase();
+  const asksForSources = /\b(?:references?|sources?|citations?|bibliography)\b/.test(query);
   const literal = [
-    ...report.sections.filter(s => s.heading.toLowerCase().includes(term)),
-    ...report.sections.filter(s => !s.heading.toLowerCase().includes(term) && s.markdown.toLowerCase().includes(term)),
+    ...report.sections.filter(s => s.heading.toLowerCase().includes(query)),
+    ...report.sections.filter(s => !s.heading.toLowerCase().includes(query) && s.markdown.toLowerCase().includes(query)),
   ];
   if (literal.length) return literal;
   // Natural-language fallback: rare question terms distinguish sections better than page-wide terms.
-  const terms = termsFor(term);
-  const scores = report.sections.map(section => ({ section, title: section.heading.toLowerCase(),
+  const terms = termsFor(query);
+  const entityTerms = entityTermsFor(term);
+  const phrases = phrasesFor(query);
+  const searchable = report.sections.filter(section => asksForSources
+    || !/^(?:references?|sources?|further reading|external links|bibliography)\b/i.test(section.heading.trim())
+    || (section.tokenCount <= 8000 && entityTerms.some(word => section.markdown.toLowerCase().includes(word))));
+  const scores = searchable.map(section => ({ section, title: section.heading.toLowerCase(),
     body: section.markdown.toLowerCase(), score: 0 }));
   for (const word of terms) {
     const hits = scores.filter(s => s.body.includes(word) || s.title.includes(word));
@@ -40,11 +64,21 @@ function search(report: XRayReport, term: string) {
     const intro = scores.find(s => s.section.level === 1 && s.title.includes(word));
     if (intro && report.title.toLowerCase().includes(word)) intro.score += 2 * weight;
   }
+  for (const word of entityTerms) {
+    const hits = scores.filter(s => s.body.includes(word) || s.title.includes(word));
+    const weight = Math.log(1 + scores.length / (1 + hits.length));
+    for (const hit of hits) hit.score += 3 * weight;
+  }
+  for (const phrase of phrases) {
+    const hits = scores.filter(s => s.body.includes(phrase) || s.title.includes(phrase));
+    const weight = Math.log(1 + scores.length / (1 + hits.length));
+    for (const hit of hits) hit.score += 3 * weight;
+  }
   return scores.filter(s => s.score > 0).sort((a, b) => b.score - a.score).map(s => s.section);
 }
 
 function outlineFor(report: XRayReport, offset: number, limit: number | undefined, query: string) {
-  const term = query.trim().toLowerCase();
+  const term = query.trim();
   const matches = search(report, term);
   if (offset > matches.length) throw new Error("Offset exceeds matching section count");
   const page = {
@@ -162,7 +196,7 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
 
   server.tool(
     "read_relevant",
-    "Read the five highest-ranked Markdown sections for a question in one call. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration.",
+    "Read the highest-ranked Markdown sections for a question in one call. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration.",
     {
       url: z.string().describe("HTTP(S) URL or raw HTML"),
       includeImageLinks: z.boolean().default(false),
@@ -172,7 +206,7 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
     },
     async ({ url, includeImageLinks, query, maxSections, maxTokens }) => {
       const report = await snapshot(url, undefined, includeImageLinks);
-      const ranked = search(report, query.toLowerCase());
+      const ranked = search(report, query);
       const { sections, deliveredTokens, omittedSectionIds, selectedCount } =
         selectPayload(ranked.slice(0, maxSections), "markdown", maxTokens);
       if (typeof sections !== "string") throw new Error("Expected Markdown sections");
