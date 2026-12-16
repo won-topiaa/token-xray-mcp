@@ -332,6 +332,31 @@ On six new pages (MDN regular expressions, Python errors, React escape hatches, 
 
 On the independent v15 replication (18 questions on MDN JavaScript objects, Python classes, React reducers, heat pumps, district heating, and paper recycling), the reference-free summary body scored **4/6** versus **5/6** for full Markdown. Both routes retained all summary evidence quotes; the one paired loss omitted namespace and scope definitions that were still present in the Python classes context. Summary bodies alone used 104,626 tokens versus 131,643 (20.5% fewer); including the adaptive MCP requests and responses, the count was 110,500 (16.1% fewer than the full body alone). Across all questions, adaptive scored **16/18** versus **17/18** and used 214,393 JSON-RPC tokens versus 394,929 full-Markdown body tokens (45.7% fewer). The adaptive accuracy gate did not pass. Two blind judges agreed on 56 of 60 answer grades before adjudication.
 
+### Mixed paired holdout
+
+Freeze a new manifest with `HOLDOUT_QUESTION_SET=mixed` and an exclusion list of prior pages. This creates six question types per source: lookup, multi-fact, not-in-source, item order, section order, and whole-page summary. The author is asked to use implicit summary phrasing on alternating pages. The rubric reviewer checks the questions before any answers are generated.
+
+Run `npm run benchmark:answers:holdout -- prepare <run-dir> --mcp-paired`, then `answers`, both blind judges, `adjudicate`, and `score`. This compares full Markdown with the actual `read_adaptive` payload, without giving the tool the rubric's category. Exactly identical prompts are answered and graded once; different prompts are answered and graded separately. The report shows paired losses and gains, accuracy by domain and question type, and MCP request/response tokens versus direct full-Markdown body tokens. The overall accuracy, per-domain accuracy, accuracy-loss, and savings thresholds are unchanged.
+
+On v16, six audited questions were authored for each of 30 new pages across language docs, engineering guides, public services, financial references, and encyclopedias. The author was GPT-6.2 Sol, rubric reviewer Gemini 4 Neon, answerer Grok 4.7, blind judges MAI Code 2 and Kimi K3, and adjudicator GPT-6.3 Astra; all were run through Copilot CLI. Two section-position questions were invalidated because the frozen plain-text source had lost the heading levels needed to verify their ordinal. On the remaining **178 valid questions**, adaptive scored **149/178 (83.7%)**, versus **170/178 (95.5%)** for full Markdown: 22 paired losses and one gain, an **11.8 percentage-point** accuracy drop. The judges agreed on 314/319 answer labels (98.4%) before adjudication.
+
+| Question type | Full Markdown | Adaptive |
+|---|---:|---:|
+| Lookup | 29/30 | 28/30 |
+| Multi-fact | 29/30 | 28/30 |
+| Not in source | 29/30 | 28/30 |
+| Positional item | 29/30 | 29/30 |
+| Positional section | 26/28 | 16/28 |
+| Whole-page summary | 28/30 | 20/30 |
+
+Adaptive used 826,654 JSON-RPC tokens versus 2,166,876 full-Markdown body tokens (**61.9% fewer**). The sample-size and token-savings gates passed; overall/per-domain accuracy and allowed-loss gates failed. Summary results isolate detection from extraction: all 15 explicit summary requests routed to `body` and scored 13/15, equal to full Markdown; among 15 implicitly phrased summaries, only one returned `body`, 13 fell back to ranked sections, and accuracy was 7/15 versus 15/15 for full Markdown. Positional-section reads had ten fewer correct answers. Savings varied by domain: the short public-service set used 3.0% more tokens, while the other four domains saved 30.0–74.6%. This independent holdout does not support an accuracy-preserving savings claim for the current adaptive policy.
+
+### Conservative summary and section-position routing
+
+After v16, summary detection was broadened for whole-page phrasings and questions that enumerate four or more interrogative clauses about a page. Section-position queries now recognize explicit H1–H6 references, count contiguous heading groups at the requested level, omit common navigation/feedback headings, and fall back to full Markdown (or a bounded full-page digest) if the requested section cannot be resolved. Mixed holdouts now preserve heading levels in a separate source block so ordinal rubrics can be checked against the actual hierarchy.
+
+A route-only replay of the consumed v16 questions changed the summary routes from 13 section selections to 29 body reads and one full-page read. Its measured savings fell from 61.9% to **56.6%**. The answers were not regenerated or regraded, so this replay is a routing diagnostic—not independent evidence that accuracy improved. A new heading-preserving holdout is required to assess the fix.
+
 ### Text-only image handling
 
 The analyzer now omits image URLs/embeds by default, while retaining descriptive alt text and captions; `includeImageLinks: true` opts back in. This project fetches HTML only and never downloads or submits image pixels, so these are metadata savings—not savings from visual tokens. Raw HTML token counts and bucket decomposition still use the original fetched HTML.

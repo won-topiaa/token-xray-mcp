@@ -146,6 +146,27 @@ describe("section tools", () => {
   });
 
   it.each([
+    "How would you explain this page as a whole to a new reader?",
+    "How does the page explain deployment: what starts a rollout, how is completion checked, what does rollback restore, and when can replicas be changed?",
+  ])("recognizes implicit whole-page questions: %s", async query => {
+    const url = `<main><h1>Deployment guide</h1>
+      <h2>Starting a rollout</h2><p>A changed pod template starts a rollout.</p>
+      <h2>Checking progress</h2><p>The rollout completes when all desired replicas are available.</p>
+      <h2>Rollback and scaling</h2><p>Rollback restores the previous template; replicas can be changed manually.</p>
+      <h2>References</h2><p>Official deployment documentation.</p></main>`;
+    const result = await client.callTool({ name: "read_adaptive", arguments: { url, query, maxSections: 1 } });
+    expect(result.isError).not.toBe(true);
+    if (!Array.isArray(result.content) || result.content[0]?.type !== "text" || result.content[1]?.type !== "text") {
+      throw new Error("Missing implicit summary response");
+    }
+    expect(result.content[0].text).toContain("A changed pod template starts a rollout.");
+    expect(result.content[0].text).toContain("replicas can be changed manually.");
+    expect(result.content[0].text).not.toContain("Official deployment documentation");
+    expect(result.content[1].text).toContain(`"intent":"summary"`);
+    expect(result.content[1].text).toContain(`"strategy":"body"`);
+  });
+
+  it.each([
     "Summarize this page and include its sources.",
     "Summarize this page and cite the evidence.",
     "이 페이지를 요약하고 출처를 알려줘.",
@@ -318,10 +339,18 @@ describe("section tools", () => {
   it("resolves section and Korean ordinal questions by document order", async () => {
     const url = `<main><h1>Guide</h1><p>Intro.</p><h2>Recommended Stories</h2><ul><li>Other news</li></ul><h2>Install</h2><p>Run the installer.</p><h2>Configure</h2><p>Edit the file.</p>
       <h3>Advanced</h3><p>Tune the cache.</p>
-      <h2>Deploy</h2><ol><li>Build.</li><li>Upload.</li><li>Verify the health check.</li></ol></main>`;
+      <h2>Deploy</h2><ol><li>Build.</li><li>Upload.</li><li>Verify the health check.</li></ol>
+      <h2>Topics</h2><ul><li>Other guides</li></ul><h2>Submit correction</h2><p>Report a documentation issue.</p></main>`;
     const second = await relevant(url, "What does the second section say?");
     expect(second.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 2 of 3, "Configure"\.\n\n## Configure[\s\S]*Tune the cache\.$/);
     expect(second.receipt.deliveredTokens).toBe(countTokens(second.text));
+    const explicitH2 = await relevant(url, "What is the heading of the last H2 section below the page title, and what does it explain?");
+    expect(explicitH2.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 3 of 3, "Deploy"\.\n\n## Deploy/);
+    expect(explicitH2.receipt).toMatchObject({ intent: "positional", position: "last", structure: "section", headingLevel: 2 });
+    const missing = await relevant(url, "What is the fourth H2 section below the page title?");
+    expect(missing.text).toContain("Report a documentation issue.");
+    expect(missing.receipt).toMatchObject({ intent: "positional", position: 4, headingLevel: 2,
+      strategy: "full", reason: "section-position-needs-full-page" });
     const korean = await relevant(url, "배포의 마지막 단계는 무엇인가요?");
     expect(korean.text).toContain("Verify the health check");
     expect(korean.receipt).toMatchObject({ intent: "positional", position: "last" });

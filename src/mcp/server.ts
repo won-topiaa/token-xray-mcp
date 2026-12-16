@@ -93,7 +93,19 @@ const referenceMatter = /^(?:references?|sources?|citations?|further reading|ext
 const referenceIntent = /\b(?:references?|citations?|cite|cited|bibliograph(?:y|ies)|external links|further reading)\b|\bsources?\b.{0,24}\b(?:list|include|provide|give|name|identify|link)\b|\b(?:list|include|provide|give|name|identify|link)\b.{0,24}\bsources?\b|출처|참고\s*문헌|인용|외부\s*링크/i;
 // Recirculation widgets that extraction keeps as headings but readers do not count as article sections.
 const recirculation = /^(?:recommended(?: stories| for you)?|related(?: stories| articles| content| posts| reading)?|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending)\b/i;
+const pageChromeHeading = /^(?:topics|contents|table of contents|on this page|in this article|submit correction|about us|legal disclaimer|most read|popular(?: stories| articles)?|related (?:stories|articles|content))\b/i;
 const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");
+
+function headingGroups(sections: Section[]) {
+  const groups: { heading: string; level: Section["level"]; parts: Section[] }[] = [];
+  for (const section of sections) {
+    const heading = baseHeading(section.heading).trim();
+    const previous = groups.at(-1);
+    if (previous?.heading === heading && previous.level === section.level) previous.parts.push(section);
+    else groups.push({ heading, level: section.level, parts: [section] });
+  }
+  return groups;
+}
 
 const ordinals: Record<string, number> = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7,
   eighth: 8, ninth: 9, tenth: 10, 첫: 1, 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9, 열: 10 };
@@ -107,19 +119,25 @@ const structureOf: [RegExp, Structure][] = [
   [ko("항목|단계|규칙|팁|조건|이유|질문"), "list"],
 ];
 type Structure = "list" | "table" | "section" | "paragraph";
-export type Positional = { index: number | "last"; structure: Structure; ordered: boolean };
+export type Positional = { index: number | "last"; structure: Structure; ordered: boolean; headingLevel?: 1 | 2 | 3 | 4 | 5 | 6 };
 
 export function positionalIntent(query: string): Positional | undefined {
   const text = query.toLowerCase();
-  const structure = (word: string) => structureOf.find(([pattern]) => pattern.test(word))?.[1];
+  const structure = (word: string) => /^h[1-6]$/.test(word) ? "section"
+    : structureOf.find(([pattern]) => pattern.test(word))?.[1];
   const ordered = /\b(?:numbered|ordered|step)\b|번호|단계/.test(text);
   const ordinalWord = /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|(\d{1,2})(?:st|nd|rd|th))\b/gu;
   for (const match of text.matchAll(ordinalWord)) {
     const index = match[2] ? Number(match[2]) : match[1] === "last" || match[1] === "final" ? "last" : ordinals[match[1]];
     const after = text.slice(match.index + match[0].length);
     // "last top-level section", "fourth data row": the noun may follow up to three words (hyphens split).
-    const kind = (after.match(/^[\s\p{L}-]*/u)?.[0].match(/\p{L}+/gu) ?? []).slice(0, 4).map(structure).find(Boolean);
-    if (kind) return { index, structure: kind, ordered };
+    const following = (after.match(/^[\s\p{L}\p{N}-]*/u)?.[0].match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 5);
+    const kind = following.map(structure).find(Boolean);
+    if (kind) {
+      const heading = following.find(word => /^h[1-6]$/.test(word));
+      return { index, structure: kind, ordered,
+        ...(heading ? { headingLevel: Number(heading[1]) as Positional["headingLevel"] } : {}) };
+    }
     // "second of the three assumptions", "listed second among the states", "named third".
     const before = text.slice(0, match.index);
     if ((/\bthe\s+$/.test(before) && /^\s+(?:of|among)\s+(?:the\s+)?(?:\w+\s+){0,4}?\p{L}+s\b/u.test(after))
@@ -139,8 +157,11 @@ export function positionalIntent(query: string): Positional | undefined {
 
 export function summaryIntent(query: string) {
   // Whole-page requests only; "Summary of Economic Projections" or "overview table" are ordinary lookups.
+  const wholePage = /\b(?:this|the)\s+(?:page|article|tutorial|guide|post|document|doc)\b.{0,60}\b(?:as a whole|overall)\b|\bwhole\s+(?:page|article|tutorial|guide|post|document|doc)\b/i;
+  const pageReference = /\b(?:this|the)\s+(?:page|article|tutorial|guide|post|document|doc)\b/i.test(query);
+  const questionClauses = query.match(/\b(?:what|how|why|which|where|when|who)\b/gi)?.length ?? 0;
   return /\b(?:summari[sz]e|tl;?dr|gist of|main (?:points|ideas|takeaways|arguments)|key (?:points|takeaways))\b|\b(?:give|provide|write)\b.{0,12}\b(?:summary|overview)\b|\b(?:summary|overview) of (?:this|the) (?:page|article|post|document|doc)\b|\bhow (?:does|do) (?:the|this) (?:page|article|tutorial|guide|post|document) (?:guide|walk|take|lead|turn|move|progress|build)s?\b|요약|개요|핵심\s*(?:내용|정리|요점)|전체\s*내용/i
-    .test(query);
+    .test(query) || wholePage.test(query) || (pageReference && questionClauses >= 4);
 }
 
 /** Questions whose accuracy needs the whole page: Nth list item or table row, and whole-page summaries. */
@@ -163,7 +184,7 @@ function rankPositional(report: XRayReport, query: string, intent: Positional): 
   const body = report.sections.filter(s => !backMatter.test(s.heading.trim()) && !recirculation.test(baseHeading(s.heading).trim()));
   const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()];
   if (intent.structure === "section") {
-    const top = topLevelSections(report);
+    const top = topLevelSections(report, intent.headingLevel);
     return (intent.index === "last" ? top.at(-1) : top[intent.index - 1])?.parts;
   }
   const topic = new Map(rankSections(report, query).map(({ section, score }) => [section.id, score]));
@@ -258,14 +279,23 @@ export function summaryBodyMarkdown(report: XRayReport) {
     .map(section => section.markdown).join("\n\n");
 }
 
-/** Top-level sections as readers count them: H2s under the page title when present, each with its subsections. */
-function topLevelSections(report: XRayReport) {
-  const body = report.sections.filter(s => !backMatter.test(s.heading.trim()) && !recirculation.test(baseHeading(s.heading).trim()));
-  const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()];
-  const levels = groups.map(parts => parts[0].level).filter(level => level > 0);
-  const top = levels.some(level => level > 1) ? Math.min(...levels.filter(level => level > 1)) : 1;
-  const starts = groups.flatMap((parts, i) => parts[0].level === top ? [i] : []);
-  return starts.map((at, k) => ({ heading: baseHeading(groups[at][0].heading), parts: groups.slice(at, starts[k + 1] ?? groups.length).flat() }));
+/** Top-level article headings in source order, excluding common navigation and feedback blocks. */
+function topLevelSections(report: XRayReport, requestedLevel?: Positional["headingLevel"]) {
+  const groups = headingGroups(report.sections);
+  const excluded = new Set<number>();
+  for (let i = 0; i < groups.length; i++) {
+    if (!pageChromeHeading.test(groups[i].heading) && !recirculation.test(groups[i].heading)) continue;
+    const level = groups[i].level;
+    for (let j = i; j < groups.length && (j === i || groups[j].level > level); j++) excluded.add(j);
+  }
+  const levels = groups.filter((_, i) => !excluded.has(i)).map(group => group.level).filter(level => level > 1);
+  const top = requestedLevel ?? (levels.length ? Math.min(...levels) : 1);
+  const starts = groups.flatMap((group, i) => !excluded.has(i) && group.level === top ? [i] : []);
+  return starts.map((at, k) => ({
+    heading: groups[at].heading,
+    parts: groups.slice(at, starts[k + 1] ?? groups.length)
+      .filter((_, i) => !excluded.has(at + i)).flatMap(group => group.parts),
+  }));
 }
 
 function outlineFor(report: XRayReport, offset: number, limit: number | undefined, query: string) {
@@ -359,11 +389,29 @@ export function relevantReadResult(
   }
   const position = positionalIntent(query);
   const positional = position && rankPositional(report, query, position);
+  if (position?.structure === "section" && !positional) {
+    const full = report.markdownTokens <= maxTokens;
+    const text = full ? report.markdown : digestFor(report, maxTokens);
+    const receipt = {
+      ...savings(report, countTokens(text)),
+      model: pricing.model,
+      partial: report.partial,
+      intent: "positional",
+      position: position.index,
+      structure: position.structure,
+      ...(position.headingLevel ? { headingLevel: position.headingLevel } : {}),
+      strategy: full ? "full" : "digest",
+      reason: full ? "section-position-needs-full-page" : "section-position-needs-page-context",
+      ...(!full ? { fullPageRecommended: true } : {}),
+      ...access,
+    };
+    return { content: [{ type: "text" as const, text }, { type: "text" as const, text: JSON.stringify(receipt) }] };
+  }
   const ranked = positional ?? search(report, query);
   // Section-order answers need the page's section list; the selected section alone cannot show its position.
   let header = "";
   if (positional && position.structure === "section") {
-    const top = topLevelSections(report);
+    const top = topLevelSections(report, position.headingLevel);
     const at = position.index === "last" ? top.length : position.index;
     header = `Page outline (top-level sections in order): ${top.map((t, i) => `${i + 1}. ${t.heading}`).join("; ")}\nSelected: section ${at} of ${top.length}, "${top[at - 1].heading}".`;
   }
@@ -381,7 +429,8 @@ export function relevantReadResult(
     matchedSections: ranked.length,
     returnedSections: selectedCount,
     ...(omittedSectionIds.length ? { omittedSectionIds } : {}),
-    ...(positional ? { intent: "positional", position: position.index, structure: position.structure } : {}),
+    ...(positional ? { intent: "positional", position: position.index, structure: position.structure,
+      ...(position.headingLevel ? { headingLevel: position.headingLevel } : {}) } : {}),
     ...(fullPageIntent(query) ? { fullPageRecommended: true } : {}),
     ...access,
   };

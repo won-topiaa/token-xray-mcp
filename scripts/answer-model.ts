@@ -17,14 +17,19 @@ export const evaluationModels = {
 const copilotBin = process.env.TOKEN_XRAY_COPILOT_BIN
   ?? fileURLToPath(new URL("../node_modules/.bin/copilot", import.meta.url));
 
-export function sourceText(html: string) {
+export function sourceText(html: string, preserveHeadings = false) {
   const dom = new JSDOM(html);
   try {
     const doc = dom.window.document;
     const main = doc.querySelector("main, [role=main], article") ?? doc.body;
     main.querySelectorAll("script,style,svg,nav,footer,header").forEach(node => node.remove());
+    const hierarchy = preserveHeadings
+      ? [...main.querySelectorAll("h1,h2,h3")].map(node =>
+        `${"#".repeat(Number(node.tagName.slice(1)))} ${node.textContent?.replace(/\s+/g, " ").trim() ?? ""}`).join("\n")
+      : "";
     main.querySelectorAll("td, th").forEach(cell => cell.append(" | "));
-    return (main.textContent ?? "").replace(/[^\S\n]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+    const text = (main.textContent ?? "").replace(/[^\S\n]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+    return hierarchy ? `${text}\n\n[Heading hierarchy]\n${hierarchy}` : text;
   } finally { dom.window.close(); }
 }
 

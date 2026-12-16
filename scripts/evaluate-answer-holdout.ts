@@ -12,12 +12,14 @@ import { contextBoundary, judgeInstructions as instructions, prompt } from "./an
 import { summaryBodyMarkdown } from "../src/mcp/server.js";
 
 const baseArms = ["full", "one-step", "no-doc"] as const;
-type Arm = typeof baseArms[number] | "summary-body";
+type Arm = typeof baseArms[number] | "summary-body" | "adaptive";
 type Frozen = { hash: string; pages: FrozenHoldoutPage[] };
+type PairedCost = { id: string; full: number; adaptive: number; strategy: "full" | "body" | "sections" | "digest"; sharedPrompt: boolean };
 type Prepared = { hash: string; jobs: { id: string; questionId: string; arm: Arm; prompt: string }[];
   adaptiveTool?: "read_adaptive";
   declaredSummary?: true;
   summaryBodyTest?: true;
+  pairedCosts?: PairedCost[];
   costs: { id: string; full: number; old: number; optimized: number; adaptive?: number; adaptiveRoute?: "full" | "sections" | "body";
     automatic?: { tokens: number; route: "full" | "sections" } }[] };
 type Answers = { hash: string; answers: { id: string; answer: string; model: string }[] };
@@ -45,12 +47,14 @@ async function main(command: string, dir: string, option?: string) {
   const useMcpAdaptive = option !== undefined;
   const declareSummary = option === "--mcp-declared-summary";
   const summaryBodyTest = option === "--mcp-summary-body";
+  const paired = option === "--mcp-paired";
   const read = async <T>(name: string): Promise<T> => JSON.parse(await readFile(`${dir}/${name}.json`, "utf8"));
   const save = (name: string, data: unknown) =>
     writeFile(`${dir}/${name}.json`, JSON.stringify(data, null, 2) + "\n", { flag: "wx" });
   const frozen = await read<Frozen>("frozen");
   if (frozen.hash !== sha256(JSON.stringify(frozen.pages.map(p => [p.url, p.hash, p.questions])))
-    || frozen.pages.some(p => p.fetched.partial || sha256(p.fetched.html) !== p.hash || sourceText(p.fetched.html) !== p.source)) {
+    || frozen.pages.some(p => p.fetched.partial || sha256(p.fetched.html) !== p.hash
+      || sourceText(p.fetched.html, p.sourceFormat === "heading-hierarchy-v1") !== p.source)) {
     throw new Error("Frozen snapshots, questions or source text changed");
   }
   const questions = frozen.pages.flatMap(p => p.questions.map(q => ({ ...q, family: p.family })));
@@ -60,13 +64,25 @@ async function main(command: string, dir: string, option?: string) {
     const prepared: Prepared = { hash: frozen.hash, jobs: [], costs: [],
       ...(useMcpAdaptive ? { adaptiveTool: "read_adaptive" } : {}),
       ...(declareSummary ? { declaredSummary: true } : {}),
-      ...(summaryBodyTest ? { summaryBodyTest: true } : {}) };
+      ...(summaryBodyTest ? { summaryBodyTest: true } : {}),
+      ...(paired ? { pairedCosts: [] } : {}) };
     for (const page of frozen.pages) {
       const report = analyzeFetched(page.fetched);
       if (report.partial) throw new Error(`Partial extraction: ${page.url}`);
       const meter = await connectMeter(report);
       try {
         for (const q of page.questions) {
+          if (prepared.pairedCosts) {
+            const adaptive = await meter.adaptive(page.url, q.question);
+            const fullPrompt = prompt(q.question, report.markdown);
+            const adaptivePrompt = prompt(q.question, adaptive.text);
+            const sharedPrompt = fullPrompt === adaptivePrompt;
+            prepared.pairedCosts.push({ id: q.id, full: report.markdownTokens, adaptive: adaptive.read.request + adaptive.read.response,
+              strategy: adaptive.strategy, sharedPrompt });
+            prepared.jobs.push({ id: randomUUID(), questionId: q.id, arm: "full", prompt: fullPrompt });
+            if (!sharedPrompt) prepared.jobs.push({ id: randomUUID(), questionId: q.id, arm: "adaptive", prompt: adaptivePrompt });
+            continue;
+          }
           const old = await meter.twoStep(page.url, q.question);
           const one = await meter.oneStep(page.url, q.question);
           // Positional and summary routing intentionally differ from keyword outline + read_sections.
@@ -116,9 +132,17 @@ async function main(command: string, dir: string, option?: string) {
   }
 
   const prepared = await read<Prepared>("prepared");
-  const expectedJobCount = baseArms.length * questions.length
-    + (prepared.summaryBodyTest ? questions.filter(q => q.category === "summary").length : 0);
+  const expectedJobCount = prepared.pairedCosts
+    ? questions.length + prepared.pairedCosts.filter(c => !c.sharedPrompt).length
+    : baseArms.length * questions.length + (prepared.summaryBodyTest ? questions.filter(q => q.category === "summary").length : 0);
   if (prepared.hash !== frozen.hash || prepared.jobs.length !== expectedJobCount) throw new Error("Invalid prompt set");
+  if (prepared.pairedCosts) {
+    if (!sameIds(questions.map(q => q.id), prepared.pairedCosts.map(c => c.id))) throw new Error("Invalid paired costs");
+    for (const { id, sharedPrompt } of prepared.pairedCosts) {
+      if (!sameIds(sharedPrompt ? ["full"] : ["full", "adaptive"],
+        prepared.jobs.filter(job => job.questionId === id).map(job => job.arm))) throw new Error(`Invalid paired prompts: ${id}`);
+    }
+  }
   const ids = prepared.jobs.map(job => job.id);
   if (command === "answers") {
     const concurrency = Number(process.env.HOLDOUT_ANSWER_CONCURRENCY ?? 7);
@@ -244,27 +268,73 @@ async function main(command: string, dir: string, option?: string) {
   const adjudication = adjudicationSchema.extend({ models: z.array(z.string()) }).parse(await read("adjudication"));
   if (!sameIds(adjudicateIds, adjudication.grades.map(g => g.id))) throw new Error("Missing adjudication");
   const final = new Map([...first, ...adjudication.grades.map(g => [g.id, g] as const)]);
+  const minValid = Number(process.env.HOLDOUT_GATE_MIN_VALID ?? 100);
+  const minFamily = Number(process.env.HOLDOUT_GATE_MIN_FAMILY ?? 20);
+  const scoredAnswer = (q: typeof questions[number], arm: Arm) => {
+    const cases = prepared.jobs.filter(job => job.questionId === q.id);
+    const job = cases.find(c => c.arm === arm);
+    const result = job && final.get(job.id);
+    if (!job || !result) throw new Error(`Missing outcome for ${q.id} ${arm}`);
+    let retainedQuotes: number | null = null;
+    if (arm !== "no-doc" && q.quotes.length) {
+      const boundary = job.prompt.indexOf(contextBoundary);
+      if (boundary < 0) throw new Error(`Missing documentation boundary: ${q.id}`);
+      const documentation = job.prompt.slice(boundary + contextBoundary.length);
+      const rendered = sourceText(marked.parse(documentation, { async: false }));
+      retainedQuotes = q.quotes.filter(quote => containsQuote(rendered, quote)).length;
+    }
+    return { ...result, input: countTokens(job.prompt), output: countTokens(answerById.get(job.id)!), retainedQuotes };
+  };
+  const validQuestion = (id: string) => !adjudication.invalid.some(x => x.questionId === id);
+  if (prepared.pairedCosts) {
+    const costs = new Map(prepared.pairedCosts.map(c => [c.id, c]));
+    const rows = questions.map(q => {
+      const cost = costs.get(q.id);
+      if (!cost) throw new Error(`Missing paired cost for ${q.id}`);
+      const full = scoredAnswer(q, "full");
+      return { id: q.id, question: q.question, family: q.family, category: q.category,
+        valid: validQuestion(q.id), cost, quoteCount: q.quotes.length, full,
+        adaptive: cost.sharedPrompt ? full : scoredAnswer(q, "adaptive") };
+    });
+    const summarize = (r: typeof rows) => {
+      const valid = r.filter(row => row.valid);
+      const fullTokens = r.reduce((sum, row) => sum + row.cost.full, 0);
+      const adaptiveTokens = r.reduce((sum, row) => sum + row.cost.adaptive, 0);
+      return {
+        questions: r.length, valid: valid.length,
+        fullCorrect: valid.filter(row => row.full.outcome === "correct").length,
+        adaptiveCorrect: valid.filter(row => row.adaptive.outcome === "correct").length,
+        pairedLosses: valid.filter(row => row.full.outcome === "correct" && row.adaptive.outcome !== "correct").length,
+        pairedGains: valid.filter(row => row.full.outcome !== "correct" && row.adaptive.outcome === "correct").length,
+        fullTokens, adaptiveTokens, savings: 1 - adaptiveTokens / fullTokens,
+        sharedPrompts: r.filter(row => row.cost.sharedPrompt).length,
+      };
+    };
+    const overall = summarize(rows);
+    const families = Object.fromEntries([...new Set(rows.map(r => r.family))].map(f => [f, summarize(rows.filter(r => r.family === f))]));
+    const categories = Object.fromEntries([...new Set(rows.map(r => r.category))].map(c => [c, summarize(rows.filter(r => r.category === c))]));
+    const gates = {
+      sampleSize: overall.valid >= minValid && Object.values(families).every(f => f.valid >= minFamily),
+      familyAccuracy: Object.values(families).every(f => f.adaptiveCorrect / f.questions >= 0.9),
+      overallAccuracy: overall.adaptiveCorrect / overall.questions >= 0.95,
+      accuracyLoss: overall.fullCorrect - overall.adaptiveCorrect <= overall.questions * 0.05,
+      savings: overall.savings >= 0.3,
+    };
+    const summary = { hash, adaptiveTool: prepared.adaptiveTool, generator: answers[0]?.model, reviewers: reviews.map(r => r.model),
+      adjudicators: adjudication.models, disagreements: disagreements.length, judgeAgreement: 1 - disagreements.length / ids.length,
+      invalid: adjudication.invalid, rubricFlags: flags, overall, families, categories, gates,
+      adaptiveGate: Object.values(gates).every(Boolean), gateMinimums: { valid: minValid, family: minFamily } };
+    await save("results", { ...summary, rows });
+    console.log(JSON.stringify(summary, null, 2));
+    return;
+  }
   const costsById = new Map(prepared.costs.map(c => [c.id, c]));
   const rows = questions.map(q => {
     const cost = costsById.get(q.id);
     if (!cost) throw new Error(`Missing cost for ${q.id}`);
-    const cases = prepared.jobs.filter(job => job.questionId === q.id);
-    const byArm = (arm: Arm) => {
-      const job = cases.find(c => c.arm === arm);
-      const result = job && final.get(job.id);
-      if (!job || !result) throw new Error(`Missing outcome for ${q.id} ${arm}`);
-      let retainedQuotes: number | null = null;
-      if (arm !== "no-doc" && q.quotes.length) {
-        const boundary = job.prompt.indexOf(contextBoundary);
-        if (boundary < 0) throw new Error(`Missing documentation boundary: ${q.id}`);
-        const documentation = job.prompt.slice(boundary + contextBoundary.length);
-        const rendered = sourceText(marked.parse(documentation, { async: false }));
-        retainedQuotes = q.quotes.filter(quote => containsQuote(rendered, quote)).length;
-      }
-      return { ...result, input: countTokens(job.prompt), output: countTokens(answerById.get(job.id)!), retainedQuotes };
-    };
+    const byArm = (arm: Arm) => scoredAnswer(q, arm);
     return { question: q.question, family: q.family, category: q.category,
-      valid: !adjudication.invalid.some(x => x.questionId === q.id), cost, quoteCount: q.quotes.length,
+      valid: validQuestion(q.id), cost, quoteCount: q.quotes.length,
       full: byArm("full"), optimized: byArm("one-step"), noDoc: byArm("no-doc"),
       ...(cost.automatic ? { automatic: byArm(cost.automatic.route === "full" ? "full" : "one-step") } : {}),
       ...(prepared.summaryBodyTest && q.category === "summary" ? { summaryBody: byArm("summary-body") } : {}),
@@ -309,8 +379,6 @@ async function main(command: string, dir: string, option?: string) {
   const savings = 1 - totals.optimized / totals.full;
   // An invalid rubric is left in the original denominator so it cannot make the gate easier to pass.
   // Smaller targeted sets (for example HOLDOUT_QUESTION_SET=intent) declare their own minimum sizes up front.
-  const minValid = Number(process.env.HOLDOUT_GATE_MIN_VALID ?? 100);
-  const minFamily = Number(process.env.HOLDOUT_GATE_MIN_FAMILY ?? 20);
   const gate = overall.valid >= minValid && Object.values(families).every(f => f.valid >= minFamily && f.optimizedCorrect / f.questions >= 0.9)
     && overall.optimizedCorrect / overall.questions >= 0.95
     && overall.fullCorrect - overall.optimizedCorrect <= overall.questions * 0.05 && savings >= 0.3;
@@ -333,8 +401,8 @@ async function main(command: string, dir: string, option?: string) {
 const [, , command, dir, option] = process.argv;
 if (!dir || !["prepare", "answers", "export-review", "judge-a", "judge-b", "export-disputes", "adjudicate", "score"].includes(command)
   || (option !== undefined && (command !== "prepare"
-    || !["--mcp-adaptive", "--mcp-declared-summary", "--mcp-summary-body"].includes(option)))) {
-  console.error("Usage: evaluate-answer-holdout <prepare|answers|export-review|judge-a|judge-b|export-disputes|adjudicate|score> <run-dir> [--mcp-adaptive|--mcp-declared-summary|--mcp-summary-body (prepare only)]");
+    || !["--mcp-adaptive", "--mcp-declared-summary", "--mcp-summary-body", "--mcp-paired"].includes(option)))) {
+  console.error("Usage: evaluate-answer-holdout <prepare|answers|export-review|judge-a|judge-b|export-disputes|adjudicate|score> <run-dir> [--mcp-adaptive|--mcp-declared-summary|--mcp-summary-body|--mcp-paired (prepare only)]");
   process.exitCode = 1;
 } else {
   main(command, dir, option).catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCopilotEvents, parseJsonReply } from "../scripts/answer-model.js";
+import { parseCopilotEvents, parseJsonReply, sourceText } from "../scripts/answer-model.js";
 
 const events = (model: string, content: string, exitCode = 0) => [
   { type: "model.call_final_result", data: { model, result: "success" } },
@@ -23,5 +23,16 @@ describe("Copilot CLI replies", () => {
     expect(parseJsonReply("Here:\n```json\n{\"ok\": true}\n```")).toEqual({ ok: true });
     expect(parseJsonReply("Result {\"a\": {\"b\": 1}} done")).toEqual({ a: { b: 1 } });
     expect(() => parseJsonReply("no json")).toThrow(/no JSON/);
+  });
+
+  it("preserves heading levels for positional-question holdouts without changing quoteable source text", () => {
+    const html = `<main><h1>Guide</h1><h2>Install</h2><p>Run the installer.</p>
+      <h3>Advanced setup</h3><p>Set the cache option.</p></main>`;
+    const plain = sourceText(html);
+    const structured = sourceText(html, true);
+    expect(plain).not.toContain("[Heading hierarchy]");
+    expect(structured).toContain("[Heading hierarchy]\n# Guide\n## Install\n### Advanced setup");
+    expect(structured).toContain("Run the installer.");
+    expect(structured).toContain("Advanced setup");
   });
 });
