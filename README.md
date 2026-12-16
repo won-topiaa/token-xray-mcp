@@ -268,8 +268,6 @@ V9 froze 125 new questions on 25 pages unseen in v5–v8 (five per domain), usin
 
 The evaluator adds an `adaptive` arm: during preparation, `readAdaptive()` chooses a route for each question, and the selected Markdown must exactly match the full or ranked prompt, so that arm inherits the same blind grade.
 
-To evaluate the server tool instead, run `npm run benchmark:answers:holdout -- prepare <run-dir> --mcp-adaptive` on a frozen holdout, then run the ordinary answer and blind scoring steps. This mode calls `read_adaptive` over MCP and counts its actual JSON-RPC request and response, including the receipt on full-page reads. It reuses a blind grade only when the Markdown exactly matches one of the graded arms.
-
 | Arm | Correct | Transport tokens | Individual reads costlier than full |
 |---|---:|---:|---:|
 | Full Markdown | 122/125 (97.6%) | 1,428,235 | — |
@@ -313,6 +311,12 @@ Agent fetch tools often return only the first part of a page (Copilot `web_fetch
 On v9, a 20,000-character fetch used 35% more tokens than the adaptive client and was 21 answers less accurate (81.6% vs 98.4%). Its input was cut short on 40 of the 125 questions. The 5,000-character default lost nearly half of the answers. For summaries, the adaptive client now costs the same as full Markdown. That is the accepted trade-off: savings come from the other question types. V10 truncation arms are in the session artifacts too, but its section-order arm predates the outline fix, so it is omitted here.
 
 **Tokenizer fix.** A git-scm page contained a 94,395-character whitespace run. js-tiktoken rescans every adjacent pair on each BPE merge, so this one pre-token took 22 minutes. Long pre-tokens now use the same lowest-rank, leftmost merge rule with a heap: identical token IDs (19,977 for that page; 400 randomized comparisons matched) in 129 ms.
+
+### MCP adaptive fresh intent holdout (v12)
+
+To evaluate the server tool instead of the Node client, run `npm run benchmark:answers:holdout -- prepare <run-dir> --mcp-adaptive` on a frozen holdout, then run the ordinary answer and blind scoring steps. This mode calls `read_adaptive` over MCP and counts its actual JSON-RPC request and response, including the receipt on full-page reads. It reuses a blind grade only when the Markdown exactly matches one of the graded arms.
+
+On 18 fresh questions across six unseen technical and public-reference pages, `read_adaptive` scored **15/18**, `read_relevant` **13/18**, and full Markdown **15/18**. Adaptive scored 6/6 on ordinal items, 6/6 on section order, and 3/6 on summaries; full Markdown scored 6/6, 4/6, and 5/6, respectively. Both summary questions misrouted to sections were answered correctly with full Markdown. Adaptive used 125,458 JSON-RPC tokens versus 168,816 body-only tokens for direct full Markdown (25.7% fewer); `read_relevant` used 63,111 JSON-RPC tokens. The adaptive arm did not pass the accuracy and savings gate on this targeted set. Two blind judges agreed on 48 of 54 answer grades before adjudication.
 
 ### Text-only image handling
 
