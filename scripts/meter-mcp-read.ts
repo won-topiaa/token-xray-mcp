@@ -59,6 +59,14 @@ export async function connectMeter(report: XRayReport) {
       }
       return { text, read: read.meter, intent: receipt.intent };
     },
+    async adaptive(url: string, query: string) {
+      const read = await call("read_adaptive", { url, query });
+      const text = content(read.result, 0);
+      const receipt = receiptSchema.extend({ strategy: z.enum(["full", "sections", "digest"]) })
+        .parse(JSON.parse(content(read.result, 1)));
+      if (receipt.deliveredTokens !== countTokens(text)) throw new Error("Incorrect adaptive receipt");
+      return { text, read: read.meter, strategy: receipt.strategy };
+    },
     async close() { await client.close(); await server.close(); },
   };
 }

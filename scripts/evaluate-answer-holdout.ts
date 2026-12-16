@@ -14,6 +14,7 @@ const arms = ["full", "one-step", "no-doc"] as const;
 type Arm = typeof arms[number];
 type Frozen = { hash: string; pages: FrozenHoldoutPage[] };
 type Prepared = { hash: string; jobs: { id: string; questionId: string; arm: Arm; prompt: string }[];
+  adaptiveTool?: "read_adaptive";
   costs: { id: string; full: number; old: number; optimized: number; adaptive?: number; adaptiveRoute?: "full" | "sections" }[] };
 type Answers = { hash: string; answers: { id: string; answer: string; model: string }[] };
 const outcomes = z.enum(["correct", "partial", "incorrect", "abstained"]);
@@ -36,7 +37,7 @@ function sameIds(expected: string[], actual: string[]) {
     && actual.every(id => expected.includes(id));
 }
 
-async function main(command: string, dir: string) {
+async function main(command: string, dir: string, useMcpAdaptive: boolean) {
   const read = async <T>(name: string): Promise<T> => JSON.parse(await readFile(`${dir}/${name}.json`, "utf8"));
   const save = (name: string, data: unknown) =>
     writeFile(`${dir}/${name}.json`, JSON.stringify(data, null, 2) + "\n", { flag: "wx" });
@@ -49,7 +50,8 @@ async function main(command: string, dir: string) {
   if (new Set(questions.map(q => q.id)).size !== questions.length) throw new Error("Duplicate question IDs");
 
   if (command === "prepare") {
-    const prepared: Prepared = { hash: frozen.hash, jobs: [], costs: [] };
+    const prepared: Prepared = { hash: frozen.hash, jobs: [], costs: [],
+      ...(useMcpAdaptive ? { adaptiveTool: "read_adaptive" } : {}) };
     for (const page of frozen.pages) {
       const report = analyzeFetched(page.fetched);
       if (report.partial) throw new Error(`Partial extraction: ${page.url}`);
@@ -62,14 +64,20 @@ async function main(command: string, dir: string) {
           if (!one.intent && old.text !== one.text) throw new Error(`One-step evidence changed: ${q.id}`);
           const optimized = one.read.request + one.read.response;
           // The adaptive route sends exactly the full or ranked prompt, so it inherits that arm's blind grade.
-          const adaptive = await readAdaptive(report, { query: q.question });
+          const adaptive = useMcpAdaptive
+            ? await meter.adaptive(page.url, q.question).then(({ text, strategy, read }) => ({
+              markdown: text, strategy, cost: read.request + read.response,
+            }))
+            : await readAdaptive(report, { query: q.question }).then(result => ({
+              markdown: result.markdown, strategy: result.strategy, cost: result.receipt.selectedCostTokens,
+            }));
           if (adaptive.markdown !== (adaptive.strategy === "full" ? report.markdown : one.text)
-            || (adaptive.strategy === "sections" && adaptive.receipt.selectedCostTokens !== optimized)) {
+            || (!useMcpAdaptive && adaptive.strategy === "sections" && adaptive.cost !== optimized)) {
             throw new Error(`Adaptive preflight diverged from metered arms: ${q.id}`);
           }
           prepared.costs.push({ id: q.id, full: report.markdownTokens,
             old: old.outline.request + old.outline.response + old.read.request + old.read.response,
-            optimized, adaptive: adaptive.receipt.selectedCostTokens, adaptiveRoute: adaptive.strategy });
+            optimized, adaptive: adaptive.cost, adaptiveRoute: adaptive.strategy === "full" ? "full" : "sections" });
           const context = { full: report.markdown, "one-step": one.text, "no-doc": undefined };
           for (const arm of arms) prepared.jobs.push({ id: randomUUID(), questionId: q.id, arm, prompt: prompt(q.question, context[arm]) });
         }
@@ -266,7 +274,7 @@ async function main(command: string, dir: string) {
   const gate = overall.valid >= minValid && Object.values(families).every(f => f.valid >= minFamily && f.optimizedCorrect / f.questions >= 0.9)
     && overall.optimizedCorrect / overall.questions >= 0.95
     && overall.fullCorrect - overall.optimizedCorrect <= overall.questions * 0.05 && savings >= 0.3;
-  const summary = { hash, generator: answers[0]?.model, reviewers: reviews.map(r => r.model), adjudicators: adjudication.models,
+  const summary = { hash, adaptiveTool: prepared.adaptiveTool, generator: answers[0]?.model, reviewers: reviews.map(r => r.model), adjudicators: adjudication.models,
     disagreements: disagreements.length, judgeAgreement: 1 - disagreements.length / ids.length,
     rubricFlags: flags, invalid: adjudication.invalid, overall, families, categories, totals, savings,
     answerable: { ...summarize(answerableRows), totals: answerableTotals,
@@ -281,10 +289,11 @@ async function main(command: string, dir: string) {
   console.log(JSON.stringify(summary, null, 2));
 }
 
-const [, , command, dir] = process.argv;
-if (!dir || !["prepare", "answers", "export-review", "judge-a", "judge-b", "export-disputes", "adjudicate", "score"].includes(command)) {
-  console.error("Usage: evaluate-answer-holdout <prepare|answers|export-review|judge-a|judge-b|export-disputes|adjudicate|score> <run-dir>");
+const [, , command, dir, option] = process.argv;
+if (!dir || !["prepare", "answers", "export-review", "judge-a", "judge-b", "export-disputes", "adjudicate", "score"].includes(command)
+  || (option !== undefined && (command !== "prepare" || option !== "--mcp-adaptive"))) {
+  console.error("Usage: evaluate-answer-holdout <prepare|answers|export-review|judge-a|judge-b|export-disputes|adjudicate|score> <run-dir> [--mcp-adaptive (prepare only)]");
   process.exitCode = 1;
 } else {
-  main(command, dir).catch(error => { console.error(error); process.exitCode = 1; });
+  main(command, dir, option === "--mcp-adaptive").catch(error => { console.error(error); process.exitCode = 1; });
 }

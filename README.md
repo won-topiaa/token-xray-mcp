@@ -206,7 +206,7 @@ npm run --silent read -- https://react.dev/learn "What is a React component?"
 
 The command writes only the selected Markdown to stdout and the route and token receipt to stderr. Node agents can also call `readAdaptive(url, { query, maxSections?, maxTokens? })` from `token-xray-mcp/client` and send only the returned `markdown` to the model. The same API accepts raw HTML or an existing `XRayReport`; pass a report to reuse its extraction and image settings without fetching again.
 
-The Node client analyzes a URL once, previews `read_relevant` from that snapshot, and counts its JSON-RPC request and response (including the receipt). `read_adaptive` applies the matching decision in the MCP server, so routing does not depend on a particular Node integration. Both routes prefer full Markdown for position-critical and summary intents unless the caller's explicit `maxTokens` cap blocks it. For ordinary questions they use sections unless the full response costs no more.
+The Node client analyzes a URL once, previews `read_relevant` from that snapshot, and compares its JSON-RPC round trip with sending full Markdown directly. With `read_adaptive`, both alternatives use the same MCP call, so the server compares the two response payloads instead. Both routes prefer full Markdown for position-critical and summary intents unless the caller's explicit `maxTokens` cap blocks it.
 
 On the consumed 125-question v8 replay, the client chose full Markdown 42 times and ranked sections 83 times. Reads costlier than full Markdown fell from 42/125 to 0/125, and the total routing-meter count fell from 335,887 to 325,427 tokens. Complete quote retention remained 95/100. This replay measures cost and quote retention, not new model-answer accuracy.
 
@@ -267,6 +267,8 @@ MCP transport used 335,887 tokens versus 1,572,555 for direct Markdown (78.6% ag
 V9 froze 125 new questions on 25 pages unseen in v5–v8 (five per domain), using the same Copilot-only pipeline: GPT-6.2 Sol authored, Gemini 4 Neon audited rubrics, Grok 4.7 answered, MAI Code 2 and Kimi K3 graded blind, and GPT-6.3 Astra adjudicated disagreements. Before any answers were generated, nine candidates were replaced: three failed rubric review or the minimum-length check (Node.js Learn, Rust Book chapter 1, a navigation-only Treasury page), one returned HTTP 403 (IOSCO), one was the oversized page that timed out in v8 (Wikipedia AI), and four extracted partially (SQLite, Elastic, an AWS blog, FSB). Freezing now rejects partially extracted pages before authoring questions.
 
 The evaluator adds an `adaptive` arm: during preparation, `readAdaptive()` chooses a route for each question, and the selected Markdown must exactly match the full or ranked prompt, so that arm inherits the same blind grade.
+
+To evaluate the server tool instead, run `npm run benchmark:answers:holdout -- prepare <run-dir> --mcp-adaptive` on a frozen holdout, then run the ordinary answer and blind scoring steps. This mode calls `read_adaptive` over MCP and counts its actual JSON-RPC request and response, including the receipt on full-page reads. It reuses a blind grade only when the Markdown exactly matches one of the graded arms.
 
 | Arm | Correct | Transport tokens | Individual reads costlier than full |
 |---|---:|---:|---:|
