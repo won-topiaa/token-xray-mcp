@@ -15,7 +15,9 @@ type Arm = typeof arms[number];
 type Frozen = { hash: string; pages: FrozenHoldoutPage[] };
 type Prepared = { hash: string; jobs: { id: string; questionId: string; arm: Arm; prompt: string }[];
   adaptiveTool?: "read_adaptive";
-  costs: { id: string; full: number; old: number; optimized: number; adaptive?: number; adaptiveRoute?: "full" | "sections" }[] };
+  declaredSummary?: true;
+  costs: { id: string; full: number; old: number; optimized: number; adaptive?: number; adaptiveRoute?: "full" | "sections";
+    automatic?: { tokens: number; route: "full" | "sections" } }[] };
 type Answers = { hash: string; answers: { id: string; answer: string; model: string }[] };
 const outcomes = z.enum(["correct", "partial", "incorrect", "abstained"]);
 const grade = z.object({ id: z.string(), outcome: outcomes, reason: z.string().min(1) });
@@ -37,7 +39,9 @@ function sameIds(expected: string[], actual: string[]) {
     && actual.every(id => expected.includes(id));
 }
 
-async function main(command: string, dir: string, useMcpAdaptive: boolean) {
+async function main(command: string, dir: string, option?: string) {
+  const useMcpAdaptive = option !== undefined;
+  const declareSummary = option === "--mcp-declared-summary";
   const read = async <T>(name: string): Promise<T> => JSON.parse(await readFile(`${dir}/${name}.json`, "utf8"));
   const save = (name: string, data: unknown) =>
     writeFile(`${dir}/${name}.json`, JSON.stringify(data, null, 2) + "\n", { flag: "wx" });
@@ -51,7 +55,8 @@ async function main(command: string, dir: string, useMcpAdaptive: boolean) {
 
   if (command === "prepare") {
     const prepared: Prepared = { hash: frozen.hash, jobs: [], costs: [],
-      ...(useMcpAdaptive ? { adaptiveTool: "read_adaptive" } : {}) };
+      ...(useMcpAdaptive ? { adaptiveTool: "read_adaptive" } : {}),
+      ...(declareSummary ? { declaredSummary: true } : {}) };
     for (const page of frozen.pages) {
       const report = analyzeFetched(page.fetched);
       if (report.partial) throw new Error(`Partial extraction: ${page.url}`);
@@ -64,20 +69,28 @@ async function main(command: string, dir: string, useMcpAdaptive: boolean) {
           if (!one.intent && old.text !== one.text) throw new Error(`One-step evidence changed: ${q.id}`);
           const optimized = one.read.request + one.read.response;
           // The adaptive route sends exactly the full or ranked prompt, so it inherits that arm's blind grade.
-          const adaptive = useMcpAdaptive
-            ? await meter.adaptive(page.url, q.question).then(({ text, strategy, read }) => ({
+          const mcpAdaptive = (intent?: "summary") =>
+            meter.adaptive(page.url, q.question, intent).then(({ text, strategy, read }) => ({
               markdown: text, strategy, cost: read.request + read.response,
-            }))
+            }));
+          const automatic = useMcpAdaptive
+            ? await mcpAdaptive()
             : await readAdaptive(report, { query: q.question }).then(result => ({
               markdown: result.markdown, strategy: result.strategy, cost: result.receipt.selectedCostTokens,
             }));
+          const declared = declareSummary && q.category === "summary";
+          const adaptive = declared ? await mcpAdaptive("summary") : automatic;
           if (adaptive.markdown !== (adaptive.strategy === "full" ? report.markdown : one.text)
+            || automatic.markdown !== (automatic.strategy === "full" ? report.markdown : one.text)
+            || (declared && adaptive.strategy !== "full")
             || (!useMcpAdaptive && adaptive.strategy === "sections" && adaptive.cost !== optimized)) {
             throw new Error(`Adaptive preflight diverged from metered arms: ${q.id}`);
           }
           prepared.costs.push({ id: q.id, full: report.markdownTokens,
             old: old.outline.request + old.outline.response + old.read.request + old.read.response,
-            optimized, adaptive: adaptive.cost, adaptiveRoute: adaptive.strategy === "full" ? "full" : "sections" });
+            optimized, adaptive: adaptive.cost, adaptiveRoute: adaptive.strategy === "full" ? "full" : "sections",
+            ...(declareSummary ? { automatic: { tokens: automatic.cost,
+              route: automatic.strategy === "full" ? "full" : "sections" } } : {}) });
           const context = { full: report.markdown, "one-step": one.text, "no-doc": undefined };
           for (const arm of arms) prepared.jobs.push({ id: randomUUID(), questionId: q.id, arm, prompt: prompt(q.question, context[arm]) });
         }
@@ -238,6 +251,7 @@ async function main(command: string, dir: string, useMcpAdaptive: boolean) {
     return { question: q.question, family: q.family, category: q.category,
       valid: !adjudication.invalid.some(x => x.questionId === q.id), cost, quoteCount: q.quotes.length,
       full: byArm("full"), optimized: byArm("one-step"), noDoc: byArm("no-doc"),
+      ...(cost.automatic ? { automatic: byArm(cost.automatic.route === "full" ? "full" : "one-step") } : {}),
       adaptive: cost.adaptiveRoute === undefined ? undefined
         : { route: cost.adaptiveRoute, ...byArm(cost.adaptiveRoute === "full" ? "full" : "one-step") } };
   });
@@ -247,6 +261,11 @@ async function main(command: string, dir: string, useMcpAdaptive: boolean) {
     optimizedCorrect: r.filter(x => x.valid && x.optimized.outcome === "correct").length,
     noDocCorrect: r.filter(x => x.valid && x.noDoc.outcome === "correct").length,
     adaptiveCorrect: r.filter(x => x.valid && x.adaptive?.outcome === "correct").length,
+    ...(prepared.declaredSummary ? {
+      automaticCorrect: r.filter(x => x.valid && x.automatic?.outcome === "correct").length,
+      automaticTokens: r.reduce((sum, x) => sum + (x.cost.automatic?.tokens ?? 0), 0),
+      adaptiveTokens: r.reduce((sum, x) => sum + (x.cost.adaptive ?? 0), 0),
+    } : {}),
     pairedLosses: r.filter(x => x.valid && x.full.outcome === "correct" && x.optimized.outcome !== "correct").length,
     pairedGains: r.filter(x => x.valid && x.full.outcome !== "correct" && x.optimized.outcome === "correct").length,
     fullQuotes: r.filter(x => x.valid && x.quoteCount > 0 && x.full.retainedQuotes === x.quoteCount).length,
@@ -274,7 +293,8 @@ async function main(command: string, dir: string, useMcpAdaptive: boolean) {
   const gate = overall.valid >= minValid && Object.values(families).every(f => f.valid >= minFamily && f.optimizedCorrect / f.questions >= 0.9)
     && overall.optimizedCorrect / overall.questions >= 0.95
     && overall.fullCorrect - overall.optimizedCorrect <= overall.questions * 0.05 && savings >= 0.3;
-  const summary = { hash, adaptiveTool: prepared.adaptiveTool, generator: answers[0]?.model, reviewers: reviews.map(r => r.model), adjudicators: adjudication.models,
+  const summary = { hash, adaptiveTool: prepared.adaptiveTool, declaredSummary: prepared.declaredSummary,
+    generator: answers[0]?.model, reviewers: reviews.map(r => r.model), adjudicators: adjudication.models,
     disagreements: disagreements.length, judgeAgreement: 1 - disagreements.length / ids.length,
     rubricFlags: flags, invalid: adjudication.invalid, overall, families, categories, totals, savings,
     answerable: { ...summarize(answerableRows), totals: answerableTotals,
@@ -291,9 +311,9 @@ async function main(command: string, dir: string, useMcpAdaptive: boolean) {
 
 const [, , command, dir, option] = process.argv;
 if (!dir || !["prepare", "answers", "export-review", "judge-a", "judge-b", "export-disputes", "adjudicate", "score"].includes(command)
-  || (option !== undefined && (command !== "prepare" || option !== "--mcp-adaptive"))) {
-  console.error("Usage: evaluate-answer-holdout <prepare|answers|export-review|judge-a|judge-b|export-disputes|adjudicate|score> <run-dir> [--mcp-adaptive (prepare only)]");
+  || (option !== undefined && (command !== "prepare" || !["--mcp-adaptive", "--mcp-declared-summary"].includes(option)))) {
+  console.error("Usage: evaluate-answer-holdout <prepare|answers|export-review|judge-a|judge-b|export-disputes|adjudicate|score> <run-dir> [--mcp-adaptive|--mcp-declared-summary (prepare only)]");
   process.exitCode = 1;
 } else {
-  main(command, dir, option === "--mcp-adaptive").catch(error => { console.error(error); process.exitCode = 1; });
+  main(command, dir, option).catch(error => { console.error(error); process.exitCode = 1; });
 }

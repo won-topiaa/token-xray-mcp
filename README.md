@@ -318,6 +318,12 @@ To evaluate the server tool instead of the Node client, run `npm run benchmark:a
 
 On 18 fresh questions across six unseen technical and public-reference pages, `read_adaptive` scored **15/18**, `read_relevant` **13/18**, and full Markdown **15/18**. Adaptive scored 6/6 on ordinal items, 6/6 on section order, and 3/6 on summaries; full Markdown scored 6/6, 4/6, and 5/6, respectively. Both summary questions that automatic detection misrouted were answered correctly with full Markdown. `intent: "summary"` now lets clients force that route for those phrasings. Adaptive used 125,458 JSON-RPC tokens versus 168,816 body-only tokens for direct full Markdown (25.7% fewer); `read_relevant` used 63,111 JSON-RPC tokens. The auto-detected adaptive arm did not pass the accuracy and savings gate on this targeted set. Two blind judges agreed on 48 of 54 answer grades before adjudication.
 
+### Explicit summary override holdout (v13)
+
+Use `prepare <run-dir> --mcp-declared-summary` with the same evaluator to compare both MCP routes. It supplies `intent: "summary"` only to questions labeled summary in the frozen rubric, meters both calls, and requires exact Markdown equality before sharing any blind grade. This tests the override when a caller knows the intent, not whether an agent would set it correctly.
+
+On six new pages (React Effects, MDN Flexbox, Python data structures, tidal power, geothermal power, and pumped-storage hydroelectricity), both adaptive routes scored **15/18** versus **16/18** for direct full Markdown and **11/18** for `read_relevant`. Both adaptive routes matched the full Markdown on all six summaries (5/6 correct); automatic routing already detected all six. The one adaptive loss against full Markdown was a section-order question (4/6 vs. 5/6). The declared route used 236,861 JSON-RPC tokens versus 328,134 full Markdown body tokens (27.8% fewer), below the 30% savings gate. Two additional, ungraded paraphrases tested the override directly: React Effects and geothermal power both switched from sections to byte-for-byte full Markdown only when the caller supplied `intent: "summary"`.
+
 ### Text-only image handling
 
 The analyzer now omits image URLs/embeds by default, while retaining descriptive alt text and captions; `includeImageLinks: true` opts back in. This project fetches HTML only and never downloads or submits image pixels, so these are metadata savings—not savings from visual tokens. Raw HTML token counts and bucket decomposition still use the original fetched HTML.

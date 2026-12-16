@@ -59,8 +59,8 @@ export async function connectMeter(report: XRayReport) {
       }
       return { text, read: read.meter, intent: receipt.intent };
     },
-    async adaptive(url: string, query: string) {
-      const read = await call("read_adaptive", { url, query });
+    async adaptive(url: string, query: string, intent?: "summary") {
+      const read = await call("read_adaptive", { url, query, ...(intent ? { intent } : {}) });
       const text = content(read.result, 0);
       const receipt = receiptSchema.extend({ strategy: z.enum(["full", "sections", "digest"]) })
         .parse(JSON.parse(content(read.result, 1)));
