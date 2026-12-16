@@ -379,6 +379,15 @@ describe("section tools", () => {
     expect(first.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Organization of this document; 2\. Types of streams\nSelected: section 1 of 2, H3 "Organization of this document"\./);
     const explicit = await relevant(url, "What is the first H2 section?");
     expect(explicit.text).toMatch(/Selected: section 1 of 1, H2 "Stream"\./);
+    // A long section split into parts keeps one outline entry even though only its first part carries the "#" link.
+    const long = (k: string) => Array.from({ length: 6 }, (_, p) => `<p>${Array.from({ length: 90 }, (_, i) => `${k} detail ${p}-${i}.`).join(" ")}</p>`).join("");
+    const split = `<title>Stream | Node.js v25 Documentation</title><main><h2>Stream<a href="#stream">#</a></h2><p>Intro.</p>
+      <h3>Types of streams<a href="#types">#</a></h3>${long("Types")}<h3>API for stream consumers<a href="#api">#</a></h3><p>Consumers read.</p>
+      <h3>Additional notes<a href="#notes">#</a></h3><p>Notes.</p></main>`;
+    expect((await relevant(split, "What is the second highest-level section below the page title?")).text)
+      .toMatch(/^Page outline \(top-level sections in order\): 1\. Types of streams; 2\. API for stream consumers; 3\. Additional notes\nSelected: section 2 of 3, H3 "API for stream consumers"\./);
+    // "at the first level" after the noun is not a heading level for the target section.
+    expect((await relevant(split, "What is the second section at the first level below the page title?")).receipt.headingLevel).toBeUndefined();
     // A title-like first H2 followed by sibling H2s is ambiguous: send the whole page instead of guessing.
     const siblings = `<title>Stream | Docs</title><main><h2>Stream</h2><p>Intro.</p><h3>Organization</h3><p>Two parts.</p>
       <h2>API for stream consumers</h2><p>Consumers read.</p><h3>Writable streams</h3><p>Write data.</p></main>`;
@@ -397,6 +406,14 @@ describe("section tools", () => {
     expect((await relevant(url, "What are the contents of the fourth H2 section?")).text).toMatch(/Selected: section 4 of 4, H2 "Conclusion"\./);
     expect((await relevant(url, "Where is the table of contents, and what is the second H2 heading?")).receipt)
       .toMatchObject({ strategy: "full", reason: "section-position-needs-full-page" });
+  });
+
+  it("does not count a page feedback block as the last article section", async () => {
+    const url = `<main><h1>Using the Fetch API</h1><p>Intro.</p><h2>Making a request</h2><p>Call fetch().</p>
+      <h2>Handling the response</h2><p>Check ok.</p><h2>See also</h2><ul><li>Service workers</li></ul>
+      <h2>Help improve MDN</h2><p>Was this page helpful to you?</p></main>`;
+    expect((await relevant(url, "What is the last H2 section below the page title, and what does it explain?")).text)
+      .toMatch(/Selected: section 3 of 3, H2 "See also"\./);
   });
 
   it("states the selected section's heading level so nested headings are not mistaken for it", async () => {

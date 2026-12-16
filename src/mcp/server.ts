@@ -93,7 +93,7 @@ const referenceMatter = /^(?:references?|sources?|citations?|further reading|ext
 const referenceIntent = /\b(?:references?|citations?|cite|cited|bibliograph(?:y|ies)|external links|further reading)\b|\bsources?\b.{0,24}\b(?:list|include|provide|give|name|identify|link)\b|\b(?:list|include|provide|give|name|identify|link)\b.{0,24}\bsources?\b|출처|참고\s*문헌|인용|외부\s*링크/i;
 // Recirculation widgets that extraction keeps as headings but readers do not count as article sections.
 const recirculation = /^(?:recommended(?: stories| for you)?|related(?: stories| articles| content| posts| reading)?|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending)\b/i;
-const pageChromeHeading = /^(?:topics|contents|table of contents|on this page|in this article|submit correction|about us|legal disclaimer|most read|popular(?: stories| articles)?|related (?:stories|articles|content))\b/i;
+const pageChromeHeading = /^(?:topics|contents|table of contents|on this page|in this article|submit correction|help improve (?:mdn|this (?:page|article|site|doc(?:ument(?:ation)?)?))|was this (?:page|article) helpful|about us|legal disclaimer|most read|popular(?: stories| articles)?|related (?:stories|articles|content))\b/i;
 const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");
 
 // Docs sites append a "#" permalink to headings (`## Stream[#](#stream)`); it is not part of the title.
@@ -105,8 +105,10 @@ function headingGroups(sections: Section[]) {
     let heading = baseHeading(section.heading).trim();
     if (anchorHeading.test(section.markdown.split("\n", 1)[0])) heading = heading.replace(/\s*#$/, "");
     const previous = groups.at(-1);
-    // A table (level 0) belongs to the heading it sits under, so split parts around it stay one section.
-    if (previous && (section.level === 0 || (previous.heading === heading && previous.level === section.level))) {
+    // A table (level 0), or a later part of a long section (no H1–H3 line of its own), belongs to the heading
+    // it sits under, so split parts stay one section even when only the first part shows a "#" permalink.
+    const continues = !/^#{1,3}[ \t]/.test(section.markdown);
+    if (previous && (section.level === 0 || continues || (previous.heading === heading && previous.level === section.level))) {
       previous.parts.push(section);
     } else groups.push({ heading, level: section.level, parts: [section] });
   }
@@ -158,7 +160,9 @@ export function positionalIntent(query: string): Positional | undefined {
     if (kind === "section" && /\b(?:table of contents|contents|toc)\s+(?:as|is)\s+(?:the\s+)?$/.test(text.slice(0, match.index))) continue;
     if (kind) {
       const heading = following.find(word => /^h[1-6]$/.test(word));
-      const level = /\blevel (one|two|three|[123])\b|\b(first|second|third) level\b/.exec(following.join(" "));
+      // Only wording before the noun ("sixth level-two section") names its level; "at the first level" does not.
+      const level = /\blevel (one|two|three|[123])\b|\b(first|second|third) level\b/
+        .exec(following.slice(0, following.findIndex(word => structure(word))).join(" "));
       const headingLevel = heading ? Number(heading[1]) as Positional["headingLevel"]
         : kind === "section" && level ? levelWords[level[1] ?? level[2]] : undefined;
       const contents = kind === "section" ? contentsRule(text) : undefined;
