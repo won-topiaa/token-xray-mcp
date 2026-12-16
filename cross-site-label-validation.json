@@ -1,0 +1,1286 @@
+{
+  "frozenAt": "2026-12-15T16:40:22.860Z",
+  "questionHash": "e5f3fb876d3dd67e95f9c8a29619fb73c5596b12e6655681434c373e849d2724",
+  "questionCount": 125,
+  "pageCount": 25,
+  "sourcePageHashes": {
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter": "dc6350a2483e9a4b74bcb44101e7c8efaecc0c54456288e1c99b24ffdae478c2",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all": "f8926d8674cfd738e3ac19d8c904c636d78b8d97465068fff77cf371b598e0d7",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map": "17a4fddd1a82059a9baca6b56bd89b00f31402308f103d81094afe9ec240e47e",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8",
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html": "3a65ed69f78481ede11296d2a6f7f7a85038ca9151265cca722c5549033640b2",
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html": "947d88b66e140bd97a1e77ea0ca2a6e9f2832579405d95a1369b3f8f017ba98c",
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html": "74985e2a0e827b30db6d43aa356994779636ae0a489d85d684e62fb42e6345a4",
+    "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html": "7f7f5b1afc07bfde1e0f0a188572ec722fa25601b975e4241ae742f6c9f5de41",
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html": "69bcdfb7b008c00b771110eb8de2d29a9b834c53e3a91d3931f9e4a3fd577ae0",
+    "https://react.dev/reference/react/useState": "cee32a12c7f21768921ff03de3a77694d41c445f95afccb3e28b9f65bf39ed92",
+    "https://react.dev/reference/react/useEffect": "4ff1976ace3467ff42dbcb14873e9de8952f1f3b43034aa2ac4ae8de4845eda3",
+    "https://react.dev/reference/react/useReducer": "1f8f68c392f9ec005e9d763b55c9fba14dd139e0781221304e33ebe42e361bdc",
+    "https://react.dev/reference/react/useRef": "74cc6fd5305ada961b7b1ae6ba9d515b8f65a07fd848e2d92715de69d5d469d0",
+    "https://react.dev/reference/react/useContext": "b2bbd2de831abf29df2c0d5ae85a50bccda720066eae2e054d816528802264fc",
+    "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html": "bc5fc387d55d5985825e01089a08f52fab906654f149340ce83e878da49ef1f1",
+    "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html": "3f8c5fd78cd79a997b3b72cddf16b38a7503954d8dd76ff0a77caa0885258b06",
+    "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html": "978923b5addd0be1ee1011df8ee35e724f24db3657fdef5e1fc05e37090c37c9",
+    "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html": "df5687bb5416fa9d20639bddd772009e9a1221758d15e121bfbd7566ed11a9a8",
+    "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html": "7a47d1d9f3a7cda3a9c87870f5a2037774beb0b6239f21dcd8872280ff56a779",
+    "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_sdg_workflows.html": "eba5b6baddd792fa2f5919d0f6ad689a6f3dafd51d0fed434bade46f592bcf46",
+    "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_getting_started.html": "be8b61264577aa16691487219acefe905ef57f38deec1cec36b6d9f07db9b402",
+    "https://isaac-sim.github.io/IsaacLab/main/index.html": "c62df63c3f2be4af34eaf5ee6c2d22c1c54cf0b56c8be320142261889cf279ce",
+    "https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/import_urdf.html": "263aa6d44dd4a89bbfcea387081277d2802fffc7f156d40b6d022473dbb2d261",
+    "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/tutorial_series/tutorial_ros2_turtlebot.html": "344c044dd977a33e478b6b887a2deb89da5b3926d1c7f69e1271b1a2666115ae"
+  },
+  "labels": [
+    {
+      "id": "mdn-1-1",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "question": "What kind of copy does filter create?",
+      "selector": "p",
+      "cue": "creates a shallow copy",
+      "sourceHash": "dc6350a2483e9a4b74bcb44101e7c8efaecc0c54456288e1c99b24ffdae478c2",
+      "blockHash": "9cfd5aa938dc9e05cb8fa6bb5f3c40c29a502c77c867050d40a9ad11e4304c20",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-1-2",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "question": "What does filter return when no elements pass?",
+      "selector": "p",
+      "cue": "an empty array is returned",
+      "sourceHash": "dc6350a2483e9a4b74bcb44101e7c8efaecc0c54456288e1c99b24ffdae478c2",
+      "blockHash": "8b33c06f5f1982654478efae42e3ea01e05e45df8bc3b82a5d4ecd6e23699bcf",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-1-3",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "question": "Does filter call its callback for sparse-array empty slots?",
+      "selector": "p",
+      "cue": "It is not invoked for empty slots",
+      "sourceHash": "dc6350a2483e9a4b74bcb44101e7c8efaecc0c54456288e1c99b24ffdae478c2",
+      "blockHash": "4837145ddebed2fc6199122e04a2c3a52ee35c8e0dce4517316deba8443e2adb",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-1-4",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "question": "What callback result keeps an element in the output?",
+      "selector": "p",
+      "cue": "return a truthy value to keep the element",
+      "sourceHash": "dc6350a2483e9a4b74bcb44101e7c8efaecc0c54456288e1c99b24ffdae478c2",
+      "blockHash": "2a79ca05728f1375d6d7d0c904ae7a42eb1f98c4a13a8e59967869ad7cf8d6ea",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-1-5",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "question": "What does filter require from a generic receiver?",
+      "selector": "p",
+      "cue": "integer-keyed properties",
+      "sourceHash": "dc6350a2483e9a4b74bcb44101e7c8efaecc0c54456288e1c99b24ffdae478c2",
+      "blockHash": "e75b0469f9606c88cc3ff495d990b8751b89b377f7cec3148d47d7901940128d",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-2-1",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "question": "What does map create from the callback results?",
+      "selector": "p",
+      "cue": "creates a new array populated",
+      "sourceHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
+      "blockHash": "3928d81bba6b1f4eff74ae7710267b057b1a13c10ff93e4c714b67e5384dc757",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-2-2",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "question": "How is each callback return value added to the result?",
+      "selector": "p",
+      "cue": "added as a single element",
+      "sourceHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
+      "blockHash": "45b55693f057506ac4f22b16144d1aa651f44ba2609ab1d6ca2af56b985fce27",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-2-3",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "question": "Does map invoke its callback for empty sparse-array slots?",
+      "selector": "p",
+      "cue": "It is not invoked for empty slots",
+      "sourceHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
+      "blockHash": "4837145ddebed2fc6199122e04a2c3a52ee35c8e0dce4517316deba8443e2adb",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-2-4",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "question": "What properties does map require from a generic receiver?",
+      "selector": "p",
+      "cue": "length property and integer-keyed properties",
+      "sourceHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
+      "blockHash": "d845d64d85d8b217284641c28c87ae7e128545c9dfd1d6ed05a9e293769eb06c",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-2-5",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "question": "What should you use instead of map when you do not use its returned array?",
+      "selector": "p",
+      "cue": "use forEach or for...of instead",
+      "sourceHash": "8fff40cac8dfba14beb6ddd4acc83921a248441ffa090a85d3fb0271bdc3d2bc",
+      "blockHash": "902486e742fb7a84d572850392ce63f3eeea53ceff4a1ab93a509952375fd8ce",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-3-1",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      "question": "What does Promise.all fulfill with?",
+      "selector": "p,li",
+      "cue": "array of the fulfillment values",
+      "sourceHash": "f8926d8674cfd738e3ac19d8c904c636d78b8d97465068fff77cf371b598e0d7",
+      "blockHash": "576a3ebca4564c359796135ea9f4564d2055e954782e0218577c1ce7e2253c27",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-3-2",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      "question": "What causes Promise.all to reject?",
+      "selector": "p,li",
+      "cue": "rejects when any of the input's promises rejects",
+      "sourceHash": "f8926d8674cfd738e3ac19d8c904c636d78b8d97465068fff77cf371b598e0d7",
+      "blockHash": "576a3ebca4564c359796135ea9f4564d2055e954782e0218577c1ce7e2253c27",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-3-3",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      "question": "In what order are Promise.all values returned?",
+      "selector": "p,li",
+      "cue": "in the order of the promises passed, regardless of completion order",
+      "sourceHash": "f8926d8674cfd738e3ac19d8c904c636d78b8d97465068fff77cf371b598e0d7",
+      "blockHash": "07d2e919fddefbfffc61f10b698714b23434dc53680358c66b6f764ccbcc32de",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-3-4",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      "question": "Does rejecting Promise.all cancel the remaining operations?",
+      "selector": "p,li",
+      "cue": "does not cancel the remaining operations",
+      "sourceHash": "f8926d8674cfd738e3ac19d8c904c636d78b8d97465068fff77cf371b598e0d7",
+      "blockHash": "005ef1de61e139ec51966e1ff9901822e17b88b22bbb17b22baf468e6270d263",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-3-5",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      "question": "Can functions be passed directly to Promise.all instead of promises?",
+      "selector": "p,li",
+      "cue": "Directly passing the functions to Promise.all does not work",
+      "sourceHash": "f8926d8674cfd738e3ac19d8c904c636d78b8d97465068fff77cf371b598e0d7",
+      "blockHash": "c2423940f05aece59918fdfaa4194688f9c04d1a0557246e304d48a81408ed10",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-4-1",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "question": "In what order does Map remember keys?",
+      "selector": "p",
+      "cue": "remembers the original insertion order",
+      "sourceHash": "17a4fddd1a82059a9baca6b56bd89b00f31402308f103d81094afe9ec240e47e",
+      "blockHash": "2ca107976b10d4ceb58f9176b0a70570f4454dd798f65b9111bff156a443d3f9",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-4-2",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "question": "Can a Map key occur more than once?",
+      "selector": "p",
+      "cue": "A key in the Map may only occur once",
+      "sourceHash": "17a4fddd1a82059a9baca6b56bd89b00f31402308f103d81094afe9ec240e47e",
+      "blockHash": "89164709e5473e7d8883589777f73332c0fe3d80b021300b9b3d3b3de60749f8",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-4-3",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "question": "What equality algorithm does Map use for values?",
+      "selector": "p",
+      "cue": "SameValueZero algorithm",
+      "sourceHash": "17a4fddd1a82059a9baca6b56bd89b00f31402308f103d81094afe9ec240e47e",
+      "blockHash": "d0d1802495871df7796378968a8396e9970952213674cd8b2639a0ab1f6e6d7b",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-4-4",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "question": "How are object keys compared in a Map?",
+      "selector": "p",
+      "cue": "compared by reference, not by value",
+      "sourceHash": "17a4fddd1a82059a9baca6b56bd89b00f31402308f103d81094afe9ec240e47e",
+      "blockHash": "d0d1802495871df7796378968a8396e9970952213674cd8b2639a0ab1f6e6d7b",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-4-5",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "question": "What can happen when untrusted keys are stored on a normal object?",
+      "selector": "p",
+      "cue": "prototype pollution attacks",
+      "sourceHash": "17a4fddd1a82059a9baca6b56bd89b00f31402308f103d81094afe9ec240e47e",
+      "blockHash": "14f84979441320a1a6195cf0dc1c4d2da953c27e94b18f2e13b5ee25aaf07def",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-5-1",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Does string slice modify the original string?",
+      "selector": "p,li",
+      "cue": "without modifying the original string",
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8",
+      "blockHash": "3a7456b04f8d6373ccf58de14338ccf6235b7b30aebdbed38ff01ac918b65297",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-5-2",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Is indexEnd included in the slice?",
+      "selector": "p,li",
+      "cue": "up to but not including indexEnd",
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8",
+      "blockHash": "e058c5ed0cd679c89f217268486b9c962700b75f4f30be1004a9fbf709637cc9",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-5-3",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "How is a negative indexStart interpreted?",
+      "selector": "p,li",
+      "cue": "If indexStart < 0",
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8",
+      "blockHash": "74bcc8092a41ab207cb5c53dcc11d956eb94bd23e45aca4d880fa7a846aa6714",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-5-4",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "Where does slice end when indexEnd is omitted?",
+      "selector": "p,li",
+      "cue": "slice() extracts to the end of the string",
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8",
+      "blockHash": "f714ceff0c52376d2f44abd77f54e5ce73d57620d9a6de6e2194fa30e66f0b38",
+      "candidateCount": 1
+    },
+    {
+      "id": "mdn-5-5",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice",
+      "question": "What does slice return when normalized indexEnd is before indexStart?",
+      "selector": "p,li",
+      "cue": "If indexEnd <= indexStart after normalizing negative values",
+      "sourceHash": "576cb93b7c00edc55ddbe2f348a1ed06940af2f913305014a7833be2ccf1fed8",
+      "blockHash": "d4bd27f8d3c388475352cb567819c8f9dc1d9956ff1e953b47d6c4aa8d4bd861",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-1-1",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "question": "What are the default and standard maximum Lambda timeouts?",
+      "selector": "p",
+      "cue": "default value for this setting is 3 seconds",
+      "sourceHash": "3a65ed69f78481ede11296d2a6f7f7a85038ca9151265cca722c5549033640b2",
+      "blockHash": "869ad5e017a8c8d28c5b5d823f5fa1be153370294e2939a0cbe3e4f05d296390",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-1-2",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "question": "What extended timeout applies to Lambda Managed Instances and which invocation types qualify?",
+      "selector": "p",
+      "cue": "asynchronous invocations and event source mapping invocations",
+      "sourceHash": "3a65ed69f78481ede11296d2a6f7f7a85038ca9151265cca722c5549033640b2",
+      "blockHash": "dfa39d022af0ce7e10982041bb36e6510b3368f274853786f0bfeabe050e8c6d",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-1-3",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "question": "What should be increased before raising timeout for an SQS event source?",
+      "selector": "p",
+      "cue": "increase the queue's visibility timeout",
+      "sourceHash": "3a65ed69f78481ede11296d2a6f7f7a85038ca9151265cca722c5549033640b2",
+      "blockHash": "0a7aff207fb8bcff548eaa56041dc9361bfe79e111ae035c9760f4a0b24d95d6",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-1-4",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "question": "Why can a Lambda function time out unexpectedly near its average duration?",
+      "selector": "p",
+      "cue": "higher risk that the function times out unexpectedly",
+      "sourceHash": "3a65ed69f78481ede11296d2a6f7f7a85038ca9151265cca722c5549033640b2",
+      "blockHash": "408875b7764310d787e8d549ce79fe366323c4e34928e4a1a6d12177be05a7f9",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-1-5",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "question": "What kind of test data should be used when checking Lambda timeouts?",
+      "selector": "p",
+      "cue": "datasets at the upper bounds",
+      "sourceHash": "3a65ed69f78481ede11296d2a6f7f7a85038ca9151265cca722c5549033640b2",
+      "blockHash": "3e5dd9a8042ed91eec0ae737b25d18912755139563739a439e7fd176ab1b9045",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-2-1",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html",
+      "question": "What information is stored in a Lambda environment variable?",
+      "selector": "p",
+      "cue": "pair of strings that is stored in a function's version-specific configuration",
+      "sourceHash": "947d88b66e140bd97a1e77ea0ca2a6e9f2832579405d95a1369b3f8f017ba98c",
+      "blockHash": "f199edeb714e5081ea7abb84548d1c8c145f47a4d4f07575366b5d25341f50d4",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-2-2",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html",
+      "question": "What does AWS recommend instead of environment variables for credentials and API keys?",
+      "selector": "p",
+      "cue": "use AWS Secrets Manager instead",
+      "sourceHash": "947d88b66e140bd97a1e77ea0ca2a6e9f2832579405d95a1369b3f8f017ba98c",
+      "blockHash": "d907353a4894f944227aba262127a7c9fb58a6486274cfa92d341a82a0cf5f81",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-2-3",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html",
+      "question": "Are Lambda environment variable values expanded before invocation?",
+      "selector": "p",
+      "cue": "not evaluated before the function invocation",
+      "sourceHash": "947d88b66e140bd97a1e77ea0ca2a6e9f2832579405d95a1369b3f8f017ba98c",
+      "blockHash": "05ce32836a5c3f1371528aefb3e61b6538df6c814c9e4d5251bfdf090a1f284b",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-2-4",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html",
+      "question": "When are published Lambda environment variables locked?",
+      "selector": "p",
+      "cue": "When you publish a version",
+      "sourceHash": "947d88b66e140bd97a1e77ea0ca2a6e9f2832579405d95a1369b3f8f017ba98c",
+      "blockHash": "add9cd6a8ae5bb80449b234934071d9e376438a6a5dad147fa8716d35a62206f",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-2-5",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html",
+      "question": "Does update-function-configuration merge new variables with existing ones?",
+      "selector": "p",
+      "cue": "entire contents of the Variables structure is replaced",
+      "sourceHash": "947d88b66e140bd97a1e77ea0ca2a6e9f2832579405d95a1369b3f8f017ba98c",
+      "blockHash": "912bd196c5c9956722878529690f01ec5d7fafb847325d2fe254fa9d53436077",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-3-1",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "question": "What does Lambda provision for each concurrent request?",
+      "selector": "p",
+      "cue": "For each concurrent request, Lambda provisions a separate instance",
+      "sourceHash": "74985e2a0e827b30db6d43aa356994779636ae0a489d85d684e62fb42e6345a4",
+      "blockHash": "738919419fa8686f34b68246d651310f585a562e623d64d82ffc3c6527606ee7",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-3-2",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "question": "What is the default regional account concurrency limit?",
+      "selector": "p",
+      "cue": "total concurrency limit of 1,000 concurrent executions",
+      "sourceHash": "74985e2a0e827b30db6d43aa356994779636ae0a489d85d684e62fb42e6345a4",
+      "blockHash": "738919419fa8686f34b68246d651310f585a562e623d64d82ffc3c6527606ee7",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-3-3",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "question": "What does one execution environment do while processing a request?",
+      "selector": "p",
+      "cue": "busy and cannot process other requests",
+      "sourceHash": "74985e2a0e827b30db6d43aa356994779636ae0a489d85d684e62fb42e6345a4",
+      "blockHash": "91efe766e468bcc2ae0af47f0dc4c1d2d9585d708795879dbf5775e248f809a2",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-3-4",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "question": "Can the same Lambda execution environment process later requests?",
+      "selector": "p",
+      "cue": "can then process additional requests",
+      "sourceHash": "74985e2a0e827b30db6d43aa356994779636ae0a489d85d684e62fb42e6345a4",
+      "blockHash": "b2c322c217fa4512e754e96b6e37ea0c71ddaea4670626400316ca883a2bad5e",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-3-5",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "question": "How can Lambda concurrency be estimated in practice?",
+      "selector": "p",
+      "cue": "A quick and practical way of measuring concurrency",
+      "sourceHash": "74985e2a0e827b30db6d43aa356994779636ae0a489d85d684e62fb42e6345a4",
+      "blockHash": "6f6f1c8528473921c60f89feac63ea6b62b24a66cd22014b36ce428da8854f9d",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-4-1",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html",
+      "question": "What does Lambda do during a synchronous invocation?",
+      "selector": "p",
+      "cue": "runs the function and waits for a response",
+      "sourceHash": "7f7f5b1afc07bfde1e0f0a188572ec722fa25601b975e4241ae742f6c9f5de41",
+      "blockHash": "e6f3df8e5a28d5a4406b50f4891065bc021778ab0bee8547f81f95d9b977b1e7",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-4-2",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html",
+      "question": "What is the request payload format?",
+      "selector": "p",
+      "cue": "string that contains an event in JSON format",
+      "sourceHash": "7f7f5b1afc07bfde1e0f0a188572ec722fa25601b975e4241ae742f6c9f5de41",
+      "blockHash": "d16832d82d3e3d3717c67fb52505de79685b52fc55cefbcda96f5fb030ad8ba1",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-4-3",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html",
+      "question": "What response body is returned when the function exits without error?",
+      "selector": "p",
+      "cue": "response body is null",
+      "sourceHash": "7f7f5b1afc07bfde1e0f0a188572ec722fa25601b975e4241ae742f6c9f5de41",
+      "blockHash": "d16832d82d3e3d3717c67fb52505de79685b52fc55cefbcda96f5fb030ad8ba1",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-4-4",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html",
+      "question": "Does Lambda wait for external extensions before sending a response?",
+      "selector": "p",
+      "cue": "does not wait for external extensions",
+      "sourceHash": "7f7f5b1afc07bfde1e0f0a188572ec722fa25601b975e4241ae742f6c9f5de41",
+      "blockHash": "975aa0f287ef72ae9d7d37be7532d60d4d8cb1798e78a91c0072d9bae0ec2436",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-4-5",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html",
+      "question": "What client read-timeout guidance applies to a long synchronous Lambda invocation?",
+      "selector": "p",
+      "cue": "Set your client's read timeout higher than the function timeout",
+      "sourceHash": "7f7f5b1afc07bfde1e0f0a188572ec722fa25601b975e4241ae742f6c9f5de41",
+      "blockHash": "932bcb630fde850215ba3fde1f6643af37c4b344bb0755b00199e9c6a87e13a7",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-5-1",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
+      "question": "How much memory can a Lambda function be configured with?",
+      "selector": "p",
+      "cue": "between 128 MB and 10,240 MB",
+      "sourceHash": "69bcdfb7b008c00b771110eb8de2d29a9b834c53e3a91d3931f9e4a3fd577ae0",
+      "blockHash": "aaa26e1211a3d7b5a5df8804936bb698ce711c5d4fe0fbd750c77395628e5afc",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-5-2",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
+      "question": "How does Lambda allocate CPU as memory changes?",
+      "selector": "p",
+      "cue": "allocates CPU power in proportion",
+      "sourceHash": "69bcdfb7b008c00b771110eb8de2d29a9b834c53e3a91d3931f9e4a3fd577ae0",
+      "blockHash": "aaa26e1211a3d7b5a5df8804936bb698ce711c5d4fe0fbd750c77395628e5afc",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-5-3",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
+      "question": "How much memory corresponds to one vCPU?",
+      "selector": "p",
+      "cue": "At 1,769 MB",
+      "sourceHash": "69bcdfb7b008c00b771110eb8de2d29a9b834c53e3a91d3931f9e4a3fd577ae0",
+      "blockHash": "aaa26e1211a3d7b5a5df8804936bb698ce711c5d4fe0fbd750c77395628e5afc",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-5-4",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
+      "question": "What is the default Lambda memory setting?",
+      "selector": "p",
+      "cue": "default setting, 128 MB",
+      "sourceHash": "69bcdfb7b008c00b771110eb8de2d29a9b834c53e3a91d3931f9e4a3fd577ae0",
+      "blockHash": "c82e7282504f34fbfb05c854e3fd1d5381f9d620d940c588d15b6cb5da20b605",
+      "candidateCount": 1
+    },
+    {
+      "id": "aws-5-5",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
+      "question": "How does AWS recommend finding the right Lambda memory configuration?",
+      "selector": "p",
+      "cue": "monitor your functions with Amazon CloudWatch",
+      "sourceHash": "69bcdfb7b008c00b771110eb8de2d29a9b834c53e3a91d3931f9e4a3fd577ae0",
+      "blockHash": "2e6c9f4949218e09942181d0a4f2eb024d8f6c4315422e946b34f8cb27602d7e",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-1-1",
+      "url": "https://react.dev/reference/react/useState",
+      "question": "Where may useState be called?",
+      "selector": "li",
+      "cue": "only call it at the top level",
+      "sourceHash": "cee32a12c7f21768921ff03de3a77694d41c445f95afccb3e28b9f65bf39ed92",
+      "blockHash": "2e50b86ca13e5dd039983aaf9303fb763d744954f3cd6d1813ec3a9db6ca5901",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-1-2",
+      "url": "https://react.dev/reference/react/useState",
+      "question": "How is a function passed as initialState treated?",
+      "selector": "li",
+      "cue": "treated as an initializer function",
+      "sourceHash": "cee32a12c7f21768921ff03de3a77694d41c445f95afccb3e28b9f65bf39ed92",
+      "blockHash": "a73acd747837daecd09d77bc32d9f75fec35e476b6f08c58118cd7e6cffa88ef",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-1-3",
+      "url": "https://react.dev/reference/react/useState",
+      "question": "When does a state setter's new value become visible?",
+      "selector": "li",
+      "cue": "only updates the state variable for the next render",
+      "sourceHash": "cee32a12c7f21768921ff03de3a77694d41c445f95afccb3e28b9f65bf39ed92",
+      "blockHash": "244105f5a90b8205da65e66c654564597010d04dafa2d55a2c982ceed7f1bb6a",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-1-4",
+      "url": "https://react.dev/reference/react/useState",
+      "question": "How does React compare a new state value with the current one?",
+      "selector": "li",
+      "cue": "Object.is comparison",
+      "sourceHash": "cee32a12c7f21768921ff03de3a77694d41c445f95afccb3e28b9f65bf39ed92",
+      "blockHash": "0a0dee118a24c5c2e6bae3ae20926fc43a07bc2e4523eafad25e1d6c7d6c8114",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-1-5",
+      "url": "https://react.dev/reference/react/useState",
+      "question": "When does React apply batched state updates?",
+      "selector": "li",
+      "cue": "after all the event handlers have run",
+      "sourceHash": "cee32a12c7f21768921ff03de3a77694d41c445f95afccb3e28b9f65bf39ed92",
+      "blockHash": "b6d7907952d2e3cc568be82ecc030f406c7a019f5d4341f059d736b29203b4a1",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-2-1",
+      "url": "https://react.dev/reference/react/useEffect",
+      "question": "When does React run an Effect cleanup before setup?",
+      "selector": "p",
+      "cue": "After every commit with changed dependencies",
+      "sourceHash": "4ff1976ace3467ff42dbcb14873e9de8952f1f3b43034aa2ac4ae8de4845eda3",
+      "blockHash": "b023eb9e48136951ac3f4b2123f0be4a7515fafc0ab53a439f11ca8bfd2ada60",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-2-2",
+      "url": "https://react.dev/reference/react/useEffect",
+      "question": "How does React compare Effect dependencies?",
+      "selector": "p",
+      "cue": "Object.is comparison",
+      "sourceHash": "4ff1976ace3467ff42dbcb14873e9de8952f1f3b43034aa2ac4ae8de4845eda3",
+      "blockHash": "4176748b86772bf26ea1f791aa1a3890dd077481bafd2291b0cb2d28adc59979",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-2-3",
+      "url": "https://react.dev/reference/react/useEffect",
+      "question": "What does omitting the dependencies argument do?",
+      "selector": "p",
+      "cue": "If you omit this argument, your Effect will re-run after every commit of the component",
+      "sourceHash": "4ff1976ace3467ff42dbcb14873e9de8952f1f3b43034aa2ac4ae8de4845eda3",
+      "blockHash": "4176748b86772bf26ea1f791aa1a3890dd077481bafd2291b0cb2d28adc59979",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-2-4",
+      "url": "https://react.dev/reference/react/useEffect",
+      "question": "What extra Effect cycle happens on the first mount in Strict Mode?",
+      "selector": "p",
+      "cue": "one extra development-only setup+cleanup cycle",
+      "sourceHash": "4ff1976ace3467ff42dbcb14873e9de8952f1f3b43034aa2ac4ae8de4845eda3",
+      "blockHash": "4ccd35a6bd24771f4e93b6e9d488f6cee5f7fb41c55987e797f24bf7d6008703",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-2-5",
+      "url": "https://react.dev/reference/react/useEffect",
+      "question": "When should a visual Effect use useLayoutEffect instead?",
+      "selector": "p",
+      "cue": "positioning a tooltip",
+      "sourceHash": "4ff1976ace3467ff42dbcb14873e9de8952f1f3b43034aa2ac4ae8de4845eda3",
+      "blockHash": "9a508a7731cd439dff9cfe67755f40af36f3c0c54d7a5e30208320cb4642f284",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-3-1",
+      "url": "https://react.dev/reference/react/useReducer",
+      "question": "What must a reducer do with state and action?",
+      "selector": "li",
+      "cue": "The reducer function that specifies how the state gets updated",
+      "sourceHash": "1f8f68c392f9ec005e9d763b55c9fba14dd139e0781221304e33ebe42e361bdc",
+      "blockHash": "36006e524176faa9868959aaacb5491c6130587cddb71a42a2a97397e059544a",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-3-2",
+      "url": "https://react.dev/reference/react/useReducer",
+      "question": "How is the initial state computed when init is supplied?",
+      "selector": "li",
+      "cue": "result of calling init(initialArg)",
+      "sourceHash": "1f8f68c392f9ec005e9d763b55c9fba14dd139e0781221304e33ebe42e361bdc",
+      "blockHash": "cd0a01931a52d62d22d44cc45a7da8d859a9c8ef73a19ba0c2ca276987f51a7e",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-3-3",
+      "url": "https://react.dev/reference/react/useReducer",
+      "question": "What does dispatch receive?",
+      "selector": "p",
+      "cue": "You need to pass the action as the only argument to the dispatch function",
+      "sourceHash": "1f8f68c392f9ec005e9d763b55c9fba14dd139e0781221304e33ebe42e361bdc",
+      "blockHash": "4bbbe4da17ada6a78db665ae99e37d35540e183b5dbee86546e8e62306289a95",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-3-4",
+      "url": "https://react.dev/reference/react/useReducer",
+      "question": "When does a dispatched state update become visible?",
+      "selector": "li",
+      "cue": "only updates the state variable for the next render",
+      "sourceHash": "1f8f68c392f9ec005e9d763b55c9fba14dd139e0781221304e33ebe42e361bdc",
+      "blockHash": "b07daf2b08e51d4671ead69ba476c9811b02331c8a0ea67e664f4d7a0363d9eb",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-3-5",
+      "url": "https://react.dev/reference/react/useReducer",
+      "question": "How does React compare a new reducer state to the current state?",
+      "selector": "li",
+      "cue": "Object.is comparison",
+      "sourceHash": "1f8f68c392f9ec005e9d763b55c9fba14dd139e0781221304e33ebe42e361bdc",
+      "blockHash": "81fda85f7f5a32055f98ed8f6185e89be99af65dbd2417135788b43e557e670a",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-4-1",
+      "url": "https://react.dev/reference/react/useRef",
+      "question": "What does useRef return?",
+      "selector": "p",
+      "cue": "ref object with a single current property",
+      "sourceHash": "74cc6fd5305ada961b7b1ae6ba9d515b8f65a07fd848e2d92715de69d5d469d0",
+      "blockHash": "01e840ebd7525555068a820c98335e4c76bc2799be21f0decc562eb39f55f295",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-4-2",
+      "url": "https://react.dev/reference/react/useRef",
+      "question": "Does changing ref.current cause a component re-render?",
+      "selector": "li",
+      "cue": "When you change the ref.current property, React does not re-render your component",
+      "sourceHash": "74cc6fd5305ada961b7b1ae6ba9d515b8f65a07fd848e2d92715de69d5d469d0",
+      "blockHash": "06a6a64c41c3942309c0edad14f250d15b19bd60d424288d53f52323c7b4fc04",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-4-3",
+      "url": "https://react.dev/reference/react/useRef",
+      "question": "What does React return from useRef on subsequent renders?",
+      "selector": "p",
+      "cue": "On the next renders, useRef will return the same object. You can change its current property to store information and read it later",
+      "sourceHash": "74cc6fd5305ada961b7b1ae6ba9d515b8f65a07fd848e2d92715de69d5d469d0",
+      "blockHash": "a6ea06319ccb0f3765d994d846384dd27e9706a2dab211f17cc5d8bf7da0faeb",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-4-4",
+      "url": "https://react.dev/reference/react/useRef",
+      "question": "When should ref.current not be read or written during rendering?",
+      "selector": "p",
+      "cue": "Do not write or read ref.current during rendering",
+      "sourceHash": "74cc6fd5305ada961b7b1ae6ba9d515b8f65a07fd848e2d92715de69d5d469d0",
+      "blockHash": "1096c47e2e909f8bc88f8f3f972300a2a1c1e87d41d4bf1522c56fb17f89c3a1",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-4-5",
+      "url": "https://react.dev/reference/react/useRef",
+      "question": "Should a ref hold information that must appear on screen?",
+      "selector": "p",
+      "cue": "Use state for that instead",
+      "sourceHash": "74cc6fd5305ada961b7b1ae6ba9d515b8f65a07fd848e2d92715de69d5d469d0",
+      "blockHash": "53758d5dd024bdac575b88e9026285fc979cc23d9145184fd289645c05563e59",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-5-1",
+      "url": "https://react.dev/reference/react/useContext",
+      "question": "Which provider determines the value returned by useContext?",
+      "selector": "p",
+      "cue": "closest SomeContext above the calling component",
+      "sourceHash": "b2bbd2de831abf29df2c0d5ae85a50bccda720066eae2e054d816528802264fc",
+      "blockHash": "b031837ea2dac010467d35c6f09d3783fc5220559d4c71faf54819665dfd97fe",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-5-2",
+      "url": "https://react.dev/reference/react/useContext",
+      "question": "What does useContext return when no provider exists above?",
+      "selector": "p",
+      "cue": "defaultValue you have passed to createContext",
+      "sourceHash": "b2bbd2de831abf29df2c0d5ae85a50bccda720066eae2e054d816528802264fc",
+      "blockHash": "b031837ea2dac010467d35c6f09d3783fc5220559d4c71faf54819665dfd97fe",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-5-3",
+      "url": "https://react.dev/reference/react/useContext",
+      "question": "Do providers returned by the same component affect its useContext call?",
+      "selector": "li",
+      "cue": "useContext() call in a component is not affected by providers returned from the same component",
+      "sourceHash": "b2bbd2de831abf29df2c0d5ae85a50bccda720066eae2e054d816528802264fc",
+      "blockHash": "501a115c51fc602f178a8d0474f960bace4ac3903234992e5e583ce39e678b1c",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-5-4",
+      "url": "https://react.dev/reference/react/useContext",
+      "question": "How are previous and next context values compared?",
+      "selector": "li",
+      "cue": "previous and the next values are compared with the Object.is comparison",
+      "sourceHash": "b2bbd2de831abf29df2c0d5ae85a50bccda720066eae2e054d816528802264fc",
+      "blockHash": "8d1c93ced5925ff505e90d4ab07a081226e8968e16cb46b137a53d68385390d7",
+      "candidateCount": 1
+    },
+    {
+      "id": "react-5-5",
+      "url": "https://react.dev/reference/react/useContext",
+      "question": "Does the default context value change when providers update?",
+      "selector": "p",
+      "cue": "default value never changes",
+      "sourceHash": "b2bbd2de831abf29df2c0d5ae85a50bccda720066eae2e054d816528802264fc",
+      "blockHash": "827fa0523e151e98bc52dbbed8e39e632922e76c345fde2f8efd353b45873375",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-1-1",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html",
+      "question": "What kind of data should ROS 2 topics carry?",
+      "selector": "p",
+      "cue": "continuous data streams",
+      "sourceHash": "bc5fc387d55d5985825e01089a08f52fab906654f149340ce83e878da49ef1f1",
+      "blockHash": "55c5f36e174c379802464f7bd12fc37f461c906a684a2a6792203d45cf1b9200",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-1-2",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html",
+      "question": "What do publishers and subscribers use to find each other?",
+      "selector": "p",
+      "cue": "common name so that the entities can find each other",
+      "sourceHash": "bc5fc387d55d5985825e01089a08f52fab906654f149340ce83e878da49ef1f1",
+      "blockHash": "e62148ce51844175b6b55afe29833667291a9a087b7f5750d39d8eb7949e1d5c",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-1-3",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html",
+      "question": "How many publishers and subscribers can share a topic?",
+      "selector": "p",
+      "cue": "zero or more publishers and zero or more subscribers",
+      "sourceHash": "bc5fc387d55d5985825e01089a08f52fab906654f149340ce83e878da49ef1f1",
+      "blockHash": "e62148ce51844175b6b55afe29833667291a9a087b7f5750d39d8eb7949e1d5c",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-1-4",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html",
+      "question": "What does ros2 bag record create?",
+      "selector": "p",
+      "cue": "creates a new subscriber",
+      "sourceHash": "bc5fc387d55d5985825e01089a08f52fab906654f149340ce83e878da49ef1f1",
+      "blockHash": "e62148ce51844175b6b55afe29833667291a9a087b7f5750d39d8eb7949e1d5c",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-1-5",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html",
+      "question": "What units are specified for IMU angular velocity?",
+      "selector": "p",
+      "cue": "radians/second",
+      "sourceHash": "bc5fc387d55d5985825e01089a08f52fab906654f149340ce83e878da49ef1f1",
+      "blockHash": "02de2ff529341660b6fa4cf005084beed8d75720f26961f24be3b3020d589360",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-2-1",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html",
+      "question": "Which ROS 2 entity owns parameters?",
+      "selector": "p",
+      "cue": "associated with individual nodes",
+      "sourceHash": "3f8c5fd78cd79a997b3b72cddf16b38a7503954d8dd76ff0a77caa0885258b06",
+      "blockHash": "bd9a72163e53a0748ce1474e5016c2effe6ad3b007debd8e3372879272bf0b81",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-2-2",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html",
+      "question": "When can ROS 2 parameters configure a node?",
+      "selector": "p",
+      "cue": "at startup (and during runtime)",
+      "sourceHash": "3f8c5fd78cd79a997b3b72cddf16b38a7503954d8dd76ff0a77caa0885258b06",
+      "blockHash": "bd9a72163e53a0748ce1474e5016c2effe6ad3b007debd8e3372879272bf0b81",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-2-3",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html",
+      "question": "Which value types are supported by ROS 2 parameters?",
+      "selector": "p",
+      "cue": "bool, int64, float64, string",
+      "sourceHash": "3f8c5fd78cd79a997b3b72cddf16b38a7503954d8dd76ff0a77caa0885258b06",
+      "blockHash": "e37b66489b3486eb247ed6fcd02df657975c80136cfe765ad176ce60efc138df",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-2-4",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html",
+      "question": "What does a node require by default before accepting a parameter?",
+      "selector": "p",
+      "cue": "needs to declare all of the parameters",
+      "sourceHash": "3f8c5fd78cd79a997b3b72cddf16b38a7503954d8dd76ff0a77caa0885258b06",
+      "blockHash": "6632ecb4581aa0e2538d44196355aabb94b2617e12f594b91e1dc444a7126d11",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-2-5",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html",
+      "question": "Can a declared parameter's type normally change at runtime?",
+      "selector": "p",
+      "cue": "attempts to change the type",
+      "sourceHash": "3f8c5fd78cd79a997b3b72cddf16b38a7503954d8dd76ff0a77caa0885258b06",
+      "blockHash": "5f606112ee35baadb1bc44956a262d4429061392c19700b93c93b31bde8d73cb",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-3-1",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html",
+      "question": "What is a ROS 2 service?",
+      "selector": "p",
+      "cue": "remote procedure call",
+      "sourceHash": "978923b5addd0be1ee1011df8ee35e724f24db3657fdef5e1fc05e37090c37c9",
+      "blockHash": "2e5157592c892ec878596430ff10959ffb3c33a0817be129b9c48c3aebc747ab",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-3-2",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html",
+      "question": "How long-running should ROS 2 services be?",
+      "selector": "p",
+      "cue": "expected to return quickly",
+      "sourceHash": "978923b5addd0be1ee1011df8ee35e724f24db3657fdef5e1fc05e37090c37c9",
+      "blockHash": "edac49e327a44aa715f852b558e15c3f8866e98a4f2c2d8d3559bfc35d0302f8",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-3-3",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html",
+      "question": "What should be considered for a long-running computation that may need preemption?",
+      "selector": "p",
+      "cue": "consider using an action instead",
+      "sourceHash": "978923b5addd0be1ee1011df8ee35e724f24db3657fdef5e1fc05e37090c37c9",
+      "blockHash": "edac49e327a44aa715f852b558e15c3f8866e98a4f2c2d8d3559bfc35d0302f8",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-3-4",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html",
+      "question": "How many service servers should use one service name?",
+      "selector": "p",
+      "cue": "only ever be one service server",
+      "sourceHash": "978923b5addd0be1ee1011df8ee35e724f24db3657fdef5e1fc05e37090c37c9",
+      "blockHash": "3a59e09bc1ee62419692b04968c00470a99a98e36c9a5eaff83ee691ff39a8eb",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-3-5",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html",
+      "question": "Can many service clients use the same service name?",
+      "selector": "p",
+      "cue": "arbitrary numbers of service clients",
+      "sourceHash": "978923b5addd0be1ee1011df8ee35e724f24db3657fdef5e1fc05e37090c37c9",
+      "blockHash": "c6e24739968dc4792336d39e2ba519b1bd99ddc67de1ad3275ed491f443e5aa0",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-4-1",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html",
+      "question": "What capabilities distinguish a ROS 2 action?",
+      "selector": "p",
+      "cue": "feedback and the ability to cancel or preempt the goal",
+      "sourceHash": "df5687bb5416fa9d20639bddd772009e9a1221758d15e121bfbd7566ed11a9a8",
+      "blockHash": "ca2541cd8bdaffb563417cbdd68ce47dad386a96d21a60d0714e54e849fac85f",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-4-2",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html",
+      "question": "When should an action be used instead of a service?",
+      "selector": "p",
+      "cue": "expected to be long running procedures",
+      "sourceHash": "df5687bb5416fa9d20639bddd772009e9a1221758d15e121bfbd7566ed11a9a8",
+      "blockHash": "1f66598e0d3e22c5a88cb8ae094abc22ccd5d5629943c8d7d8b259c90b951731",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-4-3",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html",
+      "question": "What does an action server send while work progresses?",
+      "selector": "p",
+      "cue": "sending out feedback",
+      "sourceHash": "df5687bb5416fa9d20639bddd772009e9a1221758d15e121bfbd7566ed11a9a8",
+      "blockHash": "68473cda6d0d826ff7ed44c3feb50019d08d22fa65116fc8f62abeca2e009e35",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-4-4",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html",
+      "question": "How many action servers should use one action name?",
+      "selector": "p",
+      "cue": "only ever be one action server",
+      "sourceHash": "df5687bb5416fa9d20639bddd772009e9a1221758d15e121bfbd7566ed11a9a8",
+      "blockHash": "c072f0959aa05ff727c34c119f69896f2ec2fea5f55da470d2c9bdfb6f5f4b3d",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-4-5",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html",
+      "question": "Can many action clients use the same action name?",
+      "selector": "p",
+      "cue": "arbitrary numbers of action clients",
+      "sourceHash": "df5687bb5416fa9d20639bddd772009e9a1221758d15e121bfbd7566ed11a9a8",
+      "blockHash": "c70d27ffe7622fe53b07e7e04b2d753f041515da935be9f5c0c8c47095eb9aff",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-5-1",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html",
+      "question": "What is a ROS 2 node typically responsible for?",
+      "selector": "p",
+      "cue": "each node should do one logical thing",
+      "sourceHash": "7a47d1d9f3a7cda3a9c87870f5a2037774beb0b6239f21dcd8872280ff56a779",
+      "blockHash": "e0399a8709876529e5348f04725a4f1cfcec589a3c188d9e3c99c57b56a6707c",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-5-2",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html",
+      "question": "How can ROS 2 nodes communicate across computers?",
+      "selector": "p",
+      "cue": "on a different machine",
+      "sourceHash": "7a47d1d9f3a7cda3a9c87870f5a2037774beb0b6239f21dcd8872280ff56a779",
+      "blockHash": "e0399a8709876529e5348f04725a4f1cfcec589a3c188d9e3c99c57b56a6707c",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-5-3",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html",
+      "question": "What can a node do with a named topic?",
+      "selector": "p",
+      "cue": "publish to named topics",
+      "sourceHash": "7a47d1d9f3a7cda3a9c87870f5a2037774beb0b6239f21dcd8872280ff56a779",
+      "blockHash": "a896493bcee0a47848b5f7458d1e89810c1a4f02d02d1eb5e4ae7ad5f6868727",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-5-4",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html",
+      "question": "What can nodes create in C++ as subordinate nodes?",
+      "selector": "p",
+      "cue": "create secondary instances known as subordinate nodes",
+      "sourceHash": "7a47d1d9f3a7cda3a9c87870f5a2037774beb0b6239f21dcd8872280ff56a779",
+      "blockHash": "81591d146616d8214cd74f5cbc1987ee7bf21d8e96be583e61f8b115f92ad9c2",
+      "candidateCount": 1
+    },
+    {
+      "id": "ros-5-5",
+      "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html",
+      "question": "What identity do subordinate nodes share with the parent?",
+      "selector": "p",
+      "cue": "ROS graph identity",
+      "sourceHash": "7a47d1d9f3a7cda3a9c87870f5a2037774beb0b6239f21dcd8872280ff56a779",
+      "blockHash": "81591d146616d8214cd74f5cbc1987ee7bf21d8e96be583e61f8b115f92ad9c2",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-1-1",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_sdg_workflows.html",
+      "question": "What does a Replicator writer do with annotator output?",
+      "selector": "p",
+      "cue": "hands it to a backend",
+      "sourceHash": "eba5b6baddd792fa2f5919d0f6ad689a6f3dafd51d0fed434bade46f592bcf46",
+      "blockHash": "b189b142fd10942a14569e695e1b39cf6bd21aa95baa0da8d34cd4b0594e6422",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-1-2",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_sdg_workflows.html",
+      "question": "What does each enabled annotator add?",
+      "selector": "p",
+      "cue": "adds GPU and I/O cost",
+      "sourceHash": "eba5b6baddd792fa2f5919d0f6ad689a6f3dafd51d0fed434bade46f592bcf46",
+      "blockHash": "0c3a92e7feb5ec094fdb479c58aa885eff2dfee675a28cb7b0e7ce8a397e8cd4",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-1-3",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_sdg_workflows.html",
+      "question": "What does disabling capture-on-play make the writer receive?",
+      "selector": "p",
+      "cue": "only frames produced by an explicit",
+      "sourceHash": "eba5b6baddd792fa2f5919d0f6ad689a6f3dafd51d0fed434bade46f592bcf46",
+      "blockHash": "28094ad2126db1b058a7e1d48bcac5b13091752c5d985b3db5b323cfef250f49",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-1-4",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_sdg_workflows.html",
+      "question": "What does an orchestrator step capture and process?",
+      "selector": "p",
+      "cue": "captures and processes one frame",
+      "sourceHash": "eba5b6baddd792fa2f5919d0f6ad689a6f3dafd51d0fed434bade46f592bcf46",
+      "blockHash": "f549e753b438b2a789f146e392672140942972f3404bb4b5a9b06a4cfe951ec5",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-1-5",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_sdg_workflows.html",
+      "question": "What can increase RT subframes be useful for?",
+      "selector": "p",
+      "cue": "moved a lot between two captures",
+      "sourceHash": "eba5b6baddd792fa2f5919d0f6ad689a6f3dafd51d0fed434bade46f592bcf46",
+      "blockHash": "ac4fb440eed94160d73646458fd0f25a7b3f28f36789d39a5f903d7cafa4b276",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-2-1",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_getting_started.html",
+      "question": "What does orchestrator.step trigger in Replicator?",
+      "selector": "p",
+      "cue": "trigger the entire synthetic data generation",
+      "sourceHash": "be8b61264577aa16691487219acefe905ef57f38deec1cec36b6d9f07db9b402",
+      "blockHash": "bd8aec3887e094f7d061f28d179f302eb33d9bd032e88f0b697d5ae0e3367532",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-2-2",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_getting_started.html",
+      "question": "What does rt_subframes greater than zero enable?",
+      "selector": "p",
+      "cue": "reducing rendering artifacts",
+      "sourceHash": "be8b61264577aa16691487219acefe905ef57f38deec1cec36b6d9f07db9b402",
+      "blockHash": "c9f01b6cd8f9d2cdf7521e5ff290e45df9135522beb5d8164a44467a55ff43ed",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-2-3",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_getting_started.html",
+      "question": "What happens when wait_for_render is true?",
+      "selector": "p",
+      "cue": "blocks until the renderer completes",
+      "sourceHash": "be8b61264577aa16691487219acefe905ef57f38deec1cec36b6d9f07db9b402",
+      "blockHash": "ca27454234abb8d48e298a44fc93307b93f7173a6130ae44df55ec3c3ad232b8",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-2-4",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_getting_started.html",
+      "question": "What can RT subframes help with under weak lighting?",
+      "selector": "p",
+      "cue": "weak lighting conditions",
+      "sourceHash": "be8b61264577aa16691487219acefe905ef57f38deec1cec36b6d9f07db9b402",
+      "blockHash": "d0202f0fc696ac94b473a2bb3a86f5ce78dfce4343d7a09e6ed19cb068da50b3",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-2-5",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_getting_started.html",
+      "question": "Which DLSS mode is recommended for synthetic-data quality?",
+      "selector": "p",
+      "cue": "set the DLSS model to Quality mode",
+      "sourceHash": "be8b61264577aa16691487219acefe905ef57f38deec1cec36b6d9f07db9b402",
+      "blockHash": "14457680fb862cf78c1e58ddffd9939d27772bc3cb48ce0e852c58259d00c27a",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-3-1",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/index.html",
+      "question": "What type of framework is Isaac Lab?",
+      "selector": "p",
+      "cue": "unified and modular framework for robot learning",
+      "sourceHash": "c62df63c3f2be4af34eaf5ee6c2d22c1c54cf0b56c8be320142261889cf279ce",
+      "blockHash": "d1b649314ab3c13caa3dd510371d633851f5ba875276a049f5a870553803caf6",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-3-2",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/index.html",
+      "question": "Which simulation platform supports Isaac Lab's photorealistic scenes?",
+      "selector": "p",
+      "cue": "supports NVIDIA Isaac Sim for photo-realistic scenes",
+      "sourceHash": "c62df63c3f2be4af34eaf5ee6c2d22c1c54cf0b56c8be320142261889cf279ce",
+      "blockHash": "d1b649314ab3c13caa3dd510371d633851f5ba875276a049f5a870553803caf6",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-3-3",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/index.html",
+      "question": "Can Isaac Lab run without a full Isaac Sim installation?",
+      "selector": "p",
+      "cue": "run standalone with the Newton physics backend",
+      "sourceHash": "c62df63c3f2be4af34eaf5ee6c2d22c1c54cf0b56c8be320142261889cf279ce",
+      "blockHash": "d1b649314ab3c13caa3dd510371d633851f5ba875276a049f5a870553803caf6",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-3-4",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/index.html",
+      "question": "Which physics engines are named as GPU-accelerated backends?",
+      "selector": "p",
+      "cue": "PhysX and Newton",
+      "sourceHash": "c62df63c3f2be4af34eaf5ee6c2d22c1c54cf0b56c8be320142261889cf279ce",
+      "blockHash": "376bf5c009a517ffe9033a77cf6c3ff8bb873ef3059487046649cb88e8c0e775",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-3-5",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/index.html",
+      "question": "Which learning methods are common workflows targeted by Isaac Lab?",
+      "selector": "p",
+      "cue": "reinforcement learning, learning from demonstrations",
+      "sourceHash": "c62df63c3f2be4af34eaf5ee6c2d22c1c54cf0b56c8be320142261889cf279ce",
+      "blockHash": "d1b649314ab3c13caa3dd510371d633851f5ba875276a049f5a870553803caf6",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-4-1",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/import_urdf.html",
+      "question": "What file format does the URDF importer convert to?",
+      "selector": "p",
+      "cue": "convert it to a USD",
+      "sourceHash": "263aa6d44dd4a89bbfcea387081277d2802fffc7f156d40b6d022473dbb2d261",
+      "blockHash": "bbfbaee14102331a715f8be2b40f2433d5c7688c17ebf584dd9175b4b39f2da2",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-4-2",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/import_urdf.html",
+      "question": "What must be true of the import output directory?",
+      "selector": "p",
+      "cue": "write access to the output directory",
+      "sourceHash": "263aa6d44dd4a89bbfcea387081277d2802fffc7f156d40b6d022473dbb2d261",
+      "blockHash": "46da24002f373c51f04dd2d4269b117ee70defe62d35895fac61471664aa3f63",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-4-3",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/import_urdf.html",
+      "question": "Why inspect collision meshes separately from visual meshes?",
+      "selector": "p",
+      "cue": "collision meshes are often a simplified mesh",
+      "sourceHash": "263aa6d44dd4a89bbfcea387081277d2802fffc7f156d40b6d022473dbb2d261",
+      "blockHash": "275ce3c58794167f8a5f7b30c9c6cee3bd1b72e7471b57ad54151b8e03e9a109",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-4-4",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/import_urdf.html",
+      "question": "What stiffness behavior applies to a velocity-driven joint?",
+      "selector": "p",
+      "cue": "Joint stiffness are always set to zero in velocity drive mode",
+      "sourceHash": "263aa6d44dd4a89bbfcea387081277d2802fffc7f156d40b6d022473dbb2d261",
+      "blockHash": "8cf5cb2cc80ef6514a327520ca46265e7dfcc01471b07a971e88f6c0f9541cc1",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-4-5",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/import_urdf.html",
+      "question": "What happens to stiffness and damping for torque-controlled joints?",
+      "selector": "p",
+      "cue": "stiffness and damping have no effect",
+      "sourceHash": "263aa6d44dd4a89bbfcea387081277d2802fffc7f156d40b6d022473dbb2d261",
+      "blockHash": "22739c3c3240ddd8028528b4be4a39096164a2c3a9277ffd381cd6da72635304",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-5-1",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/tutorial_series/tutorial_ros2_turtlebot.html",
+      "question": "What does the TurtleBot tutorial configure the robot to do?",
+      "selector": "p",
+      "cue": "enable it to drive around",
+      "sourceHash": "344c044dd977a33e478b6b887a2deb89da5b3926d1c7f69e1271b1a2666115ae",
+      "blockHash": "03d27e1074e64a5bcb32cbbccd06a3d06b2659f62094260f491cf8b5bfd53cd2",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-5-2",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/tutorial_series/tutorial_ros2_turtlebot.html",
+      "question": "What robot does the Isaac Sim TurtleBot example set up?",
+      "selector": "p",
+      "cue": "In this example, you set up a Turtlebot3",
+      "sourceHash": "344c044dd977a33e478b6b887a2deb89da5b3926d1c7f69e1271b1a2666115ae",
+      "blockHash": "03d27e1074e64a5bcb32cbbccd06a3d06b2659f62094260f491cf8b5bfd53cd2",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-5-3",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/tutorial_series/tutorial_ros2_turtlebot.html",
+      "question": "What tool preprocesses the TurtleBot URDF?",
+      "selector": "p",
+      "cue": "xacro",
+      "sourceHash": "344c044dd977a33e478b6b887a2deb89da5b3926d1c7f69e1271b1a2666115ae",
+      "blockHash": "adc8dab4fae02be52997895b38a35a5045a62d714b4b275f74669082b0d77d28",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-5-4",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/tutorial_series/tutorial_ros2_turtlebot.html",
+      "question": "Which Base Type should be selected for a moveable robot base?",
+      "selector": "p",
+      "cue": "Base Type as “Mobile”",
+      "sourceHash": "344c044dd977a33e478b6b887a2deb89da5b3926d1c7f69e1271b1a2666115ae",
+      "blockHash": "5734d1e967a590ad89d101635f8dcc27f5b3358ec57b60aac5a7ae1e4108c7a4",
+      "candidateCount": 1
+    },
+    {
+      "id": "isaac-5-5",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/tutorial_series/tutorial_ros2_turtlebot.html",
+      "question": "What warning applies when URDF properties are imported automatically?",
+      "selector": "p",
+      "cue": "might not be accurate",
+      "sourceHash": "344c044dd977a33e478b6b887a2deb89da5b3926d1c7f69e1271b1a2666115ae",
+      "blockHash": "350645f70344101781c5763468a9b9558adbe52fb798c1fd093d56c36905cef3",
+      "candidateCount": 1
+    }
+  ],
+  "protocol": "Each label is manually authored with an explicit selector and cue before retrieval benchmarking. The source must have exactly one matching leaf element; duplicate/absent candidates remain unscorable and in the denominator. The exact normalized element text is hashed. No shortest-match or answer-checklist inference is used. This is a source-block retention protocol, not semantic answer grading."
+}

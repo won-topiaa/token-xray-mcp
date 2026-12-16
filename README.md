@@ -131,6 +131,100 @@ An additional **post-hoc development diagnostic** checks complete source blocks,
 
 A separate **exploratory extraction smoke check**, not an answer benchmark, fetched official [Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html), [Isaac Lab](https://isaac-sim.github.io/IsaacLab/main/index.html), and [ROS 2 nodes](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html) HTML pages. None was flagged partial; the analyzer produced 8, 10, and 3 sections (42,487 → 2,582; 18,755 → 3,356; 16,369 → 719 raw → full-Markdown tokens). Sample simulation/robot-learning/ROS terms survived extraction. That does **not** show that selective section reading preserves instructions or that the documentation suffices for robot operation. Potential low-stakes uses are finding simulation recipes, comparing synthetic-data workflows, and locating ROS integration or API migration guidance; human review and a separate evidence benchmark are required before narrowing the product to this domain. Do not use selective reading alone for robot control, safety limits, deployment decisions, or image/video/CAD/PDF-dependent instructions.
 
+### Cross-site evidence-retention test
+
+`npm run benchmark:cross-site:freeze` freezes a new, manually authored set of **125 questions across 25 official documentation pages and five domains** (MDN, AWS Lambda, React, ROS 2 and Isaac Sim/Isaac Lab) before retrieval evaluation. Each label names a selector and source cue; every one resolved to exactly one source element, and source-page and evidence-block hashes are rechecked before evaluation. No shortest-match inference, answer text or reference section ID is given to the retrieval selector. The source pages are now consumed: this is a measured development evaluation, not a future untouched holdout. Run `npm run benchmark:cross-site -- --final` for the frozen split; results are saved in `cross-site-final-results.json`.
+
+The criterion is **complete source-block retrieval**: the exact normalized visible text of the explicitly labelled paragraph or list item must occur contiguously in the actual `read_sections` Markdown output. The full analyzer Markdown preserved all 125 reference blocks. This tests whether the retrieval layer returned the selected evidence, not whether an LLM generated a factually correct answer, whether the manual question/block labels are independently adjudicated, or whether the selected block contains every fact elsewhere on the page.
+
+The provisional low-stakes documentation-research gate was declared before the run: at least **95% overall** exact-block retention, at least **90% in every domain**, at least **30% aggregate round-trip savings** versus this analyzer's full Markdown, and no budget overrun or MCP read errors. It is a retrieval-evidence gate, not permission to accept 5% factual error or use the system for safety-critical work.
+
+| Policy | Whole blocks preserved | Lowest domain | MCP round-trip tokens | Savings vs full Markdown | Cost more than full Markdown | Gate |
+|---|---:|---:|---:|---:|---:|---|
+| Top 2 sections | 108/125 (86.4%) | 64% | 176,633 | 67.6% | 22/125 | Fail |
+| Top 3 sections | 117/125 (93.6%) | 84% | 238,555 | 56.2% | 28/125 | Fail |
+| Top 4 sections | 120/125 (96.0%) | 88% | 286,346 | 47.4% | 39/125 | Fail |
+| Top 5 sections | 121/125 (96.8%) | 92% | 333,621 | 38.7% | 48/125 | **Pass, provisional** |
+| Top 6 sections | 122/125 (97.6%) | 96% | 375,061 | 31.1% | 57/125 | Pass, provisional |
+| Hard 1,000-token section payload | 95/125 (76.0%) | 40% | 190,823 | 65.0% | 29/125 | Fail |
+| Hard 2,000-token section payload | 121/125 (96.8%) | 88% | 287,863 | 47.1% | 47/125 | Fail |
+
+The hard-budget mode is enforced by `read_sections(maxTokens)`: it counts the exact returned section payload (including JSON wrapping in JSON mode) and skips sections that would exceed the cap. The cap excludes the outline, request/response envelopes, receipt, provider framing and model reasoning; it is **not** a limit on total exchange tokens. Fixed five/six-section reads also retain the server's 8,000-token payload ceiling. In this sample, top 5 is the best balance that passes the provisional gate; top 6 gains 0.8 percentage points of block retention for 7.6 percentage points less savings. Many individual MCP exchanges still cost more than full Markdown, despite aggregate savings.
+
+Per-domain counts show why aggregate accuracy alone is insufficient:
+
+| Policy | MDN | AWS | React | ROS 2 | Isaac |
+|---|---:|---:|---:|---:|---:|
+| Top 5 | 25/25 | 24/25 | 23/25 | 25/25 | 24/25 |
+| Top 6 | 25/25 | 24/25 | 24/25 | 25/25 | 24/25 |
+
+The prior 110-question MDN pilot's 4 unsupported and 18 ambiguous labels were manually inspected after scoring. That inspection found mismatched cues and at least three misleading "shortest block" choices (the `copyWithin` start/end parameter and `Map.set` key/value); those labels were **not** reused as the scored 125-question references. Rerunning that consumed pilot with the server-enforced caps yielded 100/110 blocks and 32.6% savings at 1,000 payload tokens, and 102/110 blocks and 13.3% savings at 2,000; no payload exceeded its cap, but 26 and 48 exchanges respectively cost more than full Markdown. These are development diagnostics, not an independent holdout; see `read-strategy-budget-results.json`.
+
+For the **110-question MDN pilot only**, the four missing-block and 18 multi-candidate cases were individually reviewed against the original hashed pages after that pilot's results were exposed. The four missing cases are label/rubric mismatches, not demonstrated extraction misses: `pilot-15` uses a different equivalent depth phrase; `pilot-40` uses “fulfills” rather than the rubric's “fulfilled”; `pilot-46` phrases the empty-iterable condition differently; and `pilot-63` gives true/false instead of the rubric's word “boolean”. Of the 18 multiple-candidate cases, `pilot-14` selects a paragraph without the callback argument name, `pilot-27` selects the **end** parameter when the question asks about **start**, and `pilot-56` selects a description of a map **value** when the question asks about a **key**. The other 15 (`2, 7, 12, 17, 26, 28, 29, 32, 33, 41, 42, 44, 64, 90, 99`) had a selected block provisionally relevant to that pilot question; this was not a complete review of all qualifications or of the remaining 88 labels. Consequently the 110-question MDN pilot's block counts are not verified answer-retention rates. Its shortest-candidate heuristic was not used for the 125-question cross-site labels.
+
+The source-page snapshots, questions and selectors are frozen in `cross-site-label-validation.json` and `scripts/cross-site-questions.ts`. All 125 labels resolved uniquely; changed/partial sources cause evaluation to stop rather than silently alter the denominator. The current result has now informed strategy choice, so it is not an independent holdout for future tuning. A stronger next accuracy check still needs blind human grading of complete answers produced from retrieved evidence, followed by a newly frozen set. No semantic correctness rate is claimed.
+
+### Blind paired answer-accuracy pilot
+
+The pilot uses **30 new questions on 15 official MDN, AWS, React, ROS 2 and Isaac Lab pages**. It compares this analyzer's full Markdown with the actual `inspect_outline` → `read_sections` top-five result (8,000-token section payload cap). Both arms get the same question and instructions; only the documentation changes. The HTML snapshots, questions, anchor checks and rubric are fixed before retrieval. Anchor checks only detect missing source phrases; reviewers should check the rubric against the frozen source when the live document has changed.
+
+```bash
+mkdir -p tmp
+npm run benchmark:answers -- freeze tmp/answer-pilot-v1
+npm run benchmark:answers -- prepare tmp/answer-pilot-v1
+```
+
+1. Run each item of `prompts.json` in a fresh context with the same model and settings, no browsing or tools. Save `answers.json` as `{ "model": "...", "settings": "...", "answers": [{"id": "...", "answer": "..."}] }`. Use a new directory for a new run; outputs are not overwritten.
+2. Run `npm run benchmark:answers -- blind tmp/answer-pilot-v1`. Give only `review.json` to two independent human reviewers, not the prompts or arm mapping. Each supplies `grades-a.json` or `grades-b.json` with `{ "reviewer": "...", "grades": [{"id": "...", "outcome": "correct|partial|incorrect|abstained", "reason": "..."}] }`, using one outcome per answer.
+3. Run `npm run benchmark:answers -- disagreements tmp/answer-pilot-v1`. If there are disagreements, give `review-disagreements.json` to a third blinded reviewer and save their decisions in `adjudication.json` using the same grade format. Then run `npm run benchmark:answers -- score tmp/answer-pilot-v1`.
+
+The first preparation measured **64,049 MCP JSON-RPC tokens vs 103,626 full-Markdown tokens (38.2% aggregate savings)**. MCP was more expensive on **8/30** questions. Sonnet 5.5 generated all 60 answers in fresh contexts with tools disabled. Two AI judges (Opus 5.5 and Haiku 5.5), blind to the retrieval arm and to each other's grades, compared the answers against the frozen official sources. Both marked **30/30 correct in each arm**, with no disagreements. One judge flagged the rubric's use of “AWS-managed key” where the frozen source says “a key owned by AWS”; both answers used the source's wording and were graded correct.
+
+This pilot is **AI-graded, not human-validated**. There were only six questions per domain, all answerable; without a no-document arm, factual correctness does not demonstrate that the model needed the supplied evidence. Generation prompt/output text token counts, MCP transport counts, and paired factual grades are reported separately; none are provider billing figures.
+
+The proposed low-stakes gate requires a separate set of **at least 100 questions and 20 per domain**, top-five correctness ≥95% overall and ≥90% per domain, at most a 5 percentage-point accuracy drop vs full Markdown, and ≥30% aggregate MCP transport savings. Partial, incorrect and abstained answers are not counted as correct. The 30-question pilot cannot pass the gate even with perfect scores. The gate is a point-estimate threshold, not a population-wide guarantee or a test of physical robot operation.
+
+### Single-call question reading
+
+Use `read_relevant({url, query, maxSections?, maxTokens?})` when the caller already knows its question. It returns two text blocks: ranked Markdown, then a JSON receipt. The defaults are five sections and an 8,000-token Markdown payload cap. No match returns empty Markdown and zero matches in the receipt. Use `inspect_outline` and `read_sections` instead when the client needs headings, pagination, explicit section selection, or JSON.
+
+`npm run benchmark:cost -- tmp/answer-pilot-v1` replays the frozen 30-question pilot and measures every request and response. All eight cost inversions were caused by MCP overhead: the Markdown bodies alone never exceeded full Markdown. Two AWS alias questions returned the whole body, so any positive RPC overhead makes them costlier than direct full Markdown. The new path removed the outline round trip, duplicate URL/snapshot arguments, and JSON-within-JSON escaping of the body while returning **identical Markdown on all 30 questions**. Total transport went from **64,049 to 51,120** tokens (20.2% less), or **50.7% less** than the 103,626-token direct Markdown baseline. It reversed two of the eight cost inversions and reduced all eight, but six short AWS questions remained costlier than direct Markdown. If the caller already has full Markdown for a short page, it should reuse it instead of invoking either read path.
+
+### Expanded answer holdout
+
+`npm run benchmark:answers:holdout:freeze -- tmp/answer-holdout` freezes five questions per official page across five domains. The author sees frozen source text, never retrieval results. Every answerable item needs verbatim source quotes; the categories are lookup, table/example, exception, multi-fact, and not-in-source. With Claude Code available, use `npm run benchmark:answers:holdout -- <phase> tmp/answer-holdout` in order: `prepare`, `answers`, `judge-a` and `judge-b` (independent), `adjudicate`, `score`. These model runs use public documentation and model-generated questions only; use a fresh directory for a fresh run.
+
+The answer arms are full Markdown, single-call ranked Markdown, and no document (answer from knowledge if possible). Both document arms use the same instructions. The no-document arm is a comparison for prior knowledge, not an evidence-retention measure. The AI judges and adjudicator receive frozen official source text and shuffled answers without the retrieval arm. Invalid rubrics stay in the original gate denominator and are reported separately. Correctly identifying missing facts counts as correct only for not-in-source items. Receipt tokens measure serialized MCP requests and responses with `o200k_base`; tool discovery, provider framing, model reasoning, and generated answers are excluded from that transport figure.
+
+On the frozen **125-question, 25-page** set the optimized call returned exactly the same Markdown as the two-step top-five policy. Direct Markdown totaled **492,550 tokens**, two-step MCP **380,690**, and single-call MCP **318,009** (35.4% below direct Markdown). The number of questions costing more than direct Markdown dropped from **45 to 25**. The aggregate reduction was **34.5% on answerable questions alone**; the result is not driven by the 25 not-in-source questions. An exact rendered-text check found all authored quotes in full Markdown for **100/100** answerable questions and in ranked Markdown for **96/100** (195 of 200 individual quotes). A missing quote is not necessarily a missing fact: the same fact can appear elsewhere in equivalent wording.
+
+Length was a useful post-hoc diagnostic: below 1,000 full-Markdown tokens, single-call MCP cost more on **10/10** questions; at 4,000 tokens or above, it cost more on **1/60**, with **41.5% aggregate savings**. These bins are descriptive, not a validated routing threshold. The generation-only prompt text also went from 502,096 tokens for full Markdown to 279,396 for ranked Markdown; do not add that reduction to the RPC savings because the same documentation appears in both measures.
+
+Sonnet 5.5 generated **375 answers**. Two arm-blind AI assessments agreed on **343/375** labels before independent adjudication; these are not human grades. Adjudication flagged six invalid rubrics (MDN 2, ROS 2 4), including contradictory source guidance and a question whose rubric requested multicast ports for a unicast query. The proposed gate counts invalid items in the original denominator rather than silently dropping them.
+
+| Answer context | Correct / all 125 | Correct / valid 119 |
+|---|---:|---:|
+| Full Markdown | 119/125 (95.2%) | 119/119 (100%) |
+| Single-call ranked Markdown | 117/125 (93.6%) | 117/119 (98.3%) |
+| No documentation | 50/125 (40.0%) | 50/119 (42.0%) |
+
+On the 24 valid not-in-source items, both document arms recognized the gap on **24/24**, versus **1/24** without documentation. There were two paired regressions: the AWS SQS response contained all three reference quotes and the right JSON but added incorrect behavior for a disabled option; the React portal response missed the accessibility guidance and incorrectly said it was absent. The first is a generation error despite retained evidence, and the second is a retrieval coverage error.
+
+**The predefined gate did not pass.** Savings and the accuracy gap versus full Markdown passed their thresholds, but 93.6% on the original denominator missed 95% overall, and ROS 2 was 21/25 (84%) on that denominator because of four invalid labels, not observed wrong ranked answers on valid ROS 2 items. The 98.3% on valid items is diagnostic, not a replacement gate. This holdout is now consumed; validate a new independently checked rubric set before making a stage-wide accuracy claim.
+
+### Text-only image handling
+
+The analyzer now omits image URLs/embeds by default, while retaining descriptive alt text and captions; `includeImageLinks: true` opts back in. This project fetches HTML only and never downloads or submits image pixels, so these are metadata savings—not savings from visual tokens. Raw HTML token counts and bucket decomposition still use the original fetched HTML.
+
+| Replay | Pages with images | Image elements | Full Markdown tokens | MCP round-trip tokens | Exact authored evidence quotes |
+|---|---:|---:|---:|---:|---:|
+| Fresh, seven-page source-checked sample | 6/7 | 56 | 37,234 → 35,763 (−4.0%) | 108,166 → 105,945 (−2.1%) | 35/35 before and after |
+| Previously consumed 125-question replay | 10/25 | 46 | 98,510 → 97,479 (−1.0%) | 317,520 → 315,171 (−0.7%) | 100/100 full Markdown before and after; 97/100 selected results |
+
+No page became partial and no authored quote disappeared. These checks test exact quote presence, not semantic answer correctness; the 125-question replay is consumed and is not fresh validation. The modest savings are expected because the MCP does not transmit image bytes.
+
+Two retrieval expansions were tested against the same consumed questions: splitting multi-part questions into extra focused searches increased MCP transport from 315,171 to 321,074 tokens (+1.9%), while returning six sections instead of five raised it to 355,238 (+12.7%). Neither recovered any of the three selected-result quote misses (97/100 remained 97/100); on the fresh sample both policies also added cost without improving its already-complete 35/35 quote retention. Automatic follow-up-query splitting is not retained; `maxSections` remains an explicit override, with the default at five.
+
 ## 7. Competition alignment
 
 | Requirement | How this repo answers it |

@@ -49,6 +49,32 @@ export interface FetchResult {
   warning?: string;
 }
 
+export interface AnalyzeOptions {
+  includeImageLinks?: boolean;
+}
+
+function omitImageLinks(document: Document): boolean {
+  const images = Array.from(document.querySelectorAll("picture, img:not(picture img)"));
+  const imageLinks = new Set<HTMLAnchorElement>();
+  const description = new Map<Element, string>();
+  for (const image of images) {
+    const alt = (image.matches("img") ? image : image.querySelector("img"))?.getAttribute("alt")
+      ?.replace(/\s+/g, " ").trim() ?? "";
+    const caption = image.closest("figure")?.querySelector(":scope > figcaption")?.textContent?.replace(/\s+/g, " ").trim();
+    description.set(image, alt && alt !== caption ? ` [Image description: ${alt}] ` : "");
+    const link = image.closest<HTMLAnchorElement>("a[href]");
+    if (link && !link.textContent?.trim() && !link.querySelector(":is(audio, video, iframe, object, embed)")) {
+      imageLinks.add(link);
+    }
+  }
+  for (const [image, text] of description) {
+    if (text) image.replaceWith(document.createTextNode(text));
+    else image.remove();
+  }
+  for (const link of imageLinks) link.replaceWith(...link.childNodes);
+  return images.length > 0;
+}
+
 function markdownForDom(dom: JSDOM): string {
   const document = dom.window.document;
   const turndown = new TurndownService({
@@ -339,11 +365,11 @@ export async function fetchHtml(input: string, timeoutMs = 10_000): Promise<Fetc
   }
 }
 
-export async function analyze(input: string): Promise<XRayReport> {
-  return analyzeFetched(await fetchHtml(input));
+export async function analyze(input: string, options?: AnalyzeOptions): Promise<XRayReport> {
+  return analyzeFetched(await fetchHtml(input), options);
 }
 
-export function analyzeFetched(fetched: FetchResult): XRayReport {
+export function analyzeFetched(fetched: FetchResult, { includeImageLinks = false }: AnalyzeOptions = {}): XRayReport {
   const dom = new JSDOM(fetched.html, {
     url: fetched.url === "raw-html" ? "https://local.invalid/" : fetched.url,
     includeNodeLocations: true,
@@ -355,10 +381,13 @@ export function analyzeFetched(fetched: FetchResult): XRayReport {
   const tokens = encodeTokens(fetched.html);
   const rawTokens = tokens.length;
   const buckets = decompose(dom, fetched.html, tokens);
+  const imageLinksOmitted = !includeImageLinks && omitImageLinks(dom.window.document);
   const markdown = markdownForDom(dom);
   const sections = splitMarkdown(markdown);
   const markdownTokens = countTokens(markdown);
-  const snapshotHash = createHash("sha256").update(fetched.html).digest("hex").slice(0, 16);
+  const snapshot = createHash("sha256").update(fetched.html);
+  if (imageLinksOmitted) snapshot.update("\0text-only-images");
+  const snapshotHash = snapshot.digest("hex").slice(0, 16);
 
   const hasLoginWall = /^(?:access denied|sign in|log in|subscribe|just a moment|robot check)\b/i.test(title)
     || dom.window.document.querySelector('main form input[type="password"], [data-paywall], [id="paywall"]') !== null;

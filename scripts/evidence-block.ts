@@ -36,3 +36,19 @@ export function sourceAnswerBlock(
       candidateCount: unique.length };
   } finally { dom.window.close(); }
 }
+
+export function explicitSourceBlock(
+  html: string,
+  selector: string,
+  cue: string,
+): { text: string | null; hash: string | null; candidateCount: number } {
+  const dom = new JSDOM(html);
+  try {
+    const matches = [...dom.window.document.querySelectorAll(selector)]
+      .filter(node => normalizeTerms(node.textContent ?? "").includes(normalizeTerms(cue)));
+    const leaves = matches.filter(node => ![...node.querySelectorAll(selector)]
+      .some(child => normalizeTerms(child.textContent ?? "").includes(normalizeTerms(cue))));
+    const text = leaves.length === 1 ? normalizeVisible(leaves[0].textContent ?? "") : null;
+    return { text, hash: text === null ? null : sha256(text), candidateCount: leaves.length };
+  } finally { dom.window.close(); }
+}

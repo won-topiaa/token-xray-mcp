@@ -16,7 +16,8 @@ function rendered(markdown: string) {
   const html = marked.parse(markdown, { async: false });
   return normalize(JSDOM.fragment(html).textContent ?? "");
 }
-type Strategy = "fixed-2" | "fixed-4" | "adaptive";
+const strategies = ["fixed-2", "fixed-3", "fixed-4", "budget-1000", "budget-2000", "adaptive"] as const;
+type Strategy = typeof strategies[number];
 type RecordRow = {
   id: string; url: string; strategy: Strategy; extractionCuePresent: boolean; sectionCuePresent: boolean;
   extractionRubricComplete: boolean;
@@ -24,12 +25,13 @@ type RecordRow = {
   blockScorable: boolean; fullMarkdownBlockPresent: boolean | null; sectionBlockPresent: boolean | null;
   deliveredBlockPresent: boolean | null;
   sectionCount: number; calls: number; requestTokens: number; responseTokens: number;
-  responseTextTokens: number; directMarkdownTokens: number;
+  responseTextTokens: number; deliveredTokens: number; directMarkdownTokens: number;
 };
 
 async function main() {
   const isPilot = process.argv.includes("--pilot");
   const scoreBlocks = isPilot && process.argv.includes("--blocks");
+  const compareBudgets = scoreBlocks && process.argv.includes("--budgets");
   const questionSet = isPilot ? holdoutQuestions : freshQuestions;
   const idPrefix = isPilot ? "pilot" : "fresh";
   const validation = isPilot ? JSON.parse(await readFile("holdout-label-validation.json", "utf8")) as {
@@ -74,13 +76,13 @@ async function main() {
     const sectionBlockPresent = block?.text
       ? renderedVisible(report.sections.map(s => s.markdown).join("\n\n")).includes(block.text) : null;
     const pageRows: RecordRow[] = [];
-    for (const strategy of ["fixed-2", "fixed-4", "adaptive"] as const) {
+    for (const strategy of compareBudgets ? strategies : ["fixed-2", "fixed-4", "adaptive"] as const) {
       const row: RecordRow = { id: `${idPrefix}-${i}`, url, strategy, referenceCuePresent: false, rubricComplete: false,
         extractionCuePresent: renderedMarkdown.includes(normalize(cue)),
         sectionCuePresent: renderedSections.includes(normalize(cue)),
         extractionRubricComplete: criteria.every(group => group.some(term => renderedMarkdown.includes(normalize(term)))),
         blockScorable: !!block?.text, fullMarkdownBlockPresent, sectionBlockPresent, deliveredBlockPresent: null,
-        sectionCount: 0, calls: 0, requestTokens: 0, responseTokens: 0, responseTextTokens: 0,
+        sectionCount: 0, calls: 0, requestTokens: 0, responseTokens: 0, responseTextTokens: 0, deliveredTokens: 0,
         directMarkdownTokens: report.markdownTokens };
       pageRows.push(row);
       const server = createServer(async () => report);
@@ -115,14 +117,16 @@ async function main() {
           const result = await call("inspect_outline", { query: question, maxSections: limit, offset,
             ...(outlineHash ? { snapshotHash: outlineHash } : {}) });
           outlineHash = result.snapshotHash;
-          return result.sections as { id: string; heading: string }[];
+          return result.sections as { id: string; heading: string; tokenCount: number }[];
         }
-        async function read(ids: string[]) {
+        async function read(ids: string[], maxTokens?: number) {
           const newIds = ids.filter(id => !chosen.has(id));
           if (!newIds.length) return "";
           for (const id of newIds) chosen.add(id);
-          const result = await call("read_sections", { snapshotHash: outlineHash, sectionIds: newIds });
+          const result = await call("read_sections", { snapshotHash: outlineHash, sectionIds: newIds,
+            ...(maxTokens === undefined ? {} : { maxTokens }) });
           const text = result.sections as string;
+          row.deliveredTokens += result.receipt.deliveredTokens;
           pieces.push(text);
           row.sectionCount = chosen.size;
           return text;
@@ -131,8 +135,9 @@ async function main() {
           const normalized = normalize(text);
           return criteria.every(group => group.some(term => normalized.includes(normalize(term))));
         }
-        const first = await outline(strategy === "fixed-4" ? 4 : 2);
-        const initial = await read(first.map(s => s.id));
+        const budget = strategy === "budget-1000" ? 1000 : strategy === "budget-2000" ? 2000 : null;
+        const first = await outline(budget ? 8 : strategy === "fixed-4" ? 4 : strategy === "fixed-3" ? 3 : 2);
+        await read(first.map(s => s.id), budget ?? undefined);
         if (strategy === "adaptive" && !sufficient(pieces.join("\n\n"))) {
           let offset = first.length;
           while (offset < 8 && !sufficient(pieces.join("\n\n"))) {
@@ -162,7 +167,7 @@ async function main() {
       fullMarkdown: r.directMarkdownTokens,
     })) }));
   }
-  const summary = ["fixed-2", "fixed-4", "adaptive"].map(strategy => {
+  const summary = (compareBudgets ? strategies : ["fixed-2", "fixed-4", "adaptive"] as const).map(strategy => {
     const rows = output.filter(r => r.strategy === strategy);
     return {
       strategy, questions: rows.length, referenceCuePresent: rows.filter(r => r.referenceCuePresent).length,
@@ -180,20 +185,22 @@ async function main() {
       savingsPctVsFullMarkdown: Number((100 * (1 - rows.reduce((n, r) => n + r.requestTokens + r.responseTokens, 0)
         / rows.reduce((n, r) => n + r.directMarkdownTokens, 0))).toFixed(1)),
       moreTokensThanDirect: rows.filter(r => r.requestTokens + r.responseTokens > r.directMarkdownTokens).length,
+      payloadOverBudget: strategy === "budget-1000" || strategy === "budget-2000"
+        ? rows.filter(r => r.deliveredTokens > (strategy === "budget-1000" ? 1000 : 2000)).length : null,
     };
   });
   const implementationHashes: Record<string, string> = {};
   for (const file of ["src/core/analyzer.ts", "src/mcp/server.ts", "scripts/compare-read-strategies.ts", "scripts/evidence-block.ts",
     "scripts/fresh-questions.ts", "scripts/holdout-questions.ts"])
     implementationHashes[file] = hash(await readFile(file, "utf8"));
-  const resultPath = scoreBlocks ? "read-strategy-block-results.json"
+  const resultPath = compareBudgets ? "read-strategy-budget-results.json" : scoreBlocks ? "read-strategy-block-results.json"
     : isPilot ? "read-strategy-pilot-results.json" : "read-strategy-results.json";
   await writeFile(resultPath, JSON.stringify({
     generatedAt: new Date().toISOString(), nodeVersion: process.version, implementationHashes, sourcePageHashes,
     validationHash: validation ? hash(await readFile("holdout-label-validation.json", "utf8")) : undefined,
     blockValidationHash: blockValidation ? hash(await readFile("pilot-block-validation.json", "utf8")) : undefined,
     questionHash: hash(JSON.stringify(questionSet)), summary, rows: output,
-    methodology: "Same fetched snapshots; actual MCP tools/call JSON-RPC request and response tokens counted with o200k_base. fixed-2/fixed-4 read each selected section; adaptive checks manually authored answer terms after the first two sections and expands in pairs to at most eight. The terms are an oracle stopping signal, not a production-ready sufficiency detector. Cue and rubric counts are literal checks, not semantic answer grading. For --blocks, the shortest source p/dd/li/dt containing both cue and all answer terms is selected before scoring; complete contiguous rendered block is required. Null means unscorable, never pass. This set has been inspected and is now a development pilot, not a fresh holdout. Direct baseline uses full extracted Markdown tokens.",
+    methodology: "Same fetched snapshots; actual MCP tools/call JSON-RPC request and response tokens counted with o200k_base. Fixed strategies read the highest ranked sections. Budget strategies ask the MCP server to cap the exact serialized sections payload (including JSON wrapping in JSON mode) at 1000 or 2000 tokens and record omitted section IDs; the cap excludes outline, RPC envelope, receipt and provider framing. Adaptive uses answer terms as an oracle unavailable in production. Cue and rubric counts are literal checks, not semantic answer grading. For --blocks, the shortest source p/dd/li/dt containing both cue and all answer terms is selected before scoring; complete contiguous rendered block is required. Null means unscorable, never pass. This set has been inspected and is now a development pilot, not a fresh holdout. Direct baseline uses full extracted Markdown tokens.",
   }, null, 2) + "\n");
   console.table(summary);
 }

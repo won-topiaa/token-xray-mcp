@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { analyze, countTokens, splitMarkdown } from "../src/core/analyzer.js";
+import { analyze, analyzeFetched, countTokens, splitMarkdown } from "../src/core/analyzer.js";
 import { encodeTokens, tokenByteLength } from "../src/core/tokens.js";
 import { JSDOM } from "jsdom";
 import { marked } from "marked";
@@ -78,5 +78,41 @@ describe("token analyzer", () => {
     expect(report.sections[0].heading).toBe("When is identity safe?");
     const output = JSDOM.fragment(marked.parse(report.sections[0].markdown, { async: false })).textContent;
     expect(output).toContain("Use “import <module>” with pythonNN.dll and a`b.");
+  });
+
+  it("omits image URLs, picture variants and image-only links while keeping captions and changing only derived counts", () => {
+    const fetched = { url: "raw-html", partial: false, html: `<main><h1>Photo guide</h1>
+      <p>Follow the <a href="/reference">written guide</a>, then inspect the example.</p>
+      <figure><a href="/full-image.jpg"><picture><source srcset="/large.jpg 2x">
+        <img src="/small.jpg" alt="Ports A and B have distinct labels"></picture></a>
+        <figcaption>Figure 1. Connector labels.</figcaption></figure>
+      <figure><img src="/redundant.jpg" alt="Figure 2. Mounting bracket."><figcaption>Figure 2. Mounting bracket.</figcaption></figure>
+      <a href="/decorative-expanded"><img src="data:image/png;base64,abc123" alt=""></a>
+      <aside role="note">Do not remove the cap.</aside></main>` };
+    const baseline = analyzeFetched(fetched, { includeImageLinks: true });
+    const report = analyzeFetched(fetched);
+    expect(report.rawTokens).toBe(baseline.rawTokens);
+    expect(report.buckets).toEqual(baseline.buckets);
+    expect(report.snapshotHash).not.toBe(baseline.snapshotHash);
+    expect(report.markdownTokens).toBeLessThan(baseline.markdownTokens);
+    expect(report.markdown).toContain("[written guide](/reference)");
+    expect(report.markdown).toContain("Ports A and B have distinct labels");
+    expect(report.markdown).toContain("Figure 1. Connector labels.");
+    expect(report.markdown.match(/Figure 2\. Mounting bracket\./g)).toHaveLength(1);
+    expect(report.markdown).toContain("Do not remove the cap.");
+    expect(report.markdown).not.toMatch(/!\[|\.jpg|data:image|decorative-expanded|srcset/);
+  });
+
+  it("removes image embeds from complex HTML tables without removing values or changing code examples", async () => {
+    const report = await analyze(`<main><h1>Limits</h1>
+      <table><caption>Quota by plan</caption><tr>
+        <td><img alt="Premium" src="/badge.svg"></td><td>12 requests per second</td></tr></table>
+      <pre><code>&lt;img src="/example.png"&gt;</code></pre></main>`);
+    const table = report.sections.find(section => section.markdown.startsWith("<table"));
+    expect(table?.markdown).toContain("Quota by plan");
+    expect(table?.markdown).toContain("Premium");
+    expect(table?.markdown).toContain("12 requests per second");
+    expect(table?.markdown).not.toMatch(/<img|badge\.svg/);
+    expect(report.markdown).toContain('<img src="/example.png">');
   });
 });
