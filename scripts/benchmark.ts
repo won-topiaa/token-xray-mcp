@@ -1,5 +1,6 @@
 import { analyze, countTokens } from "../src/core/analyzer.js";
 import { writeFileSync } from "node:fs";
+import { connectMeter } from "./meter-mcp-read.js";
 
 const samples = [
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
@@ -59,6 +60,7 @@ interface BenchmarkRow {
   fullMarkdownTokens: number;
   twoStepTokens: number;
   bodyRetention: number;
+  strategy: "direct-full" | "section-read";
   partial: boolean;
   selectedSections: string[];
   error?: string;
@@ -69,26 +71,28 @@ async function run(): Promise<void> {
   for (const url of samples) {
     try {
       const report = await analyze(url);
-      const selected = report.sections.slice(0, 2);
-      const selectedTokens = selected.reduce((sum, section) => sum + section.tokenCount, 0);
-      const selectedText = selected.map(section => section.markdown).join("\n");
-      const referenceText = report.sections.map(section => section.markdown).join("\n");
-      const referenceTokens = countTokens(referenceText);
-      const retainedTokens = countTokens(selectedText);
-      const outlineAndSelectedTokens = countTokens(JSON.stringify({
-        title: report.title,
-        sections: selected.map(({ id, heading, tokenCount }) => ({ id, heading, tokenCount })),
-      })) + selectedTokens;
-      const directFullPage = report.markdownTokens < 600 || outlineAndSelectedTokens >= report.markdownTokens;
-      rows.push({
-        url,
-        rawTokens: report.rawTokens,
-        fullMarkdownTokens: report.markdownTokens,
-        twoStepTokens: directFullPage ? report.markdownTokens : outlineAndSelectedTokens,
-        bodyRetention: referenceTokens === 0 ? 0 : Number((retainedTokens / referenceTokens).toFixed(4)),
-        partial: report.partial,
-        selectedSections: selected.map(section => section.id),
-      });
+      const meter = await connectMeter(report);
+      try {
+        const query = report.sections.slice(0, 2).map(section => section.heading).join(" ") || report.title || url;
+        const selected = await meter.twoStep(url, query, 2);
+        const mcpTokens = selected.outline.request + selected.outline.response
+          + selected.read.request + selected.read.response;
+        const directFullPage = report.markdownTokens <= mcpTokens;
+        const deliveredText = directFullPage ? report.markdown : selected.text;
+        const deliveredTokens = countTokens(deliveredText);
+        rows.push({
+          url,
+          rawTokens: report.rawTokens,
+          fullMarkdownTokens: report.markdownTokens,
+          twoStepTokens: directFullPage ? report.markdownTokens : mcpTokens,
+          bodyRetention: report.markdownTokens === 0 ? 0 : Number((deliveredTokens / report.markdownTokens).toFixed(4)),
+          strategy: directFullPage ? "direct-full" : "section-read",
+          partial: report.partial,
+          selectedSections: directFullPage ? report.sections.map(section => section.id) : selected.sectionIds,
+        });
+      } finally {
+        await meter.close();
+      }
     } catch (error) {
       rows.push({
         url,
@@ -96,6 +100,7 @@ async function run(): Promise<void> {
         fullMarkdownTokens: 0,
         twoStepTokens: 0,
         bodyRetention: 0,
+        strategy: "section-read",
         partial: true,
         selectedSections: [],
         error: error instanceof Error ? error.message : String(error),
@@ -111,10 +116,10 @@ async function run(): Promise<void> {
     rows,
   }, null, 2));
 
-  console.log("| URL | Raw | Markdown | 2-Step | Retention |");
-  console.log("|---|---:|---:|---:|---:|");
+  console.log("| URL | Raw | Markdown | Chosen read | Strategy | Retention |");
+  console.log("|---|---:|---:|---:|---|---:|");
   for (const row of rows) {
-    console.log(`| ${row.url} | ${row.rawTokens} | ${row.fullMarkdownTokens} | ${row.twoStepTokens} | ${row.bodyRetention} |`);
+    console.log(`| ${row.url} | ${row.rawTokens} | ${row.fullMarkdownTokens} | ${row.twoStepTokens} | ${row.strategy} | ${row.bodyRetention} |`);
   }
 }
 

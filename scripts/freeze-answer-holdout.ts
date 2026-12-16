@@ -18,14 +18,68 @@ const item = z.object({
   quotes: z.array(z.string().min(12)),
 });
 const items = z.object({ questions: z.array(item).length(categories.length) });
+const rubricAudit = z.object({
+  reviews: z.array(z.object({
+    category: z.enum(categories),
+    questionSolicitsRequiredFacts: z.boolean(),
+    quotesSupportRequiredFacts: z.boolean(),
+    answerabilityCorrect: z.boolean(),
+    categoryCorrect: z.boolean(),
+    rationale: z.string().min(1),
+  })).length(categories.length),
+});
+type HoldoutQuestion = z.infer<typeof item>;
+type ModelCall = (model: string, prompt: string, schema?: object) => Promise<{ model: string; result: unknown }>;
+
+export async function auditRubrics(
+  questions: HoldoutQuestion[],
+  source: string,
+  authorModel: string,
+  reviewerModel: string,
+  call: ModelCall = modelCall,
+) {
+  if (questions.length !== categories.length || new Set(questions.map(question => question.category)).size !== categories.length) {
+    throw new Error("Independent rubric review requires exactly one question per category");
+  }
+  const prompt = [
+    "Independently audit these evaluation questions and rubrics against the complete frozen source.",
+    "Category requirements: lookup asks an obscure specific fact; table-or-example requires a specific table row or code example; exception asks for a caveat or limit; multi-fact combines distinct sections and has at least two distinct quotes; not-in-source is relevant and specific but unanswered by the complete source, and requires stating that documentation is insufficient.",
+    "For every category, determine whether the question explicitly asks for every required fact (not merely the same topic), whether the supplied quotes support those facts, and whether the category's requirements are met.",
+    "For not-in-source, quotesSupportRequiredFacts is true only when no quotes are supplied and the rubric does not claim source-backed facts. answerabilityCorrect is true only when the source does not answer the question and the rubric requires stating that documentation is insufficient. For all other categories, answerabilityCorrect is true only when the source answers the question.",
+    "Set each boolean false when uncertain. Give a concise rationale for each review. Do not repair or rewrite the questions.",
+    `Questions:\n${JSON.stringify(questions)}\n\nFrozen source:\n${source}`,
+  ].join("\n\n");
+  const reply = await call(reviewerModel, prompt, z.toJSONSchema(rubricAudit));
+  if (reply.model.trim().toLowerCase() === authorModel.trim().toLowerCase()) {
+    throw new Error(`Reviewer identity matches author; independent review required (${reply.model})`);
+  }
+  const result = rubricAudit.parse(reply.result);
+  if (new Set(result.reviews.map(review => review.category)).size !== categories.length) {
+    throw new Error("Independent rubric review omitted or duplicated a question category");
+  }
+  const rejected = result.reviews.filter(review =>
+    !review.questionSolicitsRequiredFacts || !review.quotesSupportRequiredFacts
+    || !review.answerabilityCorrect || !review.categoryCorrect);
+  if (rejected.length) {
+    throw new Error(`Independent rubric review rejected: ${rejected.map(review =>
+      `${review.category}: ${review.rationale}`).join("; ")}`);
+  }
+  return reply.model;
+}
+
 export type FrozenHoldoutPage = {
   url: string; family: string; fetched: Awaited<ReturnType<typeof fetchHtml>>; hash: string;
-  source: string; author: string; questions: (z.infer<typeof item> & { id: string })[];
+  source: string; author: string; reviewer: string; rubricVersion: 1;
+  questions: (HoldoutQuestion & { id: string })[];
 };
 
 async function freeze(dir: string, resume: boolean) {
   if (!resume) await mkdir(dir, { recursive: false });
   const questionModel = process.env.HOLDOUT_QUESTION_MODEL ?? "opus";
+  const reviewerModel = process.env.HOLDOUT_REVIEW_MODEL ?? "sonnet";
+  if (questionModel.trim().toLowerCase() === reviewerModel.trim().toLowerCase()) {
+    throw new Error("HOLDOUT_QUESTION_MODEL and HOLDOUT_REVIEW_MODEL must be different");
+  }
   const urls = Object.entries(holdoutPages).flatMap(([family, urls]) => urls.map(url => ({ family, url })));
   const priorPages = new Set([
     ...Object.values(consumedHoldoutPages).flat(),
@@ -45,7 +99,12 @@ async function freeze(dir: string, resume: boolean) {
         const page = JSON.parse(await readFile(path, "utf8")) as FrozenHoldoutPage;
         if (page.url !== url || page.family !== family || page.hash !== sha256(page.fetched.html)
           || page.source !== sourceText(page.fetched.html)) throw new Error(`Saved source does not match: ${url}`);
-        return page;
+        if (page.rubricVersion === 1 && page.reviewer
+          && page.reviewer.trim().toLowerCase() !== page.author.trim().toLowerCase()) return page;
+        const reviewer = await auditRubrics(page.questions, page.source, page.author, reviewerModel);
+        const audited = { ...page, reviewer, rubricVersion: 1 as const };
+        await writeFile(path, JSON.stringify(audited, null, 2) + "\n");
+        return audited;
       } catch (error) {
         if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
       }
@@ -77,12 +136,17 @@ async function freeze(dir: string, resume: boolean) {
           const missing = q.quotes.find(quote => !containsQuote(source, quote));
           if (missing) throw new Error(`Quote not verbatim: ${missing.slice(0, 180)}`);
         }
-        const page = { url, family, fetched, hash: sha256(fetched.html), source, author: reply.model,
+        const reviewer = await auditRubrics(questions, source, reply.model, reviewerModel);
+        const page = { url, family, fetched, hash: sha256(fetched.html), source, author: reply.model, reviewer,
+          rubricVersion: 1 as const,
           questions: questions.map(q => ({ ...q, id: `${family}-${index + 1}-${q.category}` })) };
         await writeFile(path, JSON.stringify(page, null, 2) + "\n", { flag: "wx" });
         console.log(`${index + 1}/${urls.length} ${family}: ${url}`);
         return page;
-      } catch (e) { errors.push(String(e)); }
+      } catch (e) {
+        if (e instanceof Error && e.message.startsWith("Reviewer identity matches author")) throw e;
+        errors.push(String(e));
+      }
     }
     throw new Error(`${url}: ${errors.join("; ")}`);
   });

@@ -41,8 +41,8 @@ export async function connectMeter(report: XRayReport) {
     return z.string().parse(item.text);
   }
   return {
-    async twoStep(url: string, query: string) {
-      const outline = await call("inspect_outline", { url, query, maxSections: 5 });
+    async twoStep(url: string, query: string, maxSections = 5) {
+      const outline = await call("inspect_outline", { url, query, maxSections });
       const parsed = outlineSchema.parse(JSON.parse(content(outline.result, 0)));
       const sectionIds = parsed.sections.map(section => section.id);
       if (!sectionIds.length) return { text: "", outline: outline.meter, read: {request: 0, response: 0}, sectionIds };
