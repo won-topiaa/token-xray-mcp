@@ -90,7 +90,7 @@ function rankSections(report: XRayReport, term: string): Scored[] {
 
 const backMatter = /^(?:references?|sources?|notes|citations|further reading|external links|see also|bibliography)\b/i;
 const referenceMatter = /^(?:references?|sources?|citations?|further reading|external links|bibliography)\b/i;
-const referenceIntent = /\b(?:references?|citations?|bibliograph(?:y|ies)|external links|further reading)\b|\b(?:cite|cited|sources?)\b.{0,24}\b(?:list|include|provide|give|name|identify|cite|link)\b|\b(?:list|include|provide|give|name|identify|cite|link)\b.{0,24}\b(?:sources?|citations?)\b/i;
+const referenceIntent = /\b(?:references?|citations?|cite|cited|bibliograph(?:y|ies)|external links|further reading)\b|\bsources?\b.{0,24}\b(?:list|include|provide|give|name|identify|link)\b|\b(?:list|include|provide|give|name|identify|link)\b.{0,24}\bsources?\b|출처|참고\s*문헌|인용|외부\s*링크/i;
 // Recirculation widgets that extraction keeps as headings but readers do not count as article sections.
 const recirculation = /^(?:recommended(?: stories| for you)?|related(?: stories| articles| content| posts| reading)?|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending)\b/i;
 const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");

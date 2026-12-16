@@ -145,11 +145,15 @@ describe("section tools", () => {
     expect(declared.content[1].text).toContain(`"intent":"summary"`);
   });
 
-  it("keeps references when a summary explicitly asks for sources", async () => {
+  it.each([
+    "Summarize this page and include its sources.",
+    "Summarize this page and cite the evidence.",
+    "이 페이지를 요약하고 출처를 알려줘.",
+  ])("keeps references when a summary asks for sources: %s", async query => {
     const url = `<main><h1>Guide</h1><h2>Main point</h2><p>Useful information.</p>
       <h2>References</h2><p>Primary source.</p></main>`;
     const result = await client.callTool({ name: "read_adaptive",
-      arguments: { url, query: "Summarize this page and include its sources." } });
+      arguments: { url, query } });
     expect(result.isError).not.toBe(true);
     if (!Array.isArray(result.content) || result.content[0]?.type !== "text" || result.content[1]?.type !== "text") {
       throw new Error("Missing source-aware summary");
