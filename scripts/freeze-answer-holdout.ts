@@ -3,7 +3,7 @@ import { z } from "zod";
 import { fetchHtml } from "../src/core/analyzer.js";
 import { answerQuestions } from "./answer-questions.js";
 import { consumedHoldoutPages, holdoutPages } from "./answer-holdout-pages.js";
-import { containsQuote, mapConcurrent, modelCall, sourceText } from "./answer-model.js";
+import { containsQuote, evaluationModels, mapConcurrent, modelCall, sourceText } from "./answer-model.js";
 import { crossSiteQuestions } from "./cross-site-questions.js";
 import { sha256 } from "./evidence-block.js";
 import { freshQuestions } from "./fresh-questions.js";
@@ -75,10 +75,10 @@ export type FrozenHoldoutPage = {
 
 async function freeze(dir: string, resume: boolean) {
   if (!resume) await mkdir(dir, { recursive: false });
-  const questionModel = process.env.HOLDOUT_QUESTION_MODEL ?? "opus";
-  const reviewerModel = process.env.HOLDOUT_REVIEW_MODEL ?? "sonnet";
+  const questionModel = evaluationModels.author;
+  const reviewerModel = evaluationModels.rubricReviewer;
   if (questionModel.trim().toLowerCase() === reviewerModel.trim().toLowerCase()) {
-    throw new Error("HOLDOUT_QUESTION_MODEL and HOLDOUT_REVIEW_MODEL must be different");
+    throw new Error("Question author and rubric reviewer models must be different");
   }
   const urls = Object.entries(holdoutPages).flatMap(([family, urls]) => urls.map(url => ({ family, url })));
   const priorPages = new Set([

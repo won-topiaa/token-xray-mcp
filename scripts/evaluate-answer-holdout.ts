@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { marked } from "marked";
 import { z } from "zod";
 import { analyzeFetched, countTokens } from "../src/core/analyzer.js";
-import { containsQuote, mapConcurrent, retryModel, sourceText } from "./answer-model.js";
+import { containsQuote, evaluationModels, mapConcurrent, retryModel, sourceText } from "./answer-model.js";
 import { sha256 } from "./evidence-block.js";
 import type { FrozenHoldoutPage } from "./freeze-answer-holdout.js";
 import { connectMeter } from "./meter-mcp-read.js";
@@ -95,7 +95,7 @@ async function main(command: string, dir: string) {
         return row;
       } catch (error) {
         if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
-        const answer = await retryModel("sonnet", job.prompt);
+        const answer = await retryModel(evaluationModels.answerer, job.prompt);
         const row = { id: job.id, answer: z.string().min(1).parse(answer.result), model: answer.model, signature };
         await save(name, row);
         if (i % 25 === 0) console.log(`Generated prompt ${i + 1} of ${ids.length}`);
@@ -131,7 +131,7 @@ async function main(command: string, dir: string) {
     "Review the rubric against the frozen source, too. If a necessary rubric fact is unsupported, the question is genuinely ambiguous, or the supposedly not-in-source fact is supported in the source, flag the question separately with a source-based reason. Provide an outcome and specific reason for every supplied answer ID, even if flagged.",
   ].join("\n");
   if (command === "judge-a" || command === "judge-b") {
-    const model = command === "judge-a" ? "opus" : "haiku";
+    const model = command === "judge-a" ? evaluationModels.judgeA : evaluationModels.judgeB;
     const reviews = await mapConcurrent(frozen.pages, 8, async page => {
       const cases = packet(page);
       const name = `${command}-${page.questions[0].id}`;
@@ -194,7 +194,7 @@ async function main(command: string, dir: string) {
     const adj = await mapConcurrent(frozen.pages.filter(p => p.questions.some(q => disputedIds.has(q.id))), 6, async page => {
       const cases = packet(page, adjudicateIds);
       const pageFlags = flags.filter(f => page.questions.some(q => q.id === f.questionId));
-      const reply = await retryModel("sonnet",
+      const reply = await retryModel(evaluationModels.adjudicator,
         `${instructions}\n\nIndependently regrade these cases; list truly invalid question rubrics under 'invalid'. Reviewer flags (possibly mistaken): ${JSON.stringify(pageFlags)}\n\nFrozen source (${page.url}):\n${page.source}\n\nBlinded answers:\n${JSON.stringify(cases)}`,
         z.toJSONSchema(adjudicationSchema));
       const result = adjudicationSchema.parse(reply.result);

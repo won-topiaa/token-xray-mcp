@@ -7,11 +7,11 @@ export const holdoutPages = {
     "https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver",
   ],
   aws: [
-    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html",
     "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
     "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
     "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html",
-    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
   ],
   react: [
     "https://react.dev/reference/react/useDebugValue",
@@ -23,12 +23,12 @@ export const holdoutPages = {
   ros: [
     "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Interfaces.html",
     "https://docs.ros.org/en/jazzy/How-To-Guides/Launching-composable-nodes.html",
-    "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Launch.html",
+    "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Creating-Launch-Files.html",
     "https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html",
     "https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html",
   ],
   isaac: [
-    "https://docs.isaacsim.omniverse.nvidia.com/latest/assets/usd_assets_sensors.html",
+    "https://docs.isaacsim.omniverse.nvidia.com/latest/sensors/isaacsim_sensors_physics_contact.html",
     "https://docs.isaacsim.omniverse.nvidia.com/latest/physics/new_physics_engine.html",
     "https://docs.isaacsim.omniverse.nvidia.com/latest/robot_setup_tutorials/tutorial_pickplace_example.html",
     "https://docs.isaacsim.omniverse.nvidia.com/latest/robot_simulation/articulation_controller.html",
