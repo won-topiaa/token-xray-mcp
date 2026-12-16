@@ -4,11 +4,11 @@
   "description": "**See where a web page burns your AI agent's tokens — then let the agent read only the sections it actually needs.**",
   "type": "module",
   "bin": {
-    "token-xray-mcp": "./dist/mcp/server.js"
+    "token-xray-mcp": "./dist/src/mcp/server.js"
   },
-  "main": "./dist/core/analyzer.js",
+  "main": "./dist/src/core/analyzer.js",
   "exports": {
-    ".": "./dist/core/analyzer.js",
+    ".": "./dist/src/core/analyzer.js",
     "./client": "./dist/src/client/adaptive.js"
   },
   "directories": {
