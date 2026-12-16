@@ -9,9 +9,9 @@ import { normalizeVisible } from "./evidence-block.js";
 export const evaluationModels = {
   author: process.env.HOLDOUT_QUESTION_MODEL ?? "gpt-6.2-sol",
   rubricReviewer: process.env.HOLDOUT_REVIEW_MODEL ?? "gemini-4-neon",
-  answerer: process.env.HOLDOUT_ANSWER_MODEL ?? "gpt-6.1-terra",
-  judgeA: process.env.HOLDOUT_JUDGE_A_MODEL ?? "gemini-4-neon",
-  judgeB: process.env.HOLDOUT_JUDGE_B_MODEL ?? "grok-4.7",
+  answerer: process.env.HOLDOUT_ANSWER_MODEL ?? "grok-4.7",
+  judgeA: process.env.HOLDOUT_JUDGE_A_MODEL ?? "mai-code-2",
+  judgeB: process.env.HOLDOUT_JUDGE_B_MODEL ?? "kimi-k3",
   adjudicator: process.env.HOLDOUT_ADJUDICATOR_MODEL ?? "gpt-6.3-astra",
 };
 const copilotBin = process.env.TOKEN_XRAY_COPILOT_BIN

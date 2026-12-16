@@ -192,7 +192,9 @@ Use `read_relevant({url, query, maxSections?, maxTokens?})` when the caller alre
 
 ### Expanded answer holdout
 
-`npm run benchmark:answers:holdout:freeze -- tmp/answer-holdout` freezes five questions per official page across five domains. The author sees frozen source text, never retrieval results. Every answerable item needs verbatim source quotes; the categories are lookup, table/example, exception, multi-fact, and not-in-source. With Claude Code available, use `npm run benchmark:answers:holdout -- <phase> tmp/answer-holdout` in order: `prepare`, `answers`, `judge-a` and `judge-b` (independent), `adjudicate`, `score`. These model runs use public documentation and model-generated questions only; use a fresh directory for a fresh run.
+`npm run benchmark:answers:holdout:freeze -- tmp/answer-holdout` freezes five questions per page. The author sees frozen source text, never retrieval results. Every answerable item needs verbatim source quotes; the categories are lookup, table/example, exception, multi-fact, and not-in-source. Evaluation calls use the GitHub Copilot CLI with tools and MCP servers disabled; actual response model IDs are checked. Defaults are GPT-6.2 Sol (author), Gemini 4 Neon (rubric reviewer), Grok 4.7 (answerer), MAI Code 2 and Kimi K3 (blind judges), and GPT-6.3 Astra (adjudicator). Override roles with `HOLDOUT_QUESTION_MODEL`, `HOLDOUT_REVIEW_MODEL`, `HOLDOUT_ANSWER_MODEL`, `HOLDOUT_JUDGE_A_MODEL`, `HOLDOUT_JUDGE_B_MODEL`, and `HOLDOUT_ADJUDICATOR_MODEL`. Run `npm run benchmark:answers:holdout -- <phase> tmp/answer-holdout` in order: `prepare`, `answers`, `judge-a`, `judge-b`, `adjudicate`, `score`; use a fresh directory for each run.
+
+To select new pages from a JSON candidate pool, set `HOLDOUT_URLS_FILE` to a manifest containing `categories: { "category-name": ["https://…"] }` and optionally `HOLDOUT_PAGES_PER_CATEGORY` (default `5`). Selection skips previously used holdout URLs and favors distinct hosts within each category. The questions, answers, reviews and results stay in the specified run directory.
 
 The answer arms are full Markdown, single-call ranked Markdown, and no document (answer from knowledge if possible). Both document arms use the same instructions. The no-document arm is a comparison for prior knowledge, not an evidence-retention measure. The AI judges and adjudicator receive frozen official source text and shuffled answers without the retrieval arm. Invalid rubrics stay in the original gate denominator and are reported separately. Correctly identifying missing facts counts as correct only for not-in-source items. Receipt tokens measure serialized MCP requests and responses with `o200k_base`; tool discovery, provider framing, model reasoning, and generated answers are excluded from that transport figure.
 
@@ -211,6 +213,20 @@ Sonnet 5.5 generated **375 answers**. Two arm-blind AI assessments agreed on **3
 On the 24 valid not-in-source items, both document arms recognized the gap on **24/24**, versus **1/24** without documentation. There were two paired regressions: the AWS SQS response contained all three reference quotes and the right JSON but added incorrect behavior for a disabled option; the React portal response missed the accessibility guidance and incorrectly said it was absent. The first is a generation error despite retained evidence, and the second is a retrieval coverage error.
 
 **The predefined gate did not pass.** Savings and the accuracy gap versus full Markdown passed their thresholds, but 93.6% on the original denominator missed 95% overall, and ROS 2 was 21/25 (84%) on that denominator because of four invalid labels, not observed wrong ranked answers on valid ROS 2 items. The 98.3% on valid items is diagnostic, not a replacement gate. This holdout is now consumed; validate a new independently checked rubric set before making a stage-wide accuracy claim.
+
+### Broad cross-domain answer holdout
+
+A new 125-question run sampled five pages from each of five categories in a preverified 250-URL pool: technical docs, news, engineering blogs, finance/macro, and Wikipedia. All 25 selected pages returned HTTP 200 and extracted without a partial-page flag. All 125 rubrics passed distinct-model prevalidation. Models were GPT-6.2 Sol (author), Gemini 4 Neon (rubric reviewer), Grok 4.7 (answerer), MAI Code 2 and Kimi K3 (blind judges), and GPT-6.3 Astra (adjudicator); no Claude CLI was used.
+
+| Answer context | Correct / all 125 |
+|---|---:|
+| Full Markdown | 124/125 (99.2%) |
+| Single-call ranked Markdown | 121/125 (96.8%) |
+| No documentation | 27/125 (21.6%) |
+
+Every category passed the predefined gate: technical docs 24/25, news 25/25, engineering blogs 25/25, finance/macro 24/25, and Wikipedia 23/25. There were four paired losses and one gain; the gate permits at most six losses. Aggregate MCP transport was 380,465 tokens versus 1,900,985 for direct Markdown (80.0% savings), though 28/125 individual MCP reads still cost more than full Markdown. The four losses were: a TypeScript multi-fact answer missing the erased-types section; a Federal Reserve answer missing a footnote exception; a Wikipedia QE answer omitting the affected borrowers; and another Wikipedia answer omitting the bond-yield explanation even though both source quotes were selected.
+
+**This run passes the stated low-stakes gate and supports proceeding to stage 2, not a general accuracy guarantee.** The 250 URLs were a candidate pool; only 25 pages were evaluated, and all Wikipedia pages share one host. The judges disagreed on 35/375 answer labels before adjudication. There was no human grading, so the result remains AI-only and should not be used to claim high-stakes or population-wide accuracy. Artifacts are saved in the Copilot session files under `holdout-wide-v6/`.
 
 ### Text-only image handling
 

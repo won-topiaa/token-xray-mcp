@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditRubrics } from "../scripts/freeze-answer-holdout.js";
+import { auditRubrics, selectCandidatePages } from "../scripts/freeze-answer-holdout.js";
 
 const categories = ["lookup", "table-or-example", "exception", "multi-fact", "not-in-source"] as const;
 const questions = categories.map(category => ({
@@ -43,5 +43,26 @@ describe("holdout rubric audit", () => {
     await expect(auditRubrics(questions, "Frozen source", "same-model", "reviewer",
       async () => ({ model: "same-model", result: { reviews: passingReviews } })))
       .rejects.toThrow(/Reviewer identity matches author/);
+  });
+});
+
+describe("candidate URL selection", () => {
+  it("selects unseen pages with distinct hosts where possible", () => {
+    const pages = selectCandidatePages({ categories: {
+      docs: ["https://a.example/old", "https://a.example/new", "https://b.example/doc", "https://c.example/doc"],
+      wiki: ["https://wiki.example/one", "https://wiki.example/two", "https://wiki.example/three"],
+    } }, new Set(["https://a.example/old"]), 2);
+
+    expect(pages).toEqual([
+      { family: "docs", url: "https://a.example/new" },
+      { family: "docs", url: "https://b.example/doc" },
+      { family: "wiki", url: "https://wiki.example/one" },
+      { family: "wiki", url: "https://wiki.example/two" },
+    ]);
+  });
+
+  it("fails when a category has too few unseen pages", () => {
+    expect(() => selectCandidatePages({ categories: { docs: ["https://a.example/doc"] } },
+      new Set(["https://a.example/doc"]), 1)).toThrow(/Not enough unseen URLs/);
   });
 });
