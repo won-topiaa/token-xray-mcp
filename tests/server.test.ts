@@ -103,7 +103,8 @@ describe("section tools", () => {
 
   it("automatically returns the full page for position and summary intents", async () => {
     const url = `<main><h1>Guide</h1><h2>Background</h2><p>Distinctive background details.</p>
-      <h2>Checklist</h2><ol><li>First instruction.</li><li>Second instruction.</li></ol></main>`;
+      <h2>Checklist</h2><ol><li>First instruction.</li><li>Second instruction.</li></ol>
+      <h2>References</h2><p>Source list.</p></main>`;
     for (const [query, intent] of [
       ["What is the second item in the checklist?", "positional"],
       ["Summarize this page.", "summary"],
@@ -114,15 +115,20 @@ describe("section tools", () => {
         throw new Error("Missing adaptive response");
       }
       expect(result.content[0].text).toContain("Distinctive background details");
-      expect(result.content[1].text).toContain(`"strategy":"full"`);
+      expect(result.content[1].text).toContain(`"strategy":"${intent === "summary" ? "body" : "full"}"`);
       expect(result.content[1].text).toContain(`"intent":"${intent}"`);
+      if (intent === "summary") {
+        expect(result.content[0].text).not.toContain("Source list");
+        expect(result.content[1].text).toContain(`"omittedSections":["References"]`);
+      }
     }
   });
 
   it("allows callers to declare a summary when the wording is not recognized", async () => {
     const url = `<main><h1>React state</h1><h2>Organizing</h2><p>Group related state together.</p>
       <h2>Updating</h2><p>Replace state objects rather than mutating them.</p>
-      <h2>Sharing</h2><p>Lift state to the closest common parent.</p></main>`;
+      <h2>Sharing</h2><p>Lift state to the closest common parent.</p>
+      <h2>References</h2><p>Official React documentation.</p></main>`;
     const query = "What are the page’s main recommendations for organizing, updating, and sharing state in React?";
     const automatic = await client.callTool({ name: "read_adaptive", arguments: { url, query, maxSections: 1 } });
     const declared = await client.callTool({ name: "read_adaptive", arguments: { url, query, maxSections: 1, intent: "summary" } });
@@ -134,8 +140,22 @@ describe("section tools", () => {
     }
     expect(automatic.content[0].text).not.toContain("Lift state to the closest common parent");
     expect(declared.content[0].text).toContain("Lift state to the closest common parent");
-    expect(declared.content[1].text).toContain(`"strategy":"full"`);
+    expect(declared.content[0].text).not.toContain("Official React documentation");
+    expect(declared.content[1].text).toContain(`"strategy":"body"`);
     expect(declared.content[1].text).toContain(`"intent":"summary"`);
+  });
+
+  it("keeps references when a summary explicitly asks for sources", async () => {
+    const url = `<main><h1>Guide</h1><h2>Main point</h2><p>Useful information.</p>
+      <h2>References</h2><p>Primary source.</p></main>`;
+    const result = await client.callTool({ name: "read_adaptive",
+      arguments: { url, query: "Summarize this page and include its sources." } });
+    expect(result.isError).not.toBe(true);
+    if (!Array.isArray(result.content) || result.content[0]?.type !== "text" || result.content[1]?.type !== "text") {
+      throw new Error("Missing source-aware summary");
+    }
+    expect(result.content[0].text).toContain("Primary source");
+    expect(result.content[1].text).toContain(`"strategy":"full"`);
   });
 
   it("keeps ordinary reads selective and respects an explicit full-page token cap", async () => {

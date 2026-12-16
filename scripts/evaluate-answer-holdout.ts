@@ -9,14 +9,16 @@ import { sha256 } from "./evidence-block.js";
 import type { FrozenHoldoutPage } from "./freeze-answer-holdout.js";
 import { connectMeter } from "./meter-mcp-read.js";
 import { contextBoundary, judgeInstructions as instructions, prompt } from "./answer-prompt.js";
+import { summaryBodyMarkdown } from "../src/mcp/server.js";
 
-const arms = ["full", "one-step", "no-doc"] as const;
-type Arm = typeof arms[number];
+const baseArms = ["full", "one-step", "no-doc"] as const;
+type Arm = typeof baseArms[number] | "summary-body";
 type Frozen = { hash: string; pages: FrozenHoldoutPage[] };
 type Prepared = { hash: string; jobs: { id: string; questionId: string; arm: Arm; prompt: string }[];
   adaptiveTool?: "read_adaptive";
   declaredSummary?: true;
-  costs: { id: string; full: number; old: number; optimized: number; adaptive?: number; adaptiveRoute?: "full" | "sections";
+  summaryBodyTest?: true;
+  costs: { id: string; full: number; old: number; optimized: number; adaptive?: number; adaptiveRoute?: "full" | "sections" | "body";
     automatic?: { tokens: number; route: "full" | "sections" } }[] };
 type Answers = { hash: string; answers: { id: string; answer: string; model: string }[] };
 const outcomes = z.enum(["correct", "partial", "incorrect", "abstained"]);
@@ -42,6 +44,7 @@ function sameIds(expected: string[], actual: string[]) {
 async function main(command: string, dir: string, option?: string) {
   const useMcpAdaptive = option !== undefined;
   const declareSummary = option === "--mcp-declared-summary";
+  const summaryBodyTest = option === "--mcp-summary-body";
   const read = async <T>(name: string): Promise<T> => JSON.parse(await readFile(`${dir}/${name}.json`, "utf8"));
   const save = (name: string, data: unknown) =>
     writeFile(`${dir}/${name}.json`, JSON.stringify(data, null, 2) + "\n", { flag: "wx" });
@@ -56,7 +59,8 @@ async function main(command: string, dir: string, option?: string) {
   if (command === "prepare") {
     const prepared: Prepared = { hash: frozen.hash, jobs: [], costs: [],
       ...(useMcpAdaptive ? { adaptiveTool: "read_adaptive" } : {}),
-      ...(declareSummary ? { declaredSummary: true } : {}) };
+      ...(declareSummary ? { declaredSummary: true } : {}),
+      ...(summaryBodyTest ? { summaryBodyTest: true } : {}) };
     for (const page of frozen.pages) {
       const report = analyzeFetched(page.fetched);
       if (report.partial) throw new Error(`Partial extraction: ${page.url}`);
@@ -78,21 +82,30 @@ async function main(command: string, dir: string, option?: string) {
             : await readAdaptive(report, { query: q.question }).then(result => ({
               markdown: result.markdown, strategy: result.strategy, cost: result.receipt.selectedCostTokens,
             }));
-          const declared = declareSummary && q.category === "summary";
+          const declared = (declareSummary || summaryBodyTest) && q.category === "summary";
           const adaptive = declared ? await mcpAdaptive("summary") : automatic;
-          if (adaptive.markdown !== (adaptive.strategy === "full" ? report.markdown : one.text)
-            || automatic.markdown !== (automatic.strategy === "full" ? report.markdown : one.text)
-            || (declared && adaptive.strategy !== "full")
+          const expectedAdaptiveMarkdown = adaptive.strategy === "full" ? report.markdown
+            : adaptive.strategy === "body" ? summaryBodyMarkdown(report) : one.text;
+          const expectedAutomaticMarkdown = automatic.strategy === "full" ? report.markdown
+            : automatic.strategy === "body" ? summaryBodyMarkdown(report) : one.text;
+          if (adaptive.markdown !== expectedAdaptiveMarkdown
+            || automatic.markdown !== expectedAutomaticMarkdown
+            || (declareSummary && declared && adaptive.strategy !== "full")
+            || (summaryBodyTest && declared && adaptive.strategy !== "body")
             || (!useMcpAdaptive && adaptive.strategy === "sections" && adaptive.cost !== optimized)) {
             throw new Error(`Adaptive preflight diverged from metered arms: ${q.id}`);
           }
           prepared.costs.push({ id: q.id, full: report.markdownTokens,
             old: old.outline.request + old.outline.response + old.read.request + old.read.response,
-            optimized, adaptive: adaptive.cost, adaptiveRoute: adaptive.strategy === "full" ? "full" : "sections",
+            optimized, adaptive: adaptive.cost,
+            adaptiveRoute: adaptive.strategy === "full" ? "full" : adaptive.strategy === "body" ? "body" : "sections",
             ...(declareSummary ? { automatic: { tokens: automatic.cost,
               route: automatic.strategy === "full" ? "full" : "sections" } } : {}) });
           const context = { full: report.markdown, "one-step": one.text, "no-doc": undefined };
-          for (const arm of arms) prepared.jobs.push({ id: randomUUID(), questionId: q.id, arm, prompt: prompt(q.question, context[arm]) });
+          for (const arm of baseArms) prepared.jobs.push({ id: randomUUID(), questionId: q.id, arm, prompt: prompt(q.question, context[arm]) });
+          if (summaryBodyTest && q.category === "summary") prepared.jobs.push({
+            id: randomUUID(), questionId: q.id, arm: "summary-body", prompt: prompt(q.question, summaryBodyMarkdown(report)),
+          });
         }
       } finally { await meter.close(); }
     }
@@ -103,7 +116,9 @@ async function main(command: string, dir: string, option?: string) {
   }
 
   const prepared = await read<Prepared>("prepared");
-  if (prepared.hash !== frozen.hash || prepared.jobs.length !== arms.length * questions.length) throw new Error("Invalid prompt set");
+  const expectedJobCount = baseArms.length * questions.length
+    + (prepared.summaryBodyTest ? questions.filter(q => q.category === "summary").length : 0);
+  if (prepared.hash !== frozen.hash || prepared.jobs.length !== expectedJobCount) throw new Error("Invalid prompt set");
   const ids = prepared.jobs.map(job => job.id);
   if (command === "answers") {
     const concurrency = Number(process.env.HOLDOUT_ANSWER_CONCURRENCY ?? 7);
@@ -252,8 +267,10 @@ async function main(command: string, dir: string, option?: string) {
       valid: !adjudication.invalid.some(x => x.questionId === q.id), cost, quoteCount: q.quotes.length,
       full: byArm("full"), optimized: byArm("one-step"), noDoc: byArm("no-doc"),
       ...(cost.automatic ? { automatic: byArm(cost.automatic.route === "full" ? "full" : "one-step") } : {}),
+      ...(prepared.summaryBodyTest && q.category === "summary" ? { summaryBody: byArm("summary-body") } : {}),
       adaptive: cost.adaptiveRoute === undefined ? undefined
-        : { route: cost.adaptiveRoute, ...byArm(cost.adaptiveRoute === "full" ? "full" : "one-step") } };
+        : { route: cost.adaptiveRoute, ...byArm(cost.adaptiveRoute === "full" ? "full"
+          : cost.adaptiveRoute === "body" ? "summary-body" : "one-step") } };
   });
   const summarize = (r: typeof rows) => ({
     questions: r.length, valid: r.filter(x => x.valid).length,
@@ -261,6 +278,10 @@ async function main(command: string, dir: string, option?: string) {
     optimizedCorrect: r.filter(x => x.valid && x.optimized.outcome === "correct").length,
     noDocCorrect: r.filter(x => x.valid && x.noDoc.outcome === "correct").length,
     adaptiveCorrect: r.filter(x => x.valid && x.adaptive?.outcome === "correct").length,
+    ...(prepared.summaryBodyTest ? {
+      summaryBodyCorrect: r.filter(x => x.valid && x.summaryBody?.outcome === "correct").length,
+      summaryBodyQuestions: r.filter(x => x.summaryBody).length,
+    } : {}),
     ...(prepared.declaredSummary ? {
       automaticCorrect: r.filter(x => x.valid && x.automatic?.outcome === "correct").length,
       automaticTokens: r.reduce((sum, x) => sum + (x.cost.automatic?.tokens ?? 0), 0),
@@ -311,8 +332,9 @@ async function main(command: string, dir: string, option?: string) {
 
 const [, , command, dir, option] = process.argv;
 if (!dir || !["prepare", "answers", "export-review", "judge-a", "judge-b", "export-disputes", "adjudicate", "score"].includes(command)
-  || (option !== undefined && (command !== "prepare" || !["--mcp-adaptive", "--mcp-declared-summary"].includes(option)))) {
-  console.error("Usage: evaluate-answer-holdout <prepare|answers|export-review|judge-a|judge-b|export-disputes|adjudicate|score> <run-dir> [--mcp-adaptive|--mcp-declared-summary (prepare only)]");
+  || (option !== undefined && (command !== "prepare"
+    || !["--mcp-adaptive", "--mcp-declared-summary", "--mcp-summary-body"].includes(option)))) {
+  console.error("Usage: evaluate-answer-holdout <prepare|answers|export-review|judge-a|judge-b|export-disputes|adjudicate|score> <run-dir> [--mcp-adaptive|--mcp-declared-summary|--mcp-summary-body (prepare only)]");
   process.exitCode = 1;
 } else {
   main(command, dir, option).catch(error => { console.error(error); process.exitCode = 1; });

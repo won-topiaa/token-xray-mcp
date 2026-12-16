@@ -89,6 +89,8 @@ function rankSections(report: XRayReport, term: string): Scored[] {
 }
 
 const backMatter = /^(?:references?|sources?|notes|citations|further reading|external links|see also|bibliography)\b/i;
+const referenceMatter = /^(?:references?|sources?|citations?|further reading|external links|bibliography)\b/i;
+const referenceIntent = /\b(?:references?|citations?|bibliograph(?:y|ies)|external links|further reading)\b|\b(?:cite|cited|sources?)\b.{0,24}\b(?:list|include|provide|give|name|identify|cite|link)\b|\b(?:list|include|provide|give|name|identify|cite|link)\b.{0,24}\b(?:sources?|citations?)\b/i;
 // Recirculation widgets that extraction keeps as headings but readers do not count as article sections.
 const recirculation = /^(?:recommended(?: stories| for you)?|related(?: stories| articles| content| posts| reading)?|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending)\b/i;
 const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");
@@ -251,6 +253,11 @@ export function digestFor(report: XRayReport, maxTokens: number) {
   return digest.slice(0, low);
 }
 
+export function summaryBodyMarkdown(report: XRayReport) {
+  return report.sections.filter(section => !referenceMatter.test(baseHeading(section.heading).trim()))
+    .map(section => section.markdown).join("\n\n");
+}
+
 /** Top-level sections as readers count them: H2s under the page title when present, each with its subsections. */
 function topLevelSections(report: XRayReport) {
   const body = report.sections.filter(s => !backMatter.test(s.heading.trim()) && !recirculation.test(baseHeading(s.heading).trim()));
@@ -393,17 +400,27 @@ export const adaptiveReadOptions = z.object({
 
 export function adaptiveReadResult(report: XRayReport, options: z.input<typeof adaptiveReadOptions>) {
   const { includeImageLinks, query, intent: declaredIntent, maxSections, maxTokens } = adaptiveReadOptions.parse(options);
+  const summary = declaredIntent === "summary" || (summaryIntent(query) && !positionalIntent(query));
+  const needsSources = referenceIntent.test(query);
+  const bodyOnly = summary && !needsSources;
+  const completeMarkdown = bodyOnly ? summaryBodyMarkdown(report) : report.markdown;
+  const omittedSections = bodyOnly
+    ? [...new Set(report.sections.filter(section => referenceMatter.test(baseHeading(section.heading).trim()))
+      .map(section => baseHeading(section.heading)))]
+    : [];
   const selected = relevantReadResult(report,
-    { includeImageLinks, query, maxSections, maxTokens: maxTokens ?? 8000 }, declaredIntent === "summary");
-  const fullFits = maxTokens === undefined || report.markdownTokens <= maxTokens;
+    { includeImageLinks, query, maxSections, maxTokens: maxTokens ?? 8000 }, summary && !needsSources);
+  const fullFits = maxTokens === undefined || countTokens(completeMarkdown) <= maxTokens;
   const intent = declaredIntent === "summary" || fullPageIntent(query);
   const positional = declaredIntent === "summary" ? undefined : positionalIntent(query);
+  const deliveredTokens = countTokens(completeMarkdown);
   const fullReceipt = {
-    ...savings(report, report.markdownTokens),
+    ...savings(report, deliveredTokens),
     model: pricing.model,
     partial: report.partial,
-    strategy: "full",
-    reason: intent ? "intent-needs-full-page" : "full-page-costs-no-more",
+    strategy: bodyOnly ? "body" : "full",
+    reason: bodyOnly ? "summary-without-references" : intent ? "intent-needs-full-page" : "full-page-costs-no-more",
+    ...(omittedSections.length ? { omittedSections } : {}),
     ...(declaredIntent === "summary" || (summaryIntent(query) && !positional) ? { intent: "summary" } : {}),
     ...(positional ? {
       intent: "positional",
@@ -416,7 +433,7 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
   };
   const full = {
     content: [
-      { type: "text" as const, text: report.markdown },
+      { type: "text" as const, text: completeMarkdown },
       { type: "text" as const, text: JSON.stringify(fullReceipt) },
     ],
   };
@@ -542,7 +559,7 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
 
   server.tool(
     "read_adaptive",
-    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Nth-item/row/paragraph and whole-page summary questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown only when its response costs no more than ranked sections. The receipt reports the chosen strategy. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text.",
+    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Summary reads omit references, citations and external-link sections unless sources are requested; the receipt lists omitted headings. Nth-item/row/paragraph questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown only when its response costs no more than ranked sections. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text.",
     { url: z.string().describe("HTTP(S) URL or raw HTML"), ...adaptiveReadOptions.shape, snapshotHash: z.string().optional() },
     async ({ url, snapshotHash, ...options }) => adaptiveReadResult(
       await snapshot(url, snapshotHash, options.includeImageLinks), options),

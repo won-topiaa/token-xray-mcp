@@ -62,7 +62,7 @@ export async function connectMeter(report: XRayReport) {
     async adaptive(url: string, query: string, intent?: "summary") {
       const read = await call("read_adaptive", { url, query, ...(intent ? { intent } : {}) });
       const text = content(read.result, 0);
-      const receipt = receiptSchema.extend({ strategy: z.enum(["full", "sections", "digest"]) })
+      const receipt = receiptSchema.extend({ strategy: z.enum(["full", "body", "sections", "digest"]) })
         .parse(JSON.parse(content(read.result, 1)));
       if (receipt.deliveredTokens !== countTokens(text)) throw new Error("Incorrect adaptive receipt");
       return { text, read: read.meter, strategy: receipt.strategy };
