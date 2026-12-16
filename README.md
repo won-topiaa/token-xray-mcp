@@ -41,6 +41,11 @@ Instead of one `fetch(url)` that returns everything, the MCP server exposes two 
 1. `inspect_outline({url, query?, offset?, maxSections?, snapshotHash?})` → title, raw/full-Markdown counts and `{id, heading, tokenCount}` entries. `totalSections`, `matchedSections` and nullable `nextOffset` distinguish an exhausted search from an incomplete outline. The default aims for ~150 text tokens but always returns at least one match, even for long titles. An explicit `maxSections` overrides the budget. Search accepts a phrase or a question.
 2. `read_sections({url, sectionIds, mode, snapshotHash?})` returns only requested sections. Reuse the outline's hash on reads and subsequent pages to avoid silently reading changed IDs. `receipt.deliveredTokens` counts the returned Markdown string or compact JSON **section payload**; savings and estimated dollars use that count and may be negative. MCP `_meta.responseTextTokens` counts the entire serialized read text including the receipt. Neither is the total cost of the exchange.
 
+Two more tools cover cases where a client already has a question or several candidate pages:
+
+3. `read_relevant({url, query, maxSections?, maxTokens?, snapshotHash?})` ranks sections for a question in one call. It also detects two question shapes that keyword ranking cannot route: **ordinal positions** ("the second item in the numbered checklist", "the last step", "the third row", "the fourth top-level section", "마지막 단계") and **whole-page summaries** ("summarize", "main points", "요약"). Positional reads return the matching list, table or section; section-order reads add a one-line outline of the top-level sections and the selected position. Summaries return the whole page when it fits `maxTokens` and otherwise a condensed page that shares the budget across every section. The receipt reports `intent` when one was detected.
+4. `rank_pages({urls, query})` re-ranks up to ten candidate URLs (for example a search tool's results) by how well each page's best sections cover the question, without returning bodies. Each entry includes `snapshotHash` and its top section IDs for a follow-up read.
+
 So the difference from every "URL → Markdown" tool is not a better extractor; it is **who decides how much of the page to buy**. Today the tool decides (everything). Here the agent decides, with a price list in hand.
 
 ```
@@ -63,7 +68,8 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 
 - **Is**: a token accounting + selective-reading layer for agents that browse (research agents, coding agents reading docs, procurement/price checks, compliance review).
 - **Is**: self-hostable (`npx`), and usable as a remote MCP endpoint from the Amplify deployment.
-- **Is not**: a JS-rendering headless browser (v1 is static HTML; JS-heavy SPAs are flagged as `partial`, not silently emptied).
+- **Is not**: a browser by default. Static HTML is fetched first. With the optional `playwright` peer dependency installed (`npx playwright install chromium --only-shell`), `render: "auto"` (default, or `TOKEN_XRAY_RENDER`) renders only pages that look like JavaScript shells, block pages, or HTTP 401/403/429 responses; `never` and `always` override it. Reports carry `partialReasons` (`truncated`, `login_wall`, `blocked`, `js_required`, `thin_content`) and `access` (`rendered`, `authenticated`, `note`). Without Playwright, such pages stay flagged rather than silently emptied.
+- **Is**: able to read your own signed-in pages when you opt in. `TOKEN_XRAY_AUTH_FILE` names a local JSON file keyed by host, for example `{ "example.com": { "headers": { "cookie": "…" }, "storageState": "/abs/state.json" } }`. A key also covers subdomains. Headers go only to that host scope; redirects are followed manually and credentials are dropped when a redirect leaves it. `storageState` is used by the Playwright renderer for login walls.
 - **Is not**: an LLM summarizer. No model is in the path; the savings are structural, measurable and reproducible.
 
 ## 4. Repository layout
@@ -270,6 +276,26 @@ The evaluator adds an `adaptive` arm: during preparation, `readAdaptive()` choos
 
 All 125 rubrics remained valid; judges agreed on 90.1% of labels before adjudication. The full, ranked, and adaptive arms each scored at least 23/25 in every domain (the no-documentation baseline ranged from 0/25 to 12/25), and both the ranked and adaptive arms passed the low-stakes gate. Complete quote retention was 99/100 for full and ranked. Ranked selection had one paired loss (a CFTC question about the "second item" of a numbered checklist, a positional reference that keyword ranking does not resolve) and two gains, where full-page answers added unsupported claims. Grades come from one answer sample per prompt and no human review.
 
+### Positional, summary, and page-ranking evaluation (v10–v11)
+
+**Page ranking** was measured without model calls on the 400 answerable questions from v6–v9. Each question's source page was mixed with four other pages from the same domain. `rank_pages` put the source page first for **95.0%** (top-2: 98.5%, MRR 0.972), versus 87.5% for whole-page term matching and 20% for random order. The largest gains were on Wikipedia (95.0% vs 78.8%) and technical docs (95.0% vs 81.3%). These questions were written from their pages, so overlap with page vocabulary is higher than in real search queries.
+
+**Positional and summary answers** used a new `HOLDOUT_QUESTION_SET=intent` profile (positional item, positional section, summary) with the same Copilot-only blind pipeline. Rubric review rejected pages whose "lists" were inline prose or navigation and news pages without body subheadings, so v10 has 23 pages (news has only 3).
+
+- **V10 (69 questions)**: a detection check on the frozen questions, before any answers, found that 25/46 positional questions were not detected ("last top-level section", "listed second among", "third recommendation"). This was fixed before answering, so v10 is not a fresh detection test. Full Markdown scored 50/68 valid, and selected reads scored 25/68, with transport −83.6%. Summaries scored **0/23** because the first-sentence digest omitted required points and models then claimed the page lacked them. Section-order questions scored 6/22 vs 11/22 because the selected section alone could not show its position. Both causes were fixed after seeing these answers: summaries now send the whole page when it fits, otherwise a budget-sharing condensed page, and section reads add the outline line.
+- **V11 (27 fresh questions on 9 unseen pages, answered and graded after all fixes)**: 26 valid (one rubric was ambiguous about Wikipedia heading levels). Judges agreed on 92.6% of labels before adjudication.
+
+| V11 category | Full Markdown | Adaptive client | Adaptive transport vs full |
+|---|---:|---:|---:|
+| Positional item | 9/9 | 7/9 | −76.8% |
+| Positional section | 8/8 | 8/8 | −83.4% |
+| Summary | 6/9 | 4/9 | −66.2% (5/9 routed full) |
+| **Total** | **23/26 (88.5%)** | **19/26 (73.1%)** | **−75.5%**, 0/27 costlier than full |
+
+Fresh v11 wording was detected for 23/27 questions. The misses were two implicit summaries ("how does the page guide a developer from … to …") and two positional nouns ("second topic", "third caption"). Both undetected summaries fell back to keyword ranking and were graded incorrect. Section-order questions now match full Markdown, but this set is small. Positional items and implicit summaries are still **below the 5-point accuracy-loss gate**. For high-accuracy whole-page or position-critical work, request full Markdown. Grades come from one answer sample per prompt and no human review.
+
+**Tokenizer fix.** A git-scm page contained a 94,395-character whitespace run. js-tiktoken rescans every adjacent pair on each BPE merge, so this one pre-token took 22 minutes. Long pre-tokens now use the same lowest-rank, leftmost merge rule with a heap: identical token IDs (19,977 for that page; 400 randomized comparisons matched) in 129 ms.
+
 ### Text-only image handling
 
 The analyzer now omits image URLs/embeds by default, while retaining descriptive alt text and captions; `includeImageLinks: true` opts back in. This project fetches HTML only and never downloads or submits image pixels, so these are metadata savings—not savings from visual tokens. Raw HTML token counts and bucket decomposition still use the original fetched HTML.
@@ -307,3 +333,5 @@ TBD — decided before submission.
 - **해결**: ① `inspect_outline(url)`로 **목차와 섹션별 토큰 수만 ~150토큰**으로 먼저 받고 → ② `read_sections(url, ids)`로 **필요한 조각만** 받습니다. 매 호출마다 `receipt`(원본 대비·전체 마크다운 대비 절감률, 예상 비용 절감액)가 함께 나옵니다.
 - **검증**: AWS Amplify에 **로그인 없이 바로 써보는 웹 X-Ray 시뮬레이터**를 배포해, Raw HTML vs 기존 마크다운 vs 2단계 추출의 토큰·비용 차이를 눈으로 비교합니다(브라우저에서 계산 → 서버비 $0).
 - **현재 상태**: 코어 분석 엔진, MCP 서버, 픽스처 테스트, 49개 실전 URL 벤치마크 스크립트가 구현됐으며 `npm test`와 `npm run benchmark`로 검증할 수 있습니다.
+- **추가 기능**: `read_relevant`는 "두 번째 항목", "마지막 섹션" 같은 위치 질문과 요약 질문을 감지합니다. `rank_pages`는 검색 결과 후보 URL을 본문 기준으로 다시 순위를 매깁니다(1위 적중률 95.0%, 페이지 전체 단어 일치 87.5%). 선택 설치하는 Playwright로 JS 렌더링 페이지와 차단 페이지를 읽고, `TOKEN_XRAY_AUTH_FILE`로 지정한 호스트에만 로그인 정보를 보냅니다.
+- **한계(v11 신규 27문항)**: 섹션 순서 질문 8/8로 전체 Markdown과 같지만, 위치 항목 7/9(전체 9/9), 요약 4/9(전체 6/9)로 정확도 기준에는 아직 못 미칩니다.

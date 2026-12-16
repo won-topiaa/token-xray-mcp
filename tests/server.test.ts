@@ -235,30 +235,36 @@ describe("section tools", () => {
   });
 
   it("resolves section and Korean ordinal questions by document order", async () => {
-    const url = `<main><h1>Guide</h1><p>Intro.</p><h2>Install</h2><p>Run the installer.</p><h2>Configure</h2><p>Edit the file.</p>
+    const url = `<main><h1>Guide</h1><p>Intro.</p><h2>Recommended Stories</h2><ul><li>Other news</li></ul><h2>Install</h2><p>Run the installer.</p><h2>Configure</h2><p>Edit the file.</p>
       <h3>Advanced</h3><p>Tune the cache.</p>
       <h2>Deploy</h2><ol><li>Build.</li><li>Upload.</li><li>Verify the health check.</li></ol></main>`;
     const second = await relevant(url, "What does the second section say?");
-    expect(second.text).toMatch(/^## Configure[\s\S]*Tune the cache\.$/);
+    expect(second.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 2 of 3, "Configure"\.\n\n## Configure[\s\S]*Tune the cache\.$/);
+    expect(second.receipt.deliveredTokens).toBe(countTokens(second.text));
     const korean = await relevant(url, "배포의 마지막 단계는 무엇인가요?");
     expect(korean.text).toContain("Verify the health check");
     expect(korean.receipt).toMatchObject({ intent: "positional", position: "last" });
     expect((await relevant(url, "When was the first release?")).receipt.intent).toBeUndefined();
+    expect((await relevant(url, "What is the heading of the last top-level section below the page title?")).text).toMatch(/Selected: section 3 of 3, "Deploy"\.\n\n## Deploy/);
+    for (const [query, index] of [["What is the second of the three deployment steps?", 2], ["Which step is listed third?", 3]] as const) {
+      expect((await relevant(url, query)).receipt).toMatchObject({ intent: "positional", position: index });
+    }
+    expect((await relevant(url, "Who finished first among the candidates?")).receipt.intent).toBeUndefined();
   });
 
-  it("returns a compact digest covering every section for summary questions", async () => {
+  it("sends the whole page for summaries when it fits, otherwise a condensed page covering every section", async () => {
     const url = "<title>Guide</title><main><h1>Guide</h1>" + Array.from({ length: 12 }, (_, i) =>
-      `<h2>Topic ${i}</h2><p>Lead sentence number ${i} explains the topic clearly. ${"Supporting detail sentence. ".repeat(60)}</p>`).join("")
+      `<h2>Topic ${i}</h2><p>Lead sentence number ${i} explains the topic clearly. ${"Supporting detail sentence. ".repeat(60)}</p><p>Second paragraph ${i}.</p>`).join("")
       + "<h2>References</h2><p>Citation list that should not appear in the digest at all.</p></main>";
-    const { text, receipt } = await relevant(url, "Summarize this page");
-    for (let i = 0; i < 12; i++) expect(text).toContain(`## Topic ${i}\nLead sentence number ${i} explains the topic clearly.`);
+    const whole = await relevant(url, "Summarize this page");
+    expect(whole.receipt).toMatchObject({ intent: "summary", strategy: "full" });
+    expect(whole.text).toContain("Second paragraph 11.");
+    const { text, receipt } = await relevant(url, "요약해줘", { maxTokens: 900 });
+    for (let i = 0; i < 12; i++) expect(text).toContain(`## Topic ${i}\n\nLead sentence number ${i} explains the topic clearly.`);
     expect(text).not.toContain("Citation list");
     expect(receipt).toMatchObject({ intent: "summary", strategy: "digest", deliveredTokens: countTokens(text) });
-    expect(receipt.deliveredTokens).toBeLessThan(receipt.fullMarkdownTokens / 5);
-    const capped = await relevant(url, "요약해줘", { maxTokens: 120 });
-    expect(capped.receipt.deliveredTokens).toBeLessThanOrEqual(120);
-    const short = "<main><h1>Tiny</h1><p>Only one short paragraph lives here.</p></main>";
-    expect((await relevant(short, "Give me an overview")).receipt.strategy).toBe("full");
+    expect(receipt.deliveredTokens).toBeLessThanOrEqual(900);
+    expect(receipt.deliveredTokens).toBeGreaterThan(600);
   });
 
   it("re-ranks candidate pages by content coverage and returns no page bodies", async () => {

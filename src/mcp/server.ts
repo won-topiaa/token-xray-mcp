@@ -87,6 +87,8 @@ function rankSections(report: XRayReport, term: string): Scored[] {
 }
 
 const backMatter = /^(?:references?|sources?|notes|citations|further reading|external links|see also|bibliography)\b/i;
+// Recirculation widgets that extraction keeps as headings but readers do not count as article sections.
+const recirculation = /^(?:recommended(?: stories| for you)?|related(?: stories| articles| content| posts| reading)?|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending)\b/i;
 const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");
 
 const ordinals: Record<string, number> = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7,
@@ -97,7 +99,7 @@ const structureOf: [RegExp, Structure][] = [
   [/^rows?$/, "table"], [ko("행|줄"), "table"],
   [/^(?:sections?|headings?|chapters?)$/, "section"], [ko("섹션|절|챕터"), "section"],
   [/^paragraphs?$/, "paragraph"], [ko("문단|단락"), "paragraph"],
-  [/^(?:items?|steps?|bullets?|points?|entries|entry|rules?|tips?|options?|questions?|reasons?|warnings?|signs?|requirements?)$/, "list"],
+  [/^(?:items?|steps?|bullets?|points?|entries|entry|rules?|tips?|options?|questions?|reasons?|warnings?|signs?|requirements?|recommendations?|actions?|assumptions?|examples?|principles?|factors?|benefits?|features?|guidelines?|criteria|criterion|risks?|lessons?|takeaways?|bullet-points?)$/, "list"],
   [ko("항목|단계|규칙|팁|조건|이유|질문"), "list"],
 ];
 type Structure = "list" | "table" | "section" | "paragraph";
@@ -107,12 +109,19 @@ export function positionalIntent(query: string): Positional | undefined {
   const text = query.toLowerCase();
   const structure = (word: string) => structureOf.find(([pattern]) => pattern.test(word))?.[1];
   const ordered = /\b(?:numbered|ordered|step)\b|번호|단계/.test(text);
-  const en = /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|(\d{1,2})(?:st|nd|rd|th))\s+(?:[\p{L}-]+\s+){0,2}?([\p{L}]+)/gu;
-  for (const match of text.matchAll(en)) {
-    const kind = structure(match[3]);
-    if (!kind) continue;
+  const ordinalWord = /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|(\d{1,2})(?:st|nd|rd|th))\b/gu;
+  for (const match of text.matchAll(ordinalWord)) {
     const index = match[2] ? Number(match[2]) : match[1] === "last" || match[1] === "final" ? "last" : ordinals[match[1]];
-    return { index, structure: kind, ordered };
+    const after = text.slice(match.index + match[0].length);
+    // "last top-level section", "fourth data row": the noun may follow up to three words (hyphens split).
+    const kind = (after.match(/^[\s\p{L}-]*/u)?.[0].match(/\p{L}+/gu) ?? []).slice(0, 4).map(structure).find(Boolean);
+    if (kind) return { index, structure: kind, ordered };
+    // "second of the three assumptions", "listed second among the states", "named third".
+    const before = text.slice(0, match.index);
+    if ((/\bthe\s+$/.test(before) && /^\s+(?:of|among)\s+(?:the\s+)?(?:\w+\s+){0,4}?\p{L}+s\b/u.test(after))
+      || /\b(?:listed|named|mentioned|given|shown|appears?)\s+$/.test(before)) {
+      return { index, structure: "list", ordered };
+    }
   }
   const numbered = /\b(item|step|row|section|rule|tip|point|option)\s+(?:#|no\.?\s*)?(\d{1,2})\b(?![.\d])/.exec(text);
   if (numbered) return { index: Number(numbered[2]), structure: structure(numbered[1])!, ordered: true };
@@ -141,17 +150,11 @@ function structureCounts(markdown: string) {
 
 /** Sections that answer "the Nth item/row/section", ranked by topic words, with earlier chunks kept for numbering. */
 function rankPositional(report: XRayReport, query: string, intent: Positional): Section[] | undefined {
-  const body = report.sections.filter(s => !backMatter.test(s.heading.trim()));
+  const body = report.sections.filter(s => !backMatter.test(s.heading.trim()) && !recirculation.test(baseHeading(s.heading).trim()));
   const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()];
   if (intent.structure === "section") {
-    // Readers count top-level sections under the page title (H2s when present), each with its subsections.
-    const levels = groups.map(parts => parts[0].level).filter(level => level > 0);
-    const top = levels.some(level => level > 1) ? Math.min(...levels.filter(level => level > 1)) : 1;
-    const starts = groups.flatMap((parts, i) => parts[0].level === top ? [i] : []);
-    const at = intent.index === "last" ? starts.at(-1) : starts[intent.index - 1];
-    if (at === undefined) return undefined;
-    const next = starts.find(i => i > at) ?? groups.length;
-    return groups.slice(at, next).flat();
+    const top = topLevelSections(report);
+    return (intent.index === "last" ? top.at(-1) : top[intent.index - 1])?.parts;
   }
   const topic = new Map(rankSections(report, query).map(({ section, score }) => [section.id, score]));
   const need = intent.index === "last" ? 1 : intent.index;
@@ -182,47 +185,54 @@ const plain = (text: string) => text
   .replace(/\\([\[\]()*_#])/g, "$1");
 const sentences = (text: string) => text.replace(/\s+/g, " ").trim().split(/(?<=[.!?。])\s+(?=[\p{Lu}\p{Lo}\d"(])/u);
 
-/** Extractive page digest: every section heading in order with its lead sentence(s), list size and table shape. */
+/**
+ * Condensed page for whole-page questions: every section heading in page order with its opening blocks.
+ * Budget is shared across sections (square-root weighted) so long sections cannot crowd out short ones.
+ */
 export function digestFor(report: XRayReport, maxTokens: number) {
-  const body = report.sections.filter(s => !backMatter.test(baseHeading(s.heading).trim()));
-  const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()];
-  const render = (leadSentences: number, maxLevel: number) => {
-    const lines: string[] = [];
-    let skipped = 0;
-    for (const parts of groups) {
-      const first = parts[0];
-      if (first.level > maxLevel) {
-        skipped++;
-        continue;
-      }
-      const text = parts.map(p => p.markdown).join("\n\n");
-      const blocks = text.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
-      const headingLine = blocks[0]?.startsWith("#") ? blocks.shift()! : undefined;
-      const isTable = /^(?:\||<table)/i;
-      if (first.level === 0 && blocks.length && isTable.test(blocks[0])) {
-        const header = blocks[0].split("\n")[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
-        lines.push(`- ${baseHeading(first.heading)} (${structureCounts(text).rows} rows): ${header}`);
-        continue;
-      }
-      if (headingLine) lines.push(headingLine);
-      const lead = blocks.map(plain).find(b => !/^(?:[-*+]|\d+[.)]|\||<|```|~~~|>)/.test(b) && b.split(/\s+/).length >= 8);
-      const counts = structureCounts(text);
-      if (lead) lines.push(sentences(lead).slice(0, leadSentences).join(" "));
-      else if (counts.items) {
-        const items = text.split("\n").filter(l => /^ {0,3}(?:[-*+]|\d+[.)])\s+\S/.test(l));
-        lines.push(...items.slice(0, leadSentences + 1).map(plain), ...(items.length > leadSentences + 1 ? [`(+${items.length - leadSentences - 1} more items)`] : []));
-      }
-      if (counts.rows && !(first.level === 0)) lines.push(`(table, ${counts.rows} rows)`);
-      lines.push("");
-    }
-    const note = `Extractive digest of "${report.title}": ${groups.length} sections, lead sentences only${skipped ? `; ${skipped} subsections omitted` : ""}. Read sections for details; absence here does not mean absence on the page.`;
-    return `${note}\n\n${lines.join("\n").trim()}`;
-  };
-  for (const [lead, level] of [[2, 3], [1, 3], [1, 2], [1, 1]] as const) {
-    const digest = render(lead, level);
-    if (countTokens(digest) <= maxTokens) return digest;
+  const body = report.sections.filter(s => !backMatter.test(baseHeading(s.heading).trim()) && !recirculation.test(baseHeading(s.heading).trim()));
+  const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()]
+    .map(parts => parts.map(p => p.markdown).join("\n\n").split(/\n\s*\n/).map(b => b.trim()).filter(Boolean)
+      .map(block => /^(?:\||<table|```|~~~)/i.test(block) ? block : plain(block)).filter(Boolean));
+  const note = `Condensed page "${report.title}": the opening text of every section, in page order.`;
+  const sizes = groups.map(blocks => countTokens(blocks.join("\n\n")));
+  const budget = Math.max(0, maxTokens - countTokens(note) - 2 * groups.length);
+  const share = sizes.map(() => 0);
+  let open = sizes.map((_, i) => i);
+  let left = budget;
+  while (open.length && left > 0) {
+    const weight = open.reduce((sum, i) => sum + Math.sqrt(sizes[i]), 0);
+    const round = left;
+    for (const i of open) share[i] += Math.floor(round * Math.sqrt(sizes[i]) / weight);
+    left = budget - share.reduce((sum, value, i) => sum + Math.min(value, sizes[i]), 0);
+    const next = open.filter(i => share[i] < sizes[i]);
+    if (next.length === open.length && left === round) break;
+    open = next;
   }
-  const digest = render(1, 1);
+  const out: string[] = [];
+  groups.forEach((blocks, i) => {
+    let used = 0;
+    for (const block of blocks) {
+      const cost = countTokens(block) + 1;
+      if (block.startsWith("#") || used + cost <= share[i]) {
+        out.push(block);
+        used += cost;
+        continue;
+      }
+      // Fill what is left of this section's share with whole sentences of the next block, then stop.
+      const kept: string[] = [];
+      if (!/^(?:\||<table|```|~~~)/i.test(block)) {
+        for (const sentence of sentences(block)) {
+          if (used + countTokens([...kept, sentence].join(" ")) + 1 > share[i]) break;
+          kept.push(sentence);
+        }
+      }
+      if (kept.length) out.push(kept.join(" "));
+      break;
+    }
+  });
+  const digest = `${note}\n\n${out.join("\n\n")}`;
+  if (countTokens(digest) <= maxTokens) return digest;
   let low = 0;
   let high = digest.length;
   while (low < high) {
@@ -231,6 +241,16 @@ export function digestFor(report: XRayReport, maxTokens: number) {
     else high = mid - 1;
   }
   return digest.slice(0, low);
+}
+
+/** Top-level sections as readers count them: H2s under the page title when present, each with its subsections. */
+function topLevelSections(report: XRayReport) {
+  const body = report.sections.filter(s => !backMatter.test(s.heading.trim()) && !recirculation.test(baseHeading(s.heading).trim()));
+  const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()];
+  const levels = groups.map(parts => parts[0].level).filter(level => level > 0);
+  const top = levels.some(level => level > 1) ? Math.min(...levels.filter(level => level > 1)) : 1;
+  const starts = groups.flatMap((parts, i) => parts[0].level === top ? [i] : []);
+  return starts.map((at, k) => ({ heading: baseHeading(groups[at][0].heading), parts: groups.slice(at, starts[k + 1] ?? groups.length).flat() }));
 }
 
 function outlineFor(report: XRayReport, offset: number, limit: number | undefined, query: string) {
@@ -304,9 +324,9 @@ export function relevantReadResult(report: XRayReport, { query, maxSections, max
     ...(report.access?.note ? { accessNote: report.access.note } : {}),
   };
   if (summaryIntent(query) && !positionalIntent(query)) {
-    const digest = digestFor(report, maxTokens);
-    const full = report.markdownTokens <= Math.min(maxTokens, countTokens(digest));
-    const text = full ? report.markdown : digest;
+    // Summaries need breadth: send the whole page when it fits, otherwise a condensed page at the budget.
+    const full = report.markdownTokens <= maxTokens;
+    const text = full ? report.markdown : digestFor(report, maxTokens);
     const receipt = {
       ...savings(report, countTokens(text)),
       model: pricing.model,
@@ -320,10 +340,20 @@ export function relevantReadResult(report: XRayReport, { query, maxSections, max
   const position = positionalIntent(query);
   const positional = position && rankPositional(report, query, position);
   const ranked = positional ?? search(report, query);
-  const { sections, deliveredTokens, omittedSectionIds, selectedCount } =
+  // Section-order answers need the page's section list; the selected section alone cannot show its position.
+  let header = "";
+  if (positional && position.structure === "section") {
+    const top = topLevelSections(report);
+    const at = position.index === "last" ? top.length : position.index;
+    header = `Page outline (top-level sections in order): ${top.map((t, i) => `${i + 1}. ${t.heading}`).join("; ")}\nSelected: section ${at} of ${top.length}, "${top[at - 1].heading}".`;
+  }
+  const budget = header ? maxTokens - countTokens(header) - 1 : maxTokens;
+  const { sections: body, omittedSectionIds, selectedCount } =
     selectPayload(ranked.slice(0, !positional ? maxSections
-      : position.structure === "section" ? ranked.length : Math.max(maxSections, 3)), "markdown", maxTokens);
-  if (typeof sections !== "string") throw new Error("Expected Markdown sections");
+      : position.structure === "section" ? ranked.length : Math.max(maxSections, 3)), "markdown", Math.max(1, budget));
+  if (typeof body !== "string") throw new Error("Expected Markdown sections");
+  const sections = header ? `${header}\n\n${body}` : body;
+  const deliveredTokens = countTokens(sections);
   const receipt = {
     ...savings(report, deliveredTokens),
     model: pricing.model,
