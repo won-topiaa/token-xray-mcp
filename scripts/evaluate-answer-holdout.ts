@@ -134,14 +134,33 @@ async function main(command: string, dir: string) {
     const model = command === "judge-a" ? "opus" : "haiku";
     const reviews = await mapConcurrent(frozen.pages, 8, async page => {
       const cases = packet(page);
-      const reply = await retryModel(model,
-        `${instructions}\n\nFrozen source (${page.url}):\n${page.source}\n\nBlinded answers:\n${JSON.stringify(cases)}`,
-        z.toJSONSchema(reviewSchema));
-      const result = reviewSchema.parse(reply.result);
-      if (!sameIds(cases.map(c => c.id), result.grades.map(g => g.id))
-        || result.rubricFlags.some(f => !page.questions.some(q => q.id === f.questionId))) throw new Error(`Invalid review: ${page.url}`);
-      await save(`${command}-${page.questions[0].id}`, { model: reply.model, ...result });
-      return { model: reply.model, ...result };
+      const name = `${command}-${page.questions[0].id}`;
+      const expectedIds = cases.map(c => c.id);
+      try {
+        const saved = await read<Review>(name);
+        if (!sameIds(expectedIds, saved.grades.map(g => g.id))
+          || saved.rubricFlags.some(f => !page.questions.some(q => q.id === f.questionId))) {
+          throw new Error(`Invalid saved review: ${page.url}`);
+        }
+        return saved;
+      } catch (error) {
+        if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+      }
+
+      const basePrompt = `${instructions}\n\nFrozen source (${page.url}):\n${page.source}\n\nBlinded answers:\n${JSON.stringify(cases)}`;
+      let validationIssue = "";
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const reply = await retryModel(model, basePrompt + validationIssue, z.toJSONSchema(reviewSchema));
+        const result = reviewSchema.parse(reply.result);
+        const invalidIds = result.rubricFlags.filter(f => !page.questions.some(q => q.id === f.questionId));
+        if (sameIds(expectedIds, result.grades.map(g => g.id)) && invalidIds.length === 0) {
+          const review = { model: reply.model, ...result };
+          await save(name, review);
+          return review;
+        }
+        validationIssue = `\n\nYour previous response was rejected: every answer ID must appear exactly once, and each rubricFlag.questionId must be one of ${page.questions.map(q => q.id).join(", ")}. Correct the response.`;
+      }
+      throw new Error(`Invalid review after three attempts: ${page.url}`);
     });
     const models = [...new Set(reviews.map(r => r.model))];
     if (models.length !== 1) throw new Error("Judge model changed during run");
@@ -175,7 +194,7 @@ async function main(command: string, dir: string) {
     const adj = await mapConcurrent(frozen.pages.filter(p => p.questions.some(q => disputedIds.has(q.id))), 6, async page => {
       const cases = packet(page, adjudicateIds);
       const pageFlags = flags.filter(f => page.questions.some(q => q.id === f.questionId));
-      const reply = await retryModel("fable",
+      const reply = await retryModel("sonnet",
         `${instructions}\n\nIndependently regrade these cases; list truly invalid question rubrics under 'invalid'. Reviewer flags (possibly mistaken): ${JSON.stringify(pageFlags)}\n\nFrozen source (${page.url}):\n${page.source}\n\nBlinded answers:\n${JSON.stringify(cases)}`,
         z.toJSONSchema(adjudicationSchema));
       const result = adjudicationSchema.parse(reply.result);

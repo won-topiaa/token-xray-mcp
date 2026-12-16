@@ -2,10 +2,13 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { z } from "zod";
 import { fetchHtml } from "../src/core/analyzer.js";
 import { answerQuestions } from "./answer-questions.js";
-import { holdoutPages } from "./answer-holdout-pages.js";
+import { consumedHoldoutPages, holdoutPages } from "./answer-holdout-pages.js";
 import { containsQuote, mapConcurrent, modelCall, sourceText } from "./answer-model.js";
 import { crossSiteQuestions } from "./cross-site-questions.js";
 import { sha256 } from "./evidence-block.js";
+import { freshQuestions } from "./fresh-questions.js";
+import { holdoutQuestions } from "./holdout-questions.js";
+import { transferQuestions } from "./transfer-questions.js";
 
 const categories = ["lookup", "table-or-example", "exception", "multi-fact", "not-in-source"] as const;
 const item = z.object({
@@ -22,8 +25,16 @@ export type FrozenHoldoutPage = {
 
 async function freeze(dir: string, resume: boolean) {
   if (!resume) await mkdir(dir, { recursive: false });
+  const questionModel = process.env.HOLDOUT_QUESTION_MODEL ?? "opus";
   const urls = Object.entries(holdoutPages).flatMap(([family, urls]) => urls.map(url => ({ family, url })));
-  const priorPages = new Set([...answerQuestions, ...crossSiteQuestions].map(q => q.url));
+  const priorPages = new Set([
+    ...Object.values(consumedHoldoutPages).flat(),
+    ...answerQuestions.map(q => q.url),
+    ...crossSiteQuestions.map(q => q.url),
+    ...freshQuestions.map(q => q[0]),
+    ...holdoutQuestions.map(q => q[0]),
+    ...transferQuestions.map(q => q[0]),
+  ]);
   if (new Set(urls.map(x => x.url)).size !== urls.length || urls.some(x => priorPages.has(x.url))) {
     throw new Error("Holdout contains duplicated or reused pilot URLs");
   }
@@ -53,7 +64,8 @@ async function freeze(dir: string, resume: boolean) {
     const errors: string[] = [];
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const reply = await modelCall("opus", instruction + (errors.length ? `\n\nFix this validation issue: ${errors.at(-1)}` : ""), z.toJSONSchema(items));
+        const reply = await modelCall(questionModel,
+          instruction + (errors.length ? `\n\nFix this validation issue: ${errors.at(-1)}` : ""), z.toJSONSchema(items));
         const questions = items.parse(reply.result).questions;
         if (new Set(questions.map(q => q.category)).size !== categories.length
           || new Set(questions.map(q => q.question)).size !== questions.length) throw new Error("Duplicate category or question");

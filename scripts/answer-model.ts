@@ -51,7 +51,10 @@ export async function retryModel(model: string, prompt: string, schema?: object)
   for (let attempt = 0; ; attempt++) {
     try { return await modelCall(model, prompt, schema); }
     catch (error) {
-      if (attempt === 2 || (error instanceof Error && error.message.endsWith("CLI usage limit reached"))) throw error;
+      if (attempt === 2 || (error instanceof Error
+        && (error.message.endsWith("CLI usage limit reached") || error.message.includes("model_requires_usage_credits")))) {
+        throw error;
+      }
       console.warn(`Retrying ${model}: ${String(error)}`);
       await new Promise(resolve => setTimeout(resolve, (attempt + 1) * 3000));
     }
