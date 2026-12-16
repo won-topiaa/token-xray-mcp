@@ -9,7 +9,7 @@ const outlineSchema = z.object({
   sections: z.array(z.object({ id: z.string() })),
 });
 const readSchema = z.object({ sections: z.string(), receipt: z.object({ deliveredTokens: z.number() }) });
-const receiptSchema = z.object({ deliveredTokens: z.number(), partial: z.boolean() });
+const receiptSchema = z.object({ deliveredTokens: z.number(), partial: z.boolean(), intent: z.string().optional() });
 
 export async function connectMeter(report: XRayReport) {
   const server = createServer(async () => report);
@@ -57,7 +57,7 @@ export async function connectMeter(report: XRayReport) {
       if (receipt.deliveredTokens !== countTokens(text) || receipt.deliveredTokens > 8000) {
         throw new Error("Incorrect one-step receipt or payload exceeded cap");
       }
-      return { text, read: read.meter };
+      return { text, read: read.meter, intent: receipt.intent };
     },
     async close() { await client.close(); await server.close(); },
   };

@@ -56,8 +56,17 @@
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/turndown": "^5.0.6",
+    "playwright": "^1.66.0",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "peerDependencies": {
+    "playwright": "^1.66.0"
   }
 }

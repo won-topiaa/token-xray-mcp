@@ -13,6 +13,7 @@ const querySynonyms = new Map<string, string[]>([
   ["behavior", ["conduct", "reluctant"]],
   ["change", ["alter", "unless", "otherwise", "decided"]],
   ["browser", ["user", "agent"]],
+  ["cancel", ["abort", "cancellation"]],
   ["caveat", ["depending", "defined", "definition"]],
   ["choose", ["decide", "select"]],
   ["concern", ["caveat", "issue", "pitfall"]],
@@ -38,15 +39,22 @@ const phrasesFor = (text: string) => {
       ? [`${word} ${tokens[index + 1]}`] : []))];
 };
 
+type Section = XRayReport["sections"][number];
+type Scored = { section: Section; score: number };
+
 function search(report: XRayReport, term: string) {
-  if (!term) return report.sections;
+  return rankSections(report, term).map(s => s.section);
+}
+
+function rankSections(report: XRayReport, term: string): Scored[] {
+  if (!term) return report.sections.map((section, i) => ({ section, score: report.sections.length - i }));
   const query = term.trim().toLowerCase();
   const asksForSources = /\b(?:references?|sources?|citations?|bibliography)\b/.test(query);
   const literal = [
     ...report.sections.filter(s => s.heading.toLowerCase().includes(query)),
     ...report.sections.filter(s => !s.heading.toLowerCase().includes(query) && s.markdown.toLowerCase().includes(query)),
   ];
-  if (literal.length) return literal;
+  if (literal.length) return literal.map((section, i) => ({ section, score: 100 + literal.length - i }));
   // Natural-language fallback: rare question terms distinguish sections better than page-wide terms.
   const terms = termsFor(query);
   const entityTerms = entityTermsFor(term);
@@ -74,7 +82,155 @@ function search(report: XRayReport, term: string) {
     const weight = Math.log(1 + scores.length / (1 + hits.length));
     for (const hit of hits) hit.score += 3 * weight;
   }
-  return scores.filter(s => s.score > 0).sort((a, b) => b.score - a.score).map(s => s.section);
+  return scores.filter(s => s.score > 0).sort((a, b) => b.score - a.score)
+    .map(({ section, score }) => ({ section, score }));
+}
+
+const backMatter = /^(?:references?|sources?|notes|citations|further reading|external links|see also|bibliography)\b/i;
+const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");
+
+const ordinals: Record<string, number> = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7,
+  eighth: 8, ninth: 9, tenth: 10, 첫: 1, 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9, 열: 10 };
+// Korean nouns may carry a particle (단계는, 항목이) but must not be a prefix of another word (장점, 행동).
+const ko = (nouns: string) => new RegExp(`^(?:${nouns})(?:은|는|이|가|을|를|의|에|에는|에서|에서는|으로|로|도|만|까지)?$`);
+const structureOf: [RegExp, Structure][] = [
+  [/^rows?$/, "table"], [ko("행|줄"), "table"],
+  [/^(?:sections?|headings?|chapters?)$/, "section"], [ko("섹션|절|챕터"), "section"],
+  [/^paragraphs?$/, "paragraph"], [ko("문단|단락"), "paragraph"],
+  [/^(?:items?|steps?|bullets?|points?|entries|entry|rules?|tips?|options?|questions?|reasons?|warnings?|signs?|requirements?)$/, "list"],
+  [ko("항목|단계|규칙|팁|조건|이유|질문"), "list"],
+];
+type Structure = "list" | "table" | "section" | "paragraph";
+export type Positional = { index: number | "last"; structure: Structure; ordered: boolean };
+
+export function positionalIntent(query: string): Positional | undefined {
+  const text = query.toLowerCase();
+  const structure = (word: string) => structureOf.find(([pattern]) => pattern.test(word))?.[1];
+  const ordered = /\b(?:numbered|ordered|step)\b|번호|단계/.test(text);
+  const en = /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|(\d{1,2})(?:st|nd|rd|th))\s+(?:[\p{L}-]+\s+){0,2}?([\p{L}]+)/gu;
+  for (const match of text.matchAll(en)) {
+    const kind = structure(match[3]);
+    if (!kind) continue;
+    const index = match[2] ? Number(match[2]) : match[1] === "last" || match[1] === "final" ? "last" : ordinals[match[1]];
+    return { index, structure: kind, ordered };
+  }
+  const numbered = /\b(item|step|row|section|rule|tip|point|option)\s+(?:#|no\.?\s*)?(\d{1,2})\b(?![.\d])/.exec(text);
+  if (numbered) return { index: Number(numbered[2]), structure: structure(numbered[1])!, ordered: true };
+  const korean = /(?:(첫|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|\d{1,2})\s*번째|마지막)/.exec(text);
+  if (korean) {
+    const kind = (text.slice(korean.index).match(/[\p{L}]+/gu) ?? []).map(structure).find(Boolean);
+    if (kind) return { index: korean[1] ? ordinals[korean[1]] ?? Number(korean[1]) : "last", structure: kind, ordered };
+  }
+  return undefined;
+}
+
+export function summaryIntent(query: string) {
+  // Whole-page requests only; "Summary of Economic Projections" or "overview table" are ordinary lookups.
+  return /\b(?:summari[sz]e|tl;?dr|gist of|main (?:points|ideas|takeaways|arguments)|key (?:points|takeaways))\b|\b(?:give|provide|write)\b.{0,12}\b(?:summary|overview)\b|\b(?:summary|overview) of (?:this|the) (?:page|article|post|document|doc)\b|요약|개요|핵심\s*(?:내용|정리|요점)|전체\s*내용/i
+    .test(query);
+}
+
+function structureCounts(markdown: string) {
+  const lines = markdown.split("\n");
+  return {
+    items: lines.filter(line => /^ {0,3}(?:[-*+]|\d+[.)])\s+\S/.test(line)).length,
+    orderedItems: lines.filter(line => /^ {0,3}\d+[.)]\s+\S/.test(line)).length,
+    rows: Math.max(0, lines.filter(line => /^\|.*\|$/.test(line)).length - 2) + (markdown.match(/<tr\b/gi)?.length ?? 0),
+  };
+}
+
+/** Sections that answer "the Nth item/row/section", ranked by topic words, with earlier chunks kept for numbering. */
+function rankPositional(report: XRayReport, query: string, intent: Positional): Section[] | undefined {
+  const body = report.sections.filter(s => !backMatter.test(s.heading.trim()));
+  const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()];
+  if (intent.structure === "section") {
+    // Readers count top-level sections under the page title (H2s when present), each with its subsections.
+    const levels = groups.map(parts => parts[0].level).filter(level => level > 0);
+    const top = levels.some(level => level > 1) ? Math.min(...levels.filter(level => level > 1)) : 1;
+    const starts = groups.flatMap((parts, i) => parts[0].level === top ? [i] : []);
+    const at = intent.index === "last" ? starts.at(-1) : starts[intent.index - 1];
+    if (at === undefined) return undefined;
+    const next = starts.find(i => i > at) ?? groups.length;
+    return groups.slice(at, next).flat();
+  }
+  const topic = new Map(rankSections(report, query).map(({ section, score }) => [section.id, score]));
+  const need = intent.index === "last" ? 1 : intent.index;
+  const candidates = body.map(section => {
+    const counts = structureCounts(section.markdown);
+    const available = intent.structure === "table" ? counts.rows
+      : intent.structure === "paragraph" ? section.markdown.split(/\n\s*\n/).filter(p => /^[^#|>\-*\d<`]/.test(p.trim())).length
+      : intent.ordered && counts.orderedItems ? counts.orderedItems : counts.items;
+    return { section, available, ordered: counts.orderedItems > 0, topic: topic.get(section.id) ?? 0 };
+  }).filter(c => c.available >= need);
+  if (!candidates.length) return undefined;
+  const bonus = 0.5 * Math.max(1, ...candidates.map(c => c.topic));
+  const ranked = candidates
+    .map(c => ({ ...c, score: c.topic + (intent.ordered && c.ordered ? bonus : 0) }))
+    .sort((a, b) => b.score - a.score || report.sections.indexOf(a.section) - report.sections.indexOf(b.section));
+  const out: Section[] = [];
+  for (const { section } of ranked) {
+    const parts = report.sections.filter(s => baseHeading(s.heading) === baseHeading(section.heading));
+    for (const part of parts.slice(0, parts.indexOf(section) + 1)) if (!out.includes(part)) out.push(part);
+  }
+  return out;
+}
+
+const plain = (text: string) => text
+  .replace(/\[\\\[[^\]]*\\\]\]\([^)]*\)/g, "")
+  .replace(/\\\[Image description:[^\]]*\\\]/g, "")
+  .replace(/!?\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1")
+  .replace(/\\([\[\]()*_#])/g, "$1");
+const sentences = (text: string) => text.replace(/\s+/g, " ").trim().split(/(?<=[.!?。])\s+(?=[\p{Lu}\p{Lo}\d"(])/u);
+
+/** Extractive page digest: every section heading in order with its lead sentence(s), list size and table shape. */
+export function digestFor(report: XRayReport, maxTokens: number) {
+  const body = report.sections.filter(s => !backMatter.test(baseHeading(s.heading).trim()));
+  const groups = [...new Map(body.map(s => [baseHeading(s.heading), body.filter(b => baseHeading(b.heading) === baseHeading(s.heading))])).values()];
+  const render = (leadSentences: number, maxLevel: number) => {
+    const lines: string[] = [];
+    let skipped = 0;
+    for (const parts of groups) {
+      const first = parts[0];
+      if (first.level > maxLevel) {
+        skipped++;
+        continue;
+      }
+      const text = parts.map(p => p.markdown).join("\n\n");
+      const blocks = text.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+      const headingLine = blocks[0]?.startsWith("#") ? blocks.shift()! : undefined;
+      const isTable = /^(?:\||<table)/i;
+      if (first.level === 0 && blocks.length && isTable.test(blocks[0])) {
+        const header = blocks[0].split("\n")[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
+        lines.push(`- ${baseHeading(first.heading)} (${structureCounts(text).rows} rows): ${header}`);
+        continue;
+      }
+      if (headingLine) lines.push(headingLine);
+      const lead = blocks.map(plain).find(b => !/^(?:[-*+]|\d+[.)]|\||<|```|~~~|>)/.test(b) && b.split(/\s+/).length >= 8);
+      const counts = structureCounts(text);
+      if (lead) lines.push(sentences(lead).slice(0, leadSentences).join(" "));
+      else if (counts.items) {
+        const items = text.split("\n").filter(l => /^ {0,3}(?:[-*+]|\d+[.)])\s+\S/.test(l));
+        lines.push(...items.slice(0, leadSentences + 1).map(plain), ...(items.length > leadSentences + 1 ? [`(+${items.length - leadSentences - 1} more items)`] : []));
+      }
+      if (counts.rows && !(first.level === 0)) lines.push(`(table, ${counts.rows} rows)`);
+      lines.push("");
+    }
+    const note = `Extractive digest of "${report.title}": ${groups.length} sections, lead sentences only${skipped ? `; ${skipped} subsections omitted` : ""}. Read sections for details; absence here does not mean absence on the page.`;
+    return `${note}\n\n${lines.join("\n").trim()}`;
+  };
+  for (const [lead, level] of [[2, 3], [1, 3], [1, 2], [1, 1]] as const) {
+    const digest = render(lead, level);
+    if (countTokens(digest) <= maxTokens) return digest;
+  }
+  const digest = render(1, 1);
+  let low = 0;
+  let high = digest.length;
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2);
+    if (countTokens(digest.slice(0, mid)) <= maxTokens) low = mid;
+    else high = mid - 1;
+  }
+  return digest.slice(0, low);
 }
 
 function outlineFor(report: XRayReport, offset: number, limit: number | undefined, query: string) {
@@ -142,9 +298,31 @@ export const relevantReadOptions = z.object({
 });
 
 export function relevantReadResult(report: XRayReport, { query, maxSections, maxTokens }: z.output<typeof relevantReadOptions>) {
-  const ranked = search(report, query);
+  const access = {
+    ...(report.partialReasons?.length ? { partialReasons: report.partialReasons } : {}),
+    ...(report.access?.rendered ? { rendered: true } : {}),
+    ...(report.access?.note ? { accessNote: report.access.note } : {}),
+  };
+  if (summaryIntent(query) && !positionalIntent(query)) {
+    const digest = digestFor(report, maxTokens);
+    const full = report.markdownTokens <= Math.min(maxTokens, countTokens(digest));
+    const text = full ? report.markdown : digest;
+    const receipt = {
+      ...savings(report, countTokens(text)),
+      model: pricing.model,
+      partial: report.partial,
+      intent: "summary",
+      strategy: full ? "full" : "digest",
+      ...access,
+    };
+    return { content: [{ type: "text" as const, text }, { type: "text" as const, text: JSON.stringify(receipt) }] };
+  }
+  const position = positionalIntent(query);
+  const positional = position && rankPositional(report, query, position);
+  const ranked = positional ?? search(report, query);
   const { sections, deliveredTokens, omittedSectionIds, selectedCount } =
-    selectPayload(ranked.slice(0, maxSections), "markdown", maxTokens);
+    selectPayload(ranked.slice(0, !positional ? maxSections
+      : position.structure === "section" ? ranked.length : Math.max(maxSections, 3)), "markdown", maxTokens);
   if (typeof sections !== "string") throw new Error("Expected Markdown sections");
   const receipt = {
     ...savings(report, deliveredTokens),
@@ -153,19 +331,57 @@ export function relevantReadResult(report: XRayReport, { query, maxSections, max
     matchedSections: ranked.length,
     returnedSections: selectedCount,
     ...(omittedSectionIds.length ? { omittedSectionIds } : {}),
+    ...(positional ? { intent: "positional", position: position.index, structure: position.structure } : {}),
+    ...access,
   };
   return { content: [{ type: "text" as const, text: sections }, { type: "text" as const, text: JSON.stringify(receipt) }] };
 }
 
+/** Cross-page coverage of the query's terms in each page's best sections; comparable between candidate pages. */
+export function rankPages(reports: XRayReport[], query: string) {
+  const filler = /^(?:did|has|have|had|i|me|my|we|our|you|your|this|these|those|there|its|about|into|any|some)$/;
+  const lower = query.toLowerCase();
+  const entities = new Set(entityTermsFor(query));
+  // One concept per query word (any synonym counts), plus named entities and adjacent-word phrases.
+  const concepts = [...new Map([
+    ...queryWords(lower).map(word => [word, [word, ...(querySynonyms.get(word) ?? [])]] as const),
+    ...[...entities].map(word => [word, [word]] as const),
+    ...phrasesFor(lower).map(phrase => [phrase, [phrase]] as const),
+  ]).entries()].filter(([key]) => key.split(" ").every(word => !filler.test(word)));
+  const tops = reports.map(report => {
+    const ranked = rankSections(report, query).filter(s => !backMatter.test(s.section.heading.trim()));
+    const sectionText = (s: Scored) => `${s.section.heading}\n${s.section.markdown}`.toLowerCase();
+    const best = ranked[0] ? sectionText(ranked[0]) : "";
+    const text = ranked.slice(0, 2).map(sectionText).join("\n");
+    return { report, ranked, text, best };
+  });
+  const has = (body: string, variants: readonly string[]) => variants.some(v => body.includes(v));
+  const df = new Map(concepts.map(([key, variants]) => [key, tops.filter(t => has(t.text, variants)).length]));
+  const weight = (key: string) => (1 + Math.log((reports.length + 1) / ((df.get(key) ?? 0) + 1)))
+    * (entities.has(key) ? 2 : 1) * (key.includes(" ") ? 1.5 : 1);
+  const total = concepts.reduce((sum, [key]) => sum + weight(key), 0) || 1;
+  const covered = (body: string) => concepts.filter(([, v]) => has(body, v)).reduce((sum, [key]) => sum + weight(key), 0) / total;
+  return tops.map(({ report, ranked, text, best }) => {
+    // Evidence concentrated in one section beats the same words scattered across a long page.
+    const coverage = 0.6 * covered(best) + 0.4 * covered(text);
+    const score = Number((coverage * (report.partial ? 0.5 : 1)).toFixed(3));
+    return { report, ranked, score,
+      missingTerms: concepts.filter(([key, v]) => !key.includes(" ") && !has(text, v)).map(([key]) => key) };
+  }).sort((a, b) => b.score - a.score);
+}
+
 export function createServer(analyzePage: (url: string, options?: AnalyzeOptions) => Promise<XRayReport> = analyze) {
   const server = new McpServer({ name: "token-xray-mcp", version: "1.0.0" });
-  let latest: { url: string; includeImageLinks: boolean; report: XRayReport } | undefined;
+  const cache = new Map<string, XRayReport>();
   async function snapshot(url: string, hash?: string, includeImageLinks = false) {
-    if (hash && latest?.url === url && latest.includeImageLinks === includeImageLinks
-      && latest.report.snapshotHash === hash) return latest.report;
+    const key = `${includeImageLinks ? 1 : 0}\0${url}`;
+    const cached = cache.get(key);
+    if (hash && cached?.snapshotHash === hash) return cached;
     const report = await analyzePage(url, { includeImageLinks });
     if (hash && hash !== report.snapshotHash) throw new Error("Page changed; inspect the outline again");
-    latest = { url, includeImageLinks, report };
+    cache.delete(key);
+    cache.set(key, report);
+    if (cache.size > 16) cache.delete(cache.keys().next().value!);
     return report;
   }
 
@@ -220,8 +436,40 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
   server.tool(
     "read_relevant",
     "Read the highest-ranked Markdown sections for a question in one call. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration.",
-    { url: z.string().describe("HTTP(S) URL or raw HTML"), ...relevantReadOptions.shape },
-    async ({ url, ...options }) => relevantReadResult(await snapshot(url, undefined, options.includeImageLinks), options),
+    { url: z.string().describe("HTTP(S) URL or raw HTML"), ...relevantReadOptions.shape, snapshotHash: z.string().optional() },
+    async ({ url, snapshotHash, ...options }) => relevantReadResult(await snapshot(url, snapshotHash, options.includeImageLinks), options),
+  );
+
+  server.tool(
+    "rank_pages",
+    "Re-rank candidate URLs (for example search results) by how well their actual content covers a question, without returning page bodies. Then call read_relevant on the top URL with its snapshotHash.",
+    { urls: z.array(z.string()).min(1).max(10).describe("Candidate HTTP(S) URLs"), query: z.string().trim().min(1),
+      includeImageLinks: z.boolean().default(false) },
+    async ({ urls, query, includeImageLinks }) => {
+      const unique = [...new Set(urls)];
+      const settled: PromiseSettledResult<XRayReport>[] = [];
+      for (let i = 0; i < unique.length; i += 4) {
+        settled.push(...await Promise.allSettled(unique.slice(i, i + 4).map(url => snapshot(url, undefined, includeImageLinks))));
+      }
+      const reports = settled.flatMap(r => r.status === "fulfilled" ? [r.value] : []);
+      const failed = settled.flatMap((r, i) => r.status === "rejected"
+        ? [{ url: unique[i], error: r.reason instanceof Error ? r.reason.message : String(r.reason) }] : []);
+      const ranked = rankPages(reports, query);
+      const pages = ranked.map(({ report, ranked: sections, score, missingTerms }, i) => ({
+        rank: i + 1,
+        url: report.url,
+        title: report.title.slice(0, 80),
+        score,
+        markdownTokens: report.markdownTokens,
+        snapshotHash: report.snapshotHash,
+        top: sections.slice(0, 2).map(({ section }) => ({ id: section.id, heading: section.heading.slice(0, 60), tokenCount: section.tokenCount })),
+        ...(missingTerms.length ? { missingTerms: missingTerms.slice(0, 5) } : {}),
+        ...(report.partialReasons.length ? { partialReasons: report.partialReasons } : {}),
+      }));
+      const text = JSON.stringify({ pages, ...(failed.length ? { failed } : {}),
+        receipt: { candidateMarkdownTokens: reports.reduce((sum, r) => sum + r.markdownTokens, 0) } });
+      return { content: [{ type: "text", text }], _meta: { responseTextTokens: countTokens(text) } };
+    },
   );
 
   return server;

@@ -217,4 +217,67 @@ describe("section tools", () => {
     expect(linked.content[0].text).toContain("diagram.svg");
     expect(linked.content[0].text).toContain("Port one is left of port two");
   });
+
+  async function relevant(url: string, query: string, extra: Record<string, unknown> = {}) {
+    const result = await client.callTool({ name: "read_relevant", arguments: { url, query, ...extra } });
+    if (result.isError || !Array.isArray(result.content)) throw new Error(JSON.stringify(result.content));
+    return { text: String(result.content[0].text), receipt: JSON.parse(String(result.content[1].text)) };
+  }
+
+  it("answers ordinal questions from the numbered list, not from bullet lists or topic-free ranking", async () => {
+    const url = `<main><h2>Remember</h2><ul><li>Stay calm.</li><li>Ask someone you trust.</li></ul>
+      <h2>About us</h2><p>Warning signs appear in many places.</p>
+      <h2>Spot fraud</h2><ol><li>Unregistered entity.</li><li>Spelling errors in solicitations.</li></ol></main>`;
+    const { text, receipt } = await relevant(url, "What warning sign does the second item in the numbered checklist identify?");
+    expect(text.indexOf("Spelling errors")).toBeGreaterThanOrEqual(0);
+    expect(text.indexOf("Spelling errors")).toBeLessThan(text.indexOf("Stay calm") === -1 ? Infinity : text.indexOf("Stay calm"));
+    expect(receipt).toMatchObject({ intent: "positional", position: 2, structure: "list" });
+  });
+
+  it("resolves section and Korean ordinal questions by document order", async () => {
+    const url = `<main><h1>Guide</h1><p>Intro.</p><h2>Install</h2><p>Run the installer.</p><h2>Configure</h2><p>Edit the file.</p>
+      <h3>Advanced</h3><p>Tune the cache.</p>
+      <h2>Deploy</h2><ol><li>Build.</li><li>Upload.</li><li>Verify the health check.</li></ol></main>`;
+    const second = await relevant(url, "What does the second section say?");
+    expect(second.text).toMatch(/^## Configure[\s\S]*Tune the cache\.$/);
+    const korean = await relevant(url, "배포의 마지막 단계는 무엇인가요?");
+    expect(korean.text).toContain("Verify the health check");
+    expect(korean.receipt).toMatchObject({ intent: "positional", position: "last" });
+    expect((await relevant(url, "When was the first release?")).receipt.intent).toBeUndefined();
+  });
+
+  it("returns a compact digest covering every section for summary questions", async () => {
+    const url = "<title>Guide</title><main><h1>Guide</h1>" + Array.from({ length: 12 }, (_, i) =>
+      `<h2>Topic ${i}</h2><p>Lead sentence number ${i} explains the topic clearly. ${"Supporting detail sentence. ".repeat(60)}</p>`).join("")
+      + "<h2>References</h2><p>Citation list that should not appear in the digest at all.</p></main>";
+    const { text, receipt } = await relevant(url, "Summarize this page");
+    for (let i = 0; i < 12; i++) expect(text).toContain(`## Topic ${i}\nLead sentence number ${i} explains the topic clearly.`);
+    expect(text).not.toContain("Citation list");
+    expect(receipt).toMatchObject({ intent: "summary", strategy: "digest", deliveredTokens: countTokens(text) });
+    expect(receipt.deliveredTokens).toBeLessThan(receipt.fullMarkdownTokens / 5);
+    const capped = await relevant(url, "요약해줘", { maxTokens: 120 });
+    expect(capped.receipt.deliveredTokens).toBeLessThanOrEqual(120);
+    const short = "<main><h1>Tiny</h1><p>Only one short paragraph lives here.</p></main>";
+    expect((await relevant(short, "Give me an overview")).receipt.strategy).toBe("full");
+  });
+
+  it("re-ranks candidate pages by content coverage and returns no page bodies", async () => {
+    const pages = {
+      promise: "<title>Promise</title><main><h1>Promise</h1><p>A promise represents a future value of a request.</p></main>",
+      abort: "<title>AbortController</title><main><h1>AbortController</h1><p>Abort a fetch request before it completes by calling abort() on the controller signal.</p></main>",
+      broken: "not a url",
+    };
+    const result = await client.callTool({ name: "rank_pages", arguments: {
+      query: "How do I cancel a fetch request?", urls: [pages.promise, pages.abort, pages.broken] } });
+    const text = Array.isArray(result.content) ? String(result.content[0].text) : "";
+    const ranked = JSON.parse(text);
+    expect(ranked.pages.map((p: { title: string }) => p.title)).toEqual(["AbortController", "Promise"]);
+    expect(ranked.pages[0].score).toBeGreaterThan(ranked.pages[1].score);
+    expect(ranked.pages[1].missingTerms).toEqual(expect.arrayContaining(["cancel", "fetch"]));
+    expect(ranked.failed).toEqual([{ url: "not a url", error: expect.stringMatching(/absolute http/) }]);
+    expect(text).not.toContain("calling abort()");
+    expect(result._meta?.responseTextTokens).toBe(countTokens(text));
+    const read = await relevant(pages.abort, "How do I cancel a fetch request?", { snapshotHash: ranked.pages[0].snapshotHash });
+    expect(read.text).toContain("calling abort()");
+  });
 });

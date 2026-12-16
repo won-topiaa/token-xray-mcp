@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { marked } from "marked";
 import type { Token } from "parse5";
 import { countTokens, encodeTokens, tokenByteLength } from "./tokens.js";
+import { authFor, playwrightRenderer, RendererUnavailableError, sameAuthScope, type Renderer } from "./access.js";
 
 export { countTokens } from "./tokens.js";
 
@@ -36,10 +37,15 @@ export interface XRayReport {
   markdownTokens: number;
   sections: SectionOutline[];
   partial: boolean;
+  /** Why extraction may be incomplete: truncated, login_wall, blocked, js_required, thin_content. */
+  partialReasons: PartialReason[];
+  access: { rendered: boolean; authenticated: boolean; note?: string };
   fetchedAt: string;
   snapshotHash: string;
   tokenizer: "o200k_base";
 }
+
+export type PartialReason = "truncated" | "login_wall" | "blocked" | "js_required" | "thin_content";
 
 export interface FetchResult {
   html: string;
@@ -47,10 +53,16 @@ export interface FetchResult {
   status?: number;
   partial: boolean;
   warning?: string;
+  rendered?: boolean;
+  authenticated?: boolean;
 }
 
 export interface AnalyzeOptions {
   includeImageLinks?: boolean;
+  /** auto renders with Playwright only when static HTML is a JS shell, a login wall, or HTTP-blocked. */
+  render?: "auto" | "never" | "always";
+  renderer?: Renderer;
+  timeoutMs?: number;
 }
 
 function omitImageLinks(document: Document): boolean {
@@ -318,7 +330,7 @@ function updateFence(line: string, fence: string | undefined): string | undefine
   return match[1][0] === fence[0] && match[1].length >= fence.length && !match[2].trim() ? undefined : fence;
 }
 
-export async function fetchHtml(input: string, timeoutMs = 10_000): Promise<FetchResult> {
+export async function fetchHtml(input: string, timeoutMs = 10_000, headers: Record<string, string> = {}): Promise<FetchResult> {
   let url: URL;
   try {
     url = new URL(input);
@@ -333,12 +345,25 @@ export async function fetchHtml(input: string, timeoutMs = 10_000): Promise<Fetc
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(url, {
-      headers: { "user-agent": "Token-X-Ray-MCP/1.0 (+static HTML; no JS rendering)" },
-      redirect: "follow",
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error(`Fetch failed: HTTP ${response.status}`);
+    // Follow redirects manually so configured credentials never leave their host scope.
+    let current = url.toString();
+    let response: Response;
+    let authenticated = Object.keys(headers).length > 0;
+    for (let hops = 0; ; hops++) {
+      response = await fetch(current, {
+        headers: { "user-agent": "Token-X-Ray-MCP/1.0 (+static HTML)", ...(authenticated ? headers : {}) },
+        redirect: "manual",
+        signal: controller.signal,
+      });
+      const location = response.status >= 300 && response.status < 400 ? response.headers.get("location") : null;
+      if (!location) break;
+      if (hops >= 10) throw new Error("Fetch failed: too many redirects");
+      const next = new URL(location, current);
+      if (!["http:", "https:"].includes(next.protocol)) throw new Error("Only HTTP(S) URLs are supported");
+      if (authenticated && !sameAuthScope(current, next.toString())) authenticated = false;
+      current = next.toString();
+    }
+    if (!response.ok) throw new FetchStatusError(response.status);
     const limit = 5 * 1024 * 1024;
     const decoder = new TextDecoder();
     const reader = response.body?.getReader();
@@ -359,14 +384,67 @@ export async function fetchHtml(input: string, timeoutMs = 10_000): Promise<Fetc
     chunks.push(decoder.decode());
     const html = chunks.join("");
     if (!html.trim()) throw new Error("Fetch returned no HTML");
-    return { html, url: response.url || url.toString(), status: response.status, partial };
+    return { html, url: current, status: response.status, partial, authenticated };
   } finally {
     clearTimeout(timer);
   }
 }
 
-export async function analyze(input: string, options?: AnalyzeOptions): Promise<XRayReport> {
-  return analyzeFetched(await fetchHtml(input), options);
+export class FetchStatusError extends Error {
+  constructor(readonly status: number) {
+    super(`Fetch failed: HTTP ${status}`);
+  }
+}
+
+const isHttpUrl = (input: string) => {
+  try {
+    return ["http:", "https:"].includes(new URL(input).protocol);
+  } catch {
+    return false;
+  }
+};
+
+export async function analyze(input: string, options: AnalyzeOptions = {}): Promise<XRayReport> {
+  const mode = options.render ?? (process.env.TOKEN_XRAY_RENDER as AnalyzeOptions["render"]) ?? "auto";
+  const timeoutMs = options.timeoutMs ?? 10_000;
+  if (!isHttpUrl(input) || mode === "never") return analyzeFetched(await fetchHtml(input, timeoutMs, authFor(input)?.headers), options);
+
+  const auth = authFor(input);
+  let staticReport: XRayReport | undefined;
+  let blocked: FetchStatusError | undefined;
+  if (mode === "auto") {
+    try {
+      staticReport = analyzeFetched(await fetchHtml(input, timeoutMs, auth?.headers), options);
+    } catch (error) {
+      if (!(error instanceof FetchStatusError) || ![401, 403, 429].includes(error.status)) throw error;
+      blocked = error;
+    }
+    const reasons = staticReport?.partialReasons ?? [];
+    const wantsRender = blocked || reasons.includes("js_required") || reasons.includes("blocked")
+      || (reasons.includes("login_wall") && auth?.storageState);
+    if (staticReport && !wantsRender) return staticReport;
+  }
+
+  try {
+    const page = await (options.renderer ?? playwrightRenderer)(input, { storageState: auth?.storageState, timeoutMs });
+    const rendered = analyzeFetched({ html: page.html, url: page.url, partial: false, rendered: true,
+      authenticated: Boolean(auth?.storageState) }, options);
+    // Keep the static snapshot when rendering added nothing.
+    if (!staticReport || rendered.markdownTokens > staticReport.markdownTokens) return rendered;
+    return { ...staticReport, access: { ...staticReport.access, note: "Rendering added no content" } };
+  } catch (error) {
+    if (!(error instanceof RendererUnavailableError) || (!staticReport && !blocked)) throw error;
+    if (!staticReport) throw new Error(`${blocked!.message}; ${error.message}`);
+    return { ...staticReport, access: { ...staticReport.access, note: error.message } };
+  }
+}
+
+function looksLikeJsShell(document: Document, html: string, markdownTokens: number, scriptPct: number) {
+  if (markdownTokens >= 200) return false;
+  const mount = document.querySelector("#root, #app, #__next, #__nuxt, [data-reactroot], app-root");
+  const emptyMount = mount !== null && (mount.textContent ?? "").trim().length < 40;
+  const noscript = /<noscript[^>]*>[\s\S]{0,400}?(?:enable|requires?|turn on)\s+javascript/i.test(html);
+  return emptyMount || noscript || scriptPct > 50;
 }
 
 export function analyzeFetched(fetched: FetchResult, { includeImageLinks = false }: AnalyzeOptions = {}): XRayReport {
@@ -391,6 +469,15 @@ export function analyzeFetched(fetched: FetchResult, { includeImageLinks = false
 
   const hasLoginWall = /^(?:access denied|sign in|log in|subscribe|just a moment|robot check)\b/i.test(title)
     || dom.window.document.querySelector('main form input[type="password"], [data-paywall], [id="paywall"]') !== null;
+  const partialReasons: PartialReason[] = [];
+  if (fetched.partial) partialReasons.push("truncated");
+  if (hasLoginWall) partialReasons.push("login_wall");
+  if (markdownTokens < 300 && /\b(?:you(?:'|’)ve been blocked|blocked by network security|access denied|verify you are (?:a )?human|unusual traffic|are you a robot|enable cookies to continue|captcha)\b/i
+    .test(`${title}\n${markdown}`)) partialReasons.push("blocked");
+  if (!fetched.rendered && looksLikeJsShell(dom.window.document, fetched.html, markdownTokens, buckets[0].pctOfRaw)) {
+    partialReasons.push("js_required");
+  }
+  if (markdownTokens < 30 || buckets[3].pctOfRaw < 3) partialReasons.push("thin_content");
   return {
     url: fetched.url,
     title,
@@ -399,7 +486,9 @@ export function analyzeFetched(fetched: FetchResult, { includeImageLinks = false
     markdown,
     markdownTokens,
     sections,
-    partial: fetched.partial || hasLoginWall || markdownTokens < 30 || buckets[3].pctOfRaw < 3,
+    partial: partialReasons.length > 0,
+    partialReasons,
+    access: { rendered: Boolean(fetched.rendered), authenticated: Boolean(fetched.authenticated) },
     fetchedAt: new Date().toISOString(),
     snapshotHash,
     tokenizer: "o200k_base",

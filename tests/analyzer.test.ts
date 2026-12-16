@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { analyze, analyzeFetched, countTokens, splitMarkdown } from "../src/core/analyzer.js";
 import { encodeTokens, tokenByteLength } from "../src/core/tokens.js";
 import { JSDOM } from "jsdom";
+import { getEncoding } from "js-tiktoken";
 import { marked } from "marked";
 
 const fixture = readFileSync(new URL("./fixtures/sample.html", import.meta.url), "utf8");
@@ -24,6 +25,18 @@ describe("token analyzer", () => {
     expect(report.buckets.reduce((sum, bucket) => sum + bucket.tokens, 0)).toBe(report.rawTokens);
     for (const name of ["scripts_styles", "chrome_nav", "ads_recommendations"]) {
       expect(report.buckets.find(bucket => bucket.bucket === name)?.tokens).toBeGreaterThan(0);
+    }
+  });
+
+  it("encodes huge whitespace runs quickly with the same token IDs as js-tiktoken", () => {
+    const html = `<div>alpha</div>${"\n        ".repeat(12_000)}<p>beta gamma</p>`;
+    const started = Date.now();
+    const tokens = encodeTokens(html);
+    expect(Date.now() - started).toBeLessThan(3_000);
+    expect(tokens.reduce((sum, token) => sum + tokenByteLength(token), 0)).toBe(Buffer.byteLength(html));
+    const reference = getEncoding("o200k_base");
+    for (const sample of [`x${" ".repeat(1_500)}y`, `<p>${"\n  \t".repeat(400)}</p> word`, `${"한".repeat(700)} ok`]) {
+      expect(encodeTokens(sample)).toEqual(reference.encode(sample, [], []));
     }
   });
 
