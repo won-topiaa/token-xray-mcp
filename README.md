@@ -307,7 +307,7 @@ Agent fetch tools often return only the first part of a page (Copilot `web_fetch
 | v11 positional section (8 valid) | 8 · 94k | 0 · 12k | 7 · 35k | **8 · 16k** |
 | v11 summary (9) | 6 · 94k | 0 · 12k | 6 · 35k | 6 · 94k (full page) |
 
-On v9, a 20,000-character fetch used 35% more tokens than the adaptive client and was 21 answers less accurate (81.6% vs 98.4%). It was cut short on 40/125 questions, and its misses came mostly from content after the cut. The 5,000-character default lost nearly half of the answers. For summaries, the adaptive client now costs the same as full Markdown. That is the accepted trade-off: savings come from the other question types. V10 truncation arms are in the session artifacts too, but its section-order arm predates the outline fix, so it is omitted here.
+On v9, a 20,000-character fetch used 35% more tokens than the adaptive client and was 21 answers less accurate (81.6% vs 98.4%). Its input was cut short on 40 of the 125 questions. The 5,000-character default lost nearly half of the answers. For summaries, the adaptive client now costs the same as full Markdown. That is the accepted trade-off: savings come from the other question types. V10 truncation arms are in the session artifacts too, but its section-order arm predates the outline fix, so it is omitted here.
 
 **Tokenizer fix.** A git-scm page contained a 94,395-character whitespace run. js-tiktoken rescans every adjacent pair on each BPE merge, so this one pre-token took 22 minutes. Long pre-tokens now use the same lowest-rank, leftmost merge rule with a heap: identical token IDs (19,977 for that page; 400 randomized comparisons matched) in 129 ms.
 
