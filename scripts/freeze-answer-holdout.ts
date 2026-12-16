@@ -20,8 +20,8 @@ const questionSets = {
   // Questions that keyword ranking alone cannot route: ordinal positions and whole-page summaries.
   intent: {
     categories: ["positional-item", "positional-section", "summary"],
-    audit: "Category requirements: positional-item asks for one entry of a specific list, numbered steps, checklist or table identified only by its ordinal position (for example the second item, the last step, the third row); it may describe the container generically or by its visible title but must not reveal the entry's content, and the ordinal must be unambiguous in the main page content (not navigation, footer or sidebar); positional-section asks what the Nth or last top-level section of the main content covers, counting H2-level sections below the page title (or top-level headings when there are no H2s), without naming that section's heading; summary asks for a summary or the main points of the whole page and its rubric lists three to five key points that span different parts of the page, each supported by quotes from at least three distinct sections.",
-    author: "Use exactly one of each category: positional-item (ask for a single entry of a list, numbered steps, checklist or table in the main content by its ordinal position, such as 'the second item', 'the last step' or 'the third row'; you may name the container generically or by its visible title but never reveal the entry's content; choose an unambiguous ordinal); positional-section (ask what the Nth or last top-level section of the main content is about, counting H2-level sections below the page title, or top-level headings when there are no H2s, without naming that section's heading; the rubric gives that section's heading and main point); summary (ask for a summary or the main points of the whole page; the rubric lists three to five key points spanning different parts of the page, with at least three exact quotes from distinct sections).",
+    audit: "Category requirements: positional-item asks for one entry of a specific list, numbered steps, checklist or table identified only by its ordinal position (for example the second item, the last step, the third row); it may describe the container generically or by its visible title but must not reveal the entry's content, and the ordinal must be unambiguous in the main page content (not navigation, footer or sidebar); positional-section asks for the heading and main point of the Nth or last top-level section of the main content, counting H2-level sections below the page title (or top-level headings when there are no H2s), without naming that heading in the question; summary asks for a summary or the main points of the whole page and its rubric lists three to five key points that span different parts of the page, each supported by quotes from at least three distinct sections.",
+    author: "Use exactly one of each category: positional-item (ask for a single entry of a list, numbered steps, checklist or table in the main content by its ordinal position, such as 'the second item', 'the last step' or 'the third row'; you may name the container generically or by its visible title but never reveal the entry's content; choose an unambiguous ordinal); positional-section (ask for the heading and main point of the Nth or last top-level section of the main content, counting H2-level sections below the page title, or top-level headings when there are no H2s, without naming that heading in the question; the rubric requires that heading and main point); summary (ask for a summary or the main points of the whole page; the rubric lists three to five key points spanning different parts of the page, with at least three exact quotes from distinct sections).",
     minQuotes: { summary: 3 } as Record<string, number>,
   },
 };
@@ -156,7 +156,16 @@ async function freeze(dir: string, resume: boolean) {
   if (new Set(urls.map(x => x.url)).size !== urls.length || urls.some(x => priorPages.has(x.url))) {
     throw new Error("Holdout contains duplicated or reused pilot URLs");
   }
-  const pages = await mapConcurrent(urls, 5, async ({ family, url }, index): Promise<FrozenHoldoutPage> => {
+  const failures: string[] = [];
+  // Keep freezing other pages after one is rejected so a resumed run only redoes the failures.
+  const settled = await mapConcurrent(urls, 5, (entry, index) => freezePage(entry, index).catch(error => {
+    if (error instanceof Error && error.message.startsWith("Reviewer identity matches author")) throw error;
+    failures.push(String(error));
+    return undefined;
+  }));
+  if (failures.length) throw new Error(`${failures.length} page(s) failed:\n${failures.join("\n")}`);
+  const pages = settled as FrozenHoldoutPage[];
+  async function freezePage({ family, url }: { family: string; url: string }, index: number): Promise<FrozenHoldoutPage> {
     const path = `${dir}/source-${index + 1}.json`;
     if (resume) {
       try {
@@ -215,7 +224,7 @@ async function freeze(dir: string, resume: boolean) {
       }
     }
     throw new Error(`${url}: ${errors.join("; ")}`);
-  });
+  }
   if (new Set(pages.map(page => page.fetched.url)).size !== pages.length) throw new Error("Holdout contains redirected duplicates");
   const hash = sha256(JSON.stringify(pages.map(page => [page.url, page.hash, page.questions])));
   await writeFile(`${dir}/frozen.json`, JSON.stringify({ frozenAt: new Date().toISOString(), hash, pages }, null, 2) + "\n",
