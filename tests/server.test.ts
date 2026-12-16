@@ -119,6 +119,25 @@ describe("section tools", () => {
     }
   });
 
+  it("allows callers to declare a summary when the wording is not recognized", async () => {
+    const url = `<main><h1>React state</h1><h2>Organizing</h2><p>Group related state together.</p>
+      <h2>Updating</h2><p>Replace state objects rather than mutating them.</p>
+      <h2>Sharing</h2><p>Lift state to the closest common parent.</p></main>`;
+    const query = "What are the page’s main recommendations for organizing, updating, and sharing state in React?";
+    const automatic = await client.callTool({ name: "read_adaptive", arguments: { url, query, maxSections: 1 } });
+    const declared = await client.callTool({ name: "read_adaptive", arguments: { url, query, maxSections: 1, intent: "summary" } });
+    expect(automatic.isError).not.toBe(true);
+    expect(declared.isError).not.toBe(true);
+    if (!Array.isArray(automatic.content) || automatic.content[0]?.type !== "text"
+      || !Array.isArray(declared.content) || declared.content[0]?.type !== "text" || declared.content[1]?.type !== "text") {
+      throw new Error("Missing adaptive response");
+    }
+    expect(automatic.content[0].text).not.toContain("Lift state to the closest common parent");
+    expect(declared.content[0].text).toContain("Lift state to the closest common parent");
+    expect(declared.content[1].text).toContain(`"strategy":"full"`);
+    expect(declared.content[1].text).toContain(`"intent":"summary"`);
+  });
+
   it("keeps ordinary reads selective and respects an explicit full-page token cap", async () => {
     const url = `<main><h1>Guide</h1><h2>Background</h2><p>${"unrelated detail ".repeat(100)}</p>
       <h2>Checklist</h2><ol><li>First instruction.</li><li>Second instruction.</li></ol></main>`;

@@ -325,13 +325,17 @@ export const relevantReadOptions = z.object({
   maxTokens: z.number().int().positive().max(8000).default(8000),
 });
 
-export function relevantReadResult(report: XRayReport, { query, maxSections, maxTokens }: z.output<typeof relevantReadOptions>) {
+export function relevantReadResult(
+  report: XRayReport,
+  { query, maxSections, maxTokens }: z.output<typeof relevantReadOptions>,
+  forceSummary = false,
+) {
   const access = {
     ...(report.partialReasons?.length ? { partialReasons: report.partialReasons } : {}),
     ...(report.access?.rendered ? { rendered: true } : {}),
     ...(report.access?.note ? { accessNote: report.access.note } : {}),
   };
-  if (summaryIntent(query) && !positionalIntent(query)) {
+  if (forceSummary || (summaryIntent(query) && !positionalIntent(query))) {
     // Summaries need breadth: send the whole page when it fits, otherwise a condensed page at the budget.
     const full = report.markdownTokens <= maxTokens;
     const text = full ? report.markdown : digestFor(report, maxTokens);
@@ -380,27 +384,31 @@ export function relevantReadResult(report: XRayReport, { query, maxSections, max
 export const adaptiveReadOptions = z.object({
   includeImageLinks: z.boolean().default(false),
   query: z.string().trim().min(1).describe("Question or phrase to match"),
+  intent: z.enum(["summary"]).optional()
+    .describe("Set to summary when the question requests a whole-page summary that may not be recognized automatically"),
   maxSections: z.number().int().positive().max(250).default(5),
   maxTokens: z.number().int().positive().max(8000).optional()
     .describe("Optional hard limit for the returned Markdown; without it, full-page intents may return the whole page"),
 });
 
 export function adaptiveReadResult(report: XRayReport, options: z.input<typeof adaptiveReadOptions>) {
-  const { includeImageLinks, query, maxSections, maxTokens } = adaptiveReadOptions.parse(options);
-  const selected = relevantReadResult(report, { includeImageLinks, query, maxSections, maxTokens: maxTokens ?? 8000 });
+  const { includeImageLinks, query, intent: declaredIntent, maxSections, maxTokens } = adaptiveReadOptions.parse(options);
+  const selected = relevantReadResult(report,
+    { includeImageLinks, query, maxSections, maxTokens: maxTokens ?? 8000 }, declaredIntent === "summary");
   const fullFits = maxTokens === undefined || report.markdownTokens <= maxTokens;
-  const intent = fullPageIntent(query);
+  const intent = declaredIntent === "summary" || fullPageIntent(query);
+  const positional = declaredIntent === "summary" ? undefined : positionalIntent(query);
   const fullReceipt = {
     ...savings(report, report.markdownTokens),
     model: pricing.model,
     partial: report.partial,
     strategy: "full",
     reason: intent ? "intent-needs-full-page" : "full-page-costs-no-more",
-    ...(summaryIntent(query) && !positionalIntent(query) ? { intent: "summary" } : {}),
-    ...(positionalIntent(query) ? {
+    ...(declaredIntent === "summary" || (summaryIntent(query) && !positional) ? { intent: "summary" } : {}),
+    ...(positional ? {
       intent: "positional",
-      position: positionalIntent(query)!.index,
-      structure: positionalIntent(query)!.structure,
+      position: positional.index,
+      structure: positional.structure,
     } : {}),
     ...(report.partialReasons?.length ? { partialReasons: report.partialReasons } : {}),
     ...(report.access?.rendered ? { rendered: true } : {}),
@@ -534,7 +542,7 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
 
   server.tool(
     "read_adaptive",
-    "Automatically choose between the full page and ranked sections. Nth-item/row/paragraph and whole-page summary questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown only when its response costs no more than ranked sections. The receipt reports the chosen strategy. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text.",
+    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Nth-item/row/paragraph and whole-page summary questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown only when its response costs no more than ranked sections. The receipt reports the chosen strategy. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text.",
     { url: z.string().describe("HTTP(S) URL or raw HTML"), ...adaptiveReadOptions.shape, snapshotHash: z.string().optional() },
     async ({ url, snapshotHash, ...options }) => adaptiveReadResult(
       await snapshot(url, snapshotHash, options.includeImageLinks), options),
