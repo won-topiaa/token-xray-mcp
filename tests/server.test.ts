@@ -101,6 +101,44 @@ describe("section tools", () => {
       returnedSections: 1, omittedSectionIds: old.receipt.omittedSectionIds });
   });
 
+  it("automatically returns the full page for position and summary intents", async () => {
+    const url = `<main><h1>Guide</h1><h2>Background</h2><p>Distinctive background details.</p>
+      <h2>Checklist</h2><ol><li>First instruction.</li><li>Second instruction.</li></ol></main>`;
+    for (const [query, intent] of [
+      ["What is the second item in the checklist?", "positional"],
+      ["Summarize this page.", "summary"],
+    ]) {
+      const result = await client.callTool({ name: "read_adaptive", arguments: { url, query } });
+      expect(result.isError).not.toBe(true);
+      if (!Array.isArray(result.content) || result.content[0]?.type !== "text" || result.content[1]?.type !== "text") {
+        throw new Error("Missing adaptive response");
+      }
+      expect(result.content[0].text).toContain("Distinctive background details");
+      expect(result.content[1].text).toContain(`"strategy":"full"`);
+      expect(result.content[1].text).toContain(`"intent":"${intent}"`);
+    }
+  });
+
+  it("keeps ordinary reads selective and respects an explicit full-page token cap", async () => {
+    const url = `<main><h1>Guide</h1><h2>Background</h2><p>${"unrelated detail ".repeat(100)}</p>
+      <h2>Checklist</h2><ol><li>First instruction.</li><li>Second instruction.</li></ol></main>`;
+    const selected = await client.callTool({ name: "read_adaptive", arguments: { url, query: "What does the checklist say?" } });
+    expect(selected.isError).not.toBe(true);
+    if (!Array.isArray(selected.content) || selected.content[0]?.type !== "text") throw new Error("Missing adaptive response");
+    expect(selected.content[0].text).not.toContain("unrelated detail");
+
+    const capped = await client.callTool({ name: "read_adaptive", arguments: {
+      url, query: "What is the second item in the checklist?", maxTokens: 1,
+    } });
+    expect(capped.isError).not.toBe(true);
+    if (!Array.isArray(capped.content) || capped.content[0]?.type !== "text" || capped.content[1]?.type !== "text") {
+      throw new Error("Missing capped adaptive response");
+    }
+    expect(capped.content[0].text).not.toContain("unrelated detail");
+    expect(capped.content[1].text).toContain(`"reason":"full-page-exceeds-maxTokens"`);
+    expect(capped.content[1].text).toContain(`"fullPageRecommended":true`);
+  });
+
   it("reports zero matches without returning unrelated content", async () => {
     const url = "<main><h1>Overview</h1><p>Unrelated prose.</p></main>";
     const result = await client.callTool({ name: "read_relevant", arguments: { url, query: "xylophonium" } });
