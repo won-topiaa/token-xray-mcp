@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { createServer } from "../src/mcp/server.js";
+import { createServer, summaryIntent } from "../src/mcp/server.js";
 import { countTokens } from "../src/core/tokens.js";
 
 describe("section tools", () => {
@@ -469,6 +469,38 @@ describe("section tools", () => {
     const { text, receipt } = await relevant(url, "What is the last second-level section?");
     expect(text).toMatch(/^Page outline \(top-level sections in order\): 1\. Inflation; 2\. Interest rates; 3\. The basics\nSelected: section 3 of 3, H2 "The basics"\.\n\n## The basics[\s\S]*### Do you have a question\?/);
     expect(receipt).toMatchObject({ intent: "positional", position: "last", headingLevel: 2 });
+  });
+
+  it("counts numbered H1 sections when the page title is not an H1", async () => {
+    const url = `<title>CREATE TABLE</title><main><h1>1. Syntax</h1><p>Grammar.</p><h1>2. The CREATE TABLE command</h1><p>Creates.</p>
+      <h2>2.1. AS SELECT</h2><p>Copies.</p><h1>3. Column Definitions</h1><p>Columns.</p><h2>3.1. Data Types</h2><p>Types.</p>
+      <h2>3.2. The DEFAULT clause</h2><p>Defaults.</p><h1>4. Constraint enforcement</h1><p>INSERT and UPDATE check constraints.</p>
+      <h2>4.1. Response to violations</h2><p>Abort.</p><h1>5. ROWIDs</h1><p>Rowid.</p></main>`;
+    expect((await relevant(url, "What is the heading of the fourth top-level section below the page title?")).text)
+      .toMatch(/^Page outline \(top-level sections in order\): 1\. 1\. Syntax; 2\. 2\. The CREATE TABLE command; 3\. 3\. Column Definitions; 4\. 4\. Constraint enforcement; 5\. 5\. ROWIDs\nSelected: section 4 of 5, H1 "4\. Constraint enforcement"\.[\s\S]*INSERT and UPDATE check constraints\.[\s\S]*4\.1\. Response to violations/);
+    // One H1 that is the article title still means counting starts at H2.
+    const titled = `<title>Guide</title><main><h1>Guide</h1><p>Intro.</p><h2>Install</h2><p>a</p><h2>Configure</h2><p>b</p></main>`;
+    expect((await relevant(titled, "What is the second top-level section below the page title?")).text)
+      .toMatch(/Selected: section 2 of 2, H2 "Configure"\./);
+  });
+
+  it("does not count trailing cards that link to other posts as article sections", async () => {
+    const url = `<title>How we built shared channels</title><main><h1>How we built shared channels</h1><p>Intro.</p>
+      <h2>Before shared channels</h2><p>History.</p><h2>Architecture</h2><p>Design.</p><h2>What's next</h2><p>Sharing across many organizations.</p>
+      <h2><a href="https://example.com/blog/other-post">Another post</a></h2><p>Teaser.</p>
+      <h2><a href="https://example.com/blog/third-post">A third post</a></h2><p>Teaser.</p></main>`;
+    expect((await relevant(url, "What is the last H2 in the article body below the title, excluding recommended posts?")).text)
+      .toMatch(/^Page outline \(top-level sections in order\): 1\. Before shared channels; 2\. Architecture; 3\. What's next\nSelected: section 3 of 3, H2 "What's next"\./);
+    // A single linked heading at the end may be a real section, so it is still counted.
+    const single = url.replace(/<h2><a href="https:\/\/example\.com\/blog\/third-post">[\s\S]*?<\/p>/, "");
+    expect((await relevant(single, "What is the last H2 in the article body below the title?")).text)
+      .toMatch(/Selected: section 4 of 4, H2 "Another post"\./);
+  });
+
+  it("treats a fact sheet or explainer as the page in summary requests", () => {
+    expect(summaryIntent("How does the fact sheet explain malaria as a whole: how it spreads and how to prevent it?")).toBe(true);
+    expect(summaryIntent("What does this explainer say overall about data breaches?")).toBe(true);
+    expect(summaryIntent("What does the fact sheet say about bed nets?")).toBe(false);
   });
 
   it("sends the whole page for summaries when it fits, otherwise a condensed page covering every section", async () => {

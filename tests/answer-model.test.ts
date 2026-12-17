@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCopilotEvents, parseJsonReply, sourceText } from "../scripts/answer-model.js";
+import { isClaudeModel, parseClaudeResult, parseCopilotEvents, parseJsonReply, sourceText } from "../scripts/answer-model.js";
 
 const events = (model: string, content: string, exitCode = 0) => [
   { type: "model.call_final_result", data: { model, result: "success" } },
@@ -17,6 +17,19 @@ describe("Copilot CLI replies", () => {
   it("rejects replies from a different model or a failed session", () => {
     expect(() => parseCopilotEvents(events("auto-picked", "answer"), "gpt-6.2-sol")).toThrow(/response came from/);
     expect(() => parseCopilotEvents(events("gpt-6.2-sol", "answer", 1), "gpt-6.2-sol")).toThrow(/did not finish/);
+  });
+
+  it("routes claude-* models to the Claude CLI and checks which model answered", () => {
+    expect(isClaudeModel("claude-sonnet-5-5")).toBe(true);
+    expect(isClaudeModel("grok-4.7")).toBe(false);
+    const ok = (model: string, result = " answer ") => JSON.stringify({ type: "result", subtype: "success", is_error: false,
+      result, modelUsage: { [model]: { inputTokens: 1 } } });
+    expect(parseClaudeResult(ok("claude-sonnet-5-5"), "claude-sonnet-5-5")).toEqual({ model: "claude-sonnet-5-5", content: "answer" });
+    expect(() => parseClaudeResult(ok("claude-haiku-5-5"), "claude-sonnet-5-5")).toThrow(/response came from/);
+    expect(() => parseClaudeResult(ok("claude-sonnet-5-5", "  "), "claude-sonnet-5-5")).toThrow(/no answer/);
+    const failed = (result: string) => JSON.stringify({ type: "result", subtype: "error_during_execution", is_error: true, result });
+    expect(() => parseClaudeResult(failed("boom"), "claude-sonnet-5-5")).toThrow(/did not finish/);
+    expect(() => parseClaudeResult(failed("Claude usage limit reached"), "claude-sonnet-5-5")).toThrow(/CLI usage limit reached$/);
   });
 
   it("extracts a JSON object from fenced or surrounding prose", () => {

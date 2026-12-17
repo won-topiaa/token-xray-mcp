@@ -98,6 +98,8 @@ const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");
 
 // Docs sites append a "#" permalink to headings (`## Stream[#](#stream)`); it is not part of the title.
 const anchorHeading = /^#{1,6}[ \t].*\[#\]\(#[^)]*\)[ \t]*$/;
+// A heading that is nothing but a link to another page, as on "more posts" cards.
+const linkCardHeading = /^#{1,6}[ \t]+(?:\*\*)?\[[^\]]+\]\((?:https?:)?\/[^)#][^)]*\)(?:\*\*)?[ \t]*$/;
 
 function headingGroups(sections: Section[]) {
   const groups: { heading: string; level: Section["level"]; parts: Section[] }[] = [];
@@ -189,8 +191,8 @@ export function positionalIntent(query: string): Positional | undefined {
 
 export function summaryIntent(query: string) {
   // Whole-page requests only; "Summary of Economic Projections" or "overview table" are ordinary lookups.
-  const wholePage = /\b(?:this|the)\s+(?:page|article|tutorial|guide|post|document|doc)\b.{0,60}\b(?:as a whole|overall)\b|\bwhole\s+(?:page|article|tutorial|guide|post|document|doc)\b/i;
-  const pageReference = /\b(?:this|the)\s+(?:page|article|tutorial|guide|post|document|doc)\b/i.test(query);
+  const wholePage = /\b(?:this|the)\s+(?:page|article|tutorial|guide|post|document|doc|fact ?sheet|explainer)\b.{0,60}\b(?:as a whole|overall)\b|\bwhole\s+(?:page|article|tutorial|guide|post|document|doc|fact ?sheet|explainer)\b/i;
+  const pageReference = /\b(?:this|the)\s+(?:page|article|tutorial|guide|post|document|doc|fact ?sheet|explainer)\b/i.test(query);
   const questionClauses = query.match(/\b(?:what|how|why|which|where|when|who)\b/gi)?.length ?? 0;
   return /\b(?:summari[sz]e|tl;?dr|gist of|main (?:points|ideas|takeaways|arguments)|key (?:points|takeaways))\b|\b(?:give|provide|write)\b.{0,12}\b(?:summary|overview)\b|\b(?:summary|overview) of (?:this|the) (?:page|article|post|document|doc)\b|\bhow (?:does|do) (?:the|this) (?:page|article|tutorial|guide|post|document) (?:guide|walk|take|lead|turn|move|progress|build)s?\b|요약|개요|핵심\s*(?:내용|정리|요점)|전체\s*내용/i
     .test(query) || wholePage.test(query) || (pageReference && questionClauses >= 4);
@@ -336,9 +338,20 @@ function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingL
     const level = groups[i].level;
     for (let j = i; j < groups.length && (j === i || groups[j].level > level); j++) excluded.add(j);
   }
+  // Teaser cards for other posts after the article ("## [Other post](https://…)", at least two in a row at the
+  // end of the page) are recommendations, not article sections.
+  let cardStart = groups.length;
+  while (cardStart > 0 && linkCardHeading.test(groups[cardStart - 1].parts[0].markdown.split("\n", 1)[0])) cardStart--;
+  if (groups.length - cardStart >= 2) for (let i = cardStart; i < groups.length; i++) excluded.add(i);
   const kept = groups.filter((_, i) => !excluded.has(i));
   const levels = kept.map(group => group.level).filter(level => level > 1);
-  let top = requestedLevel ?? (levels.length ? Math.min(...levels) : 1);
+  // Pages such as the SQLite docs number their sections as H1s ("# 1. Syntax", "# 4. Constraint enforcement")
+  // under a <title> with no H1 of its own: three or more H1s (other than one repeating the title) are the sections.
+  const sectionH1s = kept.filter(group => group.level === 1 && !sameAsTitle(group.heading, report.title));
+  let top = requestedLevel ?? (sectionH1s.length >= 3 ? 1 : levels.length ? Math.min(...levels) : 1);
+  if (!requestedLevel && sectionH1s.length >= 3) kept.forEach(group => {
+    if (group.level === 1 && sameAsTitle(group.heading, report.title)) excluded.add(groups.indexOf(group));
+  });
   // Without an H1, a lone top heading or one repeating the page title is the title; count the level below it.
   if (!requestedLevel && !kept.some(group => group.level === 1)) {
     const peers = kept.filter(group => group.level === top);
