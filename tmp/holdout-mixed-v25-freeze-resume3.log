@@ -1,0 +1,9 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v25 --resume
+
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+18/30 engineering-articles: https://www.1024cores.net/home/lock-free-algorithms/introduction
+Frozen 180 questions on 30 pages (4ccf8a2d5415542de3e684dc4226e842d545826dc791f606aab81fb10eb4dcee)

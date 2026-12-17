@@ -1,0 +1,84 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v25
+
+5/30 api-docs: https://www.psycopg.org/psycopg3/docs/basic/adapt.html
+3/30 api-docs: https://mlflow.org/docs/latest/ml/tracking/
+4/30 api-docs: https://docs.pydantic.dev/latest/concepts/validators/
+2/30 api-docs: https://sqlmodel.tiangolo.com/tutorial/where/
+6/30 guides-tutorials: https://docs.zephyrproject.org/latest/develop/getting_started/index.html
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+8/30 guides-tutorials: https://www.freecodecamp.org/news/how-to-use-git-and-github-in-a-team-like-a-pro/
+10/30 guides-tutorials: https://docs.gitea.com/installation/install-from-binary
+7/30 guides-tutorials: https://docs.micropython.org/en/latest/esp8266/tutorial/intro.html
+12/30 encyclopedia: https://wiki.leagueoflegends.com/en-us/Ward
+13/30 encyclopedia: https://oldschool.runescape.wiki/w/Fishing
+14/30 encyclopedia: https://docs.freebsd.org/en/books/handbook/ports/
+15/30 encyclopedia: https://www.webelements.com/iron/
+16/30 engineering-articles: https://notes.eatonphil.com/database-basics.html
+17/30 engineering-articles: https://www.evanjones.ca/durability-filesystem.html
+21/30 public-explainers: https://www.nationalbreastcancer.org/breast-cancer-facts/
+19/30 engineering-articles: https://aphyr.com/posts/313-strong-consistency-models
+20/30 engineering-articles: https://rigtorp.se/spinlock/
+24/30 public-explainers: https://www.finra.org/investors/investing/investment-products/bonds
+23/30 public-explainers: https://www.nerdwallet.com/article/finance/how-to-build-credit
+25/30 public-explainers: https://www.epilepsy.org.uk/info/what-is-epilepsy
+22/30 public-explainers: https://www.ncoa.org/article/what-is-medicare-part-d
+26/30 help-centers: https://wiki.freecad.org/Getting_started
+28/30 help-centers: https://borgbackup.readthedocs.io/en/stable/quickstart.html
+30/30 help-centers: https://obsproject.com/kb/obs-studio-overview
+29/30 help-centers: https://element.io/help
+Error: 5 page(s) failed:
+Error: https://python-poetry.org/docs/dependency-specification/: Error: Independent rubric review rejected: multi-fact: The question explicitly asks for both the false and the true behavior, and the 'Handling of pre-releases' section answers both. However, the second quote is truncated at 'makes no distinction' and omits 'between stable and pre-release versions during dependency resolution'. The first quote is a fragment that does not tie the failure to allow-prereleases = false. So the quotes do not fully support the required facts.; not-in-source: The source covers git, path, url and source dependencies (with only a generic 'VCS repository' mention under git) and says nothing about Mercurial or Subversion. The question is therefore unanswerable, and the rubric requires stating that the documentation is insufficient. No quotes are supplied, but the rubric asserts source-backed claims about what the page covers, so quote support is marked false under the strict rule.; positional-item: The question asks for both the requirement and the allowed versions. The fourth data row of the caret table is ^0.2.3 → >=0.2.3 <0.3.0. The quotes give only 'Versions allowed' values and never include '^0.2.3', so they do not support the first required fact; '>=1.2.0 <2.0.0' also appears in the compatible-release table. 'Fourth row' is ambiguous because counting the header row would make it ^1, so the ordinal is not unambiguous.; summary: The question asks about the whole page and explicitly names all four required areas, which are drawn from more than three sections, so the category fits. The quotes are too narrow for the required facts: they omit PEP 508 vs TOML tables and the cases still needing tool.poetry, cover only caret among the constraint forms, cover git but not path or url, and cover Python restrictions but not environment markers.; Error: Independent rubric review rejected: summary: There are four whole-page points drawn from many sections. However, required point 2 includes that caret and tilde are not supported in project.dependencies, which the question ('kinds of version constraints available') does not explicitly ask for. Two quotes are also weak: 'Not supported in project.dependencies.' does not name caret or tilde, and the git quote omits any mention of git. Given this uncertainty, both flags are set to false.; Error: Independent rubric review rejected: not-in-source: The source says only that the fallback 'will be removed in a future release' and names no version, so the question is specific, relevant and unanswered. The rubric requires stating insufficiency. However, the rubric also asserts what the page says ('only says ... future release'), which is a source-backed claim. Under the strict criterion, quote support is set false.; positional-item: The caret table rows are ^1.2.3, ^1.2, ^1, ^0.2.3, so the fourth row is ^0.2.3 allowing >=0.2.3 <0.3.0. The ordinal reference is unambiguous. However, the quotes contain only version ranges: none shows the '^0.2.3' requirement or establishes row order. '>=1.0.0 <2.0.0' also appears in other tables. The quotes therefore do not establish the first required fact.; positional-section: The last H2 is 'Expanded dependency specification syntax', and the question asks for its heading and main point without naming it. The quotes support the heading, the long hard-to-read lines, and the 'exact same specification' outcome. They omit the key sentence about shifting from inline table to standard table syntax, which the main-point fact requires.; Error: Independent rubric review rejected: summary: The question asks about the whole page and names all four required points, which span several sections. However, the quotes do not support all of them. Nothing supports 'toml tables' or tool.poetry.dependencies still being needed in some cases. Only the caret requirement form is quoted, not compatible release, wildcard, inequality, exact or tilde. Nothing supports local path dependencies.
+Error: https://docs.nats.io/running-a-nats-service/introduction/installation: Error: Independent rubric review rejected: lookup: The source answers both parts: the signal is SIGHUP, and the reload avoids downtime and client reconnects. The quote is cut off after 'and no', so it does not support the 'no client reconnect' fact. The question also asks for two distinct facts (the signal and what the reload avoids), which goes beyond a single-fact lookup.; not-in-source: The source gives no per-node CPU core or memory figures, and the rubric requires stating that the documentation is insufficient. However, the rubric also makes source-backed claims (the four resources named, deferral to the sizing page) with no quotes. The 'defers details' framing is also not stated outright in the source.; positional-section: The third H2 is 'How to read it', and the question asks for its heading and main point without naming it. The main-point quote is truncated. It does not support the sized/deployed/config-edited/upgraded/hardened progression or the fixed names and example.; summary: The question asks about the whole page and explicitly covers all four required points, which are drawn from the intro and the By the end, Who this is for and Prerequisites sections. The quotes cover each point only partially. They omit the Topologies cluster being run in production, the specific runbook components, the Clustering/Security/Monitoring split, and the nats CLI and kubectl/helm prerequisites.; Error: Independent rubric review rejected: summary: The question explicitly asks for four whole-page points, drawn from the intro, 'By the end', 'Who this is for' and 'Prerequisites', which meets the three-section requirement. However, the first required fact says the cluster was 'designed in Topologies'. The supplied quotes omit the source line 'The Topologies deep dive designed a shape', and 'Which shape to deploy is Topologies' does not establish the design origin. That part of the fact is therefore not supported by the quotes, though the other points are.; Error: Independent rubric review rejected: not-in-source: The source gives no per-node CPU core or memory figures, and the rubric requires stating that the documentation is insufficient. However, the optional rubric item asserts source-backed facts: that the page names the resource types and defers details to the sizing page. The quotes check requires that the rubric make no such claims, so it is marked false.; positional-section: The second H2 is 'Who this is for', and the question asks for its heading and main point without naming it. The quotes are truncated mid-sentence. 'You've read the' does not establish the Topologies deep dive. 'It divides the work with' does not show that other topics are left to sibling chapters.; summary: The question asks about the whole page and names all four required points, which span the intro, 'By the end you'll have', 'Who this is for' and 'Prerequisites'. Some quotes are truncated. 'This' omits 'takes that exact cluster and runs it in production'. 'You've read the' omits that the reader has read the Topologies deep dive. So not every required fact is backed by the supplied quotes.; [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      4,
+      "quotes",
+      0
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  }
+]
+Error: https://www.newworldencyclopedia.org/entry/Volcano: Error: Independent rubric review rejected: not-in-source: The source never gives a Mount St. Helens death toll, and the rubric requires stating that the documentation is insufficient. However, the rubric also claims a source-backed fact (that the page mentions the May 18, 1980 eruption) while supplying no quotes, so quote support fails the strict criterion.; summary: The question explicitly asks for four points drawn from the intro/Locations, Erupted material, Volcanic activity and Effects sections, so it meets the summary requirements. However, the quotes do not support several required details: the hotspots/mantle plumes element, silica content, and gas injection. These are stated elsewhere in the source but are not in the supplied quotes.; Error: Independent rubric review rejected: summary: The question covers the whole page with four required points drawn from the intro/locations, Lava composition, Volcanic activity and Effects of volcanoes. However, required point 2 also demands that composition affects the volcano's shape, and the question asks only how silica content is used to classify lava, so that fact is not explicitly solicited. All required facts are supported by the quotes.; Error: Independent rubric review rejected: positional-section: Per the heading hierarchy, the last H2 is 'Credits', and the question asks for its heading and main point without naming it. However, the rubric attributes the CC-by-sa 3.0 license and the attribution allowance to 'the Wikipedia article'. The quote says 'This article' (the NWE article) abides by the license. The required fact therefore misstates what the quotes support.; [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      4,
+      "quotes",
+      0
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  }
+]
+Error: https://jepsen.io/analyses/postgresql-12.3: Error: Independent rubric review rejected: not-in-source: The source says only that the fix comes in the next minor release, scheduled for August 13th. It never gives a version number, so the question is unanswerable and the rubric correctly requires stating that the documentation is insufficient. However, the rubric's second item asserts a source-backed fact (the next minor release and its August 13th date), so it does not meet the no-source-claims condition.; positional-item: The second footnote's text is quoted and matches the required facts. However, the footnotes are trailing notes, not a structured list, checklist or table in the main content. They also appear unnumbered in the frozen source, so the category requirement is not met.; summary: The question explicitly asks for four points drawn from Test Design, 3.1, 3.2 and 4.1. Several rubric details are not supported by the supplied quotes: PostgreSQL 12.3, repeatable read actually being snapshot isolation, the ambiguity of the ANSI standard, the patch being written, and the advice that users be aware repeatable read is snapshot isolation.; Error: Independent rubric review rejected: positional-item: The fifth heading in the outline is indeed 3.2 Serializable, and the heading-hierarchy quote supports this. However, the category requires an entry in a structured list, checklist or table in the main content. A constructed outline of section headings does not meet that requirement.; Error: Independent rubric review rejected: not-in-source: The source says only that the fix should arrive in the next minor release, scheduled for August 13th, and never gives a version number. The rubric correctly requires stating that the documentation is insufficient. However, it also asserts a source-backed fact (a fix is expected in the next minor release), which fails the rule that the rubric must not claim source-backed facts.; positional-item: The second footnote is quoted and supports both required facts. However, the footnotes are trailing notes, not a structured list, checklist or table in the main content. The question also partly describes the target by its location rather than purely by ordinal within main-content structure.; positional-section: The second top-level heading is '2 Test Design', and the question asks for the heading and main point without naming it. The quotes support the harness, the append/read transactions and the Elle analysis. They do not support 'over list objects', because the quote stops before 'across an collection of list objects'.; summary: The question asks about the whole page in four points drawn from Test Design, 3.1, 3.2 and 4.1. The quotes leave several required claims unsupported. Missing are list objects and the anomaly analysis (point 1), G2-item and ANSI ambiguity (point 2), and the conflict-detection bug and not being serializable (point 3).; Error: Independent rubric review rejected: positional-item: The question asks for both the second finding and how the page judges its correctness, and the quotes support both facts. However, the 'two surprising results' appear in a prose paragraph in section 3, not in a structured list, checklist or table, so the positional-item requirement is not met.
+Error: https://restic.readthedocs.io/en/stable/040_backup.html: [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      3,
+      "quotes",
+      2
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  }
+]; Error: Independent rubric review rejected: positional-section: The question asks for the heading and main point of the last H2 without naming it, and 'Environment variables' is correct. However, the main-point quote is truncated: 'restic supports passing various options in' omits 'environment variables' and 'in addition to command-line options', so it does not fully support the required main point.; summary: The question asks about the whole page and explicitly covers four points drawn from at least four sections (intro, File change detection, Excluding files, Exit status codes). Several quotes are insufficient: nothing quoted shows that the backup command creates a snapshot; the change detection quote is cut off before the skip-rescan consequence; and the exit-code quote does not mention success, fatal error or incomplete snapshot.; Error: Independent rubric review rejected: not-in-source: The source never states a maximum number of tags, and the rubric requires saying the documentation is insufficient. No quotes are supplied. However, the rubric also claims a source-backed fact (snapshots can have one or more tags), so this criterion is set false.; Error: Independent rubric review rejected: summary: The question explicitly asks about the four topics in the required points, which span the intro, File change detection, Excluding files and Exit status codes. However, the exit-code quote covers only code 0, not codes 1 and 3. The deduplication quote also does not state that running backup creates a snapshot. The quotes therefore do not fully support the required points.
+    at freeze (/Users/yjw/copilot-worktrees/token-xray-mcp/won-topiaa-legendary-invention/scripts/freeze-answer-holdout.ts:172:30)

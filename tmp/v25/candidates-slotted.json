@@ -1,0 +1,52 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://docs.jax.dev/en/latest/notebooks/thinking_in_jax.html",
+   "https://sqlmodel.tiangolo.com/tutorial/where/",
+   "https://mlflow.org/docs/latest/ml/tracking/",
+   "https://docs.pydantic.dev/latest/concepts/validators/",
+   "https://www.psycopg.org/psycopg3/docs/basic/adapt.html",
+   "https://marshmallow.readthedocs.io/en/stable/quickstart.html",
+   "https://textual.textualize.io/guide/styles/"
+  ],
+  "guides-tutorials": [
+   "https://docs.zephyrproject.org/latest/develop/getting_started/index.html",
+   "https://docs.micropython.org/en/latest/esp8266/tutorial/intro.html",
+   "https://www.freecodecamp.org/news/how-to-use-git-and-github-in-a-team-like-a-pro/",
+   "https://prometheus.io/docs/prometheus/latest/getting_started/",
+   "https://docs.gitea.com/installation/install-from-binary"
+  ],
+  "encyclopedia": [
+   "https://www.newworldencyclopedia.org/entry/Volcano",
+   "https://wiki.leagueoflegends.com/en-us/Ward",
+   "https://oldschool.runescape.wiki/w/Fishing",
+   "https://docs.freebsd.org/en/books/handbook/ports/",
+   "https://www.webelements.com/iron/"
+  ],
+  "engineering-articles": [
+   "https://notes.eatonphil.com/database-basics.html",
+   "https://www.evanjones.ca/durability-filesystem.html",
+   "https://www.1024cores.net/home/lock-free-algorithms/introduction",
+   "https://aphyr.com/posts/313-strong-consistency-models",
+   "https://rigtorp.se/spinlock/"
+  ],
+  "public-explainers": [
+   "https://www.nationalbreastcancer.org/breast-cancer-facts/",
+   "https://www.ncoa.org/article/what-is-medicare-part-d",
+   "https://www.nerdwallet.com/article/finance/how-to-build-credit",
+   "https://www.finra.org/investors/investing/investment-products/bonds",
+   "https://www.epilepsy.org.uk/info/what-is-epilepsy",
+   "https://www2.hse.ie/conditions/chickenpox/",
+   "https://www.rnib.org.uk/your-eyes/eye-conditions-az/cataracts/",
+   "https://www.kff.org/medicare/an-overview-of-medicare/"
+  ],
+  "help-centers": [
+   "https://wiki.freecad.org/Getting_started",
+   "https://restic.readthedocs.io/en/stable/040_backup.html",
+   "https://borgbackup.readthedocs.io/en/stable/quickstart.html",
+   "https://element.io/help",
+   "https://obsproject.com/kb/obs-studio-overview",
+   "https://docs.syncthing.net/users/syncing.html"
+  ]
+ }
+}
