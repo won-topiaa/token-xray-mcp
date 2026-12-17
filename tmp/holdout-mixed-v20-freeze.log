@@ -1,0 +1,42 @@
+4/30 api-docs: https://docs.pytest.org/en/stable/how-to/fixtures.html
+1/30 api-docs: https://www.sqlite.org/lang_createtable.html
+2/30 api-docs: https://expressjs.com/en/guide/routing/
+5/30 api-docs: https://numpy.org/doc/stable/user/numpy-for-matlab-users.html
+7/30 guides-tutorials: https://docs.astro.build/en/install-and-setup/
+9/30 guides-tutorials: https://developer.android.com/guide/components/activities/activity-lifecycle
+8/30 guides-tutorials: https://vite.dev/guide/
+10/30 guides-tutorials: https://docs.flutter.dev/ui/layout
+3/30 api-docs: https://pandas.pydata.org/docs/user_guide/merging.html
+13/30 encyclopedia: https://dermnetnz.org/topics/urticaria-an-overview
+11/30 encyclopedia: https://www.encyclopedia.com/philosophy-and-religion/eastern-religions/buddhism/pure-land-buddhism
+12/30 encyclopedia: https://iep.utm.edu/edward-caird/
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+14/30 encyclopedia: https://www.wikidoc.org/index.php/Hypertension
+17/30 engineering-articles: https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy
+18/30 engineering-articles: https://discord.com/blog/how-discord-stores-trillions-of-messages
+21/30 public-explainers: https://medlineplus.gov/ency/article/000141.htm
+22/30 public-explainers: https://www.cancer.gov/about-cancer/understanding/what-is-cancer
+24/30 public-explainers: https://www.ncsc.gov.uk/guidance/data-breaches
+19/30 engineering-articles: https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/
+25/30 public-explainers: https://www.who.int/news-room/fact-sheets/detail/malaria
+26/30 help-centers: https://bitwarden.com/help/master-password/
+23/30 public-explainers: https://www.nidirect.gov.uk/articles/photo-your-driving-licence
+28/30 help-centers: https://mailchimp.com/help/import-contacts-mailchimp/
+27/30 help-centers: https://wordpress.com/support/mcp/
+29/30 help-centers: https://mullvad.net/en/help/using-mullvad-vpn-app
+30/30 help-centers: https://ghost.org/help/rss/
+Error: 4 page(s) failed:
+Error: Not a fresh complete source: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-custom-domain-name
+Error: Not a fresh complete source: https://www.figma.com/blog/how-figmas-multiplayer-technology-works/
+Error: https://dropbox.tech/machine-learning/how-aiassisted-development-helped-us-build-the-new-dropbox-experience: Error: Independent rubric review rejected: positional-item: Although the question is answerable and the quote supports the required fact, the two prototype approaches are presented inline in a prose paragraph rather than in a structured list, checklist, or table, so the positional-item category requirement is not met.; Error: Independent rubric review rejected: positional-item: The question is answerable and the quote supports Productivity as the third tag, but the tag list is footer metadata after the article body rather than a structured list, checklist, or table in the main content.; Error: Quote not verbatim: we found that both approaches had a place: complete web pages where we wanted close parity, and individual components where we needed more control.; Error: Independent rubric review rejected: positional-item: Although the question solicits the required fact and the verbatim quote supports it, the two Hackathon approaches are described in running prose rather than a structured list, checklist, or table, so positional-item requirements are not met.
+Error: https://www.georgiaencyclopedia.org/articles/history-archaeology/emancipation/: Error: Independent rubric review rejected: positional-item: The question and verbatim quote accurately target the second suggested citation, but the 'Cite this Article' block is footer/utility boilerplate outside the article’s main content, failing the positional-item requirement.; Error: Independent rubric review rejected: positional-item: Although the question is answerable and the quote supports the required fact, it targets a sentence within a prose paragraph rather than an entry in a structured list, checklist, or table, so it fails the positional-item category requirement.; Error: Independent rubric review rejected: positional-item: Although the question solicits the date and the verbatim quote supports '08 December 2003', the 'Cite this Article' block is footer utility chrome rather than a structured list, checklist, or table in the main content.; Error: Independent rubric review rejected: positional-item: Although the question and quote accurately identify the second example sentence in the closing paragraph, that passage is running prose rather than a structured list, checklist, or table.
+    at freeze (/Users/yjw/copilot-worktrees/token-xray-mcp/won-topiaa-legendary-invention/scripts/freeze-answer-holdout.ts:172:30)

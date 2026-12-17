@@ -773,6 +773,810 @@
   },
   {
    "url": "https://www.washingtonpost.com/"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Launch.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/assets/usd_assets_sensors.html"
+  },
+  {
+   "url": "https://react.dev/learn/managing-state"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+  },
+  {
+   "url": "https://docs.python.org/3/tutorial/controlflow.html"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Water_cycle"
+  },
+  {
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle"
+  },
+  {
+   "url": "https://www.usgs.gov/water-science-school/water-cycle"
+  },
+  {
+   "url": "https://www.eia.gov/energyexplained/solar/"
+  },
+  {
+   "url": "https://react.dev/learn/synchronizing-with-effects"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+  },
+  {
+   "url": "https://docs.python.org/3/tutorial/datastructures.html"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tidal_power"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Geothermal_power"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
+  },
+  {
+   "url": "https://react.dev/learn/escape-hatches"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Mangrove"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Soil"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+  },
+  {
+   "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Heat_pump"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/District_heating"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Paper_recycling"
+  },
+  {
+   "url": "https://docs.python.org/3/library/itertools.html"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+  },
+  {
+   "url": "https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html"
+  },
+  {
+   "url": "https://go.dev/doc/modules/developing"
+  },
+  {
+   "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+  },
+  {
+   "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  },
+  {
+   "url": "https://docs.docker.com/compose/how-tos/networking/"
+  },
+  {
+   "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+  },
+  {
+   "url": "https://docs.github.com/en/actions/get-started/quickstart"
+  },
+  {
+   "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+  },
+  {
+   "url": "https://www.usa.gov/change-address"
+  },
+  {
+   "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-copy-of-my-credit-reports-en-5/"
+  },
+  {
+   "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"
+  },
+  {
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/groundwater-what-groundwater"
+  },
+  {
+   "url": "https://www.usgs.gov/water-science-school/science/groundwater-what-groundwater"
+  },
+  {
+   "url": "https://www.epa.gov/recycle/recycling-basics-and-benefits"
+  },
+  {
+   "url": "https://www.nps.gov/articles/10essentials.htm"
+  },
+  {
+   "url": "https://www.treasurydirect.gov/savings-bonds/i-bonds/"
+  },
+  {
+   "url": "https://www.bankofcanada.ca/core-functions/monetary-policy/"
+  },
+  {
+   "url": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_inflation.en.html"
+  },
+  {
+   "url": "https://www.fdic.gov/resources/deposit-insurance/faq/"
+  },
+  {
+   "url": "https://www.fdic.gov/resources/deposit-insurance/faq"
+  },
+  {
+   "url": "https://www.bls.gov/cpi/questions-and-answers.htm"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Composting"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Green_roof"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Solar_water_heating"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Passive_solar_building_design"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Photovoltaics"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Seawater"
+  },
+  {
+   "url": "https://www.aljazeera.com/economy/2026/12/16/tech-firms-say-they-busted-recruitment-campaign-for-russias-war-in-ukraine"
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+  },
+  {
+   "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
+  },
+  {
+   "url": "https://vercel.com/blog/how-we-make-vercel-flags-fast"
+  },
+  {
+   "url": "https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse"
+  },
+  {
+   "url": "https://www.allthingsdistributed.com/2026/11/the-story-of-14-reinvent-t-shirts.html"
+  },
+  {
+   "url": "https://go.dev/blog/17years"
+  },
+  {
+   "url": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/"
+  },
+  {
+   "url": "https://www.ecb.europa.eu/mopo/implement/html/index.en.html"
+  },
+  {
+   "url": "https://www.newyorkfed.org/markets/reference-rates/sofr"
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/monetary-policy/inflation"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Operating_system"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Linux"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Graph_theory"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fourier_transform"
+  },
+  {
+   "url": "https://docs.python.org/3/library/asyncio.html"
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/16/trump-xi-nvidia-huang.html"
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go"
+  },
+  {
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+  },
+  {
+   "url": "https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway"
+  },
+  {
+   "url": "https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/"
+  },
+  {
+   "url": "https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography"
+  },
+  {
+   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/"
+  },
+  {
+   "url": "https://www.ecb.europa.eu/press/projections/html/index.en.html"
+  },
+  {
+   "url": "https://docs.python.org/3/library/typing.html"
+  },
+  {
+   "url": "https://www.bis.org/about/organisation/members"
+  },
+  {
+   "url": "https://www.newyorkfed.org/research/staff_reports"
+  },
+  {
+   "url": "https://www.worldbank.org/ext/en/what-we-do"
+  },
+  {
+   "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/General_relativity"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/DNA"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Climate_change"
+  },
+  {
+   "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+  },
+  {
+   "url": "https://docs.docker.com/compose/"
+  },
+  {
+   "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  },
+  {
+   "url": "https://docs.python.org/3/tutorial/index.html"
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po"
+  },
+  {
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6001818/supreme-court-transgender-sports-wrestling-washington-state"
+  },
+  {
+   "url": "https://www.aljazeera.com/economy/2026/12/16/modi-in-brussels-whats-on-the-agenda-as-eu-india-set-to-sign-trade-deal"
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
+  },
+  {
+   "url": "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/"
+  },
+  {
+   "url": "https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/"
+  },
+  {
+   "url": "https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027"
+  },
+  {
+   "url": "https://www.allthingsdistributed.com/2026/12/continuous-reinvention-volumes-that-fit.html"
+  },
+  {
+   "url": "https://www.datadoghq.com/blog/ai-guard-architecture/"
+  },
+  {
+   "url": "https://slack.engineering/managing-context-in-long-run-agentic-applications/"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "url": "https://www.investor.gov/introduction-investing"
+  },
+  {
+   "url": "https://www.bis.org/about"
+  },
+  {
+   "url": "https://www.worldbank.org/ext/en/who-we-are"
+  },
+  {
+   "url": "https://www.ecb.europa.eu/mopo/html/index.en.html"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Inflation"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Monetary_policy"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Central_bank"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Quantitative_easing"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Yield_curve"
+  },
+  {
+   "url": "https://kubernetes.io/docs/concepts/overview/"
+  },
+  {
+   "url": "https://docs.docker.com/build/building/multi-stage/"
+  },
+  {
+   "url": "https://www.postgresql.org/docs/current/tutorial.html"
+  },
+  {
+   "url": "https://go.dev/doc/effective_go"
+  },
+  {
+   "url": "https://www.theverge.com/tech/1057184/lg-quad-color-announcement-ces-2027"
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/15/nvidia-jensen-huang-affairs-foreign-nationals-congress.html"
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo"
+  },
+  {
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6080124/trump-bbc-deposition-defamation-lawsuit"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/16/three-salvadoran-soldiers-killed-in-haiti-amid-anti-gang-offensive"
+  },
+  {
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/"
+  },
+  {
+   "url": "https://go.dev/blog/llm-era"
+  },
+  {
+   "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/"
+  },
+  {
+   "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
+  },
+  {
+   "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/"
+  },
+  {
+   "url": "https://fiscaldata.treasury.gov/datasets/"
+  },
+  {
+   "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation"
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/monetary-policy"
+  },
+  {
+   "url": "https://www.chicagofed.org/research/data/nfci/current-data"
+  },
+  {
+   "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Federal_Reserve"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gold_standard"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Great_Depression"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/2007%E2%80%932008_financial_crisis"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Machine_learning"
+  },
+  {
+   "url": "https://web.dev/articles/rendering-performance"
+  },
+  {
+   "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+  },
+  {
+   "url": "https://nextjs.org/docs"
+  },
+  {
+   "url": "https://vuejs.org/guide/introduction.html"
+  },
+  {
+   "url": "https://flask.palletsprojects.com/en/stable/"
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/15/three-former-sequoia-investors-raise-335m-to-make-20-bets-on-indian-founders/"
+  },
+  {
+   "url": "https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/"
+  },
+  {
+   "url": "https://www.theverge.com/gadgets/1056533/anker-soundcore-liberty-5-pro-silent-hill-townfall-deal-sale"
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/16/trump-zelenskyy-putin-russia-war.html"
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo"
+  },
+  {
+   "url": "https://fly.io/blog/sprites-2/"
+  },
+  {
+   "url": "https://jvns.ca/blog/2026/09/27/replacing-the-old-battery-on-rechargeable-bike-lights/"
+  },
+  {
+   "url": "https://blog.pragmaticengineer.com/the-pulse-new-gig-offers-devs-150-250-hour-to-train-ai-models/"
+  },
+  {
+   "url": "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt"
+  },
+  {
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+  },
+  {
+   "url": "https://www.dallasfed.org/research/economics"
+  },
+  {
+   "url": "https://www.richmondfed.org/publications/research/econ_focus"
+  },
+  {
+   "url": "https://www.minneapolisfed.org/research"
+  },
+  {
+   "url": "https://data.bis.org/help/glossary"
+  },
+  {
+   "url": "https://www.rba.gov.au/monetary-policy/"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Large_language_model"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hash_table"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cryptocurrency"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Bitcoin"
+  },
+  {
+   "url": "https://redis.io/docs/latest/develop/data-types/"
+  },
+  {
+   "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+  },
+  {
+   "url": "https://nginx.org/en/docs/beginners_guide.html"
+  },
+  {
+   "url": "https://fastapi.tiangolo.com/tutorial/"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+  },
+  {
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6068123/tired-of-bailouts-and-tariff-losses-farmers-want-a-farm-bill-that-delivers-long-term-stability"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/16/man-faces-29-manslaughter-charges-over-2010-new-zealand-mine-disaster"
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/"
+  },
+  {
+   "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/"
+  },
+  {
+   "url": "https://www.theverge.com/entertainment/1056025/avenders-doomsday-kai-cenat-content-creators-streamers"
+  },
+  {
+   "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026"
+  },
+  {
+   "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
+  },
+  {
+   "url": "https://martinfowler.com/articles/data-contracts.html"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"
+  },
+  {
+   "url": "https://blog.acolyer.org/2021/02/08/the-ants-and-the-pheromones/"
+  },
+  {
+   "url": "https://www.boj.or.jp/en/mopo/outline/index.htm"
+  },
+  {
+   "url": "https://www.cftc.gov/LearnAndProtect"
+  },
+  {
+   "url": "https://www.fca.org.uk/news"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomc.htm"
+  },
+  {
+   "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Blockchain"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ethereum"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+  },
+  {
+   "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  },
+  {
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+  },
+  {
+   "url": "https://go.dev/doc/tutorial/getting-started"
+  },
+  {
+   "url": "https://docs.github.com/en/get-started/using-git/about-git"
+  },
+  {
+   "url": "https://arstechnica.com/tech-policy/2026/12/24-states-sue-trump-admin-to-stop-sports-gambling-on-prediction-markets/"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/16/after-mosque-attack-us-lawmakers-blast-colleagues-islamophobic-remarks"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/16/us-soldier-charged-over-polymarket-bets-on-maduro-raid-denies-wrongdoing"
+  },
+  {
+   "url": "https://www.datadoghq.com/blog/engineering/scaling-api-security-findings-with-streaming-and-bounded-memory/"
+  },
+  {
+   "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/"
+  },
+  {
+   "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+  },
+  {
+   "url": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/"
+  },
+  {
+   "url": "https://slack.engineering/shipyard-how-we-built-slacks-next-generation-ec2-platform/"
+  },
+  {
+   "url": "https://www.bis.org/statistics"
+  },
+  {
+   "url": "https://www.worldbank.org/ext/en/topic/financial-sector"
+  },
+  {
+   "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"
+  },
+  {
+   "url": "https://www.federalreserve.gov/aboutthefed/fedexplained/who-we-are.htm"
+  },
+  {
+   "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds-etfs/mutual-funds"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Distributed_computing"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Compiler"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Binary_search_algorithm"
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/installation"
+  },
+  {
+   "url": "https://fly.io/blog/post-quantum-blue-collar-security/"
+  },
+  {
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+  },
+  {
+   "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone"
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Printing_press"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Steam_engine"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at"
+  },
+  {
+   "url": "https://nodejs.org/learn"
+  },
+  {
+   "url": "https://doc.rust-lang.org/book/ch01-00-getting-started.html"
+  },
+  {
+   "url": "https://www.sqlite.org/lang_select.html"
+  },
+  {
+   "url": "https://www.elastic.co/docs/reference/elasticsearch"
+  },
+  {
+   "url": "https://aws.amazon.com/blogs/architecture/how-bajaj-general-insurance-achieved-sub-second-log-search-with-amazon-opensearch-service/"
+  },
+  {
+   "url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics"
+  },
+  {
+   "url": "https://www.fsb.org/work-of-the-fsb/"
+  },
+  {
+   "url": "https://www.iosco.org/about/?subsection=about_iosco"
+  },
+  {
+   "url": "https://docs.docker.com/build/concepts/overview/"
+  },
+  {
+   "url": "https://www.postgresql.org/docs/current/ddl.html"
+  },
+  {
+   "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+  },
+  {
+   "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+  },
+  {
+   "url": "https://jvns.ca/blog/2026/07/21/more-nice-django-things/"
+  },
+  {
+   "url": "https://home.treasury.gov/about/general-information"
+  },
+  {
+   "url": "https://www.bis.org/committees/bcbs/standards"
+  },
+  {
+   "url": "https://www.worldbank.org/ext/en/topic/fiscal-policy-and-growth"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-custom-domain-name"
+  },
+  {
+   "url": "https://www.figma.com/blog/how-figmas-multiplayer-technology-works/"
+  },
+  {
+   "url": "https://dropbox.tech/machine-learning/how-aiassisted-development-helped-us-build-the-new-dropbox-experience"
+  },
+  {
+   "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/emancipation/"
   }
  ]
 }

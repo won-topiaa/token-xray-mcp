@@ -1,0 +1,70 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://www.sqlite.org/lang_createtable.html",
+   "https://expressjs.com/en/guide/routing/",
+   "https://pandas.pydata.org/docs/user_guide/merging.html",
+   "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+   "https://numpy.org/doc/stable/user/numpy-for-matlab-users.html",
+   "https://fastapi.tiangolo.com/tutorial/dependencies/",
+   "https://docs.npmjs.com/cli/v10/commands/npm-install/",
+   "https://docs.djangoproject.com/en/5.1/topics/http/sessions/"
+  ],
+  "guides-tutorials": [
+   "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+   "https://docs.astro.build/en/install-and-setup/",
+   "https://vite.dev/guide/",
+   "https://developer.android.com/guide/components/activities/activity-lifecycle",
+   "https://docs.flutter.dev/ui/layout",
+   "https://go.dev/doc/tutorial/getting-started",
+   "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-custom-domain-name",
+   "https://code.visualstudio.com/docs/agents/agents-tutorial"
+  ],
+  "encyclopedia": [
+   "https://www.encyclopedia.com/philosophy-and-religion/eastern-religions/buddhism/pure-land-buddhism",
+   "https://iep.utm.edu/edward-caird/",
+   "https://dermnetnz.org/topics/urticaria-an-overview",
+   "https://www.wikidoc.org/index.php/Hypertension",
+   "https://encyclopedia.ushmm.org/content/en/article/kindertransport-1938-40",
+   "https://www.georgiaencyclopedia.org/articles/history-archaeology/emancipation/",
+   "https://encyclopediavirginia.org/entries/hunters-iron-works/",
+   "https://simple.wikipedia.org/wiki/Volcano"
+  ],
+  "engineering-articles": [
+   "https://stripe.com/blog/idempotency",
+   "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
+   "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+   "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
+   "https://slack.engineering/how-slack-built-shared-channels/",
+   "https://dropbox.tech/machine-learning/how-aiassisted-development-helped-us-build-the-new-dropbox-experience",
+   "https://www.figma.com/blog/how-figmas-multiplayer-technology-works/",
+   "https://engineering.atspotify.com/2023/04/spotifys-shift-to-a-fleet-first-mindset-part-1",
+   "https://fly.io/blog/holding-the-door-for-agents/"
+  ],
+  "public-explainers": [
+   "https://medlineplus.gov/ency/article/000141.htm",
+   "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+   "https://www.nidirect.gov.uk/articles/photo-your-driving-licence",
+   "https://www.ncsc.gov.uk/guidance/data-breaches",
+   "https://www.who.int/news-room/fact-sheets/detail/malaria",
+   "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_inflation.en.html",
+   "https://www.healthdirect.gov.au/conditions/lung-and-respiratory-diseases/asthma-in-adolescents-and-adults",
+   "https://www.epa.gov/radon/health-risk-radon",
+   "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/abdominal-pain-in-adults",
+   "https://www.nccih.nih.gov/health/complementary-alternative-or-integrative-health-whats-in-a-name"
+  ],
+  "help-centers": [
+   "https://bitwarden.com/help/master-password/",
+   "https://wordpress.com/support/mcp/",
+   "https://mailchimp.com/help/import-contacts-mailchimp/",
+   "https://mullvad.net/en/help/using-mullvad-vpn-app",
+   "https://ghost.org/help/rss/",
+   "https://support.zendesk.com/hc/en-us/articles/4408886828698-Forwarding-incoming-email-from-your-existing-email-address-to-Zendesk-Support",
+   "https://knowledge.hubspot.com/get-started/manage-your-crm-database",
+   "https://proton.me/support/addresses-and-aliases",
+   "https://help.pythonanywhere.com/pages/Education",
+   "https://wiki.ubuntu.com/UFW",
+   "https://support.wix.com/en/article/connecting-a-domain-to-wix-using-the-pointing-method"
+  ]
+ }
+}
