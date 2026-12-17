@@ -183,6 +183,18 @@ describe("section tools", () => {
     expect(result.content[1].text).toContain(`"strategy":"full"`);
   });
 
+  it("sends the whole page when the selected sections already make up most of it", async () => {
+    const part = (topic: string) => `<p>${Array.from({ length: 30 }, (_, i) => `Send a message to ${topic} when you need help ${i}.`).join(" ")}</p>`;
+    const url = `<main><h1>Quick start</h1><h2>Channels</h2>${part("a channel")}<h2>Direct messages</h2>${part("one person")}
+      <h2>Huddles</h2>${part("a huddle")}<h2>Formatting</h2><p>Bold important items and use bullet points.</p></main>`;
+    const result = await client.callTool({ name: "read_adaptive", arguments: { url, query: "How do I send a message?" } });
+    if (!Array.isArray(result.content) || result.content[0]?.type !== "text" || result.content[1]?.type !== "text") {
+      throw new Error("Missing adaptive response");
+    }
+    expect(result.content[0].text).toContain("Bold important items");
+    expect(JSON.parse(result.content[1].text)).toMatchObject({ strategy: "full", reason: "selection-covers-most-of-page" });
+  });
+
   it("keeps ordinary reads selective and respects an explicit full-page token cap", async () => {
     const url = `<main><h1>Guide</h1><h2>Background</h2><p>${"unrelated detail ".repeat(100)}</p>
       <h2>Checklist</h2><ol><li>First instruction.</li><li>Second instruction.</li></ol></main>`;
@@ -403,7 +415,9 @@ describe("section tools", () => {
     expect(counted.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Contents; 2\. Limitations of conventional tests; 3\. Example Implementation; 4\. Trade-offs; 5\. Conclusion\nSelected: section 4 of 5, H2 "Trade-offs"\./);
     expect(counted.receipt).toMatchObject({ intent: "positional", position: 4, headingLevel: 2 });
     expect((await relevant(url, "Excluding the table of contents, what is the fourth H2 heading?")).text).toMatch(/Selected: section 4 of 4, H2 "Conclusion"\./);
-    expect((await relevant(url, "What are the contents of the fourth H2 section?")).text).toMatch(/Selected: section 4 of 4, H2 "Conclusion"\./);
+    // The question does not say whether the contents heading counts: send the page rather than guess.
+    expect((await relevant(url, "What are the contents of the fourth H2 section?")).receipt)
+      .toMatchObject({ strategy: "full", reason: "section-position-needs-full-page" });
     expect((await relevant(url, "Where is the table of contents, and what is the second H2 heading?")).receipt)
       .toMatchObject({ strategy: "full", reason: "section-position-needs-full-page" });
   });
@@ -414,6 +428,39 @@ describe("section tools", () => {
       <h2>Help improve MDN</h2><p>Was this page helpful to you?</p></main>`;
     expect((await relevant(url, "What is the last H2 section below the page title, and what does it explain?")).text)
       .toMatch(/Selected: section 3 of 3, H2 "See also"\./);
+  });
+
+  it("keeps headings whose id merely starts with a recommendation word", async () => {
+    const url = `<main><h1>Build configuration overview</h1><p>Intro.</p><h2 id="build-settings">Build settings</h2><p>Set the command.</p>
+      <h2 id="recommendations-for-specific-setups">Recommendations for specific setups</h2><p>Consider these suggestions.</p>
+      <h2 id="build-image-selection">Build image selection</h2><p>Builds run in a virtual machine.</p>
+      <div id="recommendations"><h3>Recommended for you</h3><p>Other article.</p></div></main>`;
+    const { text } = await relevant(url, "What is the heading of the third H2 section below the page title?");
+    expect(text).toMatch(/^Page outline \(top-level sections in order\): 1\. Build settings; 2\. Recommendations for specific setups; 3\. Build image selection\nSelected: section 3 of 3, H2 "Build image selection"\./);
+    expect(text).not.toContain("Other article.");
+  });
+
+  it("counts only headings below the page title", async () => {
+    const url = `<title>How United streams changes | AWS Architecture Blog</title><main><h2>AWS Architecture Blog</h2>
+      <h1>How United streams changes</h1><p>Intro.</p><h2>Solution walkthrough</h2><p>Replicate changes in near real time.</p>
+      <h2>Solution creation</h2><p>Steps.</p><h2>Conclusion</h2><p>Done.</p></main>`;
+    expect((await relevant(url, "What is the first H2 heading below the article title, and what does that section demonstrate?")).text)
+      .toMatch(/^Page outline \(top-level sections in order\): 1\. Solution walkthrough; 2\. Solution creation; 3\. Conclusion\nSelected: section 1 of 3, H2 "Solution walkthrough"\./);
+  });
+
+  it("sends the page when an unmentioned on-page table of contents makes the count ambiguous", async () => {
+    const url = `<main><h1>How to find the Dropbox folder</h1><p>Intro.</p><h2>In this article</h2><ul><li>See location</li><li>Shortcut</li></ul>
+      <h2>How to see your Dropbox folder location</h2><p>Open preferences.</p><h2>Create a shortcut</h2><p>Drag the folder.</p>
+      <h2>Find paths programmatically</h2><p>Read info.json.</p></main>`;
+    expect((await relevant(url, "What is the heading of the second H2 section below the article title?")).receipt)
+      .toMatchObject({ strategy: "full", reason: "section-position-needs-full-page" });
+    // A contents block after the article (a sidebar rendered last) does not change how earlier sections are counted.
+    const trailing = `<main><h1>Introducing a model</h1><p>Intro.</p><h2>Why fine-tune</h2><p>Reasons.</p><h2>Early use cases</h2><p>Cases.</p>
+      <h2>From a blank dashboard</h2><p>Drafts.</p><h2>Table of Contents</h2><ul><li>Why fine-tune</li><li>Early use cases</li></ul></main>`;
+    expect((await relevant(trailing, "What is the heading of the third H2 section below the article title?")).text)
+      .toMatch(/Selected: section 3 of 3, H2 "From a blank dashboard"\./);
+    expect((await relevant(url, "Not counting the table of contents, what is the second H2 section?")).text)
+      .toMatch(/Selected: section 2 of 3, H2 "Create a shortcut"\./);
   });
 
   it("states the selected section's heading level so nested headings are not mistaken for it", async () => {

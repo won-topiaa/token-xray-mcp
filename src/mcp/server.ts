@@ -128,11 +128,11 @@ const structureOf: [RegExp, Structure][] = [
 ];
 type Structure = "list" | "table" | "section" | "paragraph";
 export type Positional = { index: number | "last"; structure: Structure; ordered: boolean; headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-  contents?: "include" | "unclear" };
+  contents?: "include" | "exclude" | "unclear" };
 
 // Whether a section-order question counts the page's table of contents, which is otherwise left out as chrome.
 const tocWord = String.raw`(?:table of contents|contents|toc)\b(?!\s+of\b)`;
-const includeToc = new RegExp(String.raw`\b(?:count(?:s|ed|ing)?|includ(?:e|es|ed|ing)|treat(?:s|ed|ing)?)\b[^.?;]{0,30}\b${tocWord}`);
+const includeToc = new RegExp(String.raw`(?<!\b(?:not|without|no longer)\s)\b(?:count(?:s|ed|ing)?|includ(?:e|es|ed|ing)|treat(?:s|ed|ing)?)\b[^.?;]{0,30}\b${tocWord}`);
 const excludeToc = new RegExp(String.raw`\b(?:exclud\w*|ignor\w*|not count\w*|without count\w*|skip\w*|other than|besides|apart from)\b[^.?;]{0,30}\b${tocWord}`);
 const mentionsToc = /\b(?:table of contents|toc)\b|\bcontents\s+(?:heading|section|block|list|box)\b/;
 function contentsRule(text: string): Positional["contents"] {
@@ -140,7 +140,8 @@ function contentsRule(text: string): Positional["contents"] {
   const exclude = excludeToc.test(text);
   if (include && exclude) return "unclear";
   if (include) return "include";
-  return !exclude && mentionsToc.test(text) ? "unclear" : undefined;
+  if (exclude) return "exclude";
+  return mentionsToc.test(text) ? "unclear" : undefined;
 }
 const levelWords: Record<string, 1 | 2 | 3> = { one: 1, two: 2, three: 3, "1": 1, "2": 2, "3": 3, first: 1, second: 2, third: 3 };
 
@@ -217,7 +218,10 @@ function rankPositional(report: XRayReport, query: string, intent: Positional): 
   if (intent.structure === "section") {
     if (intent.contents === "unclear") return undefined;
     const top = topLevelSections(report, intent);
-    return (intent.index === "last" ? top.at(-1) : top[intent.index - 1])?.parts;
+    const pick = intent.index === "last" ? top.at(-1) : top[intent.index - 1];
+    // An unmentioned contents heading before the target may or may not be counted: send the page rather than guess.
+    if (!pick || (top.contentsAt >= 0 && pick.at > top.contentsAt)) return undefined;
+    return pick.parts;
   }
   const topic = new Map(rankSections(report, query).map(({ section, score }) => [section.id, score]));
   const need = intent.index === "last" ? 1 : intent.index;
@@ -323,6 +327,9 @@ function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingL
   const groups = headingGroups(report.sections);
   const excluded = new Set<number>();
   const countsContents = (heading: string) => intent.contents === "include" && /^(?:contents|table of contents)\b/i.test(heading);
+  // "Below the page title": a site banner heading placed before the H1 is not an article section.
+  const title = groups.findIndex(group => group.level === 1);
+  for (let i = 0; i < title; i++) if (groups[i].level > 1) excluded.add(i);
   for (let i = 0; i < groups.length; i++) {
     if (countsContents(groups[i].heading)) continue;
     if (!pageChromeHeading.test(groups[i].heading) && !recirculation.test(groups[i].heading)) continue;
@@ -337,19 +344,23 @@ function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingL
     const peers = kept.filter(group => group.level === top);
     const below = levels.filter(level => level > top);
     if (peers.length && below.length && (peers.length === 1 || sameAsTitle(peers[0].heading, report.title))) {
-      if (peers.length > 1) return []; // Title-like heading with sibling sections: unclear, send the page.
+      if (peers.length > 1) return Object.assign([], { contentsAt: -1 }); // Title-like heading with sibling sections: unclear, send the page.
       top = Math.min(...below);
     }
   }
+  // Where an on-page contents heading sits at the counted level and the question does not say whether it counts.
+  const contentsAt = intent.contents ? -1 : groups.findIndex((group, i) => i > title && group.level === top
+    && /^(?:contents|table of contents|on this page|in this article)\b/i.test(group.heading));
   const starts = groups.flatMap((group, i) => !excluded.has(i) && group.level === top ? [i] : []);
   // The question counts the table of contents, but the page has none at this level: numbering would be off.
-  if (intent.contents === "include" && !starts.some(at => countsContents(groups[at].heading))) return [];
-  return starts.map((at, k) => ({
+  if (intent.contents === "include" && !starts.some(at => countsContents(groups[at].heading))) return Object.assign([], { contentsAt });
+  return Object.assign(starts.map((at, k) => ({
+    at,
     heading: groups[at].heading,
     level: groups[at].level,
     parts: groups.slice(at, starts[k + 1] ?? groups.length)
       .filter((_, i) => !excluded.has(at + i)).flatMap(group => group.parts),
-  }));
+  })), { contentsAt });
 }
 
 function outlineFor(report: XRayReport, offset: number, limit: number | undefined, query: string) {
@@ -501,6 +512,8 @@ export const adaptiveReadOptions = z.object({
     .describe("Optional hard limit for the returned Markdown; without it, full-page intents may return the whole page"),
 });
 
+const nearFullShare = 0.7;
+
 export function adaptiveReadResult(report: XRayReport, options: z.input<typeof adaptiveReadOptions>) {
   const { includeImageLinks, query, intent: declaredIntent, maxSections, maxTokens } = adaptiveReadOptions.parse(options);
   const summary = declaredIntent === "summary" || (summaryIntent(query) && !positionalIntent(query));
@@ -517,12 +530,16 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
   const intent = declaredIntent === "summary" || fullPageIntent(query);
   const positional = declaredIntent === "summary" ? undefined : positionalIntent(query);
   const deliveredTokens = countTokens(completeMarkdown);
+  // When the selection is already most of the page, the rest costs little and may hold the answer or show its absence.
+  const selectedText = selected.content[0];
+  const nearFull = !intent && selectedText.type === "text" && countTokens(selectedText.text) >= nearFullShare * deliveredTokens;
   const fullReceipt = {
     ...savings(report, deliveredTokens),
     model: pricing.model,
     partial: report.partial,
     strategy: bodyOnly ? "body" : "full",
-    reason: bodyOnly ? "summary-without-references" : intent ? "intent-needs-full-page" : "full-page-costs-no-more",
+    reason: bodyOnly ? "summary-without-references" : intent ? "intent-needs-full-page"
+      : nearFull ? "selection-covers-most-of-page" : "full-page-costs-no-more",
     ...(omittedSections.length ? { omittedSections } : {}),
     ...(declaredIntent === "summary" || (summaryIntent(query) && !positional) ? { intent: "summary" } : {}),
     ...(positional ? {
@@ -540,7 +557,7 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
       { type: "text" as const, text: JSON.stringify(fullReceipt) },
     ],
   };
-  const shouldReturnFull = fullFits && (intent
+  const shouldReturnFull = fullFits && (intent || nearFull
     || countTokens(JSON.stringify(full.content)) <= countTokens(JSON.stringify(selected.content)));
   if (shouldReturnFull) return full;
 

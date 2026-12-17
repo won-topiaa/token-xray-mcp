@@ -158,11 +158,12 @@ function classifyElement(element: Element): BucketName {
   if (element.matches('script, style, noscript, template, svg, link[rel~="stylesheet"]')) return "scripts_styles";
   if (element.closest('[role=note], [role=alert], .admonition')) return "main_content";
 
-  if (element.matches(
+  // A heading is never an ad block itself: `<h2 id="recommendations-for-specific-setups">` is article structure.
+  if (!element.matches("h1, h2, h3, h4, h5, h6") && (element.matches(
     '[class^="ad-" i], [class*=" ad-" i], [id^="ad_" i], [data-ad], [data-ad-slot], [aria-label*="sponsor" i], [class*="related-" i], .related, [id^="related" i], [class*="recommendation" i], [id^="recommendation" i]'
   ) || /^(related (articles|posts|products|stories)|customers also bought|you may also like|more from)\b/i.test(
     element.querySelector(":scope > :is(h2,h3,h4)")?.textContent?.trim() ?? ""
-  ) && element.matches("section, aside, div") && !element.matches("main, article, [role=main]")) {
+  ) && element.matches("section, aside, div") && !element.matches("main, article, [role=main]"))) {
     return "ads_recommendations";
   }
   if (element.matches(
