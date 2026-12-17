@@ -1,0 +1,6 @@
+{
+  "id": "a08ddb2d-f64a-4c99-ab49-a6b2132c7c46",
+  "answer": "90% to 95%, depending on the judge. Shopify calibrates each product-option judge against human labels and refines its instructions until agreement reaches that range.",
+  "model": "grok-4.7",
+  "signature": "8a0880624b685302c01a17e63b90e91a80a69a32b90022f90636ea5c925bfb4e"
+}

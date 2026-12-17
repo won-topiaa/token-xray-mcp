@@ -1,0 +1,6 @@
+{
+  "id": "4321a025-d7a4-496b-b81a-f558d6f3db25",
+  "answer": "ANSI adopted SQL as a standard in 1986 (SQL-86 / ANSI X3.135:1986). ISO adopted it in 1987 (ISO/IEC 9075:1987).",
+  "model": "grok-4.7",
+  "signature": "064e9c1ab184a6a21cb5f070f327948e3bde2804265fa0fb4b2949daf00467b0"
+}

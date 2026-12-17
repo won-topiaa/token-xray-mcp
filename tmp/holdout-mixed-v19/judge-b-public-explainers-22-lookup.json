@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "6a76134a-be80-4242-ab91-08b9f2029a33",
+      "outcome": "correct",
+      "reason": "States both facts: maximum CTC of $2,200 per qualifying child and up to $1,700 refundable, matching the source."
+    },
+    {
+      "id": "9e12928b-0da0-4b9e-90e0-da6cfa9d7113",
+      "outcome": "partial",
+      "reason": "Correctly identifies the heading and the IRS non-contact warning, but omits the required point that scammers impersonate the IRS to obtain personal information."
+    },
+    {
+      "id": "d284b827-935c-4785-af71-a812786df302",
+      "outcome": "correct",
+      "reason": "Correctly identifies IRS Form 4547 for opening the Section 530A (Trump) account."
+    },
+    {
+      "id": "83b477b7-22ee-49a3-9035-921ef39b63d6",
+      "outcome": "correct",
+      "reason": "Correctly identifies IRS Form 4547 for the Section 530A account."
+    },
+    {
+      "id": "58b49d5e-a3ff-43b2-b371-bd61d91c580a",
+      "outcome": "partial",
+      "reason": "Heading and IRS non-contact warning are correct, but the answer omits that scammers impersonate the IRS to get personal information, a required rubric point."
+    },
+    {
+      "id": "a6af7472-ebe1-46f3-9359-373e3332dccc",
+      "outcome": "correct",
+      "reason": "Covers all three topics: April 15, 2026 deadline; all four free filing routes (in-person VITA/TCE/Tax-Aide, remote GetYourRefund, IRS Free File self-preparation, MilTax); and e-file with direct deposit as fastest. Extra extension detail is accurate."
+    },
+    {
+      "id": "7a9f4515-a150-46cd-a1cd-d4a4c6b0e910",
+      "outcome": "correct",
+      "reason": "States both required facts accurately: $2,200 maximum per child, up to $1,700 refundable."
+    },
+    {
+      "id": "b73834f5-8f52-49ee-9585-2e3c5958450a",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not give a California state filing deadline; the added note about VITA site dates is accurate and does not assert a California deadline."
+    },
+    {
+      "id": "601eee6d-4eaa-497b-83bb-774f8abac8b1",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third MilTax-eligible group: retired and honorably discharged service members, including Coast Guard veterans, within 365 days of discharge."
+    },
+    {
+      "id": "12c1661e-ce1b-4c8c-9f4e-ff083bb1eda0",
+      "outcome": "correct",
+      "reason": "Covers all required key points: April 15, 2026 deadline; all four free filing options including MilTax; and e-filing with direct deposit as the fastest refund method."
+    },
+    {
+      "id": "664dd5bd-6919-424b-84dc-94545256ceb4",
+      "outcome": "correct",
+      "reason": "Clearly states the documentation does not provide a California state filing deadline, noting only the federal April 15, 2026 date."
+    }
+  ],
+  "rubricFlags": []
+}

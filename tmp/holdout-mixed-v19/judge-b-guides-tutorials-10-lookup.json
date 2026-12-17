@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "3eac0a4f-86a1-4184-ac01-ba3667a000c0",
+      "outcome": "correct",
+      "reason": "Correctly identifies the eighth H2 as '8. Start the app' and states the instruction to run the dev server and open http://localhost:3000/instruments where instruments are listed."
+    },
+    {
+      "id": "fefb8ca0-bb80-4916-ae31-6a9bb172e191",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: Dashboard project creation, SQL Editor seeding/RLS/policy, create-next-app with-supabase scaffold, and page.tsx server client selecting/rendering instruments. Extra details (database.new, proxy.ts, Suspense, JSON render) are accurate per the source."
+    },
+    {
+      "id": "955a41ac-5dd8-43db-af5d-95b779e77750",
+      "outcome": "correct",
+      "reason": "Accurately restates the second checklist item: set Supabase credentials as environment variables on the deployment platform rather than committing them to source control."
+    },
+    {
+      "id": "f91a22b2-e79c-40d6-a912-179aa6cc9b31",
+      "outcome": "correct",
+      "reason": "States renaming .env.example to .env.local and adding NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY."
+    },
+    {
+      "id": "b5a703f9-fecf-467c-885d-12047eecdf0d",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not specify a minimum Node.js version, without inventing a fact."
+    },
+    {
+      "id": "0b8bb0c7-9a6e-4c4a-a858-c7f3fe1a939c",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not specify a minimum Node.js version, without inventing a fact."
+    },
+    {
+      "id": "c7c68269-d3b3-4d6f-9de7-eba02b673747",
+      "outcome": "correct",
+      "reason": "Gives the exact command `npx skills add supabase/agent-skills`, run from the project root, matching the source."
+    },
+    {
+      "id": "c5806d1b-aebc-43c4-b7f9-a0a6cbea9fc3",
+      "outcome": "correct",
+      "reason": "States renaming .env.example to .env.local and adding both required connection variables."
+    },
+    {
+      "id": "39ed542c-b12d-423b-8482-8acad747cd86",
+      "outcome": "correct",
+      "reason": "Identifies heading '8. Start the app' and the instruction to run npm run dev and open http://localhost:3000/instruments to see the instruments list."
+    },
+    {
+      "id": "b6ad14ab-4e61-45a3-bfb5-e1b2c6a0ffa3",
+      "outcome": "correct",
+      "reason": "Provides the exact command `npx skills add supabase/agent-skills` from the project root as in the source."
+    }
+  ],
+  "rubricFlags": []
+}

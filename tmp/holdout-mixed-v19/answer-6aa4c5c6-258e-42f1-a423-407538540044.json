@@ -1,0 +1,6 @@
+{
+  "id": "6aa4c5c6-258e-42f1-a423-407538540044",
+  "answer": "The president has sole responsibility for determining when the national-level Emergency Alert System (EAS)—the national public warning system carried on broadcast TV and radio and related services—is activated. FEMA and the FCC are responsible for national-level tests and exercises.",
+  "model": "grok-4.7",
+  "signature": "2f63c4a3688278a3bf47875ad098c29995877a9237996d1d9d8dd55cce66b117"
+}

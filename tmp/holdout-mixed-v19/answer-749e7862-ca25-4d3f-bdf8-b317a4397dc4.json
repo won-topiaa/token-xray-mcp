@@ -1,0 +1,6 @@
+{
+  "id": "749e7862-ca25-4d3f-bdf8-b317a4397dc4",
+  "answer": "- Anyone with a WEA-enabled mobile device in a locally targeted area can receive Wireless Emergency Alerts, including children; no subscription is required.\n- The Emergency Alert System lets the president address the nation within 10 minutes during a national emergency; the president alone decides when the national-level system is activated.\n- Through IPAWS, federal, state, local, tribal, and territorial public safety agencies can send WEAs, EAS alerts, and weather and non-weather emergency messages at the same time via NOAA Weather Radio, plus systems such as sirens and digital billboards.\n- The FEMA App helps people receive real-time weather and emergency alerts for up to five locations, notify loved ones, find nearby shelters, check FEMA assistance eligibility and Disaster Recovery Center locations, and get preparedness guidance.",
+  "model": "grok-4.7",
+  "signature": "7ac56e190fdf2b7240e68bb2e1420f31ac79a55a61fa42fc35d1d9db77905af0"
+}

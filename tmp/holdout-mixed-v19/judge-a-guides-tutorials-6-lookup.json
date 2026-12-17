@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "d44801cc-5945-40f7-978e-60002e1e739f",
+      "outcome": "correct",
+      "reason": "Covers all five required points: the hello-world repository with a README, the readme-edits branch from main, editing README and committing with a message, opening a pull request comparing the branches, and merging the change into main."
+    },
+    {
+      "id": "b0954e64-4e1c-4f79-9c3d-0893d2cb9bb6",
+      "outcome": "correct",
+      "reason": "Accurately states that a GitHub account is required."
+    },
+    {
+      "id": "f80c1e34-ad96-41a3-8081-03f3cefca9e4",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied documentation does not provide a maximum pull request title length."
+    },
+    {
+      "id": "3259eeb0-eec7-444c-bfba-28433d7f69c9",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third setup action as entering a short description in the Description box."
+    },
+    {
+      "id": "c9d11d77-3988-4fce-990e-e4831a58bb4e",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fifth H2 heading as Step 3: Make and commit changes and explains that README.md is edited on readme-edits and saved as a commit with an explanatory message."
+    },
+    {
+      "id": "6bc4548b-d05c-4d6f-88b0-562ead00682c",
+      "outcome": "correct",
+      "reason": "States both required facts: main is the default branch, and a newly created branch is initially a snapshot of main at that moment."
+    },
+    {
+      "id": "ffa7d03c-573d-4f16-b87f-b3949bbff8dc",
+      "outcome": "correct",
+      "reason": "Acknowledges that the source does not state a maximum title length and accurately describes the information the source does provide."
+    },
+    {
+      "id": "08ba4487-322a-4375-a220-36bf6e865b38",
+      "outcome": "correct",
+      "reason": "Summarizes all five required stages, including committing the README edit with a message and merging the pull request so the change becomes part of main."
+    },
+    {
+      "id": "7bde9114-a60b-4148-9780-f4cfc5d115a4",
+      "outcome": "correct",
+      "reason": "Correctly names main as the default branch and explains that the new branch initially matches its snapshot of main."
+    },
+    {
+      "id": "1c5dd31a-4f7f-4fcf-ad92-6d8f3adf269d",
+      "outcome": "correct",
+      "reason": "Accurately says a GitHub account is required; the additional observation that the source does not specify an account tier is supported and not misleading."
+    }
+  ],
+  "rubricFlags": []
+}

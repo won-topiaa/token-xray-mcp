@@ -1,0 +1,6 @@
+{
+  "id": "c3f7505f-76c5-48e4-b2d5-ceb5f0553e76",
+  "answer": "**Beyond Slack**\n\nRequests no longer have to start in Slack. They can also arrive when a Jira ticket is labeled for Scarlet, or through a command line and run API that engineers and coding assistants such as Codex and Cursor can call.",
+  "model": "grok-4.7",
+  "signature": "9224a6b4945269d754e59a3465794c85241de8cae8e3cd2b3576cc467a92ccd3"
+}

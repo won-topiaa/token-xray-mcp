@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "0fab7eff-8dcb-4388-a588-fce7336a0eaa",
+      "outcome": "correct",
+      "reason": "Correctly states Etsy does not require a business license, and accurately adds that sellers must follow applicable laws."
+    },
+    {
+      "id": "664b7447-4532-4dcb-8463-0927629fe5a0",
+      "outcome": "correct",
+      "reason": "Correctly identifies the sixth H2 as 'How to grow your business on Etsy' and accurately describes its encouragement to use Etsy's guides and resources."
+    },
+    {
+      "id": "073eeb2c-cf73-430c-bf8f-94d7672d3266",
+      "outcome": "correct",
+      "reason": "Correctly names Persona and both required images: government ID photo and clear selfie."
+    },
+    {
+      "id": "94c4386a-8ecb-40f1-ba4a-e016cb2781a2",
+      "outcome": "correct",
+      "reason": "Covers all five required points (sellable item categories, account plus desktop browser, brand personality/trust, first listing before opening, marketing benefits) with accurate supporting detail and no material falsehoods."
+    },
+    {
+      "id": "cf5fa744-6ef6-43af-8dd9-510df841ec29",
+      "outcome": "correct",
+      "reason": "Covers all five required points in substance with accurate, source-supported elaboration and no material falsehoods."
+    },
+    {
+      "id": "5bbe77e1-679c-4993-9c4f-1fd6d14c0214",
+      "outcome": "correct",
+      "reason": "The third item in the shop name rules list is 'No profanity'; answer matches."
+    },
+    {
+      "id": "dadff894-7f98-49d7-8c08-5ced7aeabfca",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not state a turnaround time for manual verification, noting only what the source does say."
+    },
+    {
+      "id": "8852e610-494a-4ea9-ad1d-433802adb947",
+      "outcome": "correct",
+      "reason": "Clearly states no typical duration is given in the documentation and only describes source-supported details."
+    },
+    {
+      "id": "0ea5e91b-1696-4f20-ba5d-d96adc6469d2",
+      "outcome": "correct",
+      "reason": "Correctly identifies the sixth H2 heading and accurately summarizes that the section points sellers to guides and learning resources."
+    },
+    {
+      "id": "93b3bbd4-a3d9-46fd-a4a7-82ceaa1f3d36",
+      "outcome": "correct",
+      "reason": "Correctly answers no, and accurately adds the source's advice about following applicable laws and consulting a qualified professional."
+    },
+    {
+      "id": "9254568e-3480-48bd-a66c-45fb1a0c79c1",
+      "outcome": "correct",
+      "reason": "Correctly names Persona and both required images: government ID photo and clear selfie."
+    }
+  ],
+  "rubricFlags": []
+}

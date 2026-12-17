@@ -1,0 +1,6 @@
+{
+  "id": "76026ad8-386c-4258-9593-3f076a13a404",
+  "answer": "Starting with Docker 20.10, experimental CLI features are enabled by default and require no configuration to enable them.",
+  "model": "grok-4.7",
+  "signature": "37a0115a3c231215fbf2313318e119227622f642c53c40316843cc4e364d74d6"
+}

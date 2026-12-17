@@ -1,0 +1,6 @@
+{
+  "id": "bfa81de0-4b63-44eb-8ac8-db87079dce9d",
+  "answer": "The supplied documentation does not state a maximum total size in bytes for custom HTTP headers accepted through `DOCKER_CUSTOM_HEADERS`.\n\nIt only says that variable (experimental, v27.1+) takes a comma-separated list of `name=value` pairs, equivalent to the `HttpHeaders` config field, and that Docker forwards those headers without interpreting them or allowing them to override headers it sets itself.",
+  "model": "grok-4.7",
+  "signature": "79b84760e33444a46949bc795874b605282e60a9be2b136d027bbaff79994e26"
+}

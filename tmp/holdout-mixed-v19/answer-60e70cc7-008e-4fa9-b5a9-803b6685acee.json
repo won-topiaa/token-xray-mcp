@@ -1,0 +1,6 @@
+{
+  "id": "60e70cc7-008e-4fa9-b5a9-803b6685acee",
+  "answer": "**How pipeline duration is calculated**\n\nThat section says total pipeline running time excludes pending (queue) time and the duration of the initial run of any job that is retried or manually re-run, so only the latest run counts. Each job is a period from start to finish. Overlapping runs are not summed: the total is the length of the union of those periods. In the example, retried job A is ignored; the union of B, A′, and C is (1, 4) and (6, 7), so the running time is `(4 - 1) + (7 - 6) = 4`.",
+  "model": "grok-4.7",
+  "signature": "4ad1190b63ebbf8b63d5b548435410b7ca43871821d0d06fc7d4edd995e240aa"
+}

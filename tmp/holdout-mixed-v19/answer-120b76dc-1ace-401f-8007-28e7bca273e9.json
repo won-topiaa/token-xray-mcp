@@ -1,0 +1,6 @@
+{
+  "id": "120b76dc-1ace-401f-8007-28e7bca273e9",
+  "answer": "The supplied documentation does not specify a maximum file size for a saved execution plan.",
+  "model": "grok-4.7",
+  "signature": "0129815165014d8e29158623aee1c5591723f7417283018aee816257823a88eb"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "fefb8ca0-bb80-4916-ae31-6a9bb172e191",
+  "answer": "1. Create the Supabase project from the Dashboard of any organization you belong to (or programmatically via the Management API or MCP server). The agent prompt also points to database.new.\n\n2. In the project SQL Editor, run the snippet that creates an `instruments` table, inserts violin, viola, and cello, grants `SELECT` to `anon`, enables Row Level Security, and adds a policy so `anon` can read the table.\n\n3. Scaffold the app with `npx create-next-app@latest my-app -e with-supabase`, which includes Cookie-based Auth, TypeScript, and Tailwind CSS.\n\n4. After setting env vars and allowing public access to `/instruments` in `lib/supabase/proxy.ts`, `app/instruments/page.tsx` uses `createClient()` from `@/lib/supabase/server`, selects all rows from `instruments`, and renders them as JSON inside a `<pre>` (with a Suspense fallback). `npm run dev` serves that page at http://localhost:3000/instruments.",
+  "model": "grok-4.7",
+  "signature": "e95f302df984e29e9cdf5acbdf86e9ddb93d9ae877b316e88c34c05089030769"
+}

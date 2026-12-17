@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "84c1d3ae-4f2a-4306-810b-04d9192eee66",
+      "outcome": "correct",
+      "reason": "Accurately states the usual hospital stay of around 2 to 12 hours and notes that a longer stay may be needed."
+    },
+    {
+      "id": "d8d8b546-3473-4d96-bb77-a62bbf83386b",
+      "outcome": "correct",
+      "reason": "Clearly states that the source does not specify an appointment waiting time and correctly notes only that referral for tests and advice may occur."
+    },
+    {
+      "id": "f1da3847-afa4-4755-b3c7-f3138fe449cd",
+      "outcome": "correct",
+      "reason": "Includes both required points: two auto-injectors or a prescription before discharge, and instruction in use each time one is prescribed."
+    },
+    {
+      "id": "94c7ce76-da6c-4fce-a086-be1295ad17ed",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third checklist recommendation as checking expiry dates regularly and obtaining replacements before expiry."
+    },
+    {
+      "id": "144c54e5-3755-4d9b-8b0a-1e3de75fc6f8",
+      "outcome": "correct",
+      "reason": "Accurately gives both discharge provision and the repeated instruction on how to use the auto-injector."
+    },
+    {
+      "id": "92f7a9e2-943d-41bb-9fe7-a23caf42c6a1",
+      "outcome": "correct",
+      "reason": "Covers all rubric key points: rapid life-threatening allergy, auto-injector then 999, immediate hospital treatment, trigger avoidance, and carrying two auto-injectors. Added details about treatment and hospital duration are source-supported."
+    },
+    {
+      "id": "2e4ec1d1-6524-45e1-a977-a4af367b3eeb",
+      "outcome": "correct",
+      "reason": "Acknowledges that the documentation does not provide a waiting time while accurately stating what it says about referral."
+    },
+    {
+      "id": "e1372d49-67ed-4ffa-b0ce-f4369cfefe41",
+      "outcome": "correct",
+      "reason": "Correctly names the last second-level heading and explains that anaphylaxis is a serious allergic reaction whose cause may be unknown; all listed trigger examples are supported."
+    },
+    {
+      "id": "09e5c9d9-ba4f-4723-bc61-3c648ce045d8",
+      "outcome": "correct",
+      "reason": "Accurately reports the usual 2-to-12-hour stay and the possibility of staying longer."
+    },
+    {
+      "id": "2eb76677-2e4c-40e6-a7a3-b17228cb93f8",
+      "outcome": "correct",
+      "reason": "Identifies the correct final second-level heading and accurately summarizes the section's main point, supported trigger examples, and unknown causes."
+    }
+  ],
+  "rubricFlags": []
+}

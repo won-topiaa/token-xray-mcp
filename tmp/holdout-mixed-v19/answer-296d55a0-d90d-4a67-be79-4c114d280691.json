@@ -1,0 +1,6 @@
+{
+  "id": "296d55a0-d90d-4a67-be79-4c114d280691",
+  "answer": "The documentation does not state the LoRA rank used. It only says Grafana O11y-1 Flash is a LoRA fine-tune of Qwen3.8-27B, trained on 11,976 agent-turn examples from synthetic observability sessions.",
+  "model": "grok-4.7",
+  "signature": "4159425c6eefd02ebc398d2d29f77d524671c77e9c4f123018bd147a54e944e9"
+}

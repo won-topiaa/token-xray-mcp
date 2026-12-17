@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "ec8e86dd-acb4-429e-98b4-e55da5dd8c22",
+      "outcome": "correct",
+      "reason": "Covers all four required points: category-grouped merchant evidence extends the existing taxonomy, Option Mining recovers unsupported choices only when product evidence supports them, Apply groups equivalent merchant and mined options through taxonomy mappings, and taxonomy and resulting options are evaluated separately."
+    },
+    {
+      "id": "164a54a2-9f1f-41d0-8882-6390b1968979",
+      "outcome": "correct",
+      "reason": "Accurately states both source quantities: more than 100 million product groups and more than 200 million distinct option name/value combinations."
+    },
+    {
+      "id": "8d05d83c-8162-4060-a822-b402db337296",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that the source does not state the taxonomy and mapping release cadence."
+    },
+    {
+      "id": "a08ddb2d-f64a-4c99-ab49-a6b2132c7c46",
+      "outcome": "correct",
+      "reason": "Accurately gives the 90% to 95% human-label agreement range and notes that it depends on the judge."
+    },
+    {
+      "id": "72c0a218-6089-463b-854c-c9285e6255da",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third judge as value precision and states that it checks whether the proposed value belongs under the attribute."
+    },
+    {
+      "id": "2139fb2c-cd2d-445b-b9ff-d3a27b291811",
+      "outcome": "correct",
+      "reason": "Gives the required 90% to 95% agreement range, depending on the judge."
+    },
+    {
+      "id": "f47a49e5-2faa-4ace-937e-cc6412812502",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third checklist entry as value precision and accurately explains its check."
+    },
+    {
+      "id": "bc5cf78a-abd8-49a3-b607-278b4cf0cc46",
+      "outcome": "correct",
+      "reason": "Identifies the fourth H2 as “Revisit early decisions with better evidence” and explains that richer post-resolution evidence is used to reconcile equivalent attributes with each other and existing concepts while preserving distinct properties."
+    },
+    {
+      "id": "3c6acd63-c69d-40cb-a9b4-2c1ab001e083",
+      "outcome": "correct",
+      "reason": "Clearly states that the source provides no release cadence while accurately limiting any additional detail to release together after review."
+    },
+    {
+      "id": "4b89b0ee-791e-49c9-8594-6d963ccc736d",
+      "outcome": "correct",
+      "reason": "Correctly names the fourth H2 and captures its main point: later richer-evidence reconciliation aligns equivalent concepts with each other and the taxonomy without merging distinct properties."
+    },
+    {
+      "id": "f3528214-c7e0-4d97-8f78-9ebd9397fc49",
+      "outcome": "correct",
+      "reason": "Accurately reports more than 100 million product groups and more than 200 million distinct option name/value combinations."
+    }
+  ],
+  "rubricFlags": []
+}

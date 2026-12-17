@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "dadff894-7f98-49d7-8c08-5ced7aeabfca",
+      "outcome": "correct",
+      "reason": "It clearly states that the source does not provide a usual turnaround time and accurately limits its additional claims to the review choices and ongoing shop setup."
+    },
+    {
+      "id": "cf5fa744-6ef6-43af-8dd9-510df841ec29",
+      "outcome": "correct",
+      "reason": "It covers all five required points: the four allowed seller-item categories, the Etsy account and desktop-browser prerequisites, storefront branding and trust, the pre-opening first listing requirement, and marketing's customer-discovery, update, and sales benefits."
+    },
+    {
+      "id": "93b3bbd4-a3d9-46fd-a4a7-82ceaa1f3d36",
+      "outcome": "correct",
+      "reason": "It correctly says Etsy does not itself require a business license, while accurately noting the separate obligation to follow applicable small-business laws."
+    },
+    {
+      "id": "5bbe77e1-679c-4993-9c4f-1fd6d14c0214",
+      "outcome": "correct",
+      "reason": "The third requirement in the listed order is “No profanity,” exactly as supplied."
+    },
+    {
+      "id": "0fab7eff-8dcb-4388-a588-fce7336a0eaa",
+      "outcome": "correct",
+      "reason": "It directly answers no and accurately states that sellers must still comply with applicable small-business laws."
+    },
+    {
+      "id": "9254568e-3480-48bd-a66c-45fb1a0c79c1",
+      "outcome": "correct",
+      "reason": "It correctly identifies Persona as the identity-check provider and the government-ID photo and clear selfie as the two required images."
+    },
+    {
+      "id": "8852e610-494a-4ea9-ad1d-433802adb947",
+      "outcome": "correct",
+      "reason": "It explicitly states that the documentation gives no usual manual-verification duration, with only accurate supporting details from the source."
+    },
+    {
+      "id": "0ea5e91b-1696-4f20-ba5d-d96adc6469d2",
+      "outcome": "correct",
+      "reason": "It identifies the sixth H2 as “How to grow your business on Etsy” and accurately explains that it directs sellers to guides and learning resources for growth."
+    },
+    {
+      "id": "664b7447-4532-4dcb-8463-0927629fe5a0",
+      "outcome": "correct",
+      "reason": "It correctly names the sixth H2 and describes its emphasis on Etsy guides and other seller-learning resources for taking the shop to the next level."
+    },
+    {
+      "id": "94c4386a-8ecb-40f1-ba4a-e016cb2781a2",
+      "outcome": "correct",
+      "reason": "It includes all required summary facts: seller-made, designed, handpicked, or sourced items; account and desktop-browser setup requirements; storefront branding and trust; the first listing before opening; and marketing's discovery, retention, and sales benefits."
+    },
+    {
+      "id": "073eeb2c-cf73-430c-bf8f-94d7672d3266",
+      "outcome": "correct",
+      "reason": "It correctly states that Persona handles the identity and fraud-prevention checks and that sellers provide a government-ID photo and a clear selfie."
+    }
+  ],
+  "rubricFlags": []
+}

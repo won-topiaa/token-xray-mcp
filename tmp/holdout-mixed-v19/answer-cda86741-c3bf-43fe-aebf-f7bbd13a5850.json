@@ -1,0 +1,6 @@
+{
+  "id": "cda86741-c3bf-43fe-aebf-f7bbd13a5850",
+  "answer": "**Subcommands.** It is the last of the four top-level sections (after Description, Options, and Examples). The section lists Docker CLI subcommands in a Command/Description table, with a short description of each (for example, manage builds, containers, images, networks, volumes, Swarm objects, and related tools).",
+  "model": "grok-4.7",
+  "signature": "133c4d0427c8a4c7e7bd937f56067c02b6e61b5dbf2231e8e0f74cf4fc5b46fe"
+}

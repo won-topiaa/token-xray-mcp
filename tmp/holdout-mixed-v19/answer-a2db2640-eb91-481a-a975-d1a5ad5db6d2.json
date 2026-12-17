@@ -1,0 +1,6 @@
+{
+  "id": "a2db2640-eb91-481a-a975-d1a5ad5db6d2",
+  "answer": "Over 2 TB. The documentation states that United Airlines pre-creates the Iceberg tables using Amazon Athena, and those tables now hold over 2 TB of data.",
+  "model": "grok-4.7",
+  "signature": "8bd234d6162180fa795671d34058da6550d45059f40b49345c9f630e4dd3c562"
+}

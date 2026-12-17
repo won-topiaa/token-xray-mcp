@@ -1,0 +1,6 @@
+{
+  "id": "8ac014e3-f6e4-4ebb-af36-bc762cc94ddd",
+  "answer": "The supplied documentation does not state a maximum size for a single file upload to Slack. It only describes how to upload a file (via the plus icon in the message field) and links to a separate “Add files to Slack” article that is not included here.",
+  "model": "grok-4.7",
+  "signature": "02502542bccac6e915b6aceb49365136e13a672cc9beb5bb19cf355574660771"
+}

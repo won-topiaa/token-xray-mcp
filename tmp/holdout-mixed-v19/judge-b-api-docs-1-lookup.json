@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "2dc1eec2-d7fd-4d25-b999-7d21d1bf1820",
+      "outcome": "correct",
+      "reason": "Covers all five rubric points: control plane via Kubernetes API, command structure kubectl [command] [TYPE] [NAME] [flags], POD_NAMESPACE overriding the service-account default namespace with explicit --namespace taking precedence, human-readable plain-text default output selectable via -o/--output, and kubectl plugin list for discovery. All added details match the source."
+    },
+    {
+      "id": "c9259c5b-1dc3-4202-82aa-df0eca8999be",
+      "outcome": "correct",
+      "reason": "States both required facts: resource types are case-insensitive and resource names are case-sensitive; supplementary details (singular/plural/abbreviated forms, omitted name shows all) are accurate per the source."
+    },
+    {
+      "id": "5ece4d04-6a0c-4286-9a3b-eeacd776b855",
+      "outcome": "correct",
+      "reason": "Third data row (after bindings and componentstatuses) is configmaps with short name cm, matching the source table."
+    },
+    {
+      "id": "c8e40895-cdbc-47fe-b133-f702072702e4",
+      "outcome": "correct",
+      "reason": "Identifies the default configuration file as config in $HOME/.kube, matching the required fact; the KUBECONFIG/--kubeconfig note is accurate."
+    },
+    {
+      "id": "ee86f732-cb7e-4a11-ade3-2fcf27fa57f0",
+      "outcome": "correct",
+      "reason": "H2 order below the title is Syntax, In-cluster authentication and namespace overrides, then Operations; correctly describes the section as a table of short descriptions and general syntax for all kubectl operations."
+    },
+    {
+      "id": "43fcc5f8-a78b-4c47-a88b-4d4f09f70791",
+      "outcome": "correct",
+      "reason": "States both required facts: resource types case-insensitive, resource names case-sensitive; extra details are consistent with the source."
+    },
+    {
+      "id": "8359fb04-bc68-4373-8393-e0b379aed977",
+      "outcome": "correct",
+      "reason": "Correctly gives the default path as config in $HOME/.kube and accurately notes the KUBECONFIG/--kubeconfig alternatives."
+    },
+    {
+      "id": "e1ff6a0c-8fd8-409c-b079-194c4e812c63",
+      "outcome": "correct",
+      "reason": "Properly acknowledges the source does not establish merge order or precedence for conflicting context definitions across kubeconfig files, without inventing an external answer."
+    },
+    {
+      "id": "916c85c9-ec71-419b-9cad-62cea7683da6",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source is silent on conflict precedence for same-named contexts across KUBECONFIG files and limits itself to what the source states."
+    },
+    {
+      "id": "83f9dda3-89ea-41ac-b639-1c267da618c0",
+      "outcome": "correct",
+      "reason": "Correctly names Operations as the third H2 section and describes its table of short descriptions and general syntax for kubectl operations."
+    }
+  ],
+  "rubricFlags": []
+}

@@ -1,0 +1,6 @@
+{
+  "id": "9c534481-b620-476f-b56b-8649472fb030",
+  "answer": "**Heading:** Planning Modes\n\n**Main point:** Besides Terraform’s default (“normal”) planning behavior—which changes remote objects to match your configuration—there are two mutually exclusive alternative modes, usable with both `terraform plan` and `terraform apply`:\n\n- **Destroy mode** (`-destroy`): plan to destroy all existing remote objects and leave an empty state (same as `terraform destroy`).\n- **Refresh-only mode** (`-refresh-only`): plan only to update state and root module outputs to match remote changes made outside Terraform.\n\nActivating either disables normal mode; you cannot use both at once. Version notes: `-destroy` on `apply` needs later than v0.15; `-refresh-only` needs v0.15.4 or later.",
+  "model": "grok-4.7",
+  "signature": "51ebc863e66422af538fc4cc9930158d52edb0c104892902933f2f478f48c018"
+}

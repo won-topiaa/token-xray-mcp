@@ -1,0 +1,6 @@
+{
+  "id": "358468de-b55d-4a6f-a868-a322a726d23a",
+  "answer": "The supplied documentation does not say how long the FEMA App keeps previously received alerts available. It only states that the app can receive real-time weather and emergency alerts from the National Weather Service for up to five locations nationwide.",
+  "model": "grok-4.7",
+  "signature": "116e71137cd21ec334317d051f2bd9cca59caec65e1179820879f22f6df00500"
+}

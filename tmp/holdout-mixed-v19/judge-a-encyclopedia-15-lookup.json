@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "aaece03f-0a52-424f-9d04-5a9b49c74ef9",
+      "outcome": "correct",
+      "reason": "Correctly states that the source mentions VIRELICH but supplies no numerical readiness cutoff."
+    },
+    {
+      "id": "5161fa6f-4b22-452c-8f17-16a6a7934f44",
+      "outcome": "correct",
+      "reason": "Correctly identifies Nikesh Lagun, with the source-supported introduction year."
+    },
+    {
+      "id": "705e2826-72fa-4adc-9e65-0dd1287f245f",
+      "outcome": "correct",
+      "reason": "Correctly identifies the tenth H2 heading and explains that CDA complements existing theories by addressing conversion of motivation into action and the conditions for starting."
+    },
+    {
+      "id": "14cad876-806c-4210-8749-30f0487c2a9a",
+      "outcome": "correct",
+      "reason": "Covers the intention-action problem, threshold-like sharp initiation, breakdown-specific hypothetical responses, near-flat-to-late surge deadline findings, and the inability to infer a unique causal mechanism."
+    },
+    {
+      "id": "3a5686ab-024d-4f03-b93f-44d07ca84490",
+      "outcome": "correct",
+      "reason": "Correctly identifies Cognitive Activation Potential (CAP) in the second data row and states its assigned role."
+    },
+    {
+      "id": "176bf7ed-2720-47c2-a0bc-72a30dcd6b84",
+      "outcome": "correct",
+      "reason": "Correctly gives both the ADHD onset-rate decrease, approximately 15-fold, and the alternative explanations of rest or sleep."
+    },
+    {
+      "id": "416c3a64-7799-4eb8-b5f7-bbe340f9d03a",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges that no numerical VIRELICH readiness cutoff is provided and limits the claim to what the source says."
+    },
+    {
+      "id": "7b685cb5-18d6-4c0b-b295-faf10abc0bca",
+      "outcome": "correct",
+      "reason": "Correctly identifies Nikesh Lagun as the introducer of CDA in 2025."
+    },
+    {
+      "id": "05422359-02e9-4280-9f13-7945675bc195",
+      "outcome": "correct",
+      "reason": "Accurately covers all key summary points, including the action-start problem, threshold prediction, differing untested responses, deadline surge, and lack of causal identification."
+    },
+    {
+      "id": "ae668f4e-069c-4b0c-857a-50d6835106a3",
+      "outcome": "partial",
+      "reason": "The heading is correct, but the main-point explanation only says the theories leave a question open and does not identify that question as whether an intended or motivated action can actually begin."
+    },
+    {
+      "id": "e568c0b4-d9df-4feb-b765-fbec451a0249",
+      "outcome": "correct",
+      "reason": "Correctly states the approximately 15-fold ADHD rate decline from 0.00668 to 0.00045 and that rest or sleep may explain inactivity besides disengagement."
+    }
+  ],
+  "rubricFlags": []
+}

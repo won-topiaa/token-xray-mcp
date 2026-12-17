@@ -1,0 +1,6 @@
+{
+  "id": "66831bed-d852-44e5-a322-31b310b50cc1",
+  "answer": "The supplied documentation does not explain how to restore the default Dropbox folder location after moving the folder. It only says that if you have moved the folder, you can see its current location in the Dropbox desktop app under Preferences → Sync → Dropbox folder location.",
+  "model": "grok-4.7",
+  "signature": "72531b0907400783374846ab762cb4a2187f5897bfb3f765201a429f5de09b22"
+}

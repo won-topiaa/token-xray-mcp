@@ -1,0 +1,6 @@
+{
+  "id": "4807b716-6cdc-434a-975a-ab28af6c5d1b",
+  "answer": "**Heading:** The Old Way Wasn’t Scalable\n\n**Main point:** With hundreds of experiments, each team calculated commercial impact differently, so the old process was not scalable: it was manual (often 6+ hours per experiment), depended on inconsistent spreadsheets that were hard to audit or reproduce, and used varying assumptions that made results hard to compare or roll up.",
+  "model": "grok-4.7",
+  "signature": "49b3482b191ab8692b69563131ab0f76bfc051927916e5e3bf623c0d8788549d"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "901beca4-5f1f-4f0d-90ac-59c008712550",
+  "answer": "The fourth H2 heading is **The canvas**.\n\nIts main point is that deploying via the dashboard (GitHub) or the CLI both land you on the project canvas, which is mission control for the project’s infrastructure, environments, and deployments.",
+  "model": "grok-4.7",
+  "signature": "3066900c538259c85dc2e92462aef4b033adf916a5f834caad86584aa8656ca7"
+}

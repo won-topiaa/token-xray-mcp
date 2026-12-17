@@ -1,0 +1,6 @@
+{
+  "id": "30fa74e5-8441-4f58-a1aa-5164196fd67c",
+  "answer": "No. A recipient does not need 1Password to receive a shared item. The sender can control when the link expires and who can access it.",
+  "model": "grok-4.7",
+  "signature": "bbbbcd83c5bd80969f358d40e2d3674dde784cc27f2a1d789fb767575ce7cb1c"
+}

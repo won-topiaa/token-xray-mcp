@@ -1,0 +1,6 @@
+{
+  "id": "61669769-bbd2-4fea-b92c-55719b43e43e",
+  "answer": "The third data row is `DOCKER_CONFIG` | The location of your client configuration files. That variable specifies the location of your client configuration files.",
+  "model": "grok-4.7",
+  "signature": "2d785ddc22acfa1a5bb7c12a42f423b2919ea4944b45e61d25c02dc9b7ecb724"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "8852e610-494a-4ea9-ad1d-433802adb947",
+  "answer": "The supplied documentation does not say how long manual identity verification usually takes. It only notes that new sellers can choose **Manual review without biometric info** (or express review with biometric info), submit a government ID photo and selfie via Persona, and continue shop setup while the review is in progress. Status can be checked in Shop Manager under Legal & tax information. No typical duration is given.",
+  "model": "grok-4.7",
+  "signature": "e1b2715fda7f5daf3c26b64853b756e4eecd8c26551609da546b37e2a2e0b17c"
+}

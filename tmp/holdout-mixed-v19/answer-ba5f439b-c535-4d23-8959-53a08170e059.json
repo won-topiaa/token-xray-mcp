@@ -1,0 +1,6 @@
+{
+  "id": "ba5f439b-c535-4d23-8959-53a08170e059",
+  "answer": "- On its own, `terraform plan` only previews changes: it refreshes remote state, compares configuration with prior state, and proposes actions. It does not apply them. Without `-out`, the result is a speculative plan; if nothing differs, it reports that no actions are needed.\n- Do not customize routine planning. Configurations should normally work without extra options; planning modes and options are for unusual or specialized needs.\n- Narrow a plan with `-target` only in exceptional cases, such as recovering from mistakes or working around Terraform limitations. It is not for routine work; prefer smaller independent configurations.\n- Save a plan with `-out=FILE` (conventionally `tfplan`, not a `.tf` suffix) and later pass that file to `terraform apply`. Treat the opaque file as sensitive: it stores the full configuration, planned values, and options, including secrets, in cleartext.",
+  "model": "grok-4.7",
+  "signature": "8aa56b88d0993ff8a13fa3fd24fb3b1f16881c68354c397b4dd66d2b8522c48f"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "c64248f9-3dfd-433b-847b-de78ac0873f3",
+  "answer": "The heading is **Further Details**.\n\nThat section is mainly about two specialized results: Layman permutations (permutations of `{1,...,k}` in which every `i+p(i)` is a Fibonacci number), including when such a permutation is unique and the related floor formula, and indices `m` for which `F_m` ends with the digits of `m` (in radix 10 and radix 2), including recent proofs and Lean formalizations.",
+  "model": "grok-4.7",
+  "signature": "342ef8118945504cea74394c498ed3845655266e78b8e4a365da0cffd4463da8"
+}

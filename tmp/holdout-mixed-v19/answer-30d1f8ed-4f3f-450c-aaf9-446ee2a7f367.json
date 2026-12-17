@@ -1,0 +1,6 @@
+{
+  "id": "30d1f8ed-4f3f-450c-aaf9-446ee2a7f367",
+  "answer": "The supplied documentation does not specify a maximum number of jobs allowed in a single pipeline on GitLab.com.",
+  "model": "grok-4.7",
+  "signature": "67803c1f70274c9f32067943f8c3f045177c2216ae3241cccd3f085e436cc8a4"
+}

@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "3c807e26-e494-4415-8d0b-a74e9750e185",
+      "outcome": "correct",
+      "reason": "Correctly states that the source does not specify a maximum vault count and grounds the available collection description in the source."
+    },
+    {
+      "id": "116cf753-ba24-4025-8cb3-73821609547a",
+      "outcome": "correct",
+      "reason": "Covers all four required points: New Item or Command-N plus category selection, browser filling of passwords/cards/addresses, favorites or tags for quick access, and Watchtower breach and security-problem alerts."
+    },
+    {
+      "id": "d3593611-3f53-41c0-b736-5585c3ea0443",
+      "outcome": "correct",
+      "reason": "Identifies the second Dark Mode step as selecting Appearance and then Dark under Theme."
+    },
+    {
+      "id": "db6ce405-a6a3-495b-8b3f-1c6b7e9d5eab",
+      "outcome": "correct",
+      "reason": "Correctly identifies the 12th H2 as “Format secure notes” and states that Markdown can format secure notes, with supported examples."
+    },
+    {
+      "id": "43ed96a0-3beb-4206-a036-7158a30989b8",
+      "outcome": "correct",
+      "reason": "Gives the source-supported Mac lock shortcut, Shift-Command-L."
+    },
+    {
+      "id": "6c5aaeef-af3c-476b-b1e3-2f4cfc6d35a1",
+      "outcome": "correct",
+      "reason": "Correctly names the 12th H2 and explains its Markdown-based secure-note formatting point."
+    },
+    {
+      "id": "06fee2d7-4731-44d1-ac1f-553fa9ed5368",
+      "outcome": "correct",
+      "reason": "Correctly says recipients need not use 1Password and that senders control link expiration and who can access the link."
+    },
+    {
+      "id": "ecf36225-a80e-4560-9070-7fcc72a023bc",
+      "outcome": "correct",
+      "reason": "Clearly and accurately acknowledges that the documentation does not provide a maximum number of vaults per collection."
+    },
+    {
+      "id": "ce955dca-7085-4d32-bc2f-8fe3d4104280",
+      "outcome": "correct",
+      "reason": "Correctly provides Shift-Command-L as the locking shortcut and accurately notes the alternative menu command."
+    },
+    {
+      "id": "30fa74e5-8441-4f58-a1aa-5164196fd67c",
+      "outcome": "correct",
+      "reason": "Accurately answers both parts: recipients do not need 1Password, and senders can choose expiration timing and access."
+    }
+  ],
+  "rubricFlags": []
+}

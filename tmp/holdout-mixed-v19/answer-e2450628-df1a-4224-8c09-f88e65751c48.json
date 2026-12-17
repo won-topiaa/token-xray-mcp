@@ -1,0 +1,6 @@
+{
+  "id": "e2450628-df1a-4224-8c09-f88e65751c48",
+  "answer": "The third H2 heading is **Query parameters**.\n\nIt teaches the reader to add query parameters to a request URL by appending `?`, the parameter name, and the value (usable with all JSON query parameters), and to add multiple parameters by separating them with `&`.",
+  "model": "grok-4.7",
+  "signature": "7fc17faa21c958700ccb364b3926f0ef3d19635e60530826873c69b1a215a962"
+}

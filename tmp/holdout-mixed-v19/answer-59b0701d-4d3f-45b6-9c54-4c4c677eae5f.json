@@ -1,0 +1,6 @@
+{
+  "id": "59b0701d-4d3f-45b6-9c54-4c4c677eae5f",
+  "answer": "- SQL is a domain-specific language for managing data in a relational database management system, especially structured data with relations among entities and variables. Its scope covers querying, manipulation (insert, update, delete), schema definition, and access control.\n- It originated at IBM in the early 1970s, developed by Donald D. Chamberlin and Raymond F. Boyce after they learned Edgar F. Codd’s relational model. First called SEQUEL, it targeted IBM’s System R at the San Jose Research Laboratory; work began there in 1973.\n- Vendor implementations are incompatible and rarely follow the standard fully. Differences in dates, times, string concatenation, NULLs, case sensitivity, and omitted types mean most SQL code needs changes before it can be ported.\n- In the relational model a table is a set of tuples. SQL treats tables and results as lists of rows: duplicates are allowed, and row order can be used in queries (for example, `LIMIT`).",
+  "model": "grok-4.7",
+  "signature": "5bd4f7f061873be57d4693e3f2e9f90c92d5fea155bcc21eaa77905a7596e4f4"
+}

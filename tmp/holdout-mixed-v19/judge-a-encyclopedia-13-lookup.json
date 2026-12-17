@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "57611ed3-dc44-477b-9e12-ac9b8d09ac59",
+      "outcome": "correct",
+      "reason": "Correctly states that the source names Wolfram Language's Fibonacci function but does not provide its time complexity."
+    },
+    {
+      "id": "3a4cf832-5d1b-48cf-9e31-80fb300e39bd",
+      "outcome": "correct",
+      "reason": "Correctly identifies 511 as the number of terms displayed in the binary plot."
+    },
+    {
+      "id": "c64248f9-3dfd-433b-847b-de78ac0873f3",
+      "outcome": "correct",
+      "reason": "Correctly identifies the heading as Further Details and covers both unique Layman permutations and the decimal and binary index-ending results."
+    },
+    {
+      "id": "3228a9cc-6f33-4d21-aeef-27bdac959e3f",
+      "outcome": "correct",
+      "reason": "States both required facts: breeding begins at two months, and the rhythmic patterns use one-beat and two-beat notes or syllables."
+    },
+    {
+      "id": "e52a7e8a-662a-4d9d-8471-5cb6d2f521ae",
+      "outcome": "correct",
+      "reason": "Covers the linear recurrence, convergence to the golden ratio, the listed decimal and binary indices, and the scrambled Fibonacci clue in The Da Vinci Code."
+    },
+    {
+      "id": "4485fd8e-b42a-4003-8045-e62f2c577df1",
+      "outcome": "correct",
+      "reason": "Correctly gives both the two-month rabbit breeding age and the one-beat/two-beat rhythmic lengths."
+    },
+    {
+      "id": "0985ff25-8e7d-45ea-b8fc-8eee4779bad5",
+      "outcome": "partial",
+      "reason": "Correctly identifies Further Details and discusses Layman-permutation uniqueness and index-ending terms, but does not explicitly identify the decimal and binary treatments or the corresponding index findings."
+    },
+    {
+      "id": "29914ea1-3b7b-4561-aa32-5bf836d17e02",
+      "outcome": "correct",
+      "reason": "Includes every required summary point: recurrence definition, convergence of ratios to the golden ratio, decimal and binary index lists, and the scrambled Fibonacci clue in The Da Vinci Code."
+    },
+    {
+      "id": "5ec09b25-89d1-487f-ad5d-9215744cacff",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that no asymptotic time complexity for Fibonacci[n] is stated, while accurately noting the limited implementation information supplied by the source."
+    },
+    {
+      "id": "f3183211-9512-4485-9af7-c618fa24e120",
+      "outcome": "correct",
+      "reason": "Correctly states that the binary plot displays the first 511 Fibonacci terms."
+    },
+    {
+      "id": "b5891888-1bd1-4425-beef-03598dd9d25c",
+      "outcome": "correct",
+      "reason": "A079343 is the OEIS identifier in the third data row of the residues table."
+    }
+  ],
+  "rubricFlags": []
+}

@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "66831bed-d852-44e5-a322-31b310b50cc1",
+      "outcome": "correct",
+      "reason": "Clearly states the documentation only shows how to locate a moved folder via Preferences → Sync and does not explain restoring the default location."
+    },
+    {
+      "id": "889069bd-101a-4f21-b50c-448376a3b42c",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: default location in File Explorer/Finder, moved-folder location via Preferences → Sync, shortcut for easier access, and info.json path field for programmatic lookup, with accurate supporting details."
+    },
+    {
+      "id": "0c743647-c9ac-4da1-a4af-ec8f53063898",
+      "outcome": "correct",
+      "reason": "Matches the source statement that the article applies to all Dropbox customers."
+    },
+    {
+      "id": "f3390be0-cf01-4147-a8ac-c19aa2784064",
+      "outcome": "correct",
+      "reason": "Matches the source statement that the article applies to all Dropbox customers."
+    },
+    {
+      "id": "7c5b245e-bc13-4d53-8e82-7c83dba02660",
+      "outcome": "correct",
+      "reason": "States both facts: two accounts when work and personal are connected on the computer; one account when the user has one account or accounts aren't connected."
+    },
+    {
+      "id": "913dc606-2e52-438e-9fe5-8ad5dde9502a",
+      "outcome": "correct",
+      "reason": "States both facts accurately: two accounts when work and personal are connected on this computer; one otherwise."
+    },
+    {
+      "id": "38a8736c-f3d2-419b-af27-0a30581f7a3e",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points with accurate per-OS details and no material falsehoods."
+    },
+    {
+      "id": "68587678-6056-4dd1-a0f6-51debbeaf93a",
+      "outcome": "correct",
+      "reason": "The second step in the Windows shortcut instructions is indeed 'Right-click the Dropbox folder.'"
+    },
+    {
+      "id": "bd84242f-9a43-47df-bfdd-edb32a8d7de8",
+      "outcome": "incorrect",
+      "reason": "Names the wrong section: the second H2 below the title (after 'In this article') is 'How to see your Dropbox folder location,' not 'Create a shortcut to the Dropbox folder on your computer.'"
+    },
+    {
+      "id": "4ac7d7ac-43a2-4e37-9c03-750ef20cc1b6",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second H2 as 'How to see your Dropbox folder location' and accurately describes it as OS-specific instructions for viewing the folder path via Preferences → Sync."
+    },
+    {
+      "id": "4a6c97bb-e175-4877-9592-4b327f7bb7e2",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not explain restoring the default location, only how to see the current location."
+    }
+  ],
+  "rubricFlags": []
+}

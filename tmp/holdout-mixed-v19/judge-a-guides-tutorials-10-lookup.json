@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "c7c68269-d3b3-4d6f-9de7-eba02b673747",
+      "outcome": "correct",
+      "reason": "It gives the exact command `npx skills add supabase/agent-skills` and correctly notes that it is run from the project root."
+    },
+    {
+      "id": "f91a22b2-e79c-40d6-a912-179aa6cc9b31",
+      "outcome": "correct",
+      "reason": "It correctly states that `.env.example` is renamed to `.env.local` and names both required connection variables."
+    },
+    {
+      "id": "b5a703f9-fecf-467c-885d-12047eecdf0d",
+      "outcome": "correct",
+      "reason": "It clearly states that the supplied documentation does not specify a minimum Node.js version."
+    },
+    {
+      "id": "b6ad14ab-4e61-45a3-bfb5-e1b2c6a0ffa3",
+      "outcome": "correct",
+      "reason": "It gives the exact optional Agent Skills installation command and identifies the project root as the location from which to run it."
+    },
+    {
+      "id": "fefb8ca0-bb80-4916-ae31-6a9bb172e191",
+      "outcome": "correct",
+      "reason": "It covers all four required points: Dashboard project creation, SQL Editor setup of the secured and seeded table, scaffolding with the `with-supabase` template, and querying and rendering all instruments through the server client. Its additional details are supported by the source."
+    },
+    {
+      "id": "39ed542c-b12d-423b-8482-8acad747cd86",
+      "outcome": "correct",
+      "reason": "It identifies the eighth H2 as `8. Start the app` and accurately gives the command, URL, and expected result."
+    },
+    {
+      "id": "0b8bb0c7-9a6e-4c4a-a858-c7f3fe1a939c",
+      "outcome": "correct",
+      "reason": "It correctly acknowledges that the frozen source does not state a minimum Node.js version."
+    },
+    {
+      "id": "3eac0a4f-86a1-4184-ac01-ba3667a000c0",
+      "outcome": "correct",
+      "reason": "It correctly names `8. Start the app` as the eighth H2 and states that `npm run dev` is followed by opening the specified instruments URL."
+    },
+    {
+      "id": "c5806d1b-aebc-43c4-b7f9-a0a6cbea9fc3",
+      "outcome": "correct",
+      "reason": "It accurately identifies both the old and new environment filenames and both connection variable names."
+    },
+    {
+      "id": "955a41ac-5dd8-43db-af5d-95b779e77750",
+      "outcome": "correct",
+      "reason": "It correctly identifies the second checklist item as setting Supabase credentials as deployment-platform environment variables rather than committing them to source control."
+    }
+  ],
+  "rubricFlags": []
+}

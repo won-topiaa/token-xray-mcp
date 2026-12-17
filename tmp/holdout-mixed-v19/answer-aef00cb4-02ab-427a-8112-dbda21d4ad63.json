@@ -1,0 +1,6 @@
+{
+  "id": "aef00cb4-02ab-427a-8112-dbda21d4ad63",
+  "answer": "In the Presentations example, the observed user-growth uplift was 20%. The share engaging with Presentations is given as an example assumption of 10% of the total user base, which scales to a 2% company-wide uplift.",
+  "model": "grok-4.7",
+  "signature": "7fb8bfb1566272b577240747cfdd6351e98ac6a6318efb8c37cbc06dc211155b"
+}

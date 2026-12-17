@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "a2db2640-eb91-481a-a975-d1a5ad5db6d2",
+      "outcome": "correct",
+      "reason": "States the tables hold over 2 TB, matching the source exactly."
+    },
+    {
+      "id": "a7ad6866-d67c-4064-8cca-996c45ecc92b",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: stale data from legacy batch despite minutes-level requirements, the CDC→Kinesis→Lambda→Firehose→Iceberg snapshot flow, CloudFormation pipeline scope versus separately configured resources, and small-file compaction plus snapshot/orphan cleanup. Extra details (MOR, 5x/2x gains) are accurate per the source."
+    },
+    {
+      "id": "620fd673-9612-4e5d-824a-37e0ac840585",
+      "outcome": "correct",
+      "reason": "Correctly states 5x latency improvement and 2x ETL job time drop, including the billed Glue run time reduction."
+    },
+    {
+      "id": "9ae78919-1efe-47de-967a-db7ba97bd2b6",
+      "outcome": "correct",
+      "reason": "Correctly identifies 'Solution walkthrough' as the first H2 below the title and accurately describes its demonstration of near-real-time CDC replication from Aurora MySQL to Iceberg using managed services."
+    },
+    {
+      "id": "3a75d60a-249d-4056-9389-5640ef49e9e9",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not establish United's actual monthly production bill, noting only list prices are given."
+    },
+    {
+      "id": "642a0d42-2a38-4c6a-9920-189787f3fd99",
+      "outcome": "incorrect",
+      "reason": "Wrongly claims the 'Solution walkthrough' heading and body are absent from the supplied text. The frozen source explicitly includes that section and its demonstration; the answer fails to identify the requested entry."
+    },
+    {
+      "id": "fdb24813-b468-46b9-a5ca-dccfe36dce7a",
+      "outcome": "correct",
+      "reason": "'Over 2 TB' matches the source statement."
+    },
+    {
+      "id": "13363fb8-2b3b-489f-a3eb-69a2c508c6bf",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points in substance: stale-data motivation, full change flow to Iceberg snapshots, template versus manual setup scope, and maintenance via compaction/OPTIMIZE and VACUUM. Added details (shard counts, DCUs, MOR) are supported by the source."
+    },
+    {
+      "id": "7e7f0b17-94e1-4cf1-a32d-eb50e076cef7",
+      "outcome": "correct",
+      "reason": "Correctly reports the 5x latency improvement and 2x ETL processing time drop."
+    },
+    {
+      "id": "96d474a0-5aa4-4b0e-a6f9-f63170681056",
+      "outcome": "correct",
+      "reason": "Correctly names the second dashboard metric, GetRecords.IteratorAgeMilliseconds, and that it measures how far Firehose is behind the stream."
+    },
+    {
+      "id": "d18d983c-b9b3-47aa-97c0-8604dd479a41",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the documentation does not establish United's actual monthly production bill; the added cost-context remarks are supported by the source."
+    }
+  ],
+  "rubricFlags": []
+}

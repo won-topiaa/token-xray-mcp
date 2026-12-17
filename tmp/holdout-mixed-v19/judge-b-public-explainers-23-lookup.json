@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "8d10a88c-083b-4477-ac63-f82caff7c61c",
+      "outcome": "correct",
+      "reason": "States both required facts: refundable up to $5,000 indexed for inflation, and Tribal governments given the same authority as State governments for special-needs determinations. Added carryforward detail is supported by the source."
+    },
+    {
+      "id": "86e27a1d-4f2b-40ec-803b-ff75274f1fdc",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: online training on IRIS/1099/941-W-2 reconciliation, recent developments on guidance/law/procedures, employment tax resources (reporting, deposits, due dates, tools), and specialist support for employer issues, member distributions, and governmental programs/trusts/businesses. Added details are source-supported."
+    },
+    {
+      "id": "891d189f-e341-4637-94d0-3c10b33b28a4",
+      "outcome": "partial",
+      "reason": "Acknowledges the documentation does not establish whether a recording will be available, but the leading 'No.' asserts an unsupported factual answer to the question before the qualification, making the framing misleading."
+    },
+    {
+      "id": "8ce39320-346d-4b41-81d9-19a8398d2974",
+      "outcome": "correct",
+      "reason": "Both required facts are present ($5,000 refundable indexed for inflation; Tribal governments given parity with State governments on special-needs determinations). Additional special-needs criteria and the $17,280 figure are accurately drawn from the source."
+    },
+    {
+      "id": "3e99226d-45ed-4925-a2be-1a1a506004e2",
+      "outcome": "correct",
+      "reason": "Matches the source exactly: Dec. 16, 2026, at 11:59 p.m. Alaska time."
+    },
+    {
+      "id": "fca6f272-d7d9-47d5-bf46-8bbae287f3ac",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points with accurate, source-supported specifics: IRIS/1099/941-W-2 training sessions, recent developments on rule changes, employment tax resources (Pub 5343, deposits, e-services, VCSP, EIN), and ITG specialist support for employers, member distributions, and programs/trusts/businesses."
+    },
+    {
+      "id": "42a3a190-712d-48a2-8ce7-6d2598e7177a",
+      "outcome": "correct",
+      "reason": "Counting H2 sections (Upcoming events, Recent developments, Tax law and guidance, Tribal governments, Tribal members), the fifth is 'Tribal members,' described as help for filing tax returns — matches the required answer."
+    },
+    {
+      "id": "91c8c697-8389-42ce-93d3-2018fa876d1a",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fifth H2 as 'Tribal members' and its purpose as help for filing tax returns."
+    },
+    {
+      "id": "270004de-6b63-4182-8119-4a3533a7c2dd",
+      "outcome": "correct",
+      "reason": "Matches the source exactly: Dec. 16, 2026, at 11:59 p.m. Alaska time."
+    },
+    {
+      "id": "8a27f8c8-02bc-4c86-9d07-d13c8616f59a",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the documentation does not say whether a recording will be available, and the restated event details (date, time, registration) are accurate."
+    },
+    {
+      "id": "771d9ef2-a41e-41e3-b0d8-0703fb836ab3",
+      "outcome": "correct",
+      "reason": "The third listed BTA action is 'View eligible transcripts, such as payroll and income,' matching the required answer."
+    }
+  ],
+  "rubricFlags": []
+}

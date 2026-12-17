@@ -1,0 +1,6 @@
+{
+  "id": "c9d11d77-3988-4fce-990e-e4831a58bb4e",
+  "answer": "**Step 3: Make and commit changes**\n\nThat section’s main point is that saved changes on GitHub are commits, each with a message explaining why the change was made. You edit `README.md` on the `readme-edits` branch (a copy of `main`) and commit so those changes exist only on that branch, not on `main`.",
+  "model": "grok-4.7",
+  "signature": "08b8d589a2c29cc1d068a5748c2d9880f93318cff0230a5bd710e971e45169ac"
+}

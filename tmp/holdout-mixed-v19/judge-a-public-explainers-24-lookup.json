@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "750f1a1d-795b-45a4-9d4a-aa820952f4d6",
+      "outcome": "correct",
+      "reason": "It accurately answers the requested quantity: up to five locations."
+    },
+    {
+      "id": "e1f43edf-1b01-45a3-84d7-1472d7702c10",
+      "outcome": "correct",
+      "reason": "It correctly states that the president alone decides national-level EAS activation and that FEMA and the FCC handle national-level tests and exercises."
+    },
+    {
+      "id": "62d5a6ac-c3ca-403d-bbf9-852fd2297d90",
+      "outcome": "correct",
+      "reason": "It identifies the third main section and accurately explains that NOAA Weather Radio is a nationwide network continuously broadcasting locally relevant National Weather Service information. The additional supported details do not introduce any falsehood."
+    },
+    {
+      "id": "6aa4c5c6-258e-42f1-a423-407538540044",
+      "outcome": "correct",
+      "reason": "It gives both required facts: sole presidential authority over national-level activation and FEMA/FCC responsibility for national-level tests and exercises. The added description of EAS distribution channels is supported by the source."
+    },
+    {
+      "id": "9f07d9f9-7b8f-461c-852d-699263f2a441",
+      "outcome": "correct",
+      "reason": "It clearly acknowledges that the source does not state how long previously received FEMA App alerts remain available and does not invent a retention period."
+    },
+    {
+      "id": "e96563d4-b98f-4bfa-b8ca-9f836cd21524",
+      "outcome": "correct",
+      "reason": "It states the source-supported limit of up to five locations nationwide."
+    },
+    {
+      "id": "749e7862-ca25-4d3f-bdf8-b317a4397dc4",
+      "outcome": "correct",
+      "reason": "All four requested points are covered: location-targeted WEA receipt, presidential national messaging within 10 minutes, IPAWS multi-channel distribution, and FEMA App alert, notification, shelter, and preparedness functions."
+    },
+    {
+      "id": "24802a54-2a7f-470d-a016-d450cdd1a5cc",
+      "outcome": "incorrect",
+      "reason": "The source supplies at least four troubleshooting items. The third is that some providers call the messages “Government Alerts” or “Emergency Alert Messages,” not that no third item exists."
+    },
+    {
+      "id": "a788b07e-6b76-4279-84c1-81e4ca3e0838",
+      "outcome": "correct",
+      "reason": "It correctly names the third main section and describes NOAA Weather Radio as a nationwide network broadcasting continuous information from the nearest National Weather Service office, with accurate additional details."
+    },
+    {
+      "id": "358468de-b55d-4a6f-a868-a322a726d23a",
+      "outcome": "correct",
+      "reason": "It explicitly states that the documentation does not provide the FEMA App alert-retention duration and limits its additional statement to a supported app feature."
+    }
+  ],
+  "rubricFlags": []
+}

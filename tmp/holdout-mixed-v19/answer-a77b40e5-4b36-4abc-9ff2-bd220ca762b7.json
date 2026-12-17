@@ -1,0 +1,6 @@
+{
+  "id": "a77b40e5-4b36-4abc-9ff2-bd220ca762b7",
+  "answer": "Use a direct message for one-off conversations that don’t require an entire channel of people to weigh in.\n\nThe supplied sections do not describe two ways to format a message for clarity.",
+  "model": "grok-4.7",
+  "signature": "7b8d6baf4c4bef0c8ddd4c37690350f9c0e9c879e8707d037c901db52a052e3f"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "5ec09b25-89d1-487f-ad5d-9215744cacff",
+  "answer": "The supplied documentation does not state the time complexity of the Wolfram Language built-in `Fibonacci[n]`. It only notes that Fibonacci numbers are implemented as `Fibonacci[n]`, and it lists related topics such as the Fast Fibonacci Transform and a 1992 paper titled “Fast Fibonacci Numbers,” without giving an asymptotic bound in \\(n\\).",
+  "model": "grok-4.7",
+  "signature": "67da9a6ef53550113263b117c2c6755572eca1ab1bad8b6bc0ed4291151a48b9"
+}

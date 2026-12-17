@@ -1,0 +1,6 @@
+{
+  "id": "d8d8b546-3473-4d96-bb77-a62bbf83386b",
+  "answer": "The supplied documentation does not say how long someone should expect to wait for an appointment after referral to an allergy specialist. It only notes that you may be referred to an allergy specialist for tests and advice.",
+  "model": "grok-4.7",
+  "signature": "806c8510f2fc5e6409903a1352e9544bfd11b3bf85d61b6057258af4af10a19d"
+}

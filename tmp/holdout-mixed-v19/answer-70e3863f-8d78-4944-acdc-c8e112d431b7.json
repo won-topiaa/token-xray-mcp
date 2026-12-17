@@ -1,0 +1,6 @@
+{
+  "id": "70e3863f-8d78-4944-acdc-c8e112d431b7",
+  "answer": "The default maximum number of concurrent operations during planning is **10**. The `-parallelism=n` option limits concurrent operations as Terraform walks the graph, and it defaults to 10.",
+  "model": "grok-4.7",
+  "signature": "0ecab2afd7d2a2ab2280674b7bf738d757a9b3b7660fe91ae5a1f4c76472a9a4"
+}

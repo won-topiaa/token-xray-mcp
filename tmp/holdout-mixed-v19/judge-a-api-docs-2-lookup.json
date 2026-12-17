@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "61cd7d92-49cc-4df5-9990-c50f89450017",
+      "outcome": "correct",
+      "reason": "It states both required facts: a valueless Boolean flag becomes true regardless of its default, and a true-defaulting flag must be explicitly set to false."
+    },
+    {
+      "id": "cd33ebe4-c2c6-43d8-bfbb-94ba401f0e10",
+      "outcome": "correct",
+      "reason": "It correctly identifies Docker 20.10 as the version from which experimental CLI features are enabled by default."
+    },
+    {
+      "id": "32e7d2a8-d38a-4580-8728-25c7408d308d",
+      "outcome": "correct",
+      "reason": "It correctly identifies Subcommands as the last level-two section and explains that it lists Docker subcommands with brief descriptions."
+    },
+    {
+      "id": "bfa81de0-4b63-44eb-8ac8-db87079dce9d",
+      "outcome": "correct",
+      "reason": "It clearly states that the source gives no maximum total byte size, while accurately limiting the rest of its answer to the documented header format and behavior."
+    },
+    {
+      "id": "cda86741-c3bf-43fe-aebf-f7bbd13a5850",
+      "outcome": "correct",
+      "reason": "It identifies the last level-two heading as Subcommands and accurately describes the section's command-and-description table."
+    },
+    {
+      "id": "83ccf883-337d-460f-9b15-35a8771de9b5",
+      "outcome": "correct",
+      "reason": "It covers all three required points: use --help, apply command-line-over-environment-over-config precedence, and pass -H or --host for a one-invocation daemon socket."
+    },
+    {
+      "id": "22fa3ce3-cf33-41f1-85af-a0ced8134f01",
+      "outcome": "correct",
+      "reason": "It correctly acknowledges that the supplied documentation does not provide a maximum total byte size for DOCKER_CUSTOM_HEADERS."
+    },
+    {
+      "id": "61669769-bbd2-4fea-b92c-55719b43e43e",
+      "outcome": "correct",
+      "reason": "It correctly identifies DOCKER_CONFIG as the third data row and states that it specifies the location of the client configuration files."
+    },
+    {
+      "id": "c4ccbb4e-90d2-4838-b040-abf8601a20d6",
+      "outcome": "correct",
+      "reason": "It gives both required Boolean-flag rules accurately and includes a supported false-setting example."
+    },
+    {
+      "id": "76026ad8-386c-4258-9593-3f076a13a404",
+      "outcome": "correct",
+      "reason": "It correctly states that experimental CLI features are enabled by default starting with Docker 20.10 and require no configuration."
+    }
+  ],
+  "rubricFlags": []
+}

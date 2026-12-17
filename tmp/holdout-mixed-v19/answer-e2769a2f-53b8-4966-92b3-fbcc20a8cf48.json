@@ -1,0 +1,6 @@
+{
+  "id": "e2769a2f-53b8-4966-92b3-fbcc20a8cf48",
+  "answer": "The supplied documentation does not specify how long a single Netlify build can run before it times out.",
+  "model": "grok-4.7",
+  "signature": "82ce6d0b1932a2fd92e5e52e8414c5141bed2784b2e1b35dee3bc5a05f5e3dee"
+}

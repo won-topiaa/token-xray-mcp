@@ -1,0 +1,6 @@
+{
+  "id": "b6ad14ab-4e61-45a3-bfb5-e1b2c6a0ffa3",
+  "answer": "The guide says to install the optional Agent Skills from the project root with:\n\n```\nnpx skills add supabase/agent-skills\n```",
+  "model": "grok-4.7",
+  "signature": "fe494fa7a1b49fd74420b5e0b25414d148ca980e81e1f5c3c036efe6b9f3d804"
+}

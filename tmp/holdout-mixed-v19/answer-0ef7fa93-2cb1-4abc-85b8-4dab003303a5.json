@@ -1,0 +1,6 @@
+{
+  "id": "0ef7fa93-2cb1-4abc-85b8-4dab003303a5",
+  "answer": "The supplied documentation does not state a maximum file size for a saved execution plan. It only describes saving a plan with `-out=FILENAME` in an opaque format that includes the full configuration, planned change values, and plan options (including input variables), and notes that such files should be treated as potentially sensitive.",
+  "model": "grok-4.7",
+  "signature": "d29c4a11e711dabcd0a0d9d6416d172996fbc24c423857ad0b5c61fb37d22a3a"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "22fa3ce3-cf33-41f1-85af-a0ced8134f01",
+  "answer": "The supplied documentation does not state a maximum total size in bytes for custom HTTP headers accepted through `DOCKER_CUSTOM_HEADERS`.",
+  "model": "grok-4.7",
+  "signature": "e83cf2dbd81e2de377ca27f62e9cc72c3962bd925f1ebbe254df4b68c9677104"
+}

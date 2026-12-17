@@ -1,0 +1,6 @@
+{
+  "id": "3a353947-777f-4168-8876-284aa125be7c",
+  "answer": "The supplied documentation does not state a maximum number of jobs allowed in a single pipeline on GitLab.com. It only notes that the maximum number of upstream pipeline subscriptions is 2 by default.",
+  "model": "grok-4.7",
+  "signature": "59f260e9df981a2fdcc5a987c91fb53336aaff12d31058aa2c851068cbf2dfd8"
+}

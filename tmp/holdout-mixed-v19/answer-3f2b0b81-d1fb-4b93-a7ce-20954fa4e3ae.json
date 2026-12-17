@@ -1,0 +1,6 @@
+{
+  "id": "3f2b0b81-d1fb-4b93-a7ce-20954fa4e3ae",
+  "answer": "Earth formed about 4.5 billion years ago when gravity pulled swirling gas and dust together as the solar system settled into its current layout.\n\nIts four main internal layers are the solid iron-nickel inner core, the fluid iron-nickel outer core, the thick rocky mantle, and the solid crust.\n\nSeasons are caused by Earth’s axis being tilted 23.4 degrees relative to its orbital plane, so each hemisphere receives more or less direct sunlight at different times of year.\n\nThe atmosphere helps protect against harmful solar radiation and meteoroids, most of which burn up before reaching the surface.",
+  "model": "grok-4.7",
+  "signature": "6cbabfe332d629168b707f3ff1da6e5ce8c32a49946cda64b8c4d3b5c6bd3351"
+}

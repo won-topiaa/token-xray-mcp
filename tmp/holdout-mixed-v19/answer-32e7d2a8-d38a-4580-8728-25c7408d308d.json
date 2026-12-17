@@ -1,0 +1,6 @@
+{
+  "id": "32e7d2a8-d38a-4580-8728-25c7408d308d",
+  "answer": "**Subcommands**\n\nIt lists `docker` subcommands in a Command/Description table (for example `docker builder` — Manage builds; `docker container` — Manage containers), each linked to its reference page.",
+  "model": "grok-4.7",
+  "signature": "f21199aa1bf435219367d025cec520b8387b4ffa16cc1dd12b3ebf9affc9b43c"
+}

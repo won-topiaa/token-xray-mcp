@@ -1,0 +1,6 @@
+{
+  "id": "e1ff6a0c-8fd8-409c-b079-194c4e812c63",
+  "answer": "The supplied documentation does not say which file’s context definition kubectl uses when two files listed in `KUBECONFIG` define a context with the same name.\n\nIt only establishes that kubectl looks for `$HOME/.kube/config` by default, and that other kubeconfig files can be selected with the `KUBECONFIG` environment variable or the `--kubeconfig` flag. It does not describe merge order or name-conflict precedence.",
+  "model": "grok-4.7",
+  "signature": "1b62ba72851321d5b48d11e1c20fb13a1729d6db7ae7bafe95a2a33465899260"
+}

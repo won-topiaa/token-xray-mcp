@@ -1,0 +1,6 @@
+{
+  "id": "f46dd47e-d82c-4281-9075-6e8dbe817fe7",
+  "answer": "The supplied documentation does not say what happens if you clone into a destination directory that already exists and contains files.\n\nIt only describes a successful `git clone`: `git clone <url>` creates a new directory (named after the repo, or a name you pass as an extra argument), initializes `.git` inside it, downloads the repository data, and checks out a working copy. It does not describe an error, overwrite, or merge when that path is already non-empty.\n\nThe nearby section on an existing directory is about `git init`, not `git clone`: `git init` adds a `.git` skeleton and leaves existing files untracked until you `git add` and commit them.",
+  "model": "grok-4.7",
+  "signature": "db79670ac2d216f4ef8a1237000dc33fd50c15df22a41b5359ab22aa2a1434bc"
+}

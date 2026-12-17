@@ -1,0 +1,6 @@
+{
+  "id": "7c5b245e-bc13-4d53-8e82-7c83dba02660",
+  "answer": "The Dropbox JSON file lists two accounts if you connected your work and personal accounts on this computer. It lists only one account if you have one account, or if your accounts aren’t connected on this computer.",
+  "model": "grok-4.7",
+  "signature": "0df36ad44a79dd5f9bb38f23f91bacaba2dfdba9e8f190d299d0a09218943a89"
+}

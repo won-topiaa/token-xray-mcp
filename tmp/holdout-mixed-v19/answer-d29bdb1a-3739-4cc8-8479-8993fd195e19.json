@@ -1,0 +1,6 @@
+{
+  "id": "d29bdb1a-3739-4cc8-8479-8993fd195e19",
+  "answer": "The supplied documentation does not include Germany’s total consumption-based CO₂ emissions figure for 2025. It explains that consumption-based emissions adjust for trade (domestic emissions plus imports minus exports) and that they have fallen substantially in many countries, but it gives no Germany total for that year.",
+  "model": "grok-4.7",
+  "signature": "879dc85c80c88323702be1df5f9fa9102e7b0ed9ea6cb75b81ac2f08ef6abcac"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "72589328-dda7-4fe1-91c6-56b1fc0b64dc",
+  "answer": "The sixth H2 is **Beyond Slack**. Its main point is that requests no longer all start in Slack: they can arrive via a Slack thread, a Jira label (picked up in about five minutes, then worked through to an MR), or the command line and run API (used by engineers and by assistants such as Codex and Cursor), while the agent, skills, and credentials stay on the server.",
+  "model": "grok-4.7",
+  "signature": "df2a81f47ef93733a1678f06227a98fff9653621ee6a8028ae7b68f4b90d07f7"
+}

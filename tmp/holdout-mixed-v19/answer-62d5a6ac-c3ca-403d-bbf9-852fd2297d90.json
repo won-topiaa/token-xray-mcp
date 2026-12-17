@@ -1,0 +1,6 @@
+{
+  "id": "62d5a6ac-c3ca-403d-bbf9-852fd2297d90",
+  "answer": "**National Oceanic and Atmospheric Administration Weather Radio**\n\nIt is a nationwide network of radio stations that broadcast continuous weather information from the nearest National Weather Service office based on your location, including official warnings, watches, forecasts, and other hazard information 24/7, plus non-weather emergency alerts (such as national security or public safety threats) through the Emergency Alert System.",
+  "model": "grok-4.7",
+  "signature": "b19f969a03b7754a7a0847f733bf4af370b125b82fc53ec21c2f80f3bf3d1f47"
+}

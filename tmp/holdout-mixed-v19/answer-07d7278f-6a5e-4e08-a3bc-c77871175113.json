@@ -1,0 +1,6 @@
+{
+  "id": "07d7278f-6a5e-4e08-a3bc-c77871175113",
+  "answer": "There are two ways to get a local Git repository: turn a local directory that is not under version control into one, or clone an existing Git repository from elsewhere. Either way you end up with a local repository ready for work.\n\nFor an unversioned project, you go to its directory and run `git init`. That creates a `.git` subdirectory with the repository files—a repository skeleton. Nothing in the project is tracked yet. To start version-controlling existing files, you `git add` the files you want and make an initial `git commit`.\n\nWhen you copy an existing repository with `git clone`, you do not get only a working copy. By default Git pulls down a full copy of nearly all data the server has: every version of every file for the project’s history. The command also creates a directory, initializes `.git` inside it, and checks out a working copy of the latest version.",
+  "model": "grok-4.7",
+  "signature": "5bf85b33c7224d7c5bd8b1f5ed4ad022d3d828777d52a63bd5dfe28bfdd266d9"
+}

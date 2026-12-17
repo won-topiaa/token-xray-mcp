@@ -1,0 +1,6 @@
+{
+  "id": "c8e40895-cdbc-47fe-b133-f702072702e4",
+  "answer": "By default, `kubectl` looks for a file named `config` in the `$HOME/.kube` directory. Other kubeconfig files can be selected with the `KUBECONFIG` environment variable or the `--kubeconfig` flag.",
+  "model": "grok-4.7",
+  "signature": "3a99b8fab4227e6bdb52e5aedfe6f846b046d39a15d28aca8d07831e28ebf8d3"
+}

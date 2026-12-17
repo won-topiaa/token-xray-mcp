@@ -1,0 +1,6 @@
+{
+  "id": "0d4e460c-da6e-4f0c-af14-a240c70214fd",
+  "answer": "The first H2 heading is **Getting a Git Repository**.\n\nIt explains that you typically get a Git repository in one of two ways: turn a local directory that is not under version control into a Git repository, or clone an existing repository from elsewhere. Either way, you end up with a Git repository on your local machine, ready for work. The subsections then cover `git init` (creating a `.git` skeleton and optionally tracking files with an initial commit) and `git clone` (copying nearly all history and checking out a working copy, optionally into a different directory name).",
+  "model": "grok-4.7",
+  "signature": "6f0bce8c5d28b29320158217feaffc73d2393df72d209653d999443670322b66"
+}

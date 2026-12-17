@@ -1,0 +1,6 @@
+{
+  "id": "66c406eb-3d13-4126-9581-553fe9b146b0",
+  "answer": "The supplied documentation does not state a maximum compressed upload size for Railway CLI deployments. It only notes that `railway up` scans project files, compresses them, and uploads them.",
+  "model": "grok-4.7",
+  "signature": "290e6efacebb164142ea8690803b53c37230928c088b9c84eaef887f54738cdd"
+}

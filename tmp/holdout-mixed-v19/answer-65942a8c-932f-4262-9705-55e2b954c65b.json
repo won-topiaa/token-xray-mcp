@@ -1,0 +1,6 @@
+{
+  "id": "65942a8c-932f-4262-9705-55e2b954c65b",
+  "answer": "**Planning Modes.** It explains that Terraform’s default (“normal”) planning behavior can be replaced by two mutually exclusive alternatives—destroy mode (`-destroy`) and refresh-only mode (`-refresh-only`)—each producing a plan with a different intended outcome, and that both options work with `terraform plan` and `terraform apply`.",
+  "model": "grok-4.7",
+  "signature": "308c211b760ca46ba1cc343037dacddedff06c7c84851f64dca92899dcda5de5"
+}

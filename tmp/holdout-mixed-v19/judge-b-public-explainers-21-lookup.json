@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "09e5c9d9-ba4f-4723-bc61-3c648ce045d8",
+      "outcome": "correct",
+      "reason": "Accurately restates the source: usually around 2 to 12 hours, possibly longer."
+    },
+    {
+      "id": "2eb76677-2e4c-40e6-a7a3-b17228cb93f8",
+      "outcome": "correct",
+      "reason": "Correctly identifies 'Causes of anaphylaxis' as the last second-level heading and captures the main point, including the unknown-cause caveat; listed triggers match the source."
+    },
+    {
+      "id": "92f7a9e2-943d-41bb-9fe7-a23caf42c6a1",
+      "outcome": "correct",
+      "reason": "Covers all rubric points: definition and rapid onset, first two actions (auto-injector then call 999), immediate hospital treatment, and avoiding triggers plus carrying two auto-injectors."
+    },
+    {
+      "id": "84c1d3ae-4f2a-4306-810b-04d9192eee66",
+      "outcome": "correct",
+      "reason": "Accurately restates the source: usually around 2 to 12 hours, possibly longer."
+    },
+    {
+      "id": "2e4ec1d1-6524-45e1-a977-a4af367b3eeb",
+      "outcome": "correct",
+      "reason": "Correctly states the source only mentions possible referral for tests and advice, with no waiting time given."
+    },
+    {
+      "id": "144c54e5-3755-4d9b-8b0a-1e3de75fc6f8",
+      "outcome": "correct",
+      "reason": "Both facts present: two auto-injectors or a prescription before leaving, and being shown how to use it at each prescription."
+    },
+    {
+      "id": "f1da3847-afa4-4755-b3c7-f3138fe449cd",
+      "outcome": "correct",
+      "reason": "Both facts present: two auto-injectors or a prescription before leaving, and being shown how to use it at each prescription."
+    },
+    {
+      "id": "d8d8b546-3473-4d96-bb77-a62bbf83386b",
+      "outcome": "correct",
+      "reason": "Correctly states the source does not specify a waiting time and only mentions possible referral for tests and advice."
+    },
+    {
+      "id": "e1372d49-67ed-4ffa-b0ce-f4369cfefe41",
+      "outcome": "correct",
+      "reason": "Correctly identifies 'Causes of anaphylaxis' as the last second-level heading and summarizes the main point, including triggers and the unknown-cause caveat, all matching the source."
+    },
+    {
+      "id": "94c7ce76-da6c-4fce-a086-be1295ad17ed",
+      "outcome": "correct",
+      "reason": "The third item in the Do checklist is indeed checking auto-injector expiry dates regularly and replacing them before expiry; answer matches."
+    }
+  ],
+  "rubricFlags": []
+}

@@ -1,0 +1,6 @@
+{
+  "id": "628543c0-2967-40ec-8f5d-faa1c130cd87",
+  "answer": "A task counted as reliably solved only if the model passed it in all three attempts (`pass^3`), not if it worked at least once.\n\nBy that standard, the fine-tuned model reliably completed **52 of 64** tasks (81.3%). The highest-ranking base-model result (Qwen3.8-27B on the official o11y-bench 1.1 leaderboard) reliably completed **41 of 64** (64.1%).",
+  "model": "grok-4.7",
+  "signature": "dc9d733ced7228877be47be360653f7d727b93920137d1c6ef3c486cbab07a3c"
+}

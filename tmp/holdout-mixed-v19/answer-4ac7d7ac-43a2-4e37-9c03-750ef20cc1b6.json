@@ -1,0 +1,6 @@
+{
+  "id": "4ac7d7ac-43a2-4e37-9c03-750ef20cc1b6",
+  "answer": "The second H2 is **How to see your Dropbox folder location**. It teaches readers to select their operating system and follow the steps to view and open that folder’s path (via Preferences → Sync on Windows, Mac, and Linux).",
+  "model": "grok-4.7",
+  "signature": "c43ad4e7cb39dbf2b97627512578a93d4be26d4b8052e8427c288fb440716bab"
+}

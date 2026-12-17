@@ -1,0 +1,66 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "d9f34b34-ec45-414a-b844-ae81967dce58",
+      "outcome": "correct",
+      "reason": "Accurately identifies 1861–1890 as the baseline years and correctly characterizes their use as an estimate relative to pre-industrial times."
+    },
+    {
+      "id": "d29bdb1a-3739-4cc8-8479-8993fd195e19",
+      "outcome": "correct",
+      "reason": "Clearly states that the frozen source does not provide Germany’s total consumption-based CO₂ emissions for 2025; the additional explanation of consumption-based emissions is accurate."
+    },
+    {
+      "id": "b1c86721-3a93-4752-969c-77d4f1b082dd",
+      "outcome": "correct",
+      "reason": "Covers all four required points: human emissions as the primary warming driver, rapidly rising but still-rising fossil emissions, policies reducing warming yet tracking about 2.7°C by 2100, and the limitations of single emission metrics. Added details are supported by the source."
+    },
+    {
+      "id": "3caf293d-39bc-468a-919e-b5effe699466",
+      "outcome": "correct",
+      "reason": "Covers every required summary point and adds only source-supported context about temperature, policy pledges, emissions accounting, and trade adjustment."
+    },
+    {
+      "id": "157c28e8-091b-4948-8324-20b9e5912119",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that the supplied documentation does not contain the requested Germany figure for 2025."
+    },
+    {
+      "id": "d7880568-df78-494f-b495-4041d47e8909",
+      "outcome": "correct",
+      "reason": "Identifies the last second-level section as “Country Profiles” and accurately explains that it lets readers explore a chosen country’s metrics and compare them with other countries across time."
+    },
+    {
+      "id": "64de7f24-2ee7-4537-adda-68008616a963",
+      "outcome": "correct",
+      "reason": "Gives the exact title of the third chart in the catalog: “Temperature change relative to the pre-industrial period.”"
+    },
+    {
+      "id": "a4bf6cdb-ccf9-4467-9ee4-01db8a667230",
+      "outcome": "correct",
+      "reason": "Accurately states that UK domestic emissions have roughly halved since 1970 and EU emissions have fallen by more than one-quarter."
+    },
+    {
+      "id": "5dc5d9af-84f0-4a72-994b-aff27473a679",
+      "outcome": "correct",
+      "reason": "Accurately gives 1861–1890 as the average period used for the global-temperature baseline."
+    },
+    {
+      "id": "8743fc4c-762f-459b-b377-b9f6f83655ee",
+      "outcome": "correct",
+      "reason": "Correctly identifies “Country Profiles” and describes its purpose of exploring and comparing chosen-country emissions metrics in the present and past."
+    },
+    {
+      "id": "8ae7cdb9-9d36-4821-bd03-cea1d0bdcbc5",
+      "outcome": "correct",
+      "reason": "Correctly names the third chart in the catalog as “Temperature change relative to the pre-industrial period.”"
+    },
+    {
+      "id": "2981ee97-74d0-463b-977d-87c1e422acb4",
+      "outcome": "correct",
+      "reason": "Supplies both required facts accurately: UK domestic emissions roughly halved since 1970, while EU emissions fell by more than one-quarter."
+    }
+  ],
+  "rubricFlags": []
+}

@@ -1,0 +1,6 @@
+{
+  "id": "c9111535-bf52-42fc-9a3a-97dfe257d431",
+  "answer": "1. **Measurement goal:** Canva needed a scalable, consistent, trustworthy way to quantify commercial impact for every experiment—whether local uplifts actually move company-level MAU and ARR—using exposure-based scaling so subset effects are not overstated.\n\n2. **Analysis and finance:** IMPACT supports post-experiment analysis and pre-experiment scenario modeling, both using the same logic, assumptions, and metrics as the central finance model that forecasts company performance, so ARR and MAU estimates are standardized and auditable.\n\n3. **Analysis time:** Manual impact calculation took 6+ hours per experiment; the app reduced that to under 10 minutes (hours to minutes).\n\n4. **Safe testing:** Developers open a PR and run a script that deploys an isolated Streamlit instance on a dedicated dev database (via the `dev__developer` role). Changes are tested end-to-end away from production users, then merged only after verification.",
+  "model": "grok-4.7",
+  "signature": "3547dbd4c8438af6104843f430dacbb9f6652bd2db358f796761ef56baa29624"
+}

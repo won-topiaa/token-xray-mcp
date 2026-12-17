@@ -1,0 +1,6 @@
+{
+  "id": "ce955dca-7085-4d32-bc2f-8fe3d4104280",
+  "answer": "**Shift-Command-L** (Shift⌘L).\n\nIn 1Password for Mac, choose **1Password > Lock**, or press **Shift-Command-L**, to lock the app.",
+  "model": "grok-4.7",
+  "signature": "a8303af0e483e524977c3818132df071cfee94a3fae3356513a581bf08508714"
+}

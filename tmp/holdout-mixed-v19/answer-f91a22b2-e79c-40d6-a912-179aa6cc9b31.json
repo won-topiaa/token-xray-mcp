@@ -1,0 +1,6 @@
+{
+  "id": "f91a22b2-e79c-40d6-a912-179aa6cc9b31",
+  "answer": "Rename `.env.example` to `.env.local`, and add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.",
+  "model": "grok-4.7",
+  "signature": "cd8803fe8d5977ad1ac83a11080c8fe6ae5163d904704b6decb41cfb0883e32e"
+}

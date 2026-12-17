@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "99197d5f-ef67-4bf6-9573-0096905d81f4",
+      "outcome": "correct",
+      "reason": "All four rubric points covered in substance; added details (speculative plan, tfplan naming, re-checking before apply) are all supported by the source."
+    },
+    {
+      "id": "d04b0b2d-91b8-405e-b7dc-f91a6be48777",
+      "outcome": "correct",
+      "reason": "Both key facts present: -var sets one root-module variable per use via NAME=VALUE, -var-file loads many from a .tfvars file. Extra details (spaces around = error, shell vs Terraform parsing, recommendation) are source-supported."
+    },
+    {
+      "id": "0ef7fa93-2cb1-4abc-85b8-4dab003303a5",
+      "outcome": "correct",
+      "reason": "Clearly states the documentation does not establish a maximum file size; the additional description of plan file contents is accurate and not asserted as an answer."
+    },
+    {
+      "id": "120b76dc-1ace-401f-8007-28e7bca273e9",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not specify a maximum file size."
+    },
+    {
+      "id": "65942a8c-932f-4262-9705-55e2b954c65b",
+      "outcome": "correct",
+      "reason": "Third H2 is Planning Modes (after Introduction and Usage); main point correctly identifies destroy and refresh-only as the two alternatives to normal planning, usable with plan and apply."
+    },
+    {
+      "id": "2e821206-ec8d-4b43-bbf4-00b879a5a118",
+      "outcome": "correct",
+      "reason": "Third data row is ~ / In-place update; description matches source exactly (updated without destroying and recreating)."
+    },
+    {
+      "id": "8fa91a09-3647-44ee-b192-c7aa7bc51b64",
+      "outcome": "correct",
+      "reason": "Correctly states the -parallelism default of 10 concurrent operations."
+    },
+    {
+      "id": "9e820f35-e752-4388-b4dd-9bd4dada1ea7",
+      "outcome": "correct",
+      "reason": "Both key facts present; supplementary claims about type constraints, the space-around-= error, and the -var-file recommendation are all supported."
+    },
+    {
+      "id": "70e3863f-8d78-4944-acdc-c8e112d431b7",
+      "outcome": "correct",
+      "reason": "Correctly identifies the default of 10 concurrent operations."
+    },
+    {
+      "id": "9c534481-b620-476f-b56b-8649472fb030",
+      "outcome": "correct",
+      "reason": "Correct heading and main point covering both alternative modes; the version notes accurately paraphrase the source (-destroy unsupported on apply in v0.15 and earlier; -refresh-only requires v0.15.4+)."
+    },
+    {
+      "id": "ba5f439b-c535-4d23-8959-53a08170e059",
+      "outcome": "correct",
+      "reason": "All four rubric points covered; extra details (speculative plan, naming convention, preferring smaller configurations) are source-supported."
+    }
+  ],
+  "rubricFlags": []
+}

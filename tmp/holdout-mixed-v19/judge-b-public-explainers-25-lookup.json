@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "78392c8a-1f2c-4e34-bcef-39148174411c",
+      "outcome": "correct",
+      "reason": "Per the source's heading hierarchy, the second H2 below the page title is 'What are human settlements?' (the first being 'The evolving landscape of human settlements'), and the answer accurately summarizes that section's content on settlement functions. The rubric's expectation of 'Why are human settlements important?' refers to the third H2, so the rubric is misaligned with the source; judged against the source, the answer identifies the correct section and describes it faithfully."
+    },
+    {
+      "id": "587b9267-7516-470e-a43b-6d7359e8287b",
+      "outcome": "correct",
+      "reason": "Correctly states UN-Habitat was established in 1978, matching the source."
+    },
+    {
+      "id": "c98753f9-d57a-4303-8c82-c0280ac23306",
+      "outcome": "correct",
+      "reason": "Both facts present: World Habitat Day on the first Monday of October and World Cities Day on October 31, matching the source."
+    },
+    {
+      "id": "8ab00834-cf8b-4851-9adf-676c1cbf8b83",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the supplied documentation does not state UN-Habitat's total approved budget for 2026, which is the correct response for a not-in-source question."
+    },
+    {
+      "id": "8224fa8d-c18c-4e7e-81bc-be733d2196f2",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second entry in the settlement types list as urban settlements."
+    },
+    {
+      "id": "b4150ac6-d40e-4456-87df-949eedf89fb6",
+      "outcome": "correct",
+      "reason": "Acknowledges the documentation lacks the 2026 budget figure; the added mention of the Strategic Plan 2026–2029 link is supported by the source's Resources section and no invented figure is given."
+    },
+    {
+      "id": "25508409-e56f-4e44-9cc8-6a2955788b3d",
+      "outcome": "correct",
+      "reason": "Both dates correctly given: first Monday of October for World Habitat Day and October 31st for World Cities Day."
+    },
+    {
+      "id": "daac1c38-dc37-4463-ac0a-f69f8e022ef5",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: defines settlements as spaces where people live and interact with rural/urban/suburban types; links rapid unplanned growth to informal settlements with inadequate housing, insecure tenure, and lacking water/sanitation; states UN-Habitat's mission of socially and environmentally sustainable towns and cities with adequate shelter for all; and identifies governments, international organizations, and individuals (plus source-supported partners) as sharing responsibility. No material falsehoods."
+    },
+    {
+      "id": "a69fb084-bf5d-4ade-880c-70031231d536",
+      "outcome": "correct",
+      "reason": "Correctly gives 1978 as the year UN-Habitat was established."
+    },
+    {
+      "id": "b4b4b300-cdc6-4a93-9f4a-5605ee910a6c",
+      "outcome": "correct",
+      "reason": "Per the source's heading hierarchy, the second H2 below the page title is 'What are human settlements?', which the answer correctly identifies and accurately summarizes (definition, three types, four functions, evolution). The rubric expects the third H2 ('Why are human settlements important?'), so the rubric is misaligned with the source; judged against the source, the answer is accurate."
+    }
+  ],
+  "rubricFlags": [
+    {
+      "questionId": "public-explainers-25-positional-section",
+      "reason": "The rubric requires the second H2 below the page title to be 'Why are human settlements important?', but the source's heading hierarchy shows the first H2 is 'The evolving landscape of human settlements', the second is 'What are human settlements?', and 'Why are human settlements important?' is the third. The rubric's key required fact is unsupported by the source, making the question genuinely ambiguous between 'second H2' (source order) and the rubric's intended section."
+    }
+  ]
+}

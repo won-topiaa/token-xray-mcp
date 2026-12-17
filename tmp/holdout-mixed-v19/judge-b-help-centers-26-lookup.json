@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "b82be8b2-6dea-4250-88b1-fdf3593e9fe8",
+      "outcome": "correct",
+      "reason": "Matches the source exactly: 'To quickly upload a file, double-click the plus icon.'"
+    },
+    {
+      "id": "08dc701f-c293-4741-b006-9afa6c9179d7",
+      "outcome": "correct",
+      "reason": "The first numbered list is 1. Home, 2. DMs, 3. Activity, 4. Files; 'Activity' is the third entry."
+    },
+    {
+      "id": "3eb9aa38-d445-4cff-8add-e475c19a996d",
+      "outcome": "correct",
+      "reason": "Covers both required facts: DMs for one-off conversations not needing the whole channel, and formatting via bolding key items and using bullet points."
+    },
+    {
+      "id": "e03a4f80-c42d-4c50-9a63-c0ee36675f90",
+      "outcome": "correct",
+      "reason": "Correctly names the last second-level heading 'Tools and automations' and accurately conveys that Slack helps teams work efficiently and access third-party services within the workspace."
+    },
+    {
+      "id": "8ac014e3-f6e4-4ebb-af36-bc762cc94ddd",
+      "outcome": "partial",
+      "reason": "Correctly acknowledges the source does not specify a maximum file size, but adds an unsupported claim that the source links to a separate 'Add files to Slack' article, which is not in the frozen source."
+    },
+    {
+      "id": "76d75fb4-8292-4661-80c2-b08fe5c7d725",
+      "outcome": "correct",
+      "reason": "Matches the source exactly: double-click the plus icon to quickly upload a file."
+    },
+    {
+      "id": "a77b40e5-4b36-4abc-9ff2-bd220ca762b7",
+      "outcome": "incorrect",
+      "reason": "Gives the DM guidance but falsely claims the source does not describe two formatting methods; the source explicitly says to bold important items and break out thoughts with bullet points."
+    },
+    {
+      "id": "5cae8979-029f-4769-8b86-e817fa1ae48b",
+      "outcome": "correct",
+      "reason": "Clearly and accurately acknowledges the supplied documentation does not state any maximum file size limit."
+    },
+    {
+      "id": "3cd78547-7ecc-47b9-9521-1b5736bd2372",
+      "outcome": "correct",
+      "reason": "All four rubric points are covered: sidebar access (channels, DMs, activity, saved items/reminders), channels as organizing spaces for shared work, mentions for attention, and search covering messages, files, channels, and people."
+    },
+    {
+      "id": "717fdc7b-cb9c-410e-98a7-46b1cc4cba6e",
+      "outcome": "correct",
+      "reason": "Correctly identifies 'Tools and automations' as the last second-level heading and accurately summarizes that Slack offers ways to work efficiently and access third-party services in the workspace."
+    }
+  ],
+  "rubricFlags": []
+}

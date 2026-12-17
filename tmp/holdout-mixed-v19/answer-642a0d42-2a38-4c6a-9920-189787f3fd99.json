@@ -1,0 +1,6 @@
+{
+  "id": "642a0d42-2a38-4c6a-9920-189787f3fd99",
+  "answer": "The selected section does not include an H2 below the article title. The only H2 shown, “AWS Architecture Blog,” appears above the H1 title “How United Airlines streams database changes to Apache Iceberg with Amazon Data Firehose.”\n\nThe page outline lists “Solution walkthrough” next, but that section’s heading and body are not in the supplied text, so what it primarily demonstrates is not established here.",
+  "model": "grok-4.7",
+  "signature": "b88ef1b575b243a62cf576353348d6d6c7d2c41a0376bcee67b07fdfb732d931"
+}

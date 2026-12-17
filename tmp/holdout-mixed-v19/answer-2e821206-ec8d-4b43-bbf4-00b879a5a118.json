@@ -1,0 +1,6 @@
+{
+  "id": "2e821206-ec8d-4b43-bbf4-00b879a5a118",
+  "answer": "The third data row shows the symbol `~` and the action **In-place update**. Terraform updates the resource without destroying and recreating it.",
+  "model": "grok-4.7",
+  "signature": "121b36ece234fd55f42e2ceff11c7d6bf8145f341966df482f10bad76854cc3c"
+}

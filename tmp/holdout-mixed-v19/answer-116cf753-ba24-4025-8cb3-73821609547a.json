@@ -1,0 +1,6 @@
+{
+  "id": "116cf753-ba24-4025-8cb3-73821609547a",
+  "answer": "- Create an item by selecting New Item (or pressing Command-N) and choosing a category; you can also search for popular logins and categories.\n- In a browser, 1Password can fill passwords, credit cards, and addresses.\n- For quick access, mark items as favorites (ellipsis > Add to Favorites, or drag them onto Favorites) or add tags while editing; both appear in the sidebar.\n- Watchtower flags password breaches and other security problems on websites saved in 1Password.",
+  "model": "grok-4.7",
+  "signature": "de1da457a6fcb4dcb04dc3fc2f8752627df6da00a1e40e6c11842715369a6026"
+}

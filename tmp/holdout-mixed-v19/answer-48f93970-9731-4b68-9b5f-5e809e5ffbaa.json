@@ -1,0 +1,6 @@
+{
+  "id": "48f93970-9731-4b68-9b5f-5e809e5ffbaa",
+  "answer": "In the Presentations example, the observed user-growth uplift was 20%. Only 10% of Canva’s total user base engaged with Presentations, so scaling that local uplift to the full population produced a 2% company-wide uplift. These figures are the blog’s illustrative example of exposure scaling, not a reported live result.",
+  "model": "grok-4.7",
+  "signature": "86c471354bdd4d3115f04a5c6b2b786609647a22cbaabcf83cc1d1668a1d989f"
+}

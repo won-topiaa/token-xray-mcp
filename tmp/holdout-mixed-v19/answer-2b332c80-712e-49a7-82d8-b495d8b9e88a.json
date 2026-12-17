@@ -1,0 +1,6 @@
+{
+  "id": "2b332c80-712e-49a7-82d8-b495d8b9e88a",
+  "answer": "Approximately **30.9 GB on disk**. That figure is disk size, not a minimum GPU-memory requirement; serving also needs memory for context and runtime overhead, depending on configuration and concurrency.",
+  "model": "grok-4.7",
+  "signature": "b78d1382a353d021cc7042df007acd0cfa4af80a57b073ff688ec32b7e917581"
+}

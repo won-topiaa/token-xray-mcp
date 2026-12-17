@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "3cd78547-7ecc-47b9-9521-1b5736bd2372",
+      "outcome": "correct",
+      "reason": "Covers all four required points: sidebar destinations including saved items and reminders, channels organizing shared work, mentions for attention, and search across messages, files, channels, and people."
+    },
+    {
+      "id": "76d75fb4-8292-4661-80c2-b08fe5c7d725",
+      "outcome": "correct",
+      "reason": "Accurately states the shortcut: double-click the plus icon."
+    },
+    {
+      "id": "a77b40e5-4b36-4abc-9ff2-bd220ca762b7",
+      "outcome": "incorrect",
+      "reason": "It correctly describes when to use a direct message, but falsely says the supplied sections do not describe message formatting even though the source explicitly names bold text and bullet points."
+    },
+    {
+      "id": "717fdc7b-cb9c-410e-98a7-46b1cc4cba6e",
+      "outcome": "correct",
+      "reason": "Correctly identifies the last second-level heading as Tools and automations and accurately summarizes its point, including workflows, apps, and channel templates."
+    },
+    {
+      "id": "5cae8979-029f-4769-8b86-e817fa1ae48b",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied source does not specify a maximum upload size, which is the required not-in-source acknowledgment."
+    },
+    {
+      "id": "8ac014e3-f6e4-4ebb-af36-bc762cc94ddd",
+      "outcome": "incorrect",
+      "reason": "It correctly acknowledges that no maximum size is stated, but adds the unsupported and misleading claim that the supplied source links to a separate Add files to Slack article."
+    },
+    {
+      "id": "e03a4f80-c42d-4c50-9a63-c0ee36675f90",
+      "outcome": "correct",
+      "reason": "Correctly names Tools and automations and explains that it covers efficient work and access to third-party services through workflows, apps, and templates."
+    },
+    {
+      "id": "b82be8b2-6dea-4250-88b1-fdf3593e9fe8",
+      "outcome": "correct",
+      "reason": "Accurately gives the documented shortcut: double-click the plus icon."
+    },
+    {
+      "id": "08dc701f-c293-4741-b006-9afa6c9179d7",
+      "outcome": "correct",
+      "reason": "Activity is the third entry in the first numbered body list."
+    },
+    {
+      "id": "3eb9aa38-d445-4cff-8add-e475c19a996d",
+      "outcome": "correct",
+      "reason": "Accurately gives both required formatting methods—bolding important items and using bullet points—and correctly describes direct messages as suitable for one-off conversations that do not need the entire channel."
+    }
+  ],
+  "rubricFlags": []
+}

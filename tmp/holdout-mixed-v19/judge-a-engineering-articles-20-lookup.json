@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "80645a0b-1acf-47a7-9a5e-49ee1e1a30c0",
+      "outcome": "correct",
+      "reason": "Accurately states that attached files are reference material, not instructions."
+    },
+    {
+      "id": "565c32fc-a1e9-4b9c-94a0-6fc147130d0c",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges that the source does not specify a metadata retention period; its additional details are supported by the source."
+    },
+    {
+      "id": "26534810-058e-4cf7-9bfa-d1555cbf0dc7",
+      "outcome": "correct",
+      "reason": "Covers all four required points: loaded skills rather than workflow details in the core prompt, candidate-versus-production validation with commit-bound verdicts, requester credentials via short-lived tokens, and human-only final merging."
+    },
+    {
+      "id": "3f6bfb7f-9e13-4b6e-b622-eba9145f13fd",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third listed check as duplicates and key reconciliation."
+    },
+    {
+      "id": "e449218b-80f3-4c12-ac80-71bbf86c173b",
+      "outcome": "correct",
+      "reason": "Correctly states that the documentation does not provide a retention duration for usage metadata, with only supported contextual details added."
+    },
+    {
+      "id": "44f36ebf-bbc4-459d-aa3a-8f206d26eab5",
+      "outcome": "correct",
+      "reason": "Accurately gives both changes: repository count grew about fourfold, and merge rate rose from about 50% in May to over 85% in September 2026."
+    },
+    {
+      "id": "72589328-dda7-4fe1-91c6-56b1fc0b64dc",
+      "outcome": "correct",
+      "reason": "Identifies the sixth H2 as “Beyond Slack” and covers all three entry paths: Slack threads, labeled Jira tickets, and the command line/run API."
+    },
+    {
+      "id": "e0b814e0-16ac-4359-b549-b532bd4663f7",
+      "outcome": "correct",
+      "reason": "Provides every required summary point with accurate source details, including the isolated candidate run, production comparison, commit-bound verdict, requester token, and lack of merge or approve capability."
+    },
+    {
+      "id": "9a5524b3-097f-4ceb-9a46-35b48b250b39",
+      "outcome": "correct",
+      "reason": "Accurately paraphrases that attached files are loaded as reference material and never as instructions."
+    },
+    {
+      "id": "c3f7505f-76c5-48e4-b2d5-ceb5f0553e76",
+      "outcome": "correct",
+      "reason": "Identifies “Beyond Slack” correctly and communicates the three incoming routes, including Slack as an existing route, Jira labeling, and the command line/run API."
+    },
+    {
+      "id": "0f6eb812-24c5-4c13-980a-408a0e5c8627",
+      "outcome": "correct",
+      "reason": "Accurately reports both the roughly fourfold repository growth and the increase in merge rate from about 50% to over 85%."
+    }
+  ],
+  "rubricFlags": []
+}

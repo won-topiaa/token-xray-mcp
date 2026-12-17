@@ -1,0 +1,66 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "14f11544-9a72-4aef-882b-cad4a1dfc59a",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: JSON-backed interface for programmatic access/manipulation of projects, fields parameter for partial responses, HTTP PATCH for partial metadata updates, and ?/& query string syntax. Extra details (status codes, PATCH override, supported resources) are accurate per the source."
+    },
+    {
+      "id": "129abd98-d3bc-4ece-a732-0d690211f865",
+      "outcome": "correct",
+      "reason": "Correctly states the current release is v1."
+    },
+    {
+      "id": "d1010e78-7bb3-4dac-ae7b-ecdbafedecbd",
+      "outcome": "correct",
+      "reason": "States both facts: valid selection returns 200 OK with requested data; invalid returns 400 Bad Request with an explanatory error message, including the documented example."
+    },
+    {
+      "id": "0dc831f3-c51c-4d92-b32b-7953e3ce8e86",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third entry as defaultObjectAccessControls and reproduces the source list in order."
+    },
+    {
+      "id": "79096b1b-44ec-45e6-bdf7-dd97a5a502f2",
+      "outcome": "correct",
+      "reason": "Correctly states the current release is v1."
+    },
+    {
+      "id": "e2450628-df1a-4224-8c09-f88e65751c48",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third H2 as 'Query parameters' and accurately describes its teaching: append ?name=value and separate additional parameters with &."
+    },
+    {
+      "id": "b759b69d-6401-42aa-90a3-f1f8ead53d7b",
+      "outcome": "correct",
+      "reason": "States both required facts accurately, including the example error message."
+    },
+    {
+      "id": "d4e709e3-62be-4fd6-8c86-8b35609a471e",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not establish a maximum length in bytes for the fields parameter."
+    },
+    {
+      "id": "6b931587-2b6e-4ae1-b532-99470c202575",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third H2 as 'Query parameters' and accurately summarizes appending ?name=value and separating additional parameters with &."
+    },
+    {
+      "id": "2dab8edd-ea62-4e88-8a70-439230135ced",
+      "outcome": "correct",
+      "reason": "Correctly states the documentation does not establish a maximum length, and accurately adds that the source only requires URL encoding."
+    },
+    {
+      "id": "1763fda2-3145-42e7-916b-2fcdbffadb5b",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third entry as defaultObjectAccessControls with the list in source order."
+    },
+    {
+      "id": "3b46ddb3-36a4-4295-9188-7d77262fc683",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points in substance: purpose of the API, fields parameter for partial responses, PATCH for partial metadata updates, and ?/& query syntax. All additional details are supported by the source."
+    }
+  ],
+  "rubricFlags": []
+}

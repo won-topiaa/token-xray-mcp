@@ -1,0 +1,6 @@
+{
+  "id": "179c52fe-c75f-4725-8622-7954a8fd8258",
+  "answer": "The supplied documentation does not say what happens if you clone into a destination directory that already exists and contains files.\n\nIt only describes a successful clone: `git clone <url>` creates a new directory (named after the repo, or the name you pass as an extra argument), initializes a `.git` directory inside it, downloads the repository data, and checks out a working copy of the latest version.",
+  "model": "grok-4.7",
+  "signature": "7daa35f959babf9019cac88b76ea13fa02eba691c203af2c6ff3cdfc91a37822"
+}

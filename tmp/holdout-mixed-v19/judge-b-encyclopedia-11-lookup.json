@@ -1,0 +1,66 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "d9f34b34-ec45-414a-b844-ae81967dce58",
+      "outcome": "correct",
+      "reason": "Correctly states the baseline is the average between 1861 and 1890, matching the source."
+    },
+    {
+      "id": "d7880568-df78-494f-b495-4041d47e8909",
+      "outcome": "correct",
+      "reason": "Correctly identifies 'Country Profiles' as the last second-level (##) heading in the hierarchy and accurately describes its purpose of exploring a chosen country's metrics and comparing with other countries now and in the past."
+    },
+    {
+      "id": "a4bf6cdb-ccf9-4467-9ee4-01db8a667230",
+      "outcome": "correct",
+      "reason": "Both facts present: UK roughly halved since 1970; EU fallen by more than one-quarter."
+    },
+    {
+      "id": "157c28e8-091b-4948-8324-20b9e5912119",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not provide Germany's 2025 consumption-based CO2 total."
+    },
+    {
+      "id": "3caf293d-39bc-468a-919e-b5effe699466",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: human GHG emissions as primary driver, rapid 50-year rise with fossil emissions still rising despite slower growth, current policies on track for ~2.7°C by 2100, and no single metric capturing cross-country emissions (population and history caveats). Extra details are accurate to the source."
+    },
+    {
+      "id": "d29bdb1a-3739-4cc8-8479-8993fd195e19",
+      "outcome": "correct",
+      "reason": "Acknowledges the missing figure and accurately describes the related consumption-based definition from the source."
+    },
+    {
+      "id": "2981ee97-74d0-463b-977d-87c1e422acb4",
+      "outcome": "correct",
+      "reason": "Both required facts stated correctly."
+    },
+    {
+      "id": "5dc5d9af-84f0-4a72-994b-aff27473a679",
+      "outcome": "correct",
+      "reason": "Correctly states the 1861–1890 baseline."
+    },
+    {
+      "id": "64de7f24-2ee7-4537-adda-68008616a963",
+      "outcome": "correct",
+      "reason": "Third chart in the catalog is 'Temperature change relative to the pre-industrial period' per the source ordering."
+    },
+    {
+      "id": "b1c86721-3a93-4752-969c-77d4f1b082dd",
+      "outcome": "correct",
+      "reason": "All four key points covered in substance; added details (net zero, offshoring, pledges at 2.1°C) are supported by the source."
+    },
+    {
+      "id": "8743fc4c-762f-459b-b377-b9f6f83655ee",
+      "outcome": "correct",
+      "reason": "Identifies Country Profiles as the last ## section and accurately describes its purpose."
+    },
+    {
+      "id": "8ae7cdb9-9d36-4821-bd03-cea1d0bdcbc5",
+      "outcome": "correct",
+      "reason": "Correctly names the third chart title."
+    }
+  ],
+  "rubricFlags": []
+}

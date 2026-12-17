@@ -1,0 +1,6 @@
+{
+  "id": "e0b814e0-16ac-4359-b549-b532bd4663f7",
+  "answer": "1. Scarlet gets workflow guidance from a skill library of Markdown documents—one per capability or team—loaded only when a request needs them. Its short core prompt has no workflow detail and tells the model to load the relevant skills before acting.\n\n2. During CI, the data platform runs the candidate change in an isolated environment and publishes a manifest linking the commit to the table produced. Scarlet reads that manifest, decides what to compare (target table, changed columns, keys, partitions), checks it against the current production table, and posts a pass, fail, or inconclusive verdict with evidence bound to that commit. Inconclusive counts as a failure, and a later change expires the verdict so checks run again.\n\n3. On data platforms (catalog, data quality, jobs, scheduler), Scarlet has no credentials of its own. Each operation runs as the requesting user via a short-lived token from their sign-in, so anything they cannot access fails for Scarlet too.\n\n4. A person makes the final merge decision. Scarlet has no merge or approve call, so merging stays with people.",
+  "model": "grok-4.7",
+  "signature": "a011327b3b6402a667464baeacbc5c82f52ea781f68035758d29004068d42411"
+}

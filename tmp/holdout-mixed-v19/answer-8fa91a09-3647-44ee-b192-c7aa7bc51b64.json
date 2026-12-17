@@ -1,0 +1,6 @@
+{
+  "id": "8fa91a09-3647-44ee-b192-c7aa7bc51b64",
+  "answer": "**10.**\n\nThe `-parallelism=n` option limits concurrent operations while Terraform walks the graph during `terraform plan`. It defaults to 10.",
+  "model": "grok-4.7",
+  "signature": "85cdb1fdbfa5e5a173d7a68fba3387de77454f6ae1e75267b95efc72b0dedb34"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "3c807e26-e494-4415-8d0b-a74e9750e185",
+  "answer": "The supplied documentation does not state a maximum number of vaults per collection. It only says you can create a collection to view items from a custom group of vaults from any of your accounts.",
+  "model": "grok-4.7",
+  "signature": "e4db885b3f3f7702806dc121b58da91de1b71975434c1775e4f6496f1151505a"
+}

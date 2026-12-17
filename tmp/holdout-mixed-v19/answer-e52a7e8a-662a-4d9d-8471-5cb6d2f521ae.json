@@ -1,0 +1,6 @@
+{
+  "id": "e52a7e8a-662a-4d9d-8471-5cb6d2f521ae",
+  "answer": "The page defines the Fibonacci numbers \\(F_n\\) by \\(F_n=F_{n-1}+F_{n-2}\\) for integers \\(n\\ge 3\\), with \\(F_1=F_2=1\\), and conventionally sets \\(F_0=0\\). The terms for \\(n=1,2,\\ldots\\) are \\(1,1,2,3,5,8,13,21,\\ldots\\) (OEIS A000045).\n\nThe ratios of successive terms, \\(F_n/F_{n-1}\\), approach the golden ratio \\(\\phi\\) as \\(n\\) approaches infinity (first proved by Robert Simson in 1753); the page also writes \\(\\lim_{n\\to\\infty}F_n/F_{n-1}=\\phi\\).\n\nFor terms that end with the digits of their own index, it lists, in radix 10, indices beginning \\(0,1,5,25,29,41,49,61,\\ldots\\) (OEIS A000350). In radix 2, it says the only such indices are \\(0\\), \\(1\\), and \\(5\\).\n\nIn a novel, a scrambled version of the first eight Fibonacci numbers, \\(13,3,2,21,1,1,8,5\\) (OEIS A117540), appears as a clue left by murdered museum curator Jacque Saunière in Dan Brown’s *The Da Vinci Code*.",
+  "model": "grok-4.7",
+  "signature": "5e0f203eb3d08b642afd38b0241212a377d6e0c51e926045a038a5c6fd4909ef"
+}

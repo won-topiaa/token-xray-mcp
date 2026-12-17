@@ -1,0 +1,6 @@
+{
+  "id": "340244ba-dd0c-4b5b-8648-eaec64983c3e",
+  "answer": "The supplied documentation does not state how long a single Netlify build can run before it times out. It covers build settings, directories, commands, and build images, but not build duration limits or timeouts.",
+  "model": "grok-4.7",
+  "signature": "2333d7db8de8e0491c7cd5a8116c3c761ac4251f505a95eeee5463f082b56b85"
+}

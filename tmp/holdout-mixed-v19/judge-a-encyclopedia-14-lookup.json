@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "ed720e5e-99f9-4401-8595-38b2874f518c",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fourth top-level section as “Procedural extensions” and accurately contrasts core SQL’s set-based, declarative nature with procedural extensions that add control flow."
+    },
+    {
+      "id": "9f50364a-a514-4bf3-afde-83ce2ac3531a",
+      "outcome": "correct",
+      "reason": "Covers all four required points: SQL’s purpose, its IBM originators, portability problems from vendor differences, and SQL’s list-like rows versus the relational model’s sets of tuples."
+    },
+    {
+      "id": "3d158e7e-9ad7-40f7-96f7-09e10c2dc1b9",
+      "outcome": "correct",
+      "reason": "Appropriately states that the supplied source does not provide the requested SQL:2023 identifier-length limit."
+    },
+    {
+      "id": "def43b48-2380-46fb-b34a-5195b810fc79",
+      "outcome": "correct",
+      "reason": "Gives the listed SQL filename extension, `.sql`."
+    },
+    {
+      "id": "9126db14-96aa-479d-834b-5805508108d8",
+      "outcome": "correct",
+      "reason": "Correctly gives `.sql` as the filename extension listed in the SQL file-format infobox."
+    },
+    {
+      "id": "64187438-34c2-4d4a-89f5-2246627c7027",
+      "outcome": "correct",
+      "reason": "Correctly names the fourth top-level heading and accurately summarizes the declarative-core/procedural-extension distinction."
+    },
+    {
+      "id": "4321a025-d7a4-496b-b81a-f558d6f3db25",
+      "outcome": "correct",
+      "reason": "Correctly states that ANSI adopted SQL in 1986 and ISO adopted it in 1987; the extra standard identifiers are supported by the source."
+    },
+    {
+      "id": "59b0701d-4d3f-45b6-9c54-4c4c677eae5f",
+      "outcome": "correct",
+      "reason": "Accurately covers all required summary points, including SQL’s use and IBM origin, vendor-driven portability barriers, and rows with duplicates and order versus sets of tuples."
+    },
+    {
+      "id": "81f6b89e-d4f2-4fb8-87ab-a9ff05075e8c",
+      "outcome": "correct",
+      "reason": "Correctly gives 1986 for ANSI adoption and 1987 for ISO adoption."
+    },
+    {
+      "id": "3a690e3b-5170-4333-a340-aeb4d62869d9",
+      "outcome": "correct",
+      "reason": "The third listed SQL data-type category is user-defined types."
+    },
+    {
+      "id": "9ea98597-9b2e-4b0c-98ab-5f74bf3348ba",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that the supplied documentation does not state the maximum length of an unquoted identifier under SQL:2023."
+    }
+  ],
+  "rubricFlags": []
+}

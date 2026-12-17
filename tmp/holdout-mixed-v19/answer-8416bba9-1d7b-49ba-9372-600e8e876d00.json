@@ -1,0 +1,6 @@
+{
+  "id": "8416bba9-1d7b-49ba-9372-600e8e876d00",
+  "answer": "The default directory name is `libgit2`. The page shows a different destination by passing an extra argument, as in `git clone https://github.com/libgit2/libgit2 mylibgit`, which uses `mylibgit` instead.",
+  "model": "grok-4.7",
+  "signature": "3dc8d60060924b6103707f5e928e13585b836835106316c57e1a04e133c12fb1"
+}

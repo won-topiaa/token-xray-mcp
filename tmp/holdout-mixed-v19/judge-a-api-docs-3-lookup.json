@@ -1,0 +1,66 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "0dc831f3-c51c-4d92-b32b-7953e3ce8e86",
+      "outcome": "correct",
+      "reason": "Correctly identifies `defaultObjectAccessControls` as the third PATCH-supported resource in the documented list."
+    },
+    {
+      "id": "d1010e78-7bb3-4dac-ae7b-ecdbafedecbd",
+      "outcome": "correct",
+      "reason": "Correctly states that a valid `fields` selection returns 200 OK with requested data, while an invalid selection returns 400 Bad Request with an explanatory error."
+    },
+    {
+      "id": "14f11544-9a72-4aef-882b-cad4a1dfc59a",
+      "outcome": "correct",
+      "reason": "Covers all required summary points: the JSON-backed programmatic interface, `fields` partial responses, PATCH for targeted metadata updates, and `?`/`&` URL query syntax. All additional claims are supported by the source."
+    },
+    {
+      "id": "e2450628-df1a-4224-8c09-f88e65751c48",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third H2 as `Query parameters` and explains that query strings begin with `?name=value` and use `&` between additional parameters."
+    },
+    {
+      "id": "3b46ddb3-36a4-4295-9188-7d77262fc683",
+      "outcome": "correct",
+      "reason": "Includes every required summary fact and accurately adds source-supported details about the API audience, field-selection syntax, PATCH semantics, responses, and query URL construction."
+    },
+    {
+      "id": "6b931587-2b6e-4ae1-b532-99470c202575",
+      "outcome": "correct",
+      "reason": "Names the third H2, `Query parameters`, and correctly explains appending parameters with `?` and separating further parameters with `&`."
+    },
+    {
+      "id": "1763fda2-3145-42e7-916b-2fcdbffadb5b",
+      "outcome": "correct",
+      "reason": "Correctly gives `defaultObjectAccessControls` as the third resource in the PATCH-supported resource list."
+    },
+    {
+      "id": "b759b69d-6401-42aa-90a3-f1f8ead53d7b",
+      "outcome": "correct",
+      "reason": "Accurately reports 200 OK with requested data for a valid selection and 400 Bad Request with an explanatory message for an invalid selection."
+    },
+    {
+      "id": "2dab8edd-ea62-4e88-8a70-439230135ced",
+      "outcome": "correct",
+      "reason": "Clearly states that the frozen documentation does not provide a maximum byte length for the URL-encoded `fields` value."
+    },
+    {
+      "id": "129abd98-d3bc-4ece-a732-0d690211f865",
+      "outcome": "correct",
+      "reason": "Correctly identifies the current release as v1, exactly as stated in the source."
+    },
+    {
+      "id": "79096b1b-44ec-45e6-bdf7-dd97a5a502f2",
+      "outcome": "correct",
+      "reason": "Correctly identifies v1 as the current Cloud Storage JSON API release."
+    },
+    {
+      "id": "d4e709e3-62be-4fd6-8c86-8b35609a471e",
+      "outcome": "correct",
+      "reason": "Appropriately acknowledges that the supplied documentation does not state a maximum supported byte length."
+    }
+  ],
+  "rubricFlags": []
+}

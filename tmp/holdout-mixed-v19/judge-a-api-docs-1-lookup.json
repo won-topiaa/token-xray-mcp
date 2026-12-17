@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "8359fb04-bc68-4373-8393-e0b379aed977",
+      "outcome": "correct",
+      "reason": "Correctly identifies the default configuration path as a file named `config` in `$HOME/.kube`, equivalently `$HOME/.kube/config`, and accurately mentions the supported overrides."
+    },
+    {
+      "id": "c9259c5b-1dc3-4202-82aa-df0eca8999be",
+      "outcome": "correct",
+      "reason": "Correctly states that resource types are case-insensitive and resource names are case-sensitive, with accurate supporting details."
+    },
+    {
+      "id": "43fcc5f8-a78b-4c47-a88b-4d4f09f70791",
+      "outcome": "correct",
+      "reason": "Correctly states both capitalization rules and accurately describes equivalent resource type forms."
+    },
+    {
+      "id": "ee86f732-cb7e-4a11-ade3-2fcf27fa57f0",
+      "outcome": "correct",
+      "reason": "Correctly identifies Operations as the third H2 and states that it supplies short descriptions and general syntax for kubectl operations."
+    },
+    {
+      "id": "83f9dda3-89ea-41ac-b639-1c267da618c0",
+      "outcome": "correct",
+      "reason": "Correctly identifies Operations as the requested section and accurately describes the table it provides."
+    },
+    {
+      "id": "e1ff6a0c-8fd8-409c-b079-194c4e812c63",
+      "outcome": "correct",
+      "reason": "Clearly states that the frozen page does not establish precedence when multiple kubeconfig files contain a context with the same name."
+    },
+    {
+      "id": "2dc1eec2-d7fd-4d25-b999-7d21d1bf1820",
+      "outcome": "correct",
+      "reason": "Covers every required summary point: API access to the control plane, command syntax, in-cluster namespace override precedence, default and selectable output formats, and `kubectl plugin list`, without material falsehoods."
+    },
+    {
+      "id": "c8e40895-cdbc-47fe-b133-f702072702e4",
+      "outcome": "correct",
+      "reason": "Correctly identifies `$HOME/.kube/config` as the default configuration file and accurately notes the override mechanisms."
+    },
+    {
+      "id": "916c85c9-ec71-419b-9cad-62cea7683da6",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that the supplied page does not specify conflict precedence for identically named contexts across KUBECONFIG files."
+    },
+    {
+      "id": "5ece4d04-6a0c-4286-9a3b-eeacd776b855",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third resource table data row as `configmaps` with short name `cm`."
+    }
+  ],
+  "rubricFlags": []
+}

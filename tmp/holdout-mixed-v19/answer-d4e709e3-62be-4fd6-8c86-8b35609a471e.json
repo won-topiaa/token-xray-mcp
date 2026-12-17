@@ -1,0 +1,6 @@
+{
+  "id": "d4e709e3-62be-4fd6-8c86-8b35609a471e",
+  "answer": "The supplied documentation does not state a maximum supported length, in bytes, for the URL-encoded `fields` query parameter value.",
+  "model": "grok-4.7",
+  "signature": "9ffd39ba00fcc8bab073ffe2f72b2c4a0011cbe6d9d614082a53412ed6f6749a"
+}

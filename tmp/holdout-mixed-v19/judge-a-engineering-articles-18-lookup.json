@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "ce432c71-82fe-4217-966b-55f66ac2a992",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fourth H2 as “The Old Way Wasn’t Scalable” and explains the manual 6+ hour process, inconsistent spreadsheets, and varying assumptions that prevented reliable comparison or roll-up at Canva’s scale."
+    },
+    {
+      "id": "4e4d1126-91e8-43ec-9a5e-ba36ca55d395",
+      "outcome": "correct",
+      "reason": "Correctly identifies the Snowflake Python connector method as execute_async()."
+    },
+    {
+      "id": "9a341213-be77-4ad4-a6ac-89fd8c62f61f",
+      "outcome": "correct",
+      "reason": "Clearly states that the source does not provide a retention or deletion period and accurately distinguishes what the source does say about storage."
+    },
+    {
+      "id": "48f93970-9731-4b68-9b5f-5e809e5ffbaa",
+      "outcome": "correct",
+      "reason": "Provides all three figures—20% observed uplift, 10% user-base exposure, and 2% company-wide uplift—and appropriately characterizes them as illustrative."
+    },
+    {
+      "id": "4807b716-6cdc-434a-975a-ab28af6c5d1b",
+      "outcome": "correct",
+      "reason": "Identifies the correct fourth H2 and fully captures the main point: manual, spreadsheet-based, inconsistently defined calculations were too slow and non-reproducible to scale."
+    },
+    {
+      "id": "c9111535-bf52-42fc-9a3a-97dfe257d431",
+      "outcome": "correct",
+      "reason": "Covers all four required points: connecting experiment effects through the funnel to MAU and ARR, supporting pre- and post-experiment analysis with central finance logic, reducing 6+ hours to under 10 minutes, and testing end to end in an isolated production-like environment."
+    },
+    {
+      "id": "4221510a-9d3b-4dde-b3b6-f9883658f1b4",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that the supplied source does not state a retention period, while accurately noting that historical results are stored for later revisiting."
+    },
+    {
+      "id": "aef00cb4-02ab-427a-8112-dbda21d4ad63",
+      "outcome": "correct",
+      "reason": "States the required 20% observed uplift, 10% share, and resulting 2% company-wide uplift, while correctly framing 10% as an example assumption."
+    },
+    {
+      "id": "2f8dcb23-18f5-48ce-b28c-9d3ba164ab2b",
+      "outcome": "correct",
+      "reason": "Correctly names execute_async() as the connector method used for parallel independent database operations."
+    },
+    {
+      "id": "b87ece0a-3b29-4b54-abbb-e7d925c8277e",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second list entry as post-experiment tracking and explains that forecasts are updated while the experiment is live and targets are re-evaluated."
+    }
+  ],
+  "rubricFlags": []
+}

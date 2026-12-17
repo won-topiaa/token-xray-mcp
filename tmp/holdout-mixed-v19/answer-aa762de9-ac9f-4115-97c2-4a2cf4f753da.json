@@ -1,0 +1,6 @@
+{
+  "id": "aa762de9-ac9f-4115-97c2-4a2cf4f753da",
+  "answer": "Webinars typically last one hour.",
+  "model": "grok-4.7",
+  "signature": "6ba6379c4685a5c86949b78b0b58147803450b77b14051f30adfa911797ed2e1"
+}

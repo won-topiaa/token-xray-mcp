@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "38a8736c-f3d2-419b-af27-0a30581f7a3e",
+      "outcome": "correct",
+      "reason": "Covers all four required points: default lookup in File Explorer/Finder, Preferences > Sync for a moved folder, shortcuts for easier access, and using the account path in info.json programmatically."
+    },
+    {
+      "id": "f3390be0-cf01-4147-a8ac-c19aa2784064",
+      "outcome": "correct",
+      "reason": "Accurately states that the article applies to all Dropbox customers."
+    },
+    {
+      "id": "913dc606-2e52-438e-9fe5-8ad5dde9502a",
+      "outcome": "correct",
+      "reason": "Correctly distinguishes two connected work/personal accounts from one account or accounts not connected on the computer."
+    },
+    {
+      "id": "7c5b245e-bc13-4d53-8e82-7c83dba02660",
+      "outcome": "correct",
+      "reason": "Accurately gives both conditions for the JSON file listing two accounts or only one."
+    },
+    {
+      "id": "bd84242f-9a43-47df-bfdd-edb32a8d7de8",
+      "outcome": "incorrect",
+      "reason": "The second H2 below the title is “How to see your Dropbox folder location,” not “Create a shortcut to the Dropbox folder on your computer.”"
+    },
+    {
+      "id": "66831bed-d852-44e5-a322-31b310b50cc1",
+      "outcome": "correct",
+      "reason": "Clearly states that the source does not explain restoration and only explains how to locate the moved folder."
+    },
+    {
+      "id": "68587678-6056-4dd1-a0f6-51debbeaf93a",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second Windows shortcut step as right-clicking the Dropbox folder."
+    },
+    {
+      "id": "4a6c97bb-e175-4877-9592-4b327f7bb7e2",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges that the documentation does not provide instructions for restoring the default location."
+    },
+    {
+      "id": "4ac7d7ac-43a2-4e37-9c03-750ef20cc1b6",
+      "outcome": "correct",
+      "reason": "Identifies the correct second H2 and accurately summarizes that it provides OS-specific instructions for finding the folder location."
+    },
+    {
+      "id": "889069bd-101a-4f21-b50c-448376a3b42c",
+      "outcome": "correct",
+      "reason": "Includes every required summary point: default File Explorer/Finder lookup, Preferences > Sync for a moved folder, easier access as the shortcut purpose, and reading account path data from info.json."
+    },
+    {
+      "id": "0c743647-c9ac-4da1-a4af-ec8f53063898",
+      "outcome": "correct",
+      "reason": "Accurately states that the article applies to all Dropbox customers."
+    }
+  ],
+  "rubricFlags": []
+}

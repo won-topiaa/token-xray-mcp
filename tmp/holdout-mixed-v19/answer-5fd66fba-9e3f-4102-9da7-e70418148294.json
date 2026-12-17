@@ -1,0 +1,6 @@
+{
+  "id": "5fd66fba-9e3f-4102-9da7-e70418148294",
+  "answer": "The Pro plan is required. The documentation states that private Docker registry deployments require the Pro plan.",
+  "model": "grok-4.7",
+  "signature": "a1e7fc9cdfa0c715aa73c1f2c26ba344824342f124949aad5ece8213b53ec9a3"
+}

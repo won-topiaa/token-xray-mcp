@@ -1,0 +1,6 @@
+{
+  "id": "565c32fc-a1e9-4b9c-94a0-6fc147130d0c",
+  "answer": "The supplied documentation does not say how long Scarlet retains the usage metadata it records. It only describes a recorder that captures metadata (requester, source, skills, tools, duration, outcome, intent) without storing conversations, with request text opt-in and credential-like content redacted.",
+  "model": "grok-4.7",
+  "signature": "c8369eead713f94a5aa7e305ae2546866714309ac2d4e0a4cba2907edd9e7267"
+}

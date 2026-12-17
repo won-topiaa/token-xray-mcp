@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "2a5f3a29-6f80-4d75-b1ba-44cd2d1602ec",
+      "outcome": "incorrect",
+      "reason": "Names 'More build configuration resources' (the fourth H2). The third H2 section is 'Build image selection', about builds running in VMs from a build image with selectable OS/software versions."
+    },
+    {
+      "id": "06daba58-00a6-43c8-9184-8225c265fee8",
+      "outcome": "correct",
+      "reason": "Correctly states the configuration file value overrides the UI value; the netlify.toml base-directory detail is also supported by the source."
+    },
+    {
+      "id": "dd159a90-e71c-4258-9689-31b5c333bb45",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second step in the package directory checklist as 'Select Configure.'"
+    },
+    {
+      "id": "d9292099-3ab4-43a9-a812-eb26fedc759e",
+      "outcome": "incorrect",
+      "reason": "Names 'More build configuration resources' (the fourth H2). The third H2 section is 'Build image selection'."
+    },
+    {
+      "id": "368828f2-f97b-481d-8f9f-dc1fb1c89ac9",
+      "outcome": "correct",
+      "reason": "Correctly states the configuration file value takes precedence over the UI, with the supported netlify.toml base-directory corroboration."
+    },
+    {
+      "id": "a0b50662-c206-4669-97a7-d42b59730c1d",
+      "outcome": "correct",
+      "reason": "Correctly gives the default path netlify/functions and that it is relative to the base directory."
+    },
+    {
+      "id": "e2769a2f-53b8-4966-92b3-fbcc20a8cf48",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not specify a build timeout, with no invented facts."
+    },
+    {
+      "id": "45651112-d698-48d7-b685-9c2ed9f8436c",
+      "outcome": "correct",
+      "reason": "Correctly gives the default path netlify/functions and that it is relative to the base directory."
+    },
+    {
+      "id": "054d16f6-495b-4081-ad85-573852f15182",
+      "outcome": "correct",
+      "reason": "All four rubric points are covered: push triggers build and CDN deploy, basic settings are build command and publish directory, set base directory for a subdirectory build, and the build image applies to production deploys, branch deploys, and Deploy Previews."
+    },
+    {
+      "id": "340244ba-dd0c-4b5b-8648-eaec64983c3e",
+      "outcome": "correct",
+      "reason": "Correctly states the documentation does not specify build duration limits or timeouts, without asserting external facts."
+    }
+  ],
+  "rubricFlags": []
+}

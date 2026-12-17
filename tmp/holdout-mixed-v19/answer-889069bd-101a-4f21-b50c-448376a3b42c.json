@@ -1,0 +1,6 @@
+{
+  "id": "889069bd-101a-4f21-b50c-448376a3b42c",
+  "answer": "By default, after you install the Dropbox desktop app and log in, the folder is in your user folder and can be found in File Explorer (Windows) or Finder (Mac).\n\nIf you moved it, the location is in the desktop app’s Preferences: open the Dropbox icon, open the round account menu, choose Preferences, then Sync, and scroll to Dropbox folder location. Click the path to copy it, then paste it into File Explorer’s address bar (Windows), Finder’s Go to Folder (Mac), or a terminal `cd` command (Linux).\n\nA shortcut is for easier access to that folder. On Windows use Create shortcut; on Mac use Make Alias (the name gets “alias” appended); on Linux use a symbolic link and move it where you want.\n\nFrom code, read the `info.json` file. It is at `%APPDATA%\\Dropbox\\info.json` or `%LOCALAPPDATA%\\Dropbox\\info.json` on Windows, and at `~/.dropbox/info.json` on Mac and Linux. The JSON lists each connected account (personal and/or business) with its `path`, plus `host` and account type. If the folder was moved, or work and personal accounts are connected, the path may not be the default user-folder location and the name may not be “Dropbox.”",
+  "model": "grok-4.7",
+  "signature": "ea46a65e6279e33eef31cdaf6ced64be32d5868bf8c69ab38e0cc3f05ed29930"
+}

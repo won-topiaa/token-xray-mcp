@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "3228a9cc-6f33-4d21-aeef-27bdac959e3f",
+      "outcome": "correct",
+      "reason": "Both required facts are present: rabbits breed at two months old, and Indian scholars used one-beat and two-beat notes/syllables, matching the source."
+    },
+    {
+      "id": "4485fd8e-b42a-4003-8045-e62f2c577df1",
+      "outcome": "correct",
+      "reason": "Accurately states both required facts: two-month breeding age and one-beat/two-beat rhythmic units."
+    },
+    {
+      "id": "f3183211-9512-4485-9af7-c618fa24e120",
+      "outcome": "correct",
+      "reason": "Correctly states the binary plot shows the first 511 terms, matching the source."
+    },
+    {
+      "id": "0985ff25-8e7d-45ea-b8fc-8eee4779bad5",
+      "outcome": "correct",
+      "reason": "Correctly identifies 'Further Details' as the first second-level heading and describes both of its main topics: Layman permutation uniqueness and indices whose Fibonacci terms end in the index digits in radix 10 and 2."
+    },
+    {
+      "id": "3a4cf832-5d1b-48cf-9e31-80fb300e39bd",
+      "outcome": "correct",
+      "reason": "Correctly answers 511 terms, as stated in the source."
+    },
+    {
+      "id": "e52a7e8a-662a-4d9d-8471-5cb6d2f521ae",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: linear recurrence definition, ratios approaching the golden ratio, the decimal indices 0,1,5,25,29,41,49,61 and binary indices 0,1,5, and the scrambled first eight Fibonacci numbers as a clue in The Da Vinci Code. Added details (Simson, curator name, OEIS IDs) are source-supported."
+    },
+    {
+      "id": "5ec09b25-89d1-487f-ad5d-9215744cacff",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source names Fibonacci[n] but does not specify its time complexity, without inventing an external claim."
+    },
+    {
+      "id": "29914ea1-3b7b-4561-aa32-5bf836d17e02",
+      "outcome": "correct",
+      "reason": "Covers all four rubric key points accurately; extra details (Alekseyev's proof, Li's Lean formalization, page references) are supported by the source."
+    },
+    {
+      "id": "c64248f9-3dfd-433b-847b-de78ac0873f3",
+      "outcome": "correct",
+      "reason": "Correct heading (Further Details) and accurate description of both topics: Layman permutation uniqueness/floor formula and indices m where F_m ends with the digits of m in decimal and binary."
+    },
+    {
+      "id": "b5891888-1bd1-4425-beef-03598dd9d25c",
+      "outcome": "correct",
+      "reason": "Third data row (modulus 4) lists OEIS A079343, matching the source table."
+    },
+    {
+      "id": "57611ed3-dc44-477b-9e12-ac9b8d09ac59",
+      "outcome": "correct",
+      "reason": "Clearly states the documentation does not specify the built-in function's time complexity, which is the correct not-in-source response."
+    }
+  ],
+  "rubricFlags": []
+}

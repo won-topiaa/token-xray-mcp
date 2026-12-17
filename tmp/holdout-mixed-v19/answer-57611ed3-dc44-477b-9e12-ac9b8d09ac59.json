@@ -1,0 +1,6 @@
+{
+  "id": "57611ed3-dc44-477b-9e12-ac9b8d09ac59",
+  "answer": "The supplied documentation does not state the time complexity of Wolfram Language’s built-in `Fibonacci` for the nth term.",
+  "model": "grok-4.7",
+  "signature": "d4c973f29c768bfb0add0c95e56edaaff7f9f1cb3080591d9f885bd9e8d0d046"
+}

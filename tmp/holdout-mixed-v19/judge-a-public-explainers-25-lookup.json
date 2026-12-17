@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "25508409-e56f-4e44-9cc8-6a2955788b3d",
+      "outcome": "correct",
+      "reason": "It correctly states that World Habitat Day is on the first Monday of October and World Cities Day is on October 31."
+    },
+    {
+      "id": "587b9267-7516-470e-a43b-6d7359e8287b",
+      "outcome": "correct",
+      "reason": "It correctly gives 1978 as the year UN-Habitat was established."
+    },
+    {
+      "id": "8ab00834-cf8b-4851-9adf-676c1cbf8b83",
+      "outcome": "correct",
+      "reason": "It clearly states that the supplied documentation does not provide UN-Habitat's total approved 2026 budget."
+    },
+    {
+      "id": "8224fa8d-c18c-4e7e-81bc-be733d2196f2",
+      "outcome": "correct",
+      "reason": "The second listed settlement type is urban settlements."
+    },
+    {
+      "id": "c98753f9-d57a-4303-8c82-c0280ac23306",
+      "outcome": "correct",
+      "reason": "It accurately gives both observance dates: the first Monday of October and October 31."
+    },
+    {
+      "id": "daac1c38-dc37-4463-ac0a-f69f8e022ef5",
+      "outcome": "correct",
+      "reason": "It covers all required points: the definition and three settlement types, housing and service shortcomings from rapid unplanned growth, UN-Habitat's sustainable-city and adequate-shelter mission, and shared responsibility among governments, international organizations, and individuals."
+    },
+    {
+      "id": "b4150ac6-d40e-4456-87df-949eedf89fb6",
+      "outcome": "correct",
+      "reason": "It acknowledges that the 2026 approved budget is not stated and adds the accurate contextual detail that the linked Strategic Plan contains no budget figures in the frozen source."
+    },
+    {
+      "id": "b4b4b300-cdc6-4a93-9f4a-5605ee910a6c",
+      "outcome": "incorrect",
+      "reason": "The second H2 below the page title is “Why are human settlements important?”, which explains that settlements provide shelter and other basic needs while enabling innovation, creativity, and societal progress. The answer instead names and summarizes the first H2 below the title."
+    },
+    {
+      "id": "a69fb084-bf5d-4ade-880c-70031231d536",
+      "outcome": "correct",
+      "reason": "It correctly gives 1978 as the year UN-Habitat was established."
+    },
+    {
+      "id": "78392c8a-1f2c-4e34-bcef-39148174411c",
+      "outcome": "incorrect",
+      "reason": "It incorrectly identifies “What are human settlements?” rather than the requested second section, “Why are human settlements important?”, and substitutes that section's functions for the required discussion of shelter and enabling innovation, creativity, and societal progress."
+    }
+  ],
+  "rubricFlags": []
+}

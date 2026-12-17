@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "258f8558-70aa-4231-b98b-6e24acd37113",
+      "outcome": "correct",
+      "reason": "All four required points covered in substance: the model helps agents build dashboards, write queries, and investigate incidents; self-hosting keeps inference on the team's infrastructure with control over data access (no third-party API); LoRA adaptation of Qwen3.8-27B trained on synthetic sessions from Grafana Assistant run on internal evaluation tasks; output must be verified because it can generate incorrect queries, misread telemetry, or reach unsupported conclusions. Extra detail (benchmarks, setup) is accurate per source."
+    },
+    {
+      "id": "c1d5d331-1a42-4f3c-965f-f52a0e198ec3",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points accurately: agent work (dashboards, queries, incidents), self-hosting rationale (inference on own infrastructure, data control, no third-party API), training method (LoRA on Qwen3.8-27B, 11,976 synthetic agent-turn examples), and verification rationale (incorrect queries, misread telemetry, unsupported conclusions). Supplemental facts match the source."
+    },
+    {
+      "id": "5fcfdf52-9e56-4f0f-a052-84fba17c1a97",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not specify the LoRA rank; it only names LoRA as the method."
+    },
+    {
+      "id": "028f9692-4ac2-4cd2-8bdc-867683cd6d50",
+      "outcome": "correct",
+      "reason": "Identifies the third H2 as 'From a blank dashboard to a useful first draft' and accurately describes what it demonstrates: a plain-language request led to a drafted dashboard via agent exploration, refined by follow-up, conveying first-draft-plus-iteration rather than perfection."
+    },
+    {
+      "id": "c0a6b03e-a5da-428c-ad0d-ec975c993c00",
+      "outcome": "correct",
+      "reason": "Correctly names the third H2 and covers both required points: describe what you want without specifying every query/panel, let the agent explore signals, and refine the draft through follow-up."
+    },
+    {
+      "id": "96825739-4775-4084-836d-18cc98f02e2b",
+      "outcome": "correct",
+      "reason": "States approximately 30.9 GB on disk; the added clarification that this is not a GPU-memory requirement matches the source."
+    },
+    {
+      "id": "122feebc-717c-4447-b800-e1e962ec5434",
+      "outcome": "correct",
+      "reason": "Correctly states the pass^3 standard (all three attempts) and both results: fine-tuned 52/64, highest-ranking base model 41/64."
+    },
+    {
+      "id": "2b332c80-712e-49a7-82d8-b495d8b9e88a",
+      "outcome": "correct",
+      "reason": "States approximately 30.9 GB on disk, with accurate context that it is not a minimum GPU-memory requirement."
+    },
+    {
+      "id": "628543c0-2967-40ec-8f5d-faa1c130cd87",
+      "outcome": "correct",
+      "reason": "Correctly states pass^3 (all three attempts) and both counts with percentages: 52/64 (81.3%) fine-tuned vs 41/64 (64.1%) for the highest-ranking Qwen3.8-27B result."
+    },
+    {
+      "id": "8747bad1-8646-4911-9ad5-11939b9ca1a2",
+      "outcome": "correct",
+      "reason": "Identifies the third checklist item as the Grafana MCP server and correctly states it connects to the Grafana instance and exposes the tools needed for the task."
+    },
+    {
+      "id": "296d55a0-d90d-4a67-be79-4c114d280691",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not state the LoRA rank, only that it is a LoRA fine-tune; supporting detail about training data is accurate."
+    }
+  ],
+  "rubricFlags": []
+}

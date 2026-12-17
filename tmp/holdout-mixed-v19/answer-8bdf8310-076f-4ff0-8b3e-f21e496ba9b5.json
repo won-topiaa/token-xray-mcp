@@ -1,0 +1,6 @@
+{
+  "id": "8bdf8310-076f-4ff0-8b3e-f21e496ba9b5",
+  "answer": "Child pipelines are not automatically deleted when you delete their parent pipeline. Deleting a pipeline expires its caches and deletes immediately related objects (jobs, logs, artifacts, and triggers); that action cannot be undone.",
+  "model": "grok-4.7",
+  "signature": "3185255ca3a87bcc8c01556fb8d957ce47090b46001801a8cece80afa618a955"
+}

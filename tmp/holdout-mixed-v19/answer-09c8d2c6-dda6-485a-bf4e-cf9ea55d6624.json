@@ -1,0 +1,6 @@
+{
+  "id": "09c8d2c6-dda6-485a-bf4e-cf9ea55d6624",
+  "answer": "A pipeline ID is unique across the entire instance. A pipeline IID is an internal ID unique only within the project.",
+  "model": "grok-4.7",
+  "signature": "677d066e992117fe6c024fb74c3e9dde511c6d948bc31cfd548f973d36375c69"
+}

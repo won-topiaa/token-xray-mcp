@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "83b477b7-22ee-49a3-9035-921ef39b63d6",
+      "outcome": "correct",
+      "reason": "Identifies IRS Form 4547 and accurately ties it to the Section 530A child account."
+    },
+    {
+      "id": "7a9f4515-a150-46cd-a1cd-d4a4c6b0e910",
+      "outcome": "correct",
+      "reason": "States both the $2,200 maximum per qualifying child and the refundable amount of up to $1,700."
+    },
+    {
+      "id": "12c1661e-ce1b-4c8c-9f4e-ff083bb1eda0",
+      "outcome": "correct",
+      "reason": "Covers the April 15, 2026 deadline, all four required categories of free filing assistance, and electronic filing with direct deposit as the fastest refund method."
+    },
+    {
+      "id": "d284b827-935c-4785-af71-a812786df302",
+      "outcome": "correct",
+      "reason": "Correctly identifies IRS Form 4547 and the Section 530A child account."
+    },
+    {
+      "id": "664dd5bd-6919-424b-84dc-94545256ceb4",
+      "outcome": "correct",
+      "reason": "Clearly states that the source does not provide a California state return deadline and does not invent one."
+    },
+    {
+      "id": "9e12928b-0da0-4b9e-90e0-da6cfa9d7113",
+      "outcome": "partial",
+      "reason": "Correctly names the sixth second-level section and notes that the IRS does not initiate the specified electronic contact, but omits the warning that scammers impersonate the IRS to obtain personal information."
+    },
+    {
+      "id": "601eee6d-4eaa-497b-83bb-774f8abac8b1",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third MilTax group, including the Coast Guard and 365-day discharge qualification."
+    },
+    {
+      "id": "6a76134a-be80-4242-ab91-08b9f2029a33",
+      "outcome": "correct",
+      "reason": "Provides both required Child Tax Credit amounts accurately."
+    },
+    {
+      "id": "a6af7472-ebe1-46f3-9359-373e3332dccc",
+      "outcome": "correct",
+      "reason": "Includes the deadline, in-person and remote preparation, guided Free File self-preparation, MilTax, and electronic filing with direct deposit; the additional extension detail is accurate."
+    },
+    {
+      "id": "58b49d5e-a3ff-43b2-b371-bd61d91c580a",
+      "outcome": "partial",
+      "reason": "Correctly identifies the heading and the IRS-contact warning, but does not explain that scammers impersonate the IRS to obtain personal information."
+    },
+    {
+      "id": "b73834f5-8f52-49ee-9585-2e3c5958450a",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that the source does not provide California's filing deadline and avoids presenting April 15 as California's deadline."
+    }
+  ],
+  "rubricFlags": []
+}

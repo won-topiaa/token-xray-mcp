@@ -1,0 +1,6 @@
+{
+  "id": "dadff894-7f98-49d7-8c08-5ced7aeabfca",
+  "answer": "The supplied documentation does not state how long manual identity verification usually takes. It only notes that you choose between Express review with biometric info and Manual review without biometric info, and that you can keep setting up your shop while the submitted ID and selfies are reviewed.",
+  "model": "grok-4.7",
+  "signature": "b5887c8f49c5fa0a0dff13d15187b1fa965915b19d7d2687663391ddd442cd8e"
+}

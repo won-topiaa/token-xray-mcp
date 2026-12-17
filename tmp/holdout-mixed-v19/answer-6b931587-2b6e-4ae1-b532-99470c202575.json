@@ -1,0 +1,6 @@
+{
+  "id": "6b931587-2b6e-4ae1-b532-99470c202575",
+  "answer": "**Query parameters**\n\nIt teaches you to add query parameters to a request URL by appending `?`, the parameter name, and its value (for example, `?QUERY_PARAMETER=VALUE`), and to add more parameters with `&` between them.",
+  "model": "grok-4.7",
+  "signature": "400c24864297314b87867e83389693d029b4c6678a17fa81959301f01284203b"
+}

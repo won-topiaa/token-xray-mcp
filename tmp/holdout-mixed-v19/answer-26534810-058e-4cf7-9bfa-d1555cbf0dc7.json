@@ -1,0 +1,6 @@
+{
+  "id": "26534810-058e-4cf7-9bfa-d1555cbf0dc7",
+  "answer": "- Scarlet gets workflow guidance from a skill library: its core prompt has no workflow detail and loads relevant Markdown skills (by capability or team) only when a request needs them.\n- It checks a proposed change’s data by reading a CI manifest of the isolated candidate output, comparing it to the current production table (schema, row counts, keys, nulls, profiles, statistics, and row-level differences), and posting a pass, fail, or inconclusive verdict bound to that commit. Inconclusive counts as a failure, and a later change expires the verdict.\n- On data platforms (catalog, data quality, jobs, scheduler) it uses the requesting user’s permissions via a short-lived sign-in token, not its own credentials.\n- A person makes the final merge decision. Scarlet has no merge or approve call.",
+  "model": "grok-4.7",
+  "signature": "efaac9356a93e94cc39a7cb36e31a7ab154afad37eb01405420eea656bb74b55"
+}

@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "9a5524b3-097f-4ceb-9a46-35b48b250b39",
+      "outcome": "correct",
+      "reason": "Accurately restates that attached files load as reference material, never as instructions."
+    },
+    {
+      "id": "72589328-dda7-4fe1-91c6-56b1fc0b64dc",
+      "outcome": "correct",
+      "reason": "Correctly identifies the sixth H2 as 'Beyond Slack' and covers all three entry paths (Slack thread, Jira label, command line/run API) with supported detail."
+    },
+    {
+      "id": "e449218b-80f3-4c12-ac80-71bbf86c173b",
+      "outcome": "correct",
+      "reason": "Clearly states the source does not specify a retention period, and only recounts what the source does say about the recorder."
+    },
+    {
+      "id": "80645a0b-1acf-47a7-9a5e-49ee1e1a30c0",
+      "outcome": "correct",
+      "reason": "Directly matches the source: attached files load as reference material, never as instructions."
+    },
+    {
+      "id": "565c32fc-a1e9-4b9c-94a0-6fc147130d0c",
+      "outcome": "correct",
+      "reason": "Acknowledges the source is silent on retention and accurately summarizes what it does describe."
+    },
+    {
+      "id": "e0b814e0-16ac-4359-b549-b532bd4663f7",
+      "outcome": "correct",
+      "reason": "All four rubric points are covered: skill library with empty core prompt, candidate-vs-production comparison with pass/fail/inconclusive verdict bound to the commit, requester's short-lived sign-in token on data platforms, and human-only merge decision."
+    },
+    {
+      "id": "c3f7505f-76c5-48e4-b2d5-ceb5f0553e76",
+      "outcome": "correct",
+      "reason": "Names the sixth H2 'Beyond Slack' and conveys all three ways in: Slack threads (requests 'no longer have to start in Slack'), labeled Jira tickets, and the command line/run API."
+    },
+    {
+      "id": "0f6eb812-24c5-4c13-980a-408a0e5c8627",
+      "outcome": "correct",
+      "reason": "Both facts match the source: repositories grew about fourfold and merge rate rose from ~50% in May to over 85% in September."
+    },
+    {
+      "id": "44f36ebf-bbc4-459d-aa3a-8f206d26eab5",
+      "outcome": "correct",
+      "reason": "Both facts match the source exactly."
+    },
+    {
+      "id": "3f6bfb7f-9e13-4b6e-b622-eba9145f13fd",
+      "outcome": "correct",
+      "reason": "The third listed check is duplicates and key reconciliation."
+    },
+    {
+      "id": "26534810-058e-4cf7-9bfa-d1555cbf0dc7",
+      "outcome": "correct",
+      "reason": "All four rubric points covered in substance: on-demand skill loading with empty core prompt, manifest-driven comparison against production with pass/fail/inconclusive verdict bound to the commit, requester's permissions via short-lived sign-in token, and human final merge decision."
+    }
+  ],
+  "rubricFlags": []
+}

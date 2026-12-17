@@ -1,0 +1,6 @@
+{
+  "id": "83f9dda3-89ea-41ac-b639-1c267da618c0",
+  "answer": "**Operations**\n\nThat section provides a table of short descriptions and the general syntax for all `kubectl` operations, and points to the kubectl reference documentation for more detail.",
+  "model": "grok-4.7",
+  "signature": "98d852ae05fc5de73304408a38df86a7587d063736a274acb1fbd235c89e14e9"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "c7c68269-d3b3-4d6f-9de7-eba02b673747",
+  "answer": "`npx skills add supabase/agent-skills`\n\nRun that in the project root. The guide shows it under “Installing Agent Skills” as the way to install the optional Agent Skills for an AI coding agent.",
+  "model": "grok-4.7",
+  "signature": "14f31c33910f7232eaaacc8aeb1925edcff4f544a48c83841fb09b755a1bedc3"
+}

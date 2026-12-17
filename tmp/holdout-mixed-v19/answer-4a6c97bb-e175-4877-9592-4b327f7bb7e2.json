@@ -1,0 +1,6 @@
+{
+  "id": "4a6c97bb-e175-4877-9592-4b327f7bb7e2",
+  "answer": "The supplied documentation does not explain how to restore the default Dropbox folder location after moving the folder. It only covers how to see the current Dropbox folder location on Windows, Mac, and Linux.",
+  "model": "grok-4.7",
+  "signature": "116d4f27c3f8c69e0ba1d8952f71adba5c58fbf807e0bc948febc8919ff49c36"
+}

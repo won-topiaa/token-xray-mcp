@@ -1,0 +1,6 @@
+{
+  "id": "717fdc7b-cb9c-410e-98a7-46b1cc4cba6e",
+  "answer": "**Tools and automations.** It explains that Slack offers ways to work more efficiently and access third-party services in the workspace: workflows to automate tasks, apps that connect other tools, and channel templates that bundle canvases, lists, and workflows.",
+  "model": "grok-4.7",
+  "signature": "cedd89f39b2d39bf9eee518aca31dba611978560c386167060dd1c95816f3316"
+}

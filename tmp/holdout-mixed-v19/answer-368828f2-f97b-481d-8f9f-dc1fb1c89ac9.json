@@ -1,0 +1,6 @@
+{
+  "id": "368828f2-f97b-481d-8f9f-dc1fb1c89ac9",
+  "answer": "The configuration file value takes precedence. The docs state that configuration file settings override build settings specified in the UI, and that a base directory in a root-level `netlify.toml` overrides the UI setting.",
+  "model": "grok-4.7",
+  "signature": "08d7ac8697ae2a0cba10a55f3c44df5204099f3e51067ca1c32117eee70c6e82"
+}

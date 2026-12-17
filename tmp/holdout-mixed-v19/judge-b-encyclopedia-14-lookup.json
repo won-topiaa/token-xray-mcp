@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "64187438-34c2-4d4a-89f5-2246627c7027",
+      "outcome": "correct",
+      "reason": "Correctly names Procedural extensions (the fourth top-level section: History, Interoperability and standardization, Syntax, Procedural extensions) and accurately states core SQL is set-based/declarative while extensions add procedural control-of-flow functionality."
+    },
+    {
+      "id": "9126db14-96aa-479d-834b-5805508108d8",
+      "outcome": "correct",
+      "reason": "Correctly states the filename extension is .sql as listed in the SQL (file format) infobox."
+    },
+    {
+      "id": "9ea98597-9b2e-4b0c-98ab-5f74bf3348ba",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not establish the maximum unquoted identifier length under SQL:2023, with no invented facts."
+    },
+    {
+      "id": "3d158e7e-9ad7-40f7-96f7-09e10c2dc1b9",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not establish the maximum unquoted identifier length under SQL:2023, with no invented facts."
+    },
+    {
+      "id": "def43b48-2380-46fb-b34a-5195b810fc79",
+      "outcome": "correct",
+      "reason": "Correctly gives .sql, matching the infobox entry."
+    },
+    {
+      "id": "4321a025-d7a4-496b-b81a-f558d6f3db25",
+      "outcome": "correct",
+      "reason": "Correctly states ANSI adopted SQL in 1986 and ISO in 1987; the added standard designations (ANSI X3.135:1986, ISO/IEC 9075:1987) are accurate per the timeline."
+    },
+    {
+      "id": "59b0701d-4d3f-45b6-9c54-4c4c677eae5f",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: SQL's purpose as a domain-specific RDBMS data language, IBM origin by Chamberlin and Boyce, vendor incompatibilities requiring code changes for portability, and SQL's list-of-rows treatment versus the relational model's set of tuples (duplicates and row order)."
+    },
+    {
+      "id": "81f6b89e-d4f2-4fb8-87ab-a9ff05075e8c",
+      "outcome": "correct",
+      "reason": "Correctly states ANSI adopted SQL in 1986 and ISO in 1987."
+    },
+    {
+      "id": "ed720e5e-99f9-4401-8595-38b2874f518c",
+      "outcome": "correct",
+      "reason": "Correctly identifies Procedural extensions as the fourth top-level section and accurately describes core SQL as set-based/declarative with extensions adding procedural control-of-flow constructs."
+    },
+    {
+      "id": "3a690e3b-5170-4333-a340-aeb4d62869d9",
+      "outcome": "correct",
+      "reason": "Correctly names user-defined types as the third entry after predefined data types and constructed types."
+    },
+    {
+      "id": "9f50364a-a514-4bf3-afde-83ce2ac3531a",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points accurately: SQL's purpose, its IBM origin by Chamberlin and Boyce, portability issues from vendor differences, and the contrast between SQL's lists of rows (duplicates, usable ordering) and the relational model's set of tuples."
+    }
+  ],
+  "rubricFlags": []
+}

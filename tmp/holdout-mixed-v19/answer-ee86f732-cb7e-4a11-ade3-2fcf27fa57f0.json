@@ -1,0 +1,6 @@
+{
+  "id": "ee86f732-cb7e-4a11-ade3-2fcf27fa57f0",
+  "answer": "The third H2 below the page title is **Operations**. It provides a table of short descriptions and general syntax for all `kubectl` operations, and points to the kubectl reference documentation for more detail.",
+  "model": "grok-4.7",
+  "signature": "4ac0ef1f0bf8d08aeabdf09fea9db49ae3fc32cfcb0f41fd2c5ac27408e1be39"
+}

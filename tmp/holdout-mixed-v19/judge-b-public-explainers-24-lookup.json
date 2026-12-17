@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "24802a54-2a7f-470d-a016-d450cdd1a5cc",
+      "outcome": "incorrect",
+      "reason": "The troubleshooting list has more than two items; the third item is 'Some mobile service providers call these messages Government Alerts or Emergency Alert Messages,' which the answer denies exists."
+    },
+    {
+      "id": "6aa4c5c6-258e-42f1-a423-407538540044",
+      "outcome": "correct",
+      "reason": "Correctly states the president alone decides national-level EAS activation and that FEMA and the FCC handle national-level tests and exercises."
+    },
+    {
+      "id": "a788b07e-6b76-4279-84c1-81e4ca3e0838",
+      "outcome": "correct",
+      "reason": "Identifies the third main section heading correctly and accurately states its main point about continuous weather broadcasts from the nearest NWS office."
+    },
+    {
+      "id": "e96563d4-b98f-4bfa-b8ca-9f836cd21524",
+      "outcome": "correct",
+      "reason": "Matches the source: alerts for up to five locations nationwide."
+    },
+    {
+      "id": "749e7862-ca25-4d3f-bdf8-b317a4397dc4",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: WEA recipients, EAS presidential address within 10 minutes, IPAWS multi-channel alerting, and FEMA App functions."
+    },
+    {
+      "id": "62d5a6ac-c3ca-403d-bbf9-852fd2297d90",
+      "outcome": "correct",
+      "reason": "Correct heading and accurate main point about the nationwide continuous weather radio network."
+    },
+    {
+      "id": "9f07d9f9-7b8f-461c-852d-699263f2a441",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not establish alert retention duration."
+    },
+    {
+      "id": "358468de-b55d-4a6f-a868-a322a726d23a",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not establish alert retention duration."
+    },
+    {
+      "id": "750f1a1d-795b-45a4-9d4a-aa820952f4d6",
+      "outcome": "correct",
+      "reason": "Correctly states up to five locations; omitting 'nationwide' is not materially misleading."
+    },
+    {
+      "id": "e1f43edf-1b01-45a3-84d7-1472d7702c10",
+      "outcome": "correct",
+      "reason": "Correctly states the president's sole activation responsibility and FEMA/FCC responsibility for tests and exercises."
+    }
+  ],
+  "rubricFlags": []
+}

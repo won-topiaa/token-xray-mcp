@@ -1,0 +1,6 @@
+{
+  "id": "e162d91d-e1fe-4538-ac77-97382702ded5",
+  "answer": "**Heading:** The canvas\n\n**Main point:** After you deploy via the GitHub dashboard or the CLI, you land on the project canvas—your mission control for infrastructure, environments, and deployments. Once the initial deployment finishes, the app is ready; you can generate a domain in service settings if needed, and use build/deploy logs or a Help Thread if something fails.",
+  "model": "grok-4.7",
+  "signature": "35e8800a947cb74465cfeb6a9603ffc244b42d2b6f74e91a086f108d82b7234b"
+}

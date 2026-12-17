@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "0d015643-69a0-41f0-8863-81a3e656823b",
+      "outcome": "correct",
+      "reason": "Identifies the second checklist entry as “We're On It” and includes both its rocky, solid, dynamic surface and water covering most of Earth."
+    },
+    {
+      "id": "3d448488-e1cc-4500-9e7a-9c744dc80f12",
+      "outcome": "correct",
+      "reason": "Gives the Moon's radius as 1,080 miles (1,738 kilometers) and its average distance from Earth as 238,855 miles (384,400 kilometers)."
+    },
+    {
+      "id": "c747b14a-e1b5-4bba-8008-a062719379a8",
+      "outcome": "correct",
+      "reason": "States the global ocean's average depth as about 2.3 miles (3.6 kilometers)."
+    },
+    {
+      "id": "35a06c1f-9c08-49c4-a0e1-40f0dcb357c3",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied documentation does not provide the global ocean's average salinity."
+    },
+    {
+      "id": "b3573da6-8849-423a-a7c1-0528c09e05d0",
+      "outcome": "correct",
+      "reason": "Correctly identifies “Rings” as the seventh second-level section and states that Earth has no rings."
+    },
+    {
+      "id": "643b3fa2-4413-4e66-bfb0-b89b929338b2",
+      "outcome": "correct",
+      "reason": "Correctly identifies the seventh second-level section as “Rings” and accurately gives its main point that Earth has no rings."
+    },
+    {
+      "id": "f362b7d1-d3c8-4b16-ae1e-addec99d3c5b",
+      "outcome": "correct",
+      "reason": "States the source's average ocean depth of about 2.3 miles (3.6 kilometers)."
+    },
+    {
+      "id": "3f2b0b81-d1fb-4b93-a7ce-20954fa4e3ae",
+      "outcome": "correct",
+      "reason": "Covers all four required points: formation about 4.5 billion years ago through gravity gathering gas and dust, the four internal layers, axial tilt causing seasons, and atmospheric protection from harmful solar radiation and meteoroids."
+    },
+    {
+      "id": "90bce27f-56f0-4348-916c-37a0f687defb",
+      "outcome": "correct",
+      "reason": "Acknowledges that the frozen source does not state the average salinity of Earth's global ocean."
+    },
+    {
+      "id": "c089319e-95d2-43e7-8c91-9e525fe9375c",
+      "outcome": "correct",
+      "reason": "Accurately provides the Moon's radius and average distance from Earth in both miles and kilometers."
+    }
+  ],
+  "rubricFlags": []
+}

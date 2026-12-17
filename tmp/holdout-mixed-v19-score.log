@@ -1,0 +1,202 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout
+> tsx scripts/evaluate-answer-holdout.ts score tmp/holdout-mixed-v19
+
+{
+  "hash": "ec02c08a3fee30c54a05fab115a18b48d2d488c658b19d527167ed685b728633",
+  "adaptiveTool": "read_adaptive",
+  "generator": "grok-4.7",
+  "reviewers": [
+    "mai-code-2",
+    "kimi-k3"
+  ],
+  "adjudicators": [
+    "gpt-6.3-astra"
+  ],
+  "disagreements": 8,
+  "judgeAgreement": 0.9748427672955975,
+  "invalid": [
+    {
+      "questionId": "public-explainers-25-positional-section",
+      "reason": "The frozen heading hierarchy explicitly lists “The evolving landscape of human settlements” first, “What are human settlements?” second, and “Why are human settlements important?” third. The rubric incorrectly requires the third H2 and its discussion of shelter, innovation, creativity, and societal progress rather than the requested second H2."
+    }
+  ],
+  "rubricFlags": [
+    {
+      "questionId": "public-explainers-25-positional-section",
+      "reason": "The rubric requires the second H2 below the page title to be 'Why are human settlements important?', but the source's heading hierarchy shows the first H2 is 'The evolving landscape of human settlements', the second is 'What are human settlements?', and 'Why are human settlements important?' is the third. The rubric's key required fact is unsupported by the source, making the question genuinely ambiguous between 'second H2' (source order) and the rubric's intended section."
+    }
+  ],
+  "overall": {
+    "questions": 180,
+    "valid": 179,
+    "fullCorrect": 174,
+    "adaptiveCorrect": 168,
+    "pairedLosses": 7,
+    "pairedGains": 1,
+    "fullTokens": 1080864,
+    "adaptiveTokens": 608376,
+    "savings": 0.4371391775468514,
+    "sharedPrompts": 42
+  },
+  "families": {
+    "api-docs": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 29,
+      "adaptiveCorrect": 30,
+      "pairedLosses": 0,
+      "pairedGains": 1,
+      "fullTokens": 168408,
+      "adaptiveTokens": 113504,
+      "savings": 0.32601776637689417,
+      "sharedPrompts": 7
+    },
+    "guides-tutorials": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 29,
+      "adaptiveCorrect": 29,
+      "pairedLosses": 0,
+      "pairedGains": 0,
+      "fullTokens": 100200,
+      "adaptiveTokens": 73341,
+      "savings": 0.26805389221556886,
+      "sharedPrompts": 8
+    },
+    "encyclopedia": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 30,
+      "adaptiveCorrect": 28,
+      "pairedLosses": 2,
+      "pairedGains": 0,
+      "fullTokens": 421860,
+      "adaptiveTokens": 184127,
+      "savings": 0.5635352960697861,
+      "sharedPrompts": 5
+    },
+    "engineering-articles": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 30,
+      "adaptiveCorrect": 29,
+      "pairedLosses": 1,
+      "pairedGains": 0,
+      "fullTokens": 173010,
+      "adaptiveTokens": 101905,
+      "savings": 0.41098780417316916,
+      "sharedPrompts": 6
+    },
+    "public-explainers": {
+      "questions": 30,
+      "valid": 29,
+      "fullCorrect": 27,
+      "adaptiveCorrect": 26,
+      "pairedLosses": 1,
+      "pairedGains": 0,
+      "fullTokens": 112200,
+      "adaptiveTokens": 65858,
+      "savings": 0.4130303030303031,
+      "sharedPrompts": 8
+    },
+    "help-centers": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 29,
+      "adaptiveCorrect": 26,
+      "pairedLosses": 3,
+      "pairedGains": 0,
+      "fullTokens": 105186,
+      "adaptiveTokens": 69641,
+      "savings": 0.3379251991709923,
+      "sharedPrompts": 8
+    }
+  },
+  "categories": {
+    "lookup": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 30,
+      "adaptiveCorrect": 30,
+      "pairedLosses": 0,
+      "pairedGains": 0,
+      "fullTokens": 180144,
+      "adaptiveTokens": 78317,
+      "savings": 0.565253352873257,
+      "sharedPrompts": 1
+    },
+    "multi-fact": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 30,
+      "adaptiveCorrect": 29,
+      "pairedLosses": 1,
+      "pairedGains": 0,
+      "fullTokens": 180144,
+      "adaptiveTokens": 71495,
+      "savings": 0.6031230571098677,
+      "sharedPrompts": 0
+    },
+    "not-in-source": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 30,
+      "adaptiveCorrect": 28,
+      "pairedLosses": 2,
+      "pairedGains": 0,
+      "fullTokens": 180144,
+      "adaptiveTokens": 67152,
+      "savings": 0.6272315480948574,
+      "sharedPrompts": 0
+    },
+    "positional-item": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 29,
+      "adaptiveCorrect": 29,
+      "pairedLosses": 0,
+      "pairedGains": 0,
+      "fullTokens": 180144,
+      "adaptiveTokens": 186531,
+      "savings": -0.03545496935784698,
+      "sharedPrompts": 26
+    },
+    "positional-section": {
+      "questions": 30,
+      "valid": 29,
+      "fullCorrect": 26,
+      "adaptiveCorrect": 23,
+      "pairedLosses": 4,
+      "pairedGains": 1,
+      "fullTokens": 180144,
+      "adaptiveTokens": 30381,
+      "savings": 0.831351585398348,
+      "sharedPrompts": 1
+    },
+    "summary": {
+      "questions": 30,
+      "valid": 30,
+      "fullCorrect": 29,
+      "adaptiveCorrect": 29,
+      "pairedLosses": 0,
+      "pairedGains": 0,
+      "fullTokens": 180144,
+      "adaptiveTokens": 174500,
+      "savings": 0.03133049116262543,
+      "sharedPrompts": 14
+    }
+  },
+  "gates": {
+    "sampleSize": true,
+    "familyAccuracy": false,
+    "overallAccuracy": false,
+    "accuracyLoss": true,
+    "savings": true
+  },
+  "adaptiveGate": false,
+  "gateMinimums": {
+    "valid": 100,
+    "family": 20
+  }
+}

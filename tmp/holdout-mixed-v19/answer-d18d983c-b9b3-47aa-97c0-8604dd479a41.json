@@ -1,0 +1,6 @@
+{
+  "id": "d18d983c-b9b3-47aa-97c0-8604dd479a41",
+  "answer": "The documentation does not state United Airlines’ actual monthly AWS bill for this replication pipeline in production. It only notes that pay-per-use serverless components keep spend tied to usage, and that latency can be traded against cost by adjusting the Firehose buffer interval.",
+  "model": "grok-4.7",
+  "signature": "50c3fd006d5274658f830924e297ddbbe9a02f24e577c69c0e64fcdd97d63a41"
+}

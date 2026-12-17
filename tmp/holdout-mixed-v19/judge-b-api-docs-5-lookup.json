@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "3a353947-777f-4168-8876-284aa125be7c",
+      "outcome": "correct",
+      "reason": "Correctly states the source does not establish a maximum jobs-per-pipeline limit; the additional note about the subscription limit of 2 is supported in-source and not misleading."
+    },
+    {
+      "id": "0c1ea800-1414-4271-9e62-9c63473fb891",
+      "outcome": "correct",
+      "reason": "Correctly states child pipelines are not automatically deleted; supporting details about cache expiry and related objects match the source."
+    },
+    {
+      "id": "60e70cc7-008e-4fa9-b5a9-803b6685acee",
+      "outcome": "correct",
+      "reason": "Identifies the fourth H2 (How pipeline duration is calculated) and correctly explains exclusion of queue time, counting only the latest run of retried jobs, and the union-based treatment of overlaps with the worked example."
+    },
+    {
+      "id": "3736cd5a-4dc5-4918-a633-ea2587ab8651",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: YAML keyword definition in the project config file, stage-based vs needs-based scheduling contrast, details page showing every job, and the three API capability areas. Additional details are source-supported and not misleading."
+    },
+    {
+      "id": "8bdf8310-076f-4ff0-8b3e-f21e496ba9b5",
+      "outcome": "correct",
+      "reason": "Correctly states child pipelines are not automatically deleted when the parent is deleted, with accurate supporting details from the source."
+    },
+    {
+      "id": "30d1f8ed-4f3f-450c-aaf9-446ee2a7f367",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges the source does not specify a maximum number of jobs per pipeline on GitLab.com."
+    },
+    {
+      "id": "a4b6196c-c982-41a8-91f1-0f5f9dcde4cc",
+      "outcome": "correct",
+      "reason": "Identifies the fourth H2 (How pipeline duration is calculated) and accurately covers queue-time exclusion, latest-run-only counting for retried jobs, and union-based overlap handling with the example."
+    },
+    {
+      "id": "09c8d2c6-dda6-485a-bf4e-cf9ea55d6624",
+      "outcome": "correct",
+      "reason": "Correctly states pipeline ID is unique across the instance and IID is unique only within the project."
+    },
+    {
+      "id": "f9065bfb-386b-4313-b52f-060974551b79",
+      "outcome": "correct",
+      "reason": "The filter list order is Trigger author, Pipeline name, Branch name; correctly identifies Branch name as third."
+    },
+    {
+      "id": "58878ed7-0f7b-42d3-aa36-22d4ae308481",
+      "outcome": "correct",
+      "reason": "Correctly distinguishes instance-wide uniqueness of pipeline ID from project-scoped uniqueness of pipeline IID."
+    }
+  ],
+  "rubricFlags": []
+}

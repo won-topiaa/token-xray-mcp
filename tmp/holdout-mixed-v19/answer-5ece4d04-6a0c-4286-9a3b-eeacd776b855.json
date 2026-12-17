@@ -1,0 +1,6 @@
+{
+  "id": "5ece4d04-6a0c-4286-9a3b-eeacd776b855",
+  "answer": "The third data row lists the resource `configmaps`. Its short name is `cm`.",
+  "model": "grok-4.7",
+  "signature": "80d573d8b17dacb1fa09ef2edd3aeebd1e5b721842d84d15c9c22b4b22d7415e"
+}

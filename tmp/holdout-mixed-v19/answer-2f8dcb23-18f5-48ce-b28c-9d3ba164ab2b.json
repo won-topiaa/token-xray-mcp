@@ -1,0 +1,6 @@
+{
+  "id": "2f8dcb23-18f5-48ce-b28c-9d3ba164ab2b",
+  "answer": "The app uses the Snowflake Python connector’s `execute_async()` method.",
+  "model": "grok-4.7",
+  "signature": "8f67bb2a63f00217928b2a99332af983b6a0c95a24b5f3d8e383a7de9aeeda84"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "06fee2d7-4731-44d1-ac1f-553fa9ed5368",
+  "answer": "No. Recipients do not need 1Password; items can be shared with anyone. The sender can control when the link expires and who can access it.",
+  "model": "grok-4.7",
+  "signature": "ebb204faa475bf444b62d68cc6c0719498f746c718b73b9f080e494a330c385a"
+}

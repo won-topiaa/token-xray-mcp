@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "083d4cc8-7ff0-43d2-8c42-c0e51d1badc2",
+      "outcome": "correct",
+      "reason": "Covers both ways to obtain a repository, explains that git init creates .git while leaving files untracked, and states that cloning downloads the full project history by default rather than only a working copy."
+    },
+    {
+      "id": "8416bba9-1d7b-49ba-9372-600e8e876d00",
+      "outcome": "correct",
+      "reason": "Correctly identifies libgit2 as the default directory and shows that a desired alternate destination is supplied as an argument after the URL."
+    },
+    {
+      "id": "2c219a74-bfb6-425d-89f9-38e954de9366",
+      "outcome": "correct",
+      "reason": "Correctly identifies Getting a Git Repository as the first H2 and accurately summarizes its two methods for obtaining a local repository."
+    },
+    {
+      "id": "3a37fd6b-e536-44a5-960e-dbfddf36144c",
+      "outcome": "correct",
+      "reason": "Gives the exact repository URL shown in the first libgit2 cloning example."
+    },
+    {
+      "id": "07d7278f-6a5e-4e08-a3bc-c77871175113",
+      "outcome": "correct",
+      "reason": "Includes all required summary points: initialization or cloning, creation of .git without initial file tracking, and cloning of the project history by default."
+    },
+    {
+      "id": "6f7eb0d8-09d6-4a90-a214-f4c24b6eee71",
+      "outcome": "correct",
+      "reason": "Identifies the second method exactly as cloning an existing Git repository from elsewhere."
+    },
+    {
+      "id": "0d4e460c-da6e-4f0c-af14-a240c70214fd",
+      "outcome": "correct",
+      "reason": "Correctly names the first H2 and explains the two repository-acquisition methods; its additional subsection details are supported by the source."
+    },
+    {
+      "id": "c9455c8e-d622-4ea7-bf17-c019c1b540af",
+      "outcome": "correct",
+      "reason": "Correctly identifies cloning an existing Git repository from elsewhere as the second method."
+    },
+    {
+      "id": "f46dd47e-d82c-4281-9075-6e8dbe817fe7",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied documentation does not establish what happens when cloning into an existing nonempty destination and avoids inventing behavior."
+    },
+    {
+      "id": "179c52fe-c75f-4725-8622-7954a8fd8258",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that the supplied documentation does not say what happens with an existing nonempty destination."
+    },
+    {
+      "id": "70b8c3a9-eadf-4847-b579-e499c09ce11b",
+      "outcome": "correct",
+      "reason": "States that the default directory is libgit2 and correctly explains the extra destination-name argument with the mylibgit example."
+    }
+  ],
+  "rubricFlags": []
+}

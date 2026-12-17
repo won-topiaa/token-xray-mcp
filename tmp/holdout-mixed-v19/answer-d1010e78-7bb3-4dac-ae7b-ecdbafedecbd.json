@@ -1,0 +1,6 @@
+{
+  "id": "d1010e78-7bb3-4dac-ae7b-ecdbafedecbd",
+  "answer": "When a request’s `fields` selection is valid, the server returns HTTP `200 OK` along with the requested data. When that selection has an error or is otherwise invalid, the server returns HTTP `400 Bad Request` along with an error message describing what was wrong with the fields selection (for example, `\"Invalid field selection a/b\"`).",
+  "model": "grok-4.7",
+  "signature": "a87820f2bcd3071bd46dec52d8fbc0804f59d26368443357b7a6b9af73dec59a"
+}

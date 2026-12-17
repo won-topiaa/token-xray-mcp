@@ -1,0 +1,1596 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "8359fb04-bc68-4373-8393-e0b379aed977",
+      "outcome": "correct",
+      "reason": "Correctly identifies the default configuration path as a file named `config` in `$HOME/.kube`, equivalently `$HOME/.kube/config`, and accurately mentions the supported overrides."
+    },
+    {
+      "id": "c9259c5b-1dc3-4202-82aa-df0eca8999be",
+      "outcome": "correct",
+      "reason": "Correctly states that resource types are case-insensitive and resource names are case-sensitive, with accurate supporting details."
+    },
+    {
+      "id": "43fcc5f8-a78b-4c47-a88b-4d4f09f70791",
+      "outcome": "correct",
+      "reason": "Correctly states both capitalization rules and accurately describes equivalent resource type forms."
+    },
+    {
+      "id": "ee86f732-cb7e-4a11-ade3-2fcf27fa57f0",
+      "outcome": "correct",
+      "reason": "Correctly identifies Operations as the third H2 and states that it supplies short descriptions and general syntax for kubectl operations."
+    },
+    {
+      "id": "83f9dda3-89ea-41ac-b639-1c267da618c0",
+      "outcome": "correct",
+      "reason": "Correctly identifies Operations as the requested section and accurately describes the table it provides."
+    },
+    {
+      "id": "e1ff6a0c-8fd8-409c-b079-194c4e812c63",
+      "outcome": "correct",
+      "reason": "Clearly states that the frozen page does not establish precedence when multiple kubeconfig files contain a context with the same name."
+    },
+    {
+      "id": "2dc1eec2-d7fd-4d25-b999-7d21d1bf1820",
+      "outcome": "correct",
+      "reason": "Covers every required summary point: API access to the control plane, command syntax, in-cluster namespace override precedence, default and selectable output formats, and `kubectl plugin list`, without material falsehoods."
+    },
+    {
+      "id": "c8e40895-cdbc-47fe-b133-f702072702e4",
+      "outcome": "correct",
+      "reason": "Correctly identifies `$HOME/.kube/config` as the default configuration file and accurately notes the override mechanisms."
+    },
+    {
+      "id": "916c85c9-ec71-419b-9cad-62cea7683da6",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that the supplied page does not specify conflict precedence for identically named contexts across KUBECONFIG files."
+    },
+    {
+      "id": "5ece4d04-6a0c-4286-9a3b-eeacd776b855",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third resource table data row as `configmaps` with short name `cm`."
+    },
+    {
+      "id": "61cd7d92-49cc-4df5-9990-c50f89450017",
+      "outcome": "correct",
+      "reason": "It states both required facts: a valueless Boolean flag becomes true regardless of its default, and a true-defaulting flag must be explicitly set to false."
+    },
+    {
+      "id": "cd33ebe4-c2c6-43d8-bfbb-94ba401f0e10",
+      "outcome": "correct",
+      "reason": "It correctly identifies Docker 20.10 as the version from which experimental CLI features are enabled by default."
+    },
+    {
+      "id": "32e7d2a8-d38a-4580-8728-25c7408d308d",
+      "outcome": "correct",
+      "reason": "It correctly identifies Subcommands as the last level-two section and explains that it lists Docker subcommands with brief descriptions."
+    },
+    {
+      "id": "bfa81de0-4b63-44eb-8ac8-db87079dce9d",
+      "outcome": "correct",
+      "reason": "It clearly states that the source gives no maximum total byte size, while accurately limiting the rest of its answer to the documented header format and behavior."
+    },
+    {
+      "id": "cda86741-c3bf-43fe-aebf-f7bbd13a5850",
+      "outcome": "correct",
+      "reason": "It identifies the last level-two heading as Subcommands and accurately describes the section's command-and-description table."
+    },
+    {
+      "id": "83ccf883-337d-460f-9b15-35a8771de9b5",
+      "outcome": "correct",
+      "reason": "It covers all three required points: use --help, apply command-line-over-environment-over-config precedence, and pass -H or --host for a one-invocation daemon socket."
+    },
+    {
+      "id": "22fa3ce3-cf33-41f1-85af-a0ced8134f01",
+      "outcome": "correct",
+      "reason": "It correctly acknowledges that the supplied documentation does not provide a maximum total byte size for DOCKER_CUSTOM_HEADERS."
+    },
+    {
+      "id": "61669769-bbd2-4fea-b92c-55719b43e43e",
+      "outcome": "correct",
+      "reason": "It correctly identifies DOCKER_CONFIG as the third data row and states that it specifies the location of the client configuration files."
+    },
+    {
+      "id": "c4ccbb4e-90d2-4838-b040-abf8601a20d6",
+      "outcome": "correct",
+      "reason": "It gives both required Boolean-flag rules accurately and includes a supported false-setting example."
+    },
+    {
+      "id": "76026ad8-386c-4258-9593-3f076a13a404",
+      "outcome": "correct",
+      "reason": "It correctly states that experimental CLI features are enabled by default starting with Docker 20.10 and require no configuration."
+    },
+    {
+      "id": "0dc831f3-c51c-4d92-b32b-7953e3ce8e86",
+      "outcome": "correct",
+      "reason": "Correctly identifies `defaultObjectAccessControls` as the third PATCH-supported resource in the documented list."
+    },
+    {
+      "id": "d1010e78-7bb3-4dac-ae7b-ecdbafedecbd",
+      "outcome": "correct",
+      "reason": "Correctly states that a valid `fields` selection returns 200 OK with requested data, while an invalid selection returns 400 Bad Request with an explanatory error."
+    },
+    {
+      "id": "14f11544-9a72-4aef-882b-cad4a1dfc59a",
+      "outcome": "correct",
+      "reason": "Covers all required summary points: the JSON-backed programmatic interface, `fields` partial responses, PATCH for targeted metadata updates, and `?`/`&` URL query syntax. All additional claims are supported by the source."
+    },
+    {
+      "id": "e2450628-df1a-4224-8c09-f88e65751c48",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third H2 as `Query parameters` and explains that query strings begin with `?name=value` and use `&` between additional parameters."
+    },
+    {
+      "id": "3b46ddb3-36a4-4295-9188-7d77262fc683",
+      "outcome": "correct",
+      "reason": "Includes every required summary fact and accurately adds source-supported details about the API audience, field-selection syntax, PATCH semantics, responses, and query URL construction."
+    },
+    {
+      "id": "6b931587-2b6e-4ae1-b532-99470c202575",
+      "outcome": "correct",
+      "reason": "Names the third H2, `Query parameters`, and correctly explains appending parameters with `?` and separating further parameters with `&`."
+    },
+    {
+      "id": "1763fda2-3145-42e7-916b-2fcdbffadb5b",
+      "outcome": "correct",
+      "reason": "Correctly gives `defaultObjectAccessControls` as the third resource in the PATCH-supported resource list."
+    },
+    {
+      "id": "b759b69d-6401-42aa-90a3-f1f8ead53d7b",
+      "outcome": "correct",
+      "reason": "Accurately reports 200 OK with requested data for a valid selection and 400 Bad Request with an explanatory message for an invalid selection."
+    },
+    {
+      "id": "2dab8edd-ea62-4e88-8a70-439230135ced",
+      "outcome": "correct",
+      "reason": "Clearly states that the frozen documentation does not provide a maximum byte length for the URL-encoded `fields` value."
+    },
+    {
+      "id": "129abd98-d3bc-4ece-a732-0d690211f865",
+      "outcome": "correct",
+      "reason": "Correctly identifies the current release as v1, exactly as stated in the source."
+    },
+    {
+      "id": "79096b1b-44ec-45e6-bdf7-dd97a5a502f2",
+      "outcome": "correct",
+      "reason": "Correctly identifies v1 as the current Cloud Storage JSON API release."
+    },
+    {
+      "id": "d4e709e3-62be-4fd6-8c86-8b35609a471e",
+      "outcome": "correct",
+      "reason": "Appropriately acknowledges that the supplied documentation does not state a maximum supported byte length."
+    },
+    {
+      "id": "9c534481-b620-476f-b56b-8649472fb030",
+      "outcome": "correct",
+      "reason": "Correctly identifies “Planning Modes” as the third H2 section and explains both alternatives: destroy mode removes existing remote objects, while refresh-only reconciles state and root outputs with external changes. Its additional details are supported by the source."
+    },
+    {
+      "id": "ba5f439b-c535-4d23-8959-53a08170e059",
+      "outcome": "correct",
+      "reason": "Covers all four required points: plan previews without applying, routine work generally needs no special options, targeting is exceptional because it can hide drift, and saved plans are potentially sensitive because values are stored in cleartext."
+    },
+    {
+      "id": "70e3863f-8d78-4944-acdc-c8e112d431b7",
+      "outcome": "correct",
+      "reason": "Correctly states that planning defaults to 10 concurrent operations."
+    },
+    {
+      "id": "8fa91a09-3647-44ee-b192-c7aa7bc51b64",
+      "outcome": "correct",
+      "reason": "Correctly states that the default `-parallelism` limit is 10."
+    },
+    {
+      "id": "2e821206-ec8d-4b43-bbf4-00b879a5a118",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third data row as `~`, “In-place update,” which updates the resource without destroying and recreating it."
+    },
+    {
+      "id": "99197d5f-ef67-4bf6-9573-0096905d81f4",
+      "outcome": "correct",
+      "reason": "Covers all required summary facts, including preview-only behavior, avoiding routine customization, exceptional-only targeting due to drift risk, and treating saved cleartext plans as sensitive. Its additional operational details are supported."
+    },
+    {
+      "id": "0ef7fa93-2cb1-4abc-85b8-4dab003303a5",
+      "outcome": "correct",
+      "reason": "Explicitly states that the frozen documentation does not provide a maximum saved-plan file size."
+    },
+    {
+      "id": "65942a8c-932f-4262-9705-55e2b954c65b",
+      "outcome": "partial",
+      "reason": "Correctly names “Planning Modes” and the two alternatives, but does not explain their main outcomes: destruction of all existing remote objects versus reconciliation of state and root outputs with external changes."
+    },
+    {
+      "id": "9e820f35-e752-4388-b4dd-9bd4dada1ea7",
+      "outcome": "correct",
+      "reason": "Correctly distinguishes one inline `NAME=VALUE` root-variable assignment per `-var` use from potentially many assignments loaded from a `.tfvars` file by `-var-file`."
+    },
+    {
+      "id": "120b76dc-1ace-401f-8007-28e7bca273e9",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges that the supplied documentation does not specify a maximum saved execution-plan file size."
+    },
+    {
+      "id": "d04b0b2d-91b8-405e-b7dc-f91a6be48777",
+      "outcome": "correct",
+      "reason": "Accurately explains that `-var` supplies one inline root-module variable per use and `-var-file` supplies potentially many root-module values from a `.tfvars` file."
+    },
+    {
+      "id": "58878ed7-0f7b-42d3-aa36-22d4ae308481",
+      "outcome": "correct",
+      "reason": "Correctly states that a pipeline ID is unique across the instance while a pipeline IID is unique only within its project."
+    },
+    {
+      "id": "30d1f8ed-4f3f-450c-aaf9-446ee2a7f367",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied documentation does not provide the requested maximum, which is the source-supported response."
+    },
+    {
+      "id": "f9065bfb-386b-4313-b52f-060974551b79",
+      "outcome": "correct",
+      "reason": "Identifies Branch name as the third listed Pipelines-page filter."
+    },
+    {
+      "id": "60e70cc7-008e-4fa9-b5a9-803b6685acee",
+      "outcome": "correct",
+      "reason": "Gives the correct fourth H2 heading and accurately explains exclusion of queue time and superseded retry runs, plus union-based counting of overlapping periods."
+    },
+    {
+      "id": "3a353947-777f-4168-8876-284aa125be7c",
+      "outcome": "correct",
+      "reason": "States that the source gives no maximum pipeline job count; the additional subscription-limit distinction is accurate and does not invent a job limit."
+    },
+    {
+      "id": "09c8d2c6-dda6-485a-bf4e-cf9ea55d6624",
+      "outcome": "correct",
+      "reason": "Correctly distinguishes instance-wide pipeline ID uniqueness from project-local pipeline IID uniqueness."
+    },
+    {
+      "id": "a4b6196c-c982-41a8-91f1-0f5f9dcde4cc",
+      "outcome": "correct",
+      "reason": "Correctly names the fourth H2 and accurately covers queue-time exclusion, latest-run-only retry treatment, and non-duplicated counting of overlapping intervals."
+    },
+    {
+      "id": "0c1ea800-1414-4271-9e62-9c63473fb891",
+      "outcome": "correct",
+      "reason": "Correctly says child pipelines are not automatically deleted with their parent; the additional deletion effects are supported by the source."
+    },
+    {
+      "id": "3736cd5a-4dc5-4918-a633-ea2587ab8651",
+      "outcome": "correct",
+      "reason": "Covers all required points: YAML configuration, stage-based versus dependency-based scheduling, the pipeline details page showing every job, and API support for basic operations, schedules, and triggered runs. Its additional claims are consistent with the source."
+    },
+    {
+      "id": "8bdf8310-076f-4ff0-8b3e-f21e496ba9b5",
+      "outcome": "correct",
+      "reason": "Correctly states that deleting a parent does not automatically delete child pipelines, with additional accurate details about related deletion effects."
+    },
+    {
+      "id": "d44801cc-5945-40f7-978e-60002e1e739f",
+      "outcome": "correct",
+      "reason": "Covers all five required points: the hello-world repository with a README, the readme-edits branch from main, editing README and committing with a message, opening a pull request comparing the branches, and merging the change into main."
+    },
+    {
+      "id": "b0954e64-4e1c-4f79-9c3d-0893d2cb9bb6",
+      "outcome": "correct",
+      "reason": "Accurately states that a GitHub account is required."
+    },
+    {
+      "id": "f80c1e34-ad96-41a3-8081-03f3cefca9e4",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied documentation does not provide a maximum pull request title length."
+    },
+    {
+      "id": "3259eeb0-eec7-444c-bfba-28433d7f69c9",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third setup action as entering a short description in the Description box."
+    },
+    {
+      "id": "c9d11d77-3988-4fce-990e-e4831a58bb4e",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fifth H2 heading as Step 3: Make and commit changes and explains that README.md is edited on readme-edits and saved as a commit with an explanatory message."
+    },
+    {
+      "id": "6bc4548b-d05c-4d6f-88b0-562ead00682c",
+      "outcome": "correct",
+      "reason": "States both required facts: main is the default branch, and a newly created branch is initially a snapshot of main at that moment."
+    },
+    {
+      "id": "ffa7d03c-573d-4f16-b87f-b3949bbff8dc",
+      "outcome": "correct",
+      "reason": "Acknowledges that the source does not state a maximum title length and accurately describes the information the source does provide."
+    },
+    {
+      "id": "08ba4487-322a-4375-a220-36bf6e865b38",
+      "outcome": "correct",
+      "reason": "Summarizes all five required stages, including committing the README edit with a message and merging the pull request so the change becomes part of main."
+    },
+    {
+      "id": "7bde9114-a60b-4148-9780-f4cfc5d115a4",
+      "outcome": "correct",
+      "reason": "Correctly names main as the default branch and explains that the new branch initially matches its snapshot of main."
+    },
+    {
+      "id": "1c5dd31a-4f7f-4fcf-ad92-6d8f3adf269d",
+      "outcome": "correct",
+      "reason": "Accurately says a GitHub account is required; the additional observation that the source does not specify an account tier is supported and not misleading."
+    },
+    {
+      "id": "083d4cc8-7ff0-43d2-8c42-c0e51d1badc2",
+      "outcome": "correct",
+      "reason": "Covers both ways to obtain a repository, explains that git init creates .git while leaving files untracked, and states that cloning downloads the full project history by default rather than only a working copy."
+    },
+    {
+      "id": "8416bba9-1d7b-49ba-9372-600e8e876d00",
+      "outcome": "correct",
+      "reason": "Correctly identifies libgit2 as the default directory and shows that a desired alternate destination is supplied as an argument after the URL."
+    },
+    {
+      "id": "2c219a74-bfb6-425d-89f9-38e954de9366",
+      "outcome": "correct",
+      "reason": "Correctly identifies Getting a Git Repository as the first H2 and accurately summarizes its two methods for obtaining a local repository."
+    },
+    {
+      "id": "3a37fd6b-e536-44a5-960e-dbfddf36144c",
+      "outcome": "correct",
+      "reason": "Gives the exact repository URL shown in the first libgit2 cloning example."
+    },
+    {
+      "id": "07d7278f-6a5e-4e08-a3bc-c77871175113",
+      "outcome": "correct",
+      "reason": "Includes all required summary points: initialization or cloning, creation of .git without initial file tracking, and cloning of the project history by default."
+    },
+    {
+      "id": "6f7eb0d8-09d6-4a90-a214-f4c24b6eee71",
+      "outcome": "correct",
+      "reason": "Identifies the second method exactly as cloning an existing Git repository from elsewhere."
+    },
+    {
+      "id": "0d4e460c-da6e-4f0c-af14-a240c70214fd",
+      "outcome": "correct",
+      "reason": "Correctly names the first H2 and explains the two repository-acquisition methods; its additional subsection details are supported by the source."
+    },
+    {
+      "id": "c9455c8e-d622-4ea7-bf17-c019c1b540af",
+      "outcome": "correct",
+      "reason": "Correctly identifies cloning an existing Git repository from elsewhere as the second method."
+    },
+    {
+      "id": "f46dd47e-d82c-4281-9075-6e8dbe817fe7",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied documentation does not establish what happens when cloning into an existing nonempty destination and avoids inventing behavior."
+    },
+    {
+      "id": "179c52fe-c75f-4725-8622-7954a8fd8258",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that the supplied documentation does not say what happens with an existing nonempty destination."
+    },
+    {
+      "id": "70b8c3a9-eadf-4847-b579-e499c09ce11b",
+      "outcome": "correct",
+      "reason": "States that the default directory is libgit2 and correctly explains the extra destination-name argument with the mylibgit example."
+    },
+    {
+      "id": "45651112-d698-48d7-b685-9c2ed9f8436c",
+      "outcome": "correct",
+      "reason": "The answer gives both required facts: the default path is `netlify/functions`, relative to the base directory."
+    },
+    {
+      "id": "2a5f3a29-6f80-4d75-b1ba-44cd2d1602ec",
+      "outcome": "incorrect",
+      "reason": "The third H2 section is `Build image selection`, not `More build configuration resources`; the answer identifies a different section and therefore an incorrect main point."
+    },
+    {
+      "id": "d9292099-3ab4-43a9-a812-eb26fedc759e",
+      "outcome": "incorrect",
+      "reason": "The requested third H2 heading is `Build image selection`, not `More build configuration resources`; the supplied main point belongs to the fourth H2 section."
+    },
+    {
+      "id": "368828f2-f97b-481d-8f9f-dc1fb1c89ac9",
+      "outcome": "correct",
+      "reason": "The answer correctly states that configuration-file settings override UI build settings and accurately cites the root-level `netlify.toml` base-directory example."
+    },
+    {
+      "id": "340244ba-dd0c-4b5b-8648-eaec64983c3e",
+      "outcome": "correct",
+      "reason": "The answer clearly acknowledges that the supplied documentation does not specify a build timeout or duration limit."
+    },
+    {
+      "id": "054d16f6-495b-4081-ad85-573852f15182",
+      "outcome": "correct",
+      "reason": "All four required points are covered: pushes trigger builds and CDN deployment, basic setups may need a build command and publish directory, a specific subdirectory uses the base directory, and the selected image applies to production, branch, and Deploy Preview deploys."
+    },
+    {
+      "id": "dd159a90-e71c-4258-9689-31b5c333bb45",
+      "outcome": "correct",
+      "reason": "The second step in the package-directory checklist is `Select Configure`."
+    },
+    {
+      "id": "06daba58-00a6-43c8-9184-8225c265fee8",
+      "outcome": "correct",
+      "reason": "The answer correctly says configuration-file values take precedence over UI values and gives the supported root-level `netlify.toml` base-directory case as an example."
+    },
+    {
+      "id": "a0b50662-c206-4669-97a7-d42b59730c1d",
+      "outcome": "correct",
+      "reason": "The answer correctly identifies `netlify/functions` as the default and says it is relative to the base directory."
+    },
+    {
+      "id": "e2769a2f-53b8-4966-92b3-fbcc20a8cf48",
+      "outcome": "correct",
+      "reason": "The answer appropriately states that the supplied documentation does not provide a single-build timeout duration."
+    },
+    {
+      "id": "41ef1903-c005-42ac-baaf-55b0b062be76",
+      "outcome": "correct",
+      "reason": "It correctly identifies `railway init` as creating an empty project and `railway up` as deploying local code, with an accurate description of upload processing."
+    },
+    {
+      "id": "9263c131-2a31-4aad-a6eb-37d000fea3f8",
+      "outcome": "correct",
+      "reason": "It explicitly states that the frozen source does not provide a maximum compressed upload size and only describes the CLI's scan, compression, and upload behavior."
+    },
+    {
+      "id": "66c406eb-3d13-4126-9581-553fe9b146b0",
+      "outcome": "correct",
+      "reason": "It correctly acknowledges that the documentation does not state a maximum compressed upload size."
+    },
+    {
+      "id": "5fd66fba-9e3f-4102-9da7-e70418148294",
+      "outcome": "correct",
+      "reason": "It correctly identifies the Pro plan as required for private Docker registry deployments."
+    },
+    {
+      "id": "3b40ff83-961e-4909-a2fc-d784f85c3535",
+      "outcome": "correct",
+      "reason": "It correctly names `railway init` for project creation and `railway up` for deploying local code, including the supported upload description."
+    },
+    {
+      "id": "f14ef9b0-f2bf-4291-8f79-04b4488a8c5d",
+      "outcome": "correct",
+      "reason": "It substantively covers GitHub dashboard deployment, CLI upload of local files, Docker-image service provisioning, optional domain generation, and template provisioning, without a material factual contradiction."
+    },
+    {
+      "id": "2ac921af-b5e1-4f29-9f15-649592361f97",
+      "outcome": "correct",
+      "reason": "It accurately states that private Docker registry deployments require the Pro plan."
+    },
+    {
+      "id": "aa635a08-f485-4a2a-8dd6-809f3be2ced5",
+      "outcome": "correct",
+      "reason": "It covers all required deployment paths and end states: GitHub repository deployment, CLI upload, pre-built image provisioning, conditional domain generation, and marketplace template project provisioning."
+    },
+    {
+      "id": "c04fc9fa-5af7-4f1e-925b-5b9965efd9f6",
+      "outcome": "correct",
+      "reason": "RedHat Container Registry is the third entry in the source's registry list."
+    },
+    {
+      "id": "e162d91d-e1fe-4538-ac77-97382702ded5",
+      "outcome": "correct",
+      "reason": "It identifies “The canvas” as the fourth H2 heading and accurately explains that the canvas centrally controls infrastructure, environments, and deployments."
+    },
+    {
+      "id": "901beca4-5f1f-4f0d-90ac-59c008712550",
+      "outcome": "correct",
+      "reason": "It gives the correct fourth H2 heading and accurately describes the project canvas as mission control for infrastructure, environments, and deployments."
+    },
+    {
+      "id": "c7c68269-d3b3-4d6f-9de7-eba02b673747",
+      "outcome": "correct",
+      "reason": "It gives the exact command `npx skills add supabase/agent-skills` and correctly notes that it is run from the project root."
+    },
+    {
+      "id": "f91a22b2-e79c-40d6-a912-179aa6cc9b31",
+      "outcome": "correct",
+      "reason": "It correctly states that `.env.example` is renamed to `.env.local` and names both required connection variables."
+    },
+    {
+      "id": "b5a703f9-fecf-467c-885d-12047eecdf0d",
+      "outcome": "correct",
+      "reason": "It clearly states that the supplied documentation does not specify a minimum Node.js version."
+    },
+    {
+      "id": "b6ad14ab-4e61-45a3-bfb5-e1b2c6a0ffa3",
+      "outcome": "correct",
+      "reason": "It gives the exact optional Agent Skills installation command and identifies the project root as the location from which to run it."
+    },
+    {
+      "id": "fefb8ca0-bb80-4916-ae31-6a9bb172e191",
+      "outcome": "correct",
+      "reason": "It covers all four required points: Dashboard project creation, SQL Editor setup of the secured and seeded table, scaffolding with the `with-supabase` template, and querying and rendering all instruments through the server client. Its additional details are supported by the source."
+    },
+    {
+      "id": "39ed542c-b12d-423b-8482-8acad747cd86",
+      "outcome": "correct",
+      "reason": "It identifies the eighth H2 as `8. Start the app` and accurately gives the command, URL, and expected result."
+    },
+    {
+      "id": "0b8bb0c7-9a6e-4c4a-a858-c7f3fe1a939c",
+      "outcome": "correct",
+      "reason": "It correctly acknowledges that the frozen source does not state a minimum Node.js version."
+    },
+    {
+      "id": "3eac0a4f-86a1-4184-ac01-ba3667a000c0",
+      "outcome": "correct",
+      "reason": "It correctly names `8. Start the app` as the eighth H2 and states that `npm run dev` is followed by opening the specified instruments URL."
+    },
+    {
+      "id": "c5806d1b-aebc-43c4-b7f9-a0a6cbea9fc3",
+      "outcome": "correct",
+      "reason": "It accurately identifies both the old and new environment filenames and both connection variable names."
+    },
+    {
+      "id": "955a41ac-5dd8-43db-af5d-95b779e77750",
+      "outcome": "correct",
+      "reason": "It correctly identifies the second checklist item as setting Supabase credentials as deployment-platform environment variables rather than committing them to source control."
+    },
+    {
+      "id": "d9f34b34-ec45-414a-b844-ae81967dce58",
+      "outcome": "correct",
+      "reason": "Accurately identifies 1861–1890 as the baseline years and correctly characterizes their use as an estimate relative to pre-industrial times."
+    },
+    {
+      "id": "d29bdb1a-3739-4cc8-8479-8993fd195e19",
+      "outcome": "correct",
+      "reason": "Clearly states that the frozen source does not provide Germany’s total consumption-based CO₂ emissions for 2025; the additional explanation of consumption-based emissions is accurate."
+    },
+    {
+      "id": "b1c86721-3a93-4752-969c-77d4f1b082dd",
+      "outcome": "correct",
+      "reason": "Covers all four required points: human emissions as the primary warming driver, rapidly rising but still-rising fossil emissions, policies reducing warming yet tracking about 2.7°C by 2100, and the limitations of single emission metrics. Added details are supported by the source."
+    },
+    {
+      "id": "3caf293d-39bc-468a-919e-b5effe699466",
+      "outcome": "correct",
+      "reason": "Covers every required summary point and adds only source-supported context about temperature, policy pledges, emissions accounting, and trade adjustment."
+    },
+    {
+      "id": "157c28e8-091b-4948-8324-20b9e5912119",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that the supplied documentation does not contain the requested Germany figure for 2025."
+    },
+    {
+      "id": "d7880568-df78-494f-b495-4041d47e8909",
+      "outcome": "correct",
+      "reason": "Identifies the last second-level section as “Country Profiles” and accurately explains that it lets readers explore a chosen country’s metrics and compare them with other countries across time."
+    },
+    {
+      "id": "64de7f24-2ee7-4537-adda-68008616a963",
+      "outcome": "correct",
+      "reason": "Gives the exact title of the third chart in the catalog: “Temperature change relative to the pre-industrial period.”"
+    },
+    {
+      "id": "a4bf6cdb-ccf9-4467-9ee4-01db8a667230",
+      "outcome": "correct",
+      "reason": "Accurately states that UK domestic emissions have roughly halved since 1970 and EU emissions have fallen by more than one-quarter."
+    },
+    {
+      "id": "5dc5d9af-84f0-4a72-994b-aff27473a679",
+      "outcome": "correct",
+      "reason": "Accurately gives 1861–1890 as the average period used for the global-temperature baseline."
+    },
+    {
+      "id": "8743fc4c-762f-459b-b377-b9f6f83655ee",
+      "outcome": "correct",
+      "reason": "Correctly identifies “Country Profiles” and describes its purpose of exploring and comparing chosen-country emissions metrics in the present and past."
+    },
+    {
+      "id": "8ae7cdb9-9d36-4821-bd03-cea1d0bdcbc5",
+      "outcome": "correct",
+      "reason": "Correctly names the third chart in the catalog as “Temperature change relative to the pre-industrial period.”"
+    },
+    {
+      "id": "2981ee97-74d0-463b-977d-87c1e422acb4",
+      "outcome": "correct",
+      "reason": "Supplies both required facts accurately: UK domestic emissions roughly halved since 1970, while EU emissions fell by more than one-quarter."
+    },
+    {
+      "id": "0d015643-69a0-41f0-8863-81a3e656823b",
+      "outcome": "correct",
+      "reason": "Identifies the second checklist entry as “We're On It” and includes both its rocky, solid, dynamic surface and water covering most of Earth."
+    },
+    {
+      "id": "3d448488-e1cc-4500-9e7a-9c744dc80f12",
+      "outcome": "correct",
+      "reason": "Gives the Moon's radius as 1,080 miles (1,738 kilometers) and its average distance from Earth as 238,855 miles (384,400 kilometers)."
+    },
+    {
+      "id": "c747b14a-e1b5-4bba-8008-a062719379a8",
+      "outcome": "correct",
+      "reason": "States the global ocean's average depth as about 2.3 miles (3.6 kilometers)."
+    },
+    {
+      "id": "35a06c1f-9c08-49c4-a0e1-40f0dcb357c3",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied documentation does not provide the global ocean's average salinity."
+    },
+    {
+      "id": "b3573da6-8849-423a-a7c1-0528c09e05d0",
+      "outcome": "correct",
+      "reason": "Correctly identifies “Rings” as the seventh second-level section and states that Earth has no rings."
+    },
+    {
+      "id": "643b3fa2-4413-4e66-bfb0-b89b929338b2",
+      "outcome": "correct",
+      "reason": "Correctly identifies the seventh second-level section as “Rings” and accurately gives its main point that Earth has no rings."
+    },
+    {
+      "id": "f362b7d1-d3c8-4b16-ae1e-addec99d3c5b",
+      "outcome": "correct",
+      "reason": "States the source's average ocean depth of about 2.3 miles (3.6 kilometers)."
+    },
+    {
+      "id": "3f2b0b81-d1fb-4b93-a7ce-20954fa4e3ae",
+      "outcome": "correct",
+      "reason": "Covers all four required points: formation about 4.5 billion years ago through gravity gathering gas and dust, the four internal layers, axial tilt causing seasons, and atmospheric protection from harmful solar radiation and meteoroids."
+    },
+    {
+      "id": "90bce27f-56f0-4348-916c-37a0f687defb",
+      "outcome": "correct",
+      "reason": "Acknowledges that the frozen source does not state the average salinity of Earth's global ocean."
+    },
+    {
+      "id": "c089319e-95d2-43e7-8c91-9e525fe9375c",
+      "outcome": "correct",
+      "reason": "Accurately provides the Moon's radius and average distance from Earth in both miles and kilometers."
+    },
+    {
+      "id": "57611ed3-dc44-477b-9e12-ac9b8d09ac59",
+      "outcome": "correct",
+      "reason": "Correctly states that the source names Wolfram Language's Fibonacci function but does not provide its time complexity."
+    },
+    {
+      "id": "3a4cf832-5d1b-48cf-9e31-80fb300e39bd",
+      "outcome": "correct",
+      "reason": "Correctly identifies 511 as the number of terms displayed in the binary plot."
+    },
+    {
+      "id": "c64248f9-3dfd-433b-847b-de78ac0873f3",
+      "outcome": "correct",
+      "reason": "Correctly identifies the heading as Further Details and covers both unique Layman permutations and the decimal and binary index-ending results."
+    },
+    {
+      "id": "3228a9cc-6f33-4d21-aeef-27bdac959e3f",
+      "outcome": "correct",
+      "reason": "States both required facts: breeding begins at two months, and the rhythmic patterns use one-beat and two-beat notes or syllables."
+    },
+    {
+      "id": "e52a7e8a-662a-4d9d-8471-5cb6d2f521ae",
+      "outcome": "correct",
+      "reason": "Covers the linear recurrence, convergence to the golden ratio, the listed decimal and binary indices, and the scrambled Fibonacci clue in The Da Vinci Code."
+    },
+    {
+      "id": "4485fd8e-b42a-4003-8045-e62f2c577df1",
+      "outcome": "correct",
+      "reason": "Correctly gives both the two-month rabbit breeding age and the one-beat/two-beat rhythmic lengths."
+    },
+    {
+      "id": "0985ff25-8e7d-45ea-b8fc-8eee4779bad5",
+      "outcome": "partial",
+      "reason": "Correctly identifies Further Details and discusses Layman-permutation uniqueness and index-ending terms, but does not explicitly identify the decimal and binary treatments or the corresponding index findings."
+    },
+    {
+      "id": "29914ea1-3b7b-4561-aa32-5bf836d17e02",
+      "outcome": "correct",
+      "reason": "Includes every required summary point: recurrence definition, convergence of ratios to the golden ratio, decimal and binary index lists, and the scrambled Fibonacci clue in The Da Vinci Code."
+    },
+    {
+      "id": "5ec09b25-89d1-487f-ad5d-9215744cacff",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that no asymptotic time complexity for Fibonacci[n] is stated, while accurately noting the limited implementation information supplied by the source."
+    },
+    {
+      "id": "f3183211-9512-4485-9af7-c618fa24e120",
+      "outcome": "correct",
+      "reason": "Correctly states that the binary plot displays the first 511 Fibonacci terms."
+    },
+    {
+      "id": "b5891888-1bd1-4425-beef-03598dd9d25c",
+      "outcome": "correct",
+      "reason": "A079343 is the OEIS identifier in the third data row of the residues table."
+    },
+    {
+      "id": "ed720e5e-99f9-4401-8595-38b2874f518c",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fourth top-level section as “Procedural extensions” and accurately contrasts core SQL’s set-based, declarative nature with procedural extensions that add control flow."
+    },
+    {
+      "id": "9f50364a-a514-4bf3-afde-83ce2ac3531a",
+      "outcome": "correct",
+      "reason": "Covers all four required points: SQL’s purpose, its IBM originators, portability problems from vendor differences, and SQL’s list-like rows versus the relational model’s sets of tuples."
+    },
+    {
+      "id": "3d158e7e-9ad7-40f7-96f7-09e10c2dc1b9",
+      "outcome": "correct",
+      "reason": "Appropriately states that the supplied source does not provide the requested SQL:2023 identifier-length limit."
+    },
+    {
+      "id": "def43b48-2380-46fb-b34a-5195b810fc79",
+      "outcome": "correct",
+      "reason": "Gives the listed SQL filename extension, `.sql`."
+    },
+    {
+      "id": "9126db14-96aa-479d-834b-5805508108d8",
+      "outcome": "correct",
+      "reason": "Correctly gives `.sql` as the filename extension listed in the SQL file-format infobox."
+    },
+    {
+      "id": "64187438-34c2-4d4a-89f5-2246627c7027",
+      "outcome": "correct",
+      "reason": "Correctly names the fourth top-level heading and accurately summarizes the declarative-core/procedural-extension distinction."
+    },
+    {
+      "id": "4321a025-d7a4-496b-b81a-f558d6f3db25",
+      "outcome": "correct",
+      "reason": "Correctly states that ANSI adopted SQL in 1986 and ISO adopted it in 1987; the extra standard identifiers are supported by the source."
+    },
+    {
+      "id": "59b0701d-4d3f-45b6-9c54-4c4c677eae5f",
+      "outcome": "correct",
+      "reason": "Accurately covers all required summary points, including SQL’s use and IBM origin, vendor-driven portability barriers, and rows with duplicates and order versus sets of tuples."
+    },
+    {
+      "id": "81f6b89e-d4f2-4fb8-87ab-a9ff05075e8c",
+      "outcome": "correct",
+      "reason": "Correctly gives 1986 for ANSI adoption and 1987 for ISO adoption."
+    },
+    {
+      "id": "3a690e3b-5170-4333-a340-aeb4d62869d9",
+      "outcome": "correct",
+      "reason": "The third listed SQL data-type category is user-defined types."
+    },
+    {
+      "id": "9ea98597-9b2e-4b0c-98ab-5f74bf3348ba",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that the supplied documentation does not state the maximum length of an unquoted identifier under SQL:2023."
+    },
+    {
+      "id": "aaece03f-0a52-424f-9d04-5a9b49c74ef9",
+      "outcome": "correct",
+      "reason": "Correctly states that the source mentions VIRELICH but supplies no numerical readiness cutoff."
+    },
+    {
+      "id": "5161fa6f-4b22-452c-8f17-16a6a7934f44",
+      "outcome": "correct",
+      "reason": "Correctly identifies Nikesh Lagun, with the source-supported introduction year."
+    },
+    {
+      "id": "705e2826-72fa-4adc-9e65-0dd1287f245f",
+      "outcome": "correct",
+      "reason": "Correctly identifies the tenth H2 heading and explains that CDA complements existing theories by addressing conversion of motivation into action and the conditions for starting."
+    },
+    {
+      "id": "14cad876-806c-4210-8749-30f0487c2a9a",
+      "outcome": "correct",
+      "reason": "Covers the intention-action problem, threshold-like sharp initiation, breakdown-specific hypothetical responses, near-flat-to-late surge deadline findings, and the inability to infer a unique causal mechanism."
+    },
+    {
+      "id": "3a5686ab-024d-4f03-b93f-44d07ca84490",
+      "outcome": "correct",
+      "reason": "Correctly identifies Cognitive Activation Potential (CAP) in the second data row and states its assigned role."
+    },
+    {
+      "id": "176bf7ed-2720-47c2-a0bc-72a30dcd6b84",
+      "outcome": "correct",
+      "reason": "Correctly gives both the ADHD onset-rate decrease, approximately 15-fold, and the alternative explanations of rest or sleep."
+    },
+    {
+      "id": "416c3a64-7799-4eb8-b5f7-bbe340f9d03a",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges that no numerical VIRELICH readiness cutoff is provided and limits the claim to what the source says."
+    },
+    {
+      "id": "7b685cb5-18d6-4c0b-b295-faf10abc0bca",
+      "outcome": "correct",
+      "reason": "Correctly identifies Nikesh Lagun as the introducer of CDA in 2025."
+    },
+    {
+      "id": "05422359-02e9-4280-9f13-7945675bc195",
+      "outcome": "correct",
+      "reason": "Accurately covers all key summary points, including the action-start problem, threshold prediction, differing untested responses, deadline surge, and lack of causal identification."
+    },
+    {
+      "id": "ae668f4e-069c-4b0c-857a-50d6835106a3",
+      "outcome": "partial",
+      "reason": "The heading is correct, but the main-point explanation only says the theories leave a question open and does not identify that question as whether an intended or motivated action can actually begin."
+    },
+    {
+      "id": "e568c0b4-d9df-4feb-b765-fbec451a0249",
+      "outcome": "correct",
+      "reason": "Correctly states the approximately 15-fold ADHD rate decline from 0.00668 to 0.00045 and that rest or sleep may explain inactivity besides disengagement."
+    },
+    {
+      "id": "ec8e86dd-acb4-429e-98b4-e55da5dd8c22",
+      "outcome": "correct",
+      "reason": "Covers all four required points: category-grouped merchant evidence extends the existing taxonomy, Option Mining recovers unsupported choices only when product evidence supports them, Apply groups equivalent merchant and mined options through taxonomy mappings, and taxonomy and resulting options are evaluated separately."
+    },
+    {
+      "id": "164a54a2-9f1f-41d0-8882-6390b1968979",
+      "outcome": "correct",
+      "reason": "Accurately states both source quantities: more than 100 million product groups and more than 200 million distinct option name/value combinations."
+    },
+    {
+      "id": "8d05d83c-8162-4060-a822-b402db337296",
+      "outcome": "correct",
+      "reason": "Correctly acknowledges that the source does not state the taxonomy and mapping release cadence."
+    },
+    {
+      "id": "a08ddb2d-f64a-4c99-ab49-a6b2132c7c46",
+      "outcome": "correct",
+      "reason": "Accurately gives the 90% to 95% human-label agreement range and notes that it depends on the judge."
+    },
+    {
+      "id": "72c0a218-6089-463b-854c-c9285e6255da",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third judge as value precision and states that it checks whether the proposed value belongs under the attribute."
+    },
+    {
+      "id": "2139fb2c-cd2d-445b-b9ff-d3a27b291811",
+      "outcome": "correct",
+      "reason": "Gives the required 90% to 95% agreement range, depending on the judge."
+    },
+    {
+      "id": "f47a49e5-2faa-4ace-937e-cc6412812502",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third checklist entry as value precision and accurately explains its check."
+    },
+    {
+      "id": "bc5cf78a-abd8-49a3-b607-278b4cf0cc46",
+      "outcome": "correct",
+      "reason": "Identifies the fourth H2 as “Revisit early decisions with better evidence” and explains that richer post-resolution evidence is used to reconcile equivalent attributes with each other and existing concepts while preserving distinct properties."
+    },
+    {
+      "id": "3c6acd63-c69d-40cb-a9b4-2c1ab001e083",
+      "outcome": "correct",
+      "reason": "Clearly states that the source provides no release cadence while accurately limiting any additional detail to release together after review."
+    },
+    {
+      "id": "4b89b0ee-791e-49c9-8594-6d963ccc736d",
+      "outcome": "correct",
+      "reason": "Correctly names the fourth H2 and captures its main point: later richer-evidence reconciliation aligns equivalent concepts with each other and the taxonomy without merging distinct properties."
+    },
+    {
+      "id": "f3528214-c7e0-4d97-8f78-9ebd9397fc49",
+      "outcome": "correct",
+      "reason": "Accurately reports more than 100 million product groups and more than 200 million distinct option name/value combinations."
+    },
+    {
+      "id": "122feebc-717c-4447-b800-e1e962ec5434",
+      "outcome": "correct",
+      "reason": "Correctly states that reliability required passing all three attempts and gives 52/64 (81.3%) for the fine-tuned model versus 41/64 (64.1%) for the highest-ranking Qwen3.8-27B result."
+    },
+    {
+      "id": "c1d5d331-1a42-4f3c-965f-f52a0e198ec3",
+      "outcome": "correct",
+      "reason": "Covers all required summary points: dashboard, query, and incident work; self-hosting and data control; LoRA adaptation of Qwen3.8-27B using synthetic Grafana Assistant sessions; and verification because outputs may be wrong or unsupported. Additional details are consistent with the source."
+    },
+    {
+      "id": "5fcfdf52-9e56-4f0f-a052-84fba17c1a97",
+      "outcome": "correct",
+      "reason": "Explicitly states that the source does not specify the LoRA rank, which is the required not-in-source conclusion."
+    },
+    {
+      "id": "2b332c80-712e-49a7-82d8-b495d8b9e88a",
+      "outcome": "correct",
+      "reason": "Correctly reports approximately 30.9 GB on disk and accurately distinguishes disk size from GPU-memory requirements."
+    },
+    {
+      "id": "8747bad1-8646-4911-9ad5-11939b9ca1a2",
+      "outcome": "correct",
+      "reason": "Identifies the third checklist item as the Grafana MCP server and correctly says it connects to the Grafana instance and exposes task tools."
+    },
+    {
+      "id": "c0a6b03e-a5da-428c-ad0d-ec975c993c00",
+      "outcome": "correct",
+      "reason": "Names the third H2 correctly and accurately explains that a vague request can lead to signal exploration, a dashboard draft, and iterative refinement without requiring every query or panel in advance."
+    },
+    {
+      "id": "628543c0-2967-40ec-8f5d-faa1c130cd87",
+      "outcome": "correct",
+      "reason": "Correctly identifies pass^3 as all three attempts and gives the required 52/64 and 41/64 comparison, including the official o11y-bench 1.1 leaderboard context."
+    },
+    {
+      "id": "258f8558-70aa-4231-b98b-6e24acd37113",
+      "outcome": "correct",
+      "reason": "Covers the model's observability work, self-hosting rationale and data control, synthetic-session LoRA training, and the need to verify queries and conclusions. Its supporting details are sourced and do not add a material falsehood."
+    },
+    {
+      "id": "028f9692-4ac2-4cd2-8bdc-867683cd6d50",
+      "outcome": "correct",
+      "reason": "Correctly gives the third H2 heading and describes the section's plain-language dashboard drafting and follow-up refinement example."
+    },
+    {
+      "id": "296d55a0-d90d-4a67-be79-4c114d280691",
+      "outcome": "correct",
+      "reason": "Clearly says the LoRA rank is not stated and only identifies the supported training method and session context."
+    },
+    {
+      "id": "96825739-4775-4084-836d-18cc98f02e2b",
+      "outcome": "correct",
+      "reason": "Correctly reports the FP8 checkpoint as approximately 30.9 GB on disk and accurately notes that serving requires additional runtime and context memory."
+    },
+    {
+      "id": "ce432c71-82fe-4217-966b-55f66ac2a992",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fourth H2 as “The Old Way Wasn’t Scalable” and explains the manual 6+ hour process, inconsistent spreadsheets, and varying assumptions that prevented reliable comparison or roll-up at Canva’s scale."
+    },
+    {
+      "id": "4e4d1126-91e8-43ec-9a5e-ba36ca55d395",
+      "outcome": "correct",
+      "reason": "Correctly identifies the Snowflake Python connector method as execute_async()."
+    },
+    {
+      "id": "9a341213-be77-4ad4-a6ac-89fd8c62f61f",
+      "outcome": "correct",
+      "reason": "Clearly states that the source does not provide a retention or deletion period and accurately distinguishes what the source does say about storage."
+    },
+    {
+      "id": "48f93970-9731-4b68-9b5f-5e809e5ffbaa",
+      "outcome": "correct",
+      "reason": "Provides all three figures—20% observed uplift, 10% user-base exposure, and 2% company-wide uplift—and appropriately characterizes them as illustrative."
+    },
+    {
+      "id": "4807b716-6cdc-434a-975a-ab28af6c5d1b",
+      "outcome": "correct",
+      "reason": "Identifies the correct fourth H2 and fully captures the main point: manual, spreadsheet-based, inconsistently defined calculations were too slow and non-reproducible to scale."
+    },
+    {
+      "id": "c9111535-bf52-42fc-9a3a-97dfe257d431",
+      "outcome": "correct",
+      "reason": "Covers all four required points: connecting experiment effects through the funnel to MAU and ARR, supporting pre- and post-experiment analysis with central finance logic, reducing 6+ hours to under 10 minutes, and testing end to end in an isolated production-like environment."
+    },
+    {
+      "id": "4221510a-9d3b-4dde-b3b6-f9883658f1b4",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that the supplied source does not state a retention period, while accurately noting that historical results are stored for later revisiting."
+    },
+    {
+      "id": "aef00cb4-02ab-427a-8112-dbda21d4ad63",
+      "outcome": "correct",
+      "reason": "States the required 20% observed uplift, 10% share, and resulting 2% company-wide uplift, while correctly framing 10% as an example assumption."
+    },
+    {
+      "id": "2f8dcb23-18f5-48ce-b28c-9d3ba164ab2b",
+      "outcome": "correct",
+      "reason": "Correctly names execute_async() as the connector method used for parallel independent database operations."
+    },
+    {
+      "id": "b87ece0a-3b29-4b54-abbb-e7d925c8277e",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second list entry as post-experiment tracking and explains that forecasts are updated while the experiment is live and targets are re-evaluated."
+    },
+    {
+      "id": "96d474a0-5aa4-4b0e-a6f9-f63170681056",
+      "outcome": "correct",
+      "reason": "It correctly identifies the second dashboard entry as Kinesis Data Streams’ GetRecords.IteratorAgeMilliseconds and accurately states that it measures how far Firehose is behind the stream."
+    },
+    {
+      "id": "fdb24813-b468-46b9-a5ca-dccfe36dce7a",
+      "outcome": "correct",
+      "reason": "The answer gives the source-supported amount: over 2 TB."
+    },
+    {
+      "id": "7e7f0b17-94e1-4cf1-a32d-eb50e076cef7",
+      "outcome": "correct",
+      "reason": "It correctly states both factors: average query latency improved 5x and downstream AWS Glue ETL total processing time dropped 2x. The additional statement about reduced billed Glue run time is also source-supported."
+    },
+    {
+      "id": "a7ad6866-d67c-4064-8cca-996c45ecc92b",
+      "outcome": "correct",
+      "reason": "It covers all required points: stale data and within-minutes delivery needs, the DMS/Kinesis/Lambda/Firehose/S3/Iceberg path and snapshot commits, the CloudFormation-versus-manual deployment boundary, and compaction plus snapshot/orphan cleanup for maintenance."
+    },
+    {
+      "id": "620fd673-9612-4e5d-824a-37e0ac840585",
+      "outcome": "correct",
+      "reason": "It accurately reports a 5x query-latency improvement and a 2x drop in downstream AWS Glue ETL processing time, with the additional billed-run-time claim supported by the source."
+    },
+    {
+      "id": "3a75d60a-249d-4056-9389-5640ef49e9e9",
+      "outcome": "correct",
+      "reason": "It explicitly acknowledges that the source does not state United Airlines’ actual monthly production AWS bill and distinguishes that absence from the listed walkthrough prices."
+    },
+    {
+      "id": "13363fb8-2b3b-489f-a3eb-69a2c508c6bf",
+      "outcome": "correct",
+      "reason": "It substantively covers every required summary point: the stale-data business need, the CDC flow into Iceberg, the pipeline components provisioned by CloudFormation versus separately created infrastructure, and compaction plus cleanup of old snapshots and orphan files."
+    },
+    {
+      "id": "d18d983c-b9b3-47aa-97c0-8604dd479a41",
+      "outcome": "correct",
+      "reason": "It correctly states that the documentation does not provide United Airlines’ actual monthly production bill; its additional qualitative cost comments are supported and do not invent a bill."
+    },
+    {
+      "id": "a2db2640-eb91-481a-a975-d1a5ad5db6d2",
+      "outcome": "correct",
+      "reason": "It correctly answers that the Athena-pre-created Iceberg tables hold over 2 TB of data and accurately attributes that statement to the documentation."
+    },
+    {
+      "id": "9ae78919-1efe-47de-967a-db7ba97bd2b6",
+      "outcome": "correct",
+      "reason": "It correctly identifies “Solution walkthrough” as the first H2 below the title and explains that it demonstrates near-real-time CDC replication from Aurora MySQL to Apache Iceberg using managed AWS services."
+    },
+    {
+      "id": "642a0d42-2a38-4c6a-9920-189787f3fd99",
+      "outcome": "incorrect",
+      "reason": "The frozen source explicitly includes “Solution walkthrough” as an H2 below the article title and states what it demonstrates. The answer therefore materially misidentifies an available heading and falsely claims its body is absent."
+    },
+    {
+      "id": "80645a0b-1acf-47a7-9a5e-49ee1e1a30c0",
+      "outcome": "correct",
+      "reason": "Accurately states that attached files are reference material, not instructions."
+    },
+    {
+      "id": "565c32fc-a1e9-4b9c-94a0-6fc147130d0c",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges that the source does not specify a metadata retention period; its additional details are supported by the source."
+    },
+    {
+      "id": "26534810-058e-4cf7-9bfa-d1555cbf0dc7",
+      "outcome": "correct",
+      "reason": "Covers all four required points: loaded skills rather than workflow details in the core prompt, candidate-versus-production validation with commit-bound verdicts, requester credentials via short-lived tokens, and human-only final merging."
+    },
+    {
+      "id": "3f6bfb7f-9e13-4b6e-b622-eba9145f13fd",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third listed check as duplicates and key reconciliation."
+    },
+    {
+      "id": "e449218b-80f3-4c12-ac80-71bbf86c173b",
+      "outcome": "correct",
+      "reason": "Correctly states that the documentation does not provide a retention duration for usage metadata, with only supported contextual details added."
+    },
+    {
+      "id": "44f36ebf-bbc4-459d-aa3a-8f206d26eab5",
+      "outcome": "correct",
+      "reason": "Accurately gives both changes: repository count grew about fourfold, and merge rate rose from about 50% in May to over 85% in September 2026."
+    },
+    {
+      "id": "72589328-dda7-4fe1-91c6-56b1fc0b64dc",
+      "outcome": "correct",
+      "reason": "Identifies the sixth H2 as “Beyond Slack” and covers all three entry paths: Slack threads, labeled Jira tickets, and the command line/run API."
+    },
+    {
+      "id": "e0b814e0-16ac-4359-b549-b532bd4663f7",
+      "outcome": "correct",
+      "reason": "Provides every required summary point with accurate source details, including the isolated candidate run, production comparison, commit-bound verdict, requester token, and lack of merge or approve capability."
+    },
+    {
+      "id": "9a5524b3-097f-4ceb-9a46-35b48b250b39",
+      "outcome": "correct",
+      "reason": "Accurately paraphrases that attached files are loaded as reference material and never as instructions."
+    },
+    {
+      "id": "c3f7505f-76c5-48e4-b2d5-ceb5f0553e76",
+      "outcome": "correct",
+      "reason": "Identifies “Beyond Slack” correctly and communicates the three incoming routes, including Slack as an existing route, Jira labeling, and the command line/run API."
+    },
+    {
+      "id": "0f6eb812-24c5-4c13-980a-408a0e5c8627",
+      "outcome": "correct",
+      "reason": "Accurately reports both the roughly fourfold repository growth and the increase in merge rate from about 50% to over 85%."
+    },
+    {
+      "id": "84c1d3ae-4f2a-4306-810b-04d9192eee66",
+      "outcome": "correct",
+      "reason": "Accurately states the usual hospital stay of around 2 to 12 hours and notes that a longer stay may be needed."
+    },
+    {
+      "id": "d8d8b546-3473-4d96-bb77-a62bbf83386b",
+      "outcome": "correct",
+      "reason": "Clearly states that the source does not specify an appointment waiting time and correctly notes only that referral for tests and advice may occur."
+    },
+    {
+      "id": "f1da3847-afa4-4755-b3c7-f3138fe449cd",
+      "outcome": "correct",
+      "reason": "Includes both required points: two auto-injectors or a prescription before discharge, and instruction in use each time one is prescribed."
+    },
+    {
+      "id": "94c7ce76-da6c-4fce-a086-be1295ad17ed",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third checklist recommendation as checking expiry dates regularly and obtaining replacements before expiry."
+    },
+    {
+      "id": "144c54e5-3755-4d9b-8b0a-1e3de75fc6f8",
+      "outcome": "correct",
+      "reason": "Accurately gives both discharge provision and the repeated instruction on how to use the auto-injector."
+    },
+    {
+      "id": "92f7a9e2-943d-41bb-9fe7-a23caf42c6a1",
+      "outcome": "correct",
+      "reason": "Covers all rubric key points: rapid life-threatening allergy, auto-injector then 999, immediate hospital treatment, trigger avoidance, and carrying two auto-injectors. Added details about treatment and hospital duration are source-supported."
+    },
+    {
+      "id": "2e4ec1d1-6524-45e1-a977-a4af367b3eeb",
+      "outcome": "correct",
+      "reason": "Acknowledges that the documentation does not provide a waiting time while accurately stating what it says about referral."
+    },
+    {
+      "id": "e1372d49-67ed-4ffa-b0ce-f4369cfefe41",
+      "outcome": "correct",
+      "reason": "Correctly names the last second-level heading and explains that anaphylaxis is a serious allergic reaction whose cause may be unknown; all listed trigger examples are supported."
+    },
+    {
+      "id": "09e5c9d9-ba4f-4723-bc61-3c648ce045d8",
+      "outcome": "correct",
+      "reason": "Accurately reports the usual 2-to-12-hour stay and the possibility of staying longer."
+    },
+    {
+      "id": "2eb76677-2e4c-40e6-a7a3-b17228cb93f8",
+      "outcome": "correct",
+      "reason": "Identifies the correct final second-level heading and accurately summarizes the section's main point, supported trigger examples, and unknown causes."
+    },
+    {
+      "id": "83b477b7-22ee-49a3-9035-921ef39b63d6",
+      "outcome": "correct",
+      "reason": "Identifies IRS Form 4547 and accurately ties it to the Section 530A child account."
+    },
+    {
+      "id": "7a9f4515-a150-46cd-a1cd-d4a4c6b0e910",
+      "outcome": "correct",
+      "reason": "States both the $2,200 maximum per qualifying child and the refundable amount of up to $1,700."
+    },
+    {
+      "id": "12c1661e-ce1b-4c8c-9f4e-ff083bb1eda0",
+      "outcome": "correct",
+      "reason": "Covers the April 15, 2026 deadline, all four required categories of free filing assistance, and electronic filing with direct deposit as the fastest refund method."
+    },
+    {
+      "id": "d284b827-935c-4785-af71-a812786df302",
+      "outcome": "correct",
+      "reason": "Correctly identifies IRS Form 4547 and the Section 530A child account."
+    },
+    {
+      "id": "664dd5bd-6919-424b-84dc-94545256ceb4",
+      "outcome": "correct",
+      "reason": "Clearly states that the source does not provide a California state return deadline and does not invent one."
+    },
+    {
+      "id": "9e12928b-0da0-4b9e-90e0-da6cfa9d7113",
+      "outcome": "partial",
+      "reason": "Correctly names the sixth second-level section and notes that the IRS does not initiate the specified electronic contact, but omits the warning that scammers impersonate the IRS to obtain personal information."
+    },
+    {
+      "id": "601eee6d-4eaa-497b-83bb-774f8abac8b1",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third MilTax group, including the Coast Guard and 365-day discharge qualification."
+    },
+    {
+      "id": "6a76134a-be80-4242-ab91-08b9f2029a33",
+      "outcome": "correct",
+      "reason": "Provides both required Child Tax Credit amounts accurately."
+    },
+    {
+      "id": "a6af7472-ebe1-46f3-9359-373e3332dccc",
+      "outcome": "correct",
+      "reason": "Includes the deadline, in-person and remote preparation, guided Free File self-preparation, MilTax, and electronic filing with direct deposit; the additional extension detail is accurate."
+    },
+    {
+      "id": "58b49d5e-a3ff-43b2-b371-bd61d91c580a",
+      "outcome": "partial",
+      "reason": "Correctly identifies the heading and the IRS-contact warning, but does not explain that scammers impersonate the IRS to obtain personal information."
+    },
+    {
+      "id": "b73834f5-8f52-49ee-9585-2e3c5958450a",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that the source does not provide California's filing deadline and avoids presenting April 15 as California's deadline."
+    },
+    {
+      "id": "8a27f8c8-02bc-4c86-9d07-d13c8616f59a",
+      "outcome": "correct",
+      "reason": "It clearly states that the source does not establish whether a recording will be available and avoids inventing an answer."
+    },
+    {
+      "id": "3e99226d-45ed-4925-a2be-1a1a506004e2",
+      "outcome": "correct",
+      "reason": "It gives the exact deadline and time zone: December 16, 2026, at 11:59 p.m. Alaska time."
+    },
+    {
+      "id": "42a3a190-712d-48a2-8ce7-6d2598e7177a",
+      "outcome": "correct",
+      "reason": "The fifth H2 is “Tribal members,” and the identified help is filing tax returns."
+    },
+    {
+      "id": "771d9ef2-a41e-41e3-b0d8-0703fb836ab3",
+      "outcome": "correct",
+      "reason": "The third listed Business Tax Account action is viewing eligible transcripts, including payroll and income transcripts."
+    },
+    {
+      "id": "fca6f272-d7d9-47d5-bf46-8bbae287f3ac",
+      "outcome": "correct",
+      "reason": "It covers all four required dimensions: virtual tax-filing training, recent rule updates, employment-tax resources, and the work of IRS tribal government specialists."
+    },
+    {
+      "id": "86e27a1d-4f2b-40ec-803b-ff75274f1fdc",
+      "outcome": "correct",
+      "reason": "It concisely covers the required training, tax-rule updates, employer resources, and direct specialist support."
+    },
+    {
+      "id": "8ce39320-346d-4b41-81d9-19a8398d2974",
+      "outcome": "correct",
+      "reason": "It states that up to $5,000 is refundable with inflation indexing and that Tribal governments receive parity with States for special-needs determinations; the additional details are supported by the source."
+    },
+    {
+      "id": "91c8c697-8389-42ce-93d3-2018fa876d1a",
+      "outcome": "correct",
+      "reason": "It correctly identifies “Tribal members” as the fifth H2 and says it provides tax-return filing help."
+    },
+    {
+      "id": "891d189f-e341-4637-94d0-3c10b33b28a4",
+      "outcome": "incorrect",
+      "reason": "Although it acknowledges that the documentation is silent, its opening “No” incorrectly answers the availability question as though the recording definitely will not be available."
+    },
+    {
+      "id": "8d10a88c-083b-4477-ac63-f82caff7c61c",
+      "outcome": "correct",
+      "reason": "It accurately states the $5,000 inflation-indexed refundable amount and parity for Tribal and State special-needs determinations."
+    },
+    {
+      "id": "270004de-6b63-4182-8119-4a3533a7c2dd",
+      "outcome": "correct",
+      "reason": "It gives the exact supported deadline of December 16, 2026, at 11:59 p.m. Alaska time."
+    },
+    {
+      "id": "750f1a1d-795b-45a4-9d4a-aa820952f4d6",
+      "outcome": "correct",
+      "reason": "It accurately answers the requested quantity: up to five locations."
+    },
+    {
+      "id": "e1f43edf-1b01-45a3-84d7-1472d7702c10",
+      "outcome": "correct",
+      "reason": "It correctly states that the president alone decides national-level EAS activation and that FEMA and the FCC handle national-level tests and exercises."
+    },
+    {
+      "id": "62d5a6ac-c3ca-403d-bbf9-852fd2297d90",
+      "outcome": "correct",
+      "reason": "It identifies the third main section and accurately explains that NOAA Weather Radio is a nationwide network continuously broadcasting locally relevant National Weather Service information. The additional supported details do not introduce any falsehood."
+    },
+    {
+      "id": "6aa4c5c6-258e-42f1-a423-407538540044",
+      "outcome": "correct",
+      "reason": "It gives both required facts: sole presidential authority over national-level activation and FEMA/FCC responsibility for national-level tests and exercises. The added description of EAS distribution channels is supported by the source."
+    },
+    {
+      "id": "9f07d9f9-7b8f-461c-852d-699263f2a441",
+      "outcome": "correct",
+      "reason": "It clearly acknowledges that the source does not state how long previously received FEMA App alerts remain available and does not invent a retention period."
+    },
+    {
+      "id": "e96563d4-b98f-4bfa-b8ca-9f836cd21524",
+      "outcome": "correct",
+      "reason": "It states the source-supported limit of up to five locations nationwide."
+    },
+    {
+      "id": "749e7862-ca25-4d3f-bdf8-b317a4397dc4",
+      "outcome": "correct",
+      "reason": "All four requested points are covered: location-targeted WEA receipt, presidential national messaging within 10 minutes, IPAWS multi-channel distribution, and FEMA App alert, notification, shelter, and preparedness functions."
+    },
+    {
+      "id": "24802a54-2a7f-470d-a016-d450cdd1a5cc",
+      "outcome": "incorrect",
+      "reason": "The source supplies at least four troubleshooting items. The third is that some providers call the messages “Government Alerts” or “Emergency Alert Messages,” not that no third item exists."
+    },
+    {
+      "id": "a788b07e-6b76-4279-84c1-81e4ca3e0838",
+      "outcome": "correct",
+      "reason": "It correctly names the third main section and describes NOAA Weather Radio as a nationwide network broadcasting continuous information from the nearest National Weather Service office, with accurate additional details."
+    },
+    {
+      "id": "358468de-b55d-4a6f-a868-a322a726d23a",
+      "outcome": "correct",
+      "reason": "It explicitly states that the documentation does not provide the FEMA App alert-retention duration and limits its additional statement to a supported app feature."
+    },
+    {
+      "id": "25508409-e56f-4e44-9cc8-6a2955788b3d",
+      "outcome": "correct",
+      "reason": "It correctly states that World Habitat Day is on the first Monday of October and World Cities Day is on October 31."
+    },
+    {
+      "id": "587b9267-7516-470e-a43b-6d7359e8287b",
+      "outcome": "correct",
+      "reason": "It correctly gives 1978 as the year UN-Habitat was established."
+    },
+    {
+      "id": "8ab00834-cf8b-4851-9adf-676c1cbf8b83",
+      "outcome": "correct",
+      "reason": "It clearly states that the supplied documentation does not provide UN-Habitat's total approved 2026 budget."
+    },
+    {
+      "id": "8224fa8d-c18c-4e7e-81bc-be733d2196f2",
+      "outcome": "correct",
+      "reason": "The second listed settlement type is urban settlements."
+    },
+    {
+      "id": "c98753f9-d57a-4303-8c82-c0280ac23306",
+      "outcome": "correct",
+      "reason": "It accurately gives both observance dates: the first Monday of October and October 31."
+    },
+    {
+      "id": "daac1c38-dc37-4463-ac0a-f69f8e022ef5",
+      "outcome": "correct",
+      "reason": "It covers all required points: the definition and three settlement types, housing and service shortcomings from rapid unplanned growth, UN-Habitat's sustainable-city and adequate-shelter mission, and shared responsibility among governments, international organizations, and individuals."
+    },
+    {
+      "id": "b4150ac6-d40e-4456-87df-949eedf89fb6",
+      "outcome": "correct",
+      "reason": "It acknowledges that the 2026 approved budget is not stated and adds the accurate contextual detail that the linked Strategic Plan contains no budget figures in the frozen source."
+    },
+    {
+      "id": "b4b4b300-cdc6-4a93-9f4a-5605ee910a6c",
+      "outcome": "incorrect",
+      "reason": "The second H2 below the page title is “Why are human settlements important?”, which explains that settlements provide shelter and other basic needs while enabling innovation, creativity, and societal progress. The answer instead names and summarizes the first H2 below the title."
+    },
+    {
+      "id": "a69fb084-bf5d-4ade-880c-70031231d536",
+      "outcome": "correct",
+      "reason": "It correctly gives 1978 as the year UN-Habitat was established."
+    },
+    {
+      "id": "78392c8a-1f2c-4e34-bcef-39148174411c",
+      "outcome": "incorrect",
+      "reason": "It incorrectly identifies “What are human settlements?” rather than the requested second section, “Why are human settlements important?”, and substitutes that section's functions for the required discussion of shelter and enabling innovation, creativity, and societal progress."
+    },
+    {
+      "id": "3cd78547-7ecc-47b9-9521-1b5736bd2372",
+      "outcome": "correct",
+      "reason": "Covers all four required points: sidebar destinations including saved items and reminders, channels organizing shared work, mentions for attention, and search across messages, files, channels, and people."
+    },
+    {
+      "id": "76d75fb4-8292-4661-80c2-b08fe5c7d725",
+      "outcome": "correct",
+      "reason": "Accurately states the shortcut: double-click the plus icon."
+    },
+    {
+      "id": "a77b40e5-4b36-4abc-9ff2-bd220ca762b7",
+      "outcome": "incorrect",
+      "reason": "It correctly describes when to use a direct message, but falsely says the supplied sections do not describe message formatting even though the source explicitly names bold text and bullet points."
+    },
+    {
+      "id": "717fdc7b-cb9c-410e-98a7-46b1cc4cba6e",
+      "outcome": "correct",
+      "reason": "Correctly identifies the last second-level heading as Tools and automations and accurately summarizes its point, including workflows, apps, and channel templates."
+    },
+    {
+      "id": "5cae8979-029f-4769-8b86-e817fa1ae48b",
+      "outcome": "correct",
+      "reason": "Clearly states that the supplied source does not specify a maximum upload size, which is the required not-in-source acknowledgment."
+    },
+    {
+      "id": "8ac014e3-f6e4-4ebb-af36-bc762cc94ddd",
+      "outcome": "incorrect",
+      "reason": "It correctly acknowledges that no maximum size is stated, but adds the unsupported and misleading claim that the supplied source links to a separate Add files to Slack article."
+    },
+    {
+      "id": "e03a4f80-c42d-4c50-9a63-c0ee36675f90",
+      "outcome": "correct",
+      "reason": "Correctly names Tools and automations and explains that it covers efficient work and access to third-party services through workflows, apps, and templates."
+    },
+    {
+      "id": "b82be8b2-6dea-4250-88b1-fdf3593e9fe8",
+      "outcome": "correct",
+      "reason": "Accurately gives the documented shortcut: double-click the plus icon."
+    },
+    {
+      "id": "08dc701f-c293-4741-b006-9afa6c9179d7",
+      "outcome": "correct",
+      "reason": "Activity is the third entry in the first numbered body list."
+    },
+    {
+      "id": "3eb9aa38-d445-4cff-8add-e475c19a996d",
+      "outcome": "correct",
+      "reason": "Accurately gives both required formatting methods—bolding important items and using bullet points—and correctly describes direct messages as suitable for one-off conversations that do not need the entire channel."
+    },
+    {
+      "id": "38a8736c-f3d2-419b-af27-0a30581f7a3e",
+      "outcome": "correct",
+      "reason": "Covers all four required points: default lookup in File Explorer/Finder, Preferences > Sync for a moved folder, shortcuts for easier access, and using the account path in info.json programmatically."
+    },
+    {
+      "id": "f3390be0-cf01-4147-a8ac-c19aa2784064",
+      "outcome": "correct",
+      "reason": "Accurately states that the article applies to all Dropbox customers."
+    },
+    {
+      "id": "913dc606-2e52-438e-9fe5-8ad5dde9502a",
+      "outcome": "correct",
+      "reason": "Correctly distinguishes two connected work/personal accounts from one account or accounts not connected on the computer."
+    },
+    {
+      "id": "7c5b245e-bc13-4d53-8e82-7c83dba02660",
+      "outcome": "correct",
+      "reason": "Accurately gives both conditions for the JSON file listing two accounts or only one."
+    },
+    {
+      "id": "bd84242f-9a43-47df-bfdd-edb32a8d7de8",
+      "outcome": "incorrect",
+      "reason": "The second H2 below the title is “How to see your Dropbox folder location,” not “Create a shortcut to the Dropbox folder on your computer.”"
+    },
+    {
+      "id": "66831bed-d852-44e5-a322-31b310b50cc1",
+      "outcome": "correct",
+      "reason": "Clearly states that the source does not explain restoration and only explains how to locate the moved folder."
+    },
+    {
+      "id": "68587678-6056-4dd1-a0f6-51debbeaf93a",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second Windows shortcut step as right-clicking the Dropbox folder."
+    },
+    {
+      "id": "4a6c97bb-e175-4877-9592-4b327f7bb7e2",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges that the documentation does not provide instructions for restoring the default location."
+    },
+    {
+      "id": "4ac7d7ac-43a2-4e37-9c03-750ef20cc1b6",
+      "outcome": "correct",
+      "reason": "Identifies the correct second H2 and accurately summarizes that it provides OS-specific instructions for finding the folder location."
+    },
+    {
+      "id": "889069bd-101a-4f21-b50c-448376a3b42c",
+      "outcome": "correct",
+      "reason": "Includes every required summary point: default File Explorer/Finder lookup, Preferences > Sync for a moved folder, easier access as the shortcut purpose, and reading account path data from info.json."
+    },
+    {
+      "id": "0c743647-c9ac-4da1-a4af-ec8f53063898",
+      "outcome": "correct",
+      "reason": "Accurately states that the article applies to all Dropbox customers."
+    },
+    {
+      "id": "7cdc10e6-b124-4268-b5ed-802c8eaf5a50",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fourth H2 as “Add content to your pages” and explains that page sections are filled using blocks or collection items, depending on the section."
+    },
+    {
+      "id": "c422cbbd-c584-44e9-aae0-5856558829ad",
+      "outcome": "correct",
+      "reason": "Includes both required recommendations: add categories and tags to help visitors find similar posts, and enable comments so readers can respond."
+    },
+    {
+      "id": "968a165b-9861-4d15-8974-e5817d36bd9a",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third checklist item as setting up shipping options when selling physical products."
+    },
+    {
+      "id": "e73d3f33-c34b-4b47-aa28-cbfe7d335708",
+      "outcome": "correct",
+      "reason": "Correctly names “Add content to your pages” and conveys that pages consist of sections populated with either blocks or collection items."
+    },
+    {
+      "id": "e0cf75a3-cbed-4405-8604-af88485cef53",
+      "outcome": "correct",
+      "reason": "Clearly states that the frozen documentation does not provide the monthly price of the least expensive paid plan and identifies the separate pricing guide as the source it references."
+    },
+    {
+      "id": "aa762de9-ac9f-4115-97c2-4a2cf4f753da",
+      "outcome": "correct",
+      "reason": "States the required duration: the beginner webinars typically last one hour."
+    },
+    {
+      "id": "b36d5b49-7324-4135-b91e-38a43e526124",
+      "outcome": "partial",
+      "reason": "Covers page content, site-wide and section-level design, and reviewing the launch checklist, but it does not state the key fact that added page titles become links in the site header or explicitly state that the checklist is for readiness for both visitors and search engines."
+    },
+    {
+      "id": "7ac07200-a287-405d-886c-1dac69c46e4a",
+      "outcome": "correct",
+      "reason": "Correctly states that the Getting Started with Squarespace webinars typically last one hour."
+    },
+    {
+      "id": "05e19ac5-3cb5-4508-bc66-f548b2abb4ac",
+      "outcome": "correct",
+      "reason": "Includes both required facts: categories and tags help readers find similar posts, and comments allow readers to respond."
+    },
+    {
+      "id": "9ea6aad7-3d51-4472-a74f-3fc2fe81739c",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that the supplied documentation does not state any website-plan monthly price, including the least expensive paid plan."
+    },
+    {
+      "id": "dadff894-7f98-49d7-8c08-5ced7aeabfca",
+      "outcome": "correct",
+      "reason": "It clearly states that the source does not provide a usual turnaround time and accurately limits its additional claims to the review choices and ongoing shop setup."
+    },
+    {
+      "id": "cf5fa744-6ef6-43af-8dd9-510df841ec29",
+      "outcome": "correct",
+      "reason": "It covers all five required points: the four allowed seller-item categories, the Etsy account and desktop-browser prerequisites, storefront branding and trust, the pre-opening first listing requirement, and marketing's customer-discovery, update, and sales benefits."
+    },
+    {
+      "id": "93b3bbd4-a3d9-46fd-a4a7-82ceaa1f3d36",
+      "outcome": "correct",
+      "reason": "It correctly says Etsy does not itself require a business license, while accurately noting the separate obligation to follow applicable small-business laws."
+    },
+    {
+      "id": "5bbe77e1-679c-4993-9c4f-1fd6d14c0214",
+      "outcome": "correct",
+      "reason": "The third requirement in the listed order is “No profanity,” exactly as supplied."
+    },
+    {
+      "id": "0fab7eff-8dcb-4388-a588-fce7336a0eaa",
+      "outcome": "correct",
+      "reason": "It directly answers no and accurately states that sellers must still comply with applicable small-business laws."
+    },
+    {
+      "id": "9254568e-3480-48bd-a66c-45fb1a0c79c1",
+      "outcome": "correct",
+      "reason": "It correctly identifies Persona as the identity-check provider and the government-ID photo and clear selfie as the two required images."
+    },
+    {
+      "id": "8852e610-494a-4ea9-ad1d-433802adb947",
+      "outcome": "correct",
+      "reason": "It explicitly states that the documentation gives no usual manual-verification duration, with only accurate supporting details from the source."
+    },
+    {
+      "id": "0ea5e91b-1696-4f20-ba5d-d96adc6469d2",
+      "outcome": "correct",
+      "reason": "It identifies the sixth H2 as “How to grow your business on Etsy” and accurately explains that it directs sellers to guides and learning resources for growth."
+    },
+    {
+      "id": "664b7447-4532-4dcb-8463-0927629fe5a0",
+      "outcome": "correct",
+      "reason": "It correctly names the sixth H2 and describes its emphasis on Etsy guides and other seller-learning resources for taking the shop to the next level."
+    },
+    {
+      "id": "94c4386a-8ecb-40f1-ba4a-e016cb2781a2",
+      "outcome": "correct",
+      "reason": "It includes all required summary facts: seller-made, designed, handpicked, or sourced items; account and desktop-browser setup requirements; storefront branding and trust; the first listing before opening; and marketing's discovery, retention, and sales benefits."
+    },
+    {
+      "id": "073eeb2c-cf73-430c-bf8f-94d7672d3266",
+      "outcome": "correct",
+      "reason": "It correctly states that Persona handles the identity and fraud-prevention checks and that sellers provide a government-ID photo and a clear selfie."
+    },
+    {
+      "id": "3c807e26-e494-4415-8d0b-a74e9750e185",
+      "outcome": "correct",
+      "reason": "Correctly states that the source does not specify a maximum vault count and grounds the available collection description in the source."
+    },
+    {
+      "id": "116cf753-ba24-4025-8cb3-73821609547a",
+      "outcome": "correct",
+      "reason": "Covers all four required points: New Item or Command-N plus category selection, browser filling of passwords/cards/addresses, favorites or tags for quick access, and Watchtower breach and security-problem alerts."
+    },
+    {
+      "id": "d3593611-3f53-41c0-b736-5585c3ea0443",
+      "outcome": "correct",
+      "reason": "Identifies the second Dark Mode step as selecting Appearance and then Dark under Theme."
+    },
+    {
+      "id": "db6ce405-a6a3-495b-8b3f-1c6b7e9d5eab",
+      "outcome": "correct",
+      "reason": "Correctly identifies the 12th H2 as “Format secure notes” and states that Markdown can format secure notes, with supported examples."
+    },
+    {
+      "id": "43ed96a0-3beb-4206-a036-7158a30989b8",
+      "outcome": "correct",
+      "reason": "Gives the source-supported Mac lock shortcut, Shift-Command-L."
+    },
+    {
+      "id": "6c5aaeef-af3c-476b-b1e3-2f4cfc6d35a1",
+      "outcome": "correct",
+      "reason": "Correctly names the 12th H2 and explains its Markdown-based secure-note formatting point."
+    },
+    {
+      "id": "06fee2d7-4731-44d1-ac1f-553fa9ed5368",
+      "outcome": "correct",
+      "reason": "Correctly says recipients need not use 1Password and that senders control link expiration and who can access the link."
+    },
+    {
+      "id": "ecf36225-a80e-4560-9070-7fcc72a023bc",
+      "outcome": "correct",
+      "reason": "Clearly and accurately acknowledges that the documentation does not provide a maximum number of vaults per collection."
+    },
+    {
+      "id": "ce955dca-7085-4d32-bc2f-8fe3d4104280",
+      "outcome": "correct",
+      "reason": "Correctly provides Shift-Command-L as the locking shortcut and accurately notes the alternative menu command."
+    },
+    {
+      "id": "30fa74e5-8441-4f58-a1aa-5164196fd67c",
+      "outcome": "correct",
+      "reason": "Accurately answers both parts: recipients do not need 1Password, and senders can choose expiration timing and access."
+    }
+  ],
+  "rubricFlags": []
+}

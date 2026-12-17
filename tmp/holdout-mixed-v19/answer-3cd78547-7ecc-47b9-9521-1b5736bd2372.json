@@ -1,0 +1,6 @@
+{
+  "id": "3cd78547-7ecc-47b9-9521-1b5736bd2372",
+  "answer": "1. From the sidebar you can reach joined channels (Home), direct messages, Activity (mentions, threads, and reactions), and Files, plus saved items and reminders.\n2. Teams organize shared work in channels: dedicated spaces that gather people, messages, and resources around a topic, project, or team.\n3. Get someone’s attention by mentioning them in a conversation; user groups can notify several people at once.\n4. Search finds messages, files, channels, and people.",
+  "model": "grok-4.7",
+  "signature": "b3795ae00a94b07729db7880ba90107d77701b82a571e0a7f6f9aa3ec8031cc9"
+}

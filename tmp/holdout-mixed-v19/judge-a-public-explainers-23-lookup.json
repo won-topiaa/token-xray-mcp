@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "8a27f8c8-02bc-4c86-9d07-d13c8616f59a",
+      "outcome": "correct",
+      "reason": "It clearly states that the source does not establish whether a recording will be available and avoids inventing an answer."
+    },
+    {
+      "id": "3e99226d-45ed-4925-a2be-1a1a506004e2",
+      "outcome": "correct",
+      "reason": "It gives the exact deadline and time zone: December 16, 2026, at 11:59 p.m. Alaska time."
+    },
+    {
+      "id": "42a3a190-712d-48a2-8ce7-6d2598e7177a",
+      "outcome": "correct",
+      "reason": "The fifth H2 is “Tribal members,” and the identified help is filing tax returns."
+    },
+    {
+      "id": "771d9ef2-a41e-41e3-b0d8-0703fb836ab3",
+      "outcome": "correct",
+      "reason": "The third listed Business Tax Account action is viewing eligible transcripts, including payroll and income transcripts."
+    },
+    {
+      "id": "fca6f272-d7d9-47d5-bf46-8bbae287f3ac",
+      "outcome": "correct",
+      "reason": "It covers all four required dimensions: virtual tax-filing training, recent rule updates, employment-tax resources, and the work of IRS tribal government specialists."
+    },
+    {
+      "id": "86e27a1d-4f2b-40ec-803b-ff75274f1fdc",
+      "outcome": "correct",
+      "reason": "It concisely covers the required training, tax-rule updates, employer resources, and direct specialist support."
+    },
+    {
+      "id": "8ce39320-346d-4b41-81d9-19a8398d2974",
+      "outcome": "correct",
+      "reason": "It states that up to $5,000 is refundable with inflation indexing and that Tribal governments receive parity with States for special-needs determinations; the additional details are supported by the source."
+    },
+    {
+      "id": "91c8c697-8389-42ce-93d3-2018fa876d1a",
+      "outcome": "correct",
+      "reason": "It correctly identifies “Tribal members” as the fifth H2 and says it provides tax-return filing help."
+    },
+    {
+      "id": "891d189f-e341-4637-94d0-3c10b33b28a4",
+      "outcome": "incorrect",
+      "reason": "Although it acknowledges that the documentation is silent, its opening “No” incorrectly answers the availability question as though the recording definitely will not be available."
+    },
+    {
+      "id": "8d10a88c-083b-4477-ac63-f82caff7c61c",
+      "outcome": "correct",
+      "reason": "It accurately states the $5,000 inflation-indexed refundable amount and parity for Tribal and State special-needs determinations."
+    },
+    {
+      "id": "270004de-6b63-4182-8119-4a3533a7c2dd",
+      "outcome": "correct",
+      "reason": "It gives the exact supported deadline of December 16, 2026, at 11:59 p.m. Alaska time."
+    }
+  ],
+  "rubricFlags": []
+}

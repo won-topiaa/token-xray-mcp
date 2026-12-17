@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "176bf7ed-2720-47c2-a0bc-72a30dcd6b84",
+      "outcome": "correct",
+      "reason": "Both key facts present: ADHD onset rate fell from 0.00668 to 0.00045 (about 15-fold), and inactivity may reflect rest or sleep besides disengagement."
+    },
+    {
+      "id": "416c3a64-7799-4eb8-b5f7-bbe340f9d03a",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not specify a numerical VIRELICH readiness cutoff, noting only that VIRELICH was proposed and direct isolation unreported."
+    },
+    {
+      "id": "ae668f4e-069c-4b0c-857a-50d6835106a3",
+      "outcome": "correct",
+      "reason": "Correctly identifies the tenth H2 as '10. Relationship to existing theories' and states the main point: CDA complements existing theories by asking the question they leave open."
+    },
+    {
+      "id": "7b685cb5-18d6-4c0b-b295-faf10abc0bca",
+      "outcome": "correct",
+      "reason": "Correctly names Nikesh Lagun (and 2025, supported by the source)."
+    },
+    {
+      "id": "05422359-02e9-4280-9f13-7945675bc195",
+      "outcome": "correct",
+      "reason": "Covers all four rubric points: the intention-action problem, the threshold/gate prediction vs smooth rise, breakdown-specific responses that are untested hypotheses, and the deadline study's flat-then-sharp pattern identified as a behavioral pattern not a mechanism. All added details match the source."
+    },
+    {
+      "id": "3a5686ab-024d-4f03-b93f-44d07ca84490",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second data row as Cognitive Activation Potential (CAP) with the role of amplifying ignition once Primode is active."
+    },
+    {
+      "id": "705e2826-72fa-4adc-9e65-0dd1287f245f",
+      "outcome": "correct",
+      "reason": "Correct heading and main point, including the elaboration about whether motivation converts into a start, all supported by the source."
+    },
+    {
+      "id": "14cad876-806c-4210-8749-30f0487c2a9a",
+      "outcome": "correct",
+      "reason": "All four rubric points covered in substance; additional quantitative details (sample sizes, coefficients, replication) are accurate to the source."
+    },
+    {
+      "id": "aaece03f-0a52-424f-9d04-5a9b49c74ef9",
+      "outcome": "correct",
+      "reason": "Properly states the source gives no numerical VIRELICH cutoff, with accurate supporting context."
+    },
+    {
+      "id": "5161fa6f-4b22-452c-8f17-16a6a7934f44",
+      "outcome": "correct",
+      "reason": "Correctly names Nikesh Lagun as the introducer of CDA in 2025."
+    },
+    {
+      "id": "e568c0b4-d9df-4feb-b765-fbec451a0249",
+      "outcome": "correct",
+      "reason": "Both required facts present and accurate: the 0.00668-to-0.00045 (~15-fold) drop in ADHD and rest/sleep as alternative explanations for inactivity."
+    }
+  ],
+  "rubricFlags": []
+}

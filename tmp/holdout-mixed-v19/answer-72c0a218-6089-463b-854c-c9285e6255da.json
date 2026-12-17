@@ -1,0 +1,6 @@
+{
+  "id": "72c0a218-6089-463b-854c-c9285e6255da",
+  "answer": "The third judge checks **value precision**: whether the proposed value belongs under this attribute.",
+  "model": "grok-4.7",
+  "signature": "6fff1d1dad58e311808b0891944e02fe226248f866ab56fe36b5614ccc58383e"
+}

@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "c4ccbb4e-90d2-4838-b040-abf8601a20d6",
+      "outcome": "correct",
+      "reason": "States both facts: valueless Boolean flag sets true regardless of default, and true-default flags are turned off only by explicitly setting false; example matches source."
+    },
+    {
+      "id": "22fa3ce3-cf33-41f1-85af-a0ced8134f01",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not specify a maximum total size in bytes for DOCKER_CUSTOM_HEADERS; no invented value."
+    },
+    {
+      "id": "61cd7d92-49cc-4df5-9990-c50f89450017",
+      "outcome": "correct",
+      "reason": "Covers both required facts accurately, including the --rm=false example consistent with the source."
+    },
+    {
+      "id": "bfa81de0-4b63-44eb-8ac8-db87079dce9d",
+      "outcome": "correct",
+      "reason": "Acknowledges missing size limit and accurately summarizes what the source does say about header format and behavior; no unsupported claims."
+    },
+    {
+      "id": "61669769-bbd2-4fea-b92c-55719b43e43e",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third data row as DOCKER_CONFIG and its description as the location of client configuration files."
+    },
+    {
+      "id": "76026ad8-386c-4258-9593-3f076a13a404",
+      "outcome": "correct",
+      "reason": "Correctly states Docker 20.10 and the no-configuration detail."
+    },
+    {
+      "id": "cd33ebe4-c2c6-43d8-bfbb-94ba401f0e10",
+      "outcome": "correct",
+      "reason": "Correctly answers Docker 20.10 with accurate supporting detail."
+    },
+    {
+      "id": "83ccf883-337d-460f-9b15-35a8771de9b5",
+      "outcome": "correct",
+      "reason": "Covers all three rubric points: --help for help, CLI options > env vars > config.json, and -H/--host for a per-invocation socket; the extra --config note is accurate."
+    },
+    {
+      "id": "cda86741-c3bf-43fe-aebf-f7bbd13a5850",
+      "outcome": "correct",
+      "reason": "Correctly identifies Subcommands as the last level-two section and accurately describes it as a table of subcommands with short descriptions."
+    },
+    {
+      "id": "32e7d2a8-d38a-4580-8728-25c7408d308d",
+      "outcome": "correct",
+      "reason": "Correctly names Subcommands and describes its Command/Description table of docker subcommands; linked-page detail is a reasonable, non-misleading addition."
+    }
+  ],
+  "rubricFlags": []
+}

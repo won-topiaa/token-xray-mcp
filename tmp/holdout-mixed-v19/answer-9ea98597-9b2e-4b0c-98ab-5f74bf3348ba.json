@@ -1,0 +1,6 @@
+{
+  "id": "9ea98597-9b2e-4b0c-98ab-5f74bf3348ba",
+  "answer": "The supplied documentation does not state the maximum length of an unquoted identifier under SQL:2023.",
+  "model": "grok-4.7",
+  "signature": "e2a340d74b441faf4efa2b0fc7cc5c30a2a4783113c5895a24fdbd16a42429b0"
+}

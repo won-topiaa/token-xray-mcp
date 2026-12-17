@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "96d474a0-5aa4-4b0e-a6f9-f63170681056",
+      "outcome": "correct",
+      "reason": "It correctly identifies the second dashboard entry as Kinesis Data Streams’ GetRecords.IteratorAgeMilliseconds and accurately states that it measures how far Firehose is behind the stream."
+    },
+    {
+      "id": "fdb24813-b468-46b9-a5ca-dccfe36dce7a",
+      "outcome": "correct",
+      "reason": "The answer gives the source-supported amount: over 2 TB."
+    },
+    {
+      "id": "7e7f0b17-94e1-4cf1-a32d-eb50e076cef7",
+      "outcome": "correct",
+      "reason": "It correctly states both factors: average query latency improved 5x and downstream AWS Glue ETL total processing time dropped 2x. The additional statement about reduced billed Glue run time is also source-supported."
+    },
+    {
+      "id": "a7ad6866-d67c-4064-8cca-996c45ecc92b",
+      "outcome": "correct",
+      "reason": "It covers all required points: stale data and within-minutes delivery needs, the DMS/Kinesis/Lambda/Firehose/S3/Iceberg path and snapshot commits, the CloudFormation-versus-manual deployment boundary, and compaction plus snapshot/orphan cleanup for maintenance."
+    },
+    {
+      "id": "620fd673-9612-4e5d-824a-37e0ac840585",
+      "outcome": "correct",
+      "reason": "It accurately reports a 5x query-latency improvement and a 2x drop in downstream AWS Glue ETL processing time, with the additional billed-run-time claim supported by the source."
+    },
+    {
+      "id": "3a75d60a-249d-4056-9389-5640ef49e9e9",
+      "outcome": "correct",
+      "reason": "It explicitly acknowledges that the source does not state United Airlines’ actual monthly production AWS bill and distinguishes that absence from the listed walkthrough prices."
+    },
+    {
+      "id": "13363fb8-2b3b-489f-a3eb-69a2c508c6bf",
+      "outcome": "correct",
+      "reason": "It substantively covers every required summary point: the stale-data business need, the CDC flow into Iceberg, the pipeline components provisioned by CloudFormation versus separately created infrastructure, and compaction plus cleanup of old snapshots and orphan files."
+    },
+    {
+      "id": "d18d983c-b9b3-47aa-97c0-8604dd479a41",
+      "outcome": "correct",
+      "reason": "It correctly states that the documentation does not provide United Airlines’ actual monthly production bill; its additional qualitative cost comments are supported and do not invent a bill."
+    },
+    {
+      "id": "a2db2640-eb91-481a-a975-d1a5ad5db6d2",
+      "outcome": "correct",
+      "reason": "It correctly answers that the Athena-pre-created Iceberg tables hold over 2 TB of data and accurately attributes that statement to the documentation."
+    },
+    {
+      "id": "9ae78919-1efe-47de-967a-db7ba97bd2b6",
+      "outcome": "correct",
+      "reason": "It correctly identifies “Solution walkthrough” as the first H2 below the title and explains that it demonstrates near-real-time CDC replication from Aurora MySQL to Apache Iceberg using managed AWS services."
+    },
+    {
+      "id": "642a0d42-2a38-4c6a-9920-189787f3fd99",
+      "outcome": "incorrect",
+      "reason": "The frozen source explicitly includes “Solution walkthrough” as an H2 below the article title and states what it demonstrates. The answer therefore materially misidentifies an available heading and falsely claims its body is absent."
+    }
+  ],
+  "rubricFlags": []
+}

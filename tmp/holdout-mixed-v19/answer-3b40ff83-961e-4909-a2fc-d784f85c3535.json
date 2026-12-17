@@ -1,0 +1,6 @@
+{
+  "id": "3b40ff83-961e-4909-a2fc-d784f85c3535",
+  "answer": "`railway init` creates a new empty Railway project. `railway up` deploys your local code by scanning, compressing, and uploading project files.",
+  "model": "grok-4.7",
+  "signature": "eb912e784559b19935d71d00e3e7c24f054f9cd823775096bfadce0e4c5dfc69"
+}

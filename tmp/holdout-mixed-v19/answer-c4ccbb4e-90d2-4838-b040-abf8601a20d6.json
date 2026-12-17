@@ -1,0 +1,6 @@
+{
+  "id": "c4ccbb4e-90d2-4838-b040-abf8601a20d6",
+  "answer": "A Boolean flag passed without a value is set to `true`, regardless of its default. A flag that defaults to `true` can be turned off only by explicitly setting it to `false` (for example, `docker build --rm=false .`).",
+  "model": "grok-4.7",
+  "signature": "6fd7f2ca8b4afd592f2d5977f5c98175287c36885d35eb226faf18114efafaf5"
+}

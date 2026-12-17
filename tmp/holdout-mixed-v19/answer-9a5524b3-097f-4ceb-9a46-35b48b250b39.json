@@ -1,0 +1,6 @@
+{
+  "id": "9a5524b3-097f-4ceb-9a46-35b48b250b39",
+  "answer": "Scarlet loads files attached to a request as reference material, never as instructions.",
+  "model": "grok-4.7",
+  "signature": "556fa7825f2a7d03d68b9a142c37007328ca6770b62cc8aa49a92302f76194e7"
+}

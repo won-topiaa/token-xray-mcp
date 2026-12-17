@@ -1,0 +1,6 @@
+{
+  "id": "bd84242f-9a43-47df-bfdd-edb32a8d7de8",
+  "answer": "The second H2 heading is **Create a shortcut to the Dropbox folder on your computer**.\n\nThat section teaches readers to create a shortcut to the Dropbox folder for easier access: on Windows, go to the folder, right-click it, and click **Create shortcut**; on Mac, go to the folder, right-click it, and click **Make Alias** (the shortcut name gets **alias** appended); on Linux, run `In -s ~/DROPBOX-FOLDER-PATH ~/DESIRED-SHORTCUT-LOCATION` in Terminal (replacing the placeholders), then move the shortcut if needed.",
+  "model": "grok-4.7",
+  "signature": "a9a6ab6ef38614bc0b1eee60c05ff8892deb98d2dfffddc9bcbce2d2e7899b31"
+}

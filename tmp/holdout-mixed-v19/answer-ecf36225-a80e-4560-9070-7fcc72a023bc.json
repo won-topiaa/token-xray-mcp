@@ -1,0 +1,6 @@
+{
+  "id": "ecf36225-a80e-4560-9070-7fcc72a023bc",
+  "answer": "The supplied documentation does not state a maximum number of vaults that can be included in a single collection.",
+  "model": "grok-4.7",
+  "signature": "c4a07641a269064d15fc5db553db341e0f13eede5d22ad4d8ed67b4b87efb6cd"
+}

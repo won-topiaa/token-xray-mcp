@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "9c534481-b620-476f-b56b-8649472fb030",
+      "outcome": "correct",
+      "reason": "Correctly identifies “Planning Modes” as the third H2 section and explains both alternatives: destroy mode removes existing remote objects, while refresh-only reconciles state and root outputs with external changes. Its additional details are supported by the source."
+    },
+    {
+      "id": "ba5f439b-c535-4d23-8959-53a08170e059",
+      "outcome": "correct",
+      "reason": "Covers all four required points: plan previews without applying, routine work generally needs no special options, targeting is exceptional because it can hide drift, and saved plans are potentially sensitive because values are stored in cleartext."
+    },
+    {
+      "id": "70e3863f-8d78-4944-acdc-c8e112d431b7",
+      "outcome": "correct",
+      "reason": "Correctly states that planning defaults to 10 concurrent operations."
+    },
+    {
+      "id": "8fa91a09-3647-44ee-b192-c7aa7bc51b64",
+      "outcome": "correct",
+      "reason": "Correctly states that the default `-parallelism` limit is 10."
+    },
+    {
+      "id": "2e821206-ec8d-4b43-bbf4-00b879a5a118",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third data row as `~`, “In-place update,” which updates the resource without destroying and recreating it."
+    },
+    {
+      "id": "99197d5f-ef67-4bf6-9573-0096905d81f4",
+      "outcome": "correct",
+      "reason": "Covers all required summary facts, including preview-only behavior, avoiding routine customization, exceptional-only targeting due to drift risk, and treating saved cleartext plans as sensitive. Its additional operational details are supported."
+    },
+    {
+      "id": "0ef7fa93-2cb1-4abc-85b8-4dab003303a5",
+      "outcome": "correct",
+      "reason": "Explicitly states that the frozen documentation does not provide a maximum saved-plan file size."
+    },
+    {
+      "id": "65942a8c-932f-4262-9705-55e2b954c65b",
+      "outcome": "partial",
+      "reason": "Correctly names “Planning Modes” and the two alternatives, but does not explain their main outcomes: destruction of all existing remote objects versus reconciliation of state and root outputs with external changes."
+    },
+    {
+      "id": "9e820f35-e752-4388-b4dd-9bd4dada1ea7",
+      "outcome": "correct",
+      "reason": "Correctly distinguishes one inline `NAME=VALUE` root-variable assignment per `-var` use from potentially many assignments loaded from a `.tfvars` file by `-var-file`."
+    },
+    {
+      "id": "120b76dc-1ace-401f-8007-28e7bca273e9",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges that the supplied documentation does not specify a maximum saved execution-plan file size."
+    },
+    {
+      "id": "d04b0b2d-91b8-405e-b7dc-f91a6be48777",
+      "outcome": "correct",
+      "reason": "Accurately explains that `-var` supplies one inline root-module variable per use and `-var-file` supplies potentially many root-module values from a `.tfvars` file."
+    }
+  ],
+  "rubricFlags": []
+}

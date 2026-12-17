@@ -1,0 +1,6 @@
+{
+  "id": "054d16f6-495b-4081-ad85-573852f15182",
+  "answer": "1. After a push to a linked Git repository, Netlify runs a build with your chosen tool and deploys the result to its CDN, following your continuous deployment settings.\n2. A basic build may need a build command and a publish directory.\n3. To build from a specific subdirectory, set the base directory (it defaults to the repository root).\n4. The selected build image is used for production deploys, branch deploys, and Deploy Previews.",
+  "model": "grok-4.7",
+  "signature": "9fa2d90292570a41b23a6daa0027fa51080180535386f04e0be1549cc7efd915"
+}

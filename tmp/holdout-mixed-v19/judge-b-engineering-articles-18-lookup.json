@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "4807b716-6cdc-434a-975a-ab28af6c5d1b",
+      "outcome": "correct",
+      "reason": "Correctly names the fourth H2 as 'The Old Way Wasn’t Scalable' and covers its main point: manual 6+ hour work, inconsistent spreadsheets, and varying assumptions making the process unscalable."
+    },
+    {
+      "id": "aef00cb4-02ab-427a-8112-dbda21d4ad63",
+      "outcome": "correct",
+      "reason": "All three facts given: 20% observed uplift, 10% of user base on Presentations, 2% company-wide uplift; noting the 10% is an example assumption is faithful to the source."
+    },
+    {
+      "id": "48f93970-9731-4b68-9b5f-5e809e5ffbaa",
+      "outcome": "correct",
+      "reason": "States 20% uplift, 10% share, 2% company-wide result, and accurately notes these are illustrative rather than a live result—no misleading additions."
+    },
+    {
+      "id": "4221510a-9d3b-4dde-b3b6-f9883658f1b4",
+      "outcome": "correct",
+      "reason": "Clearly states the source does not establish a retention period and only cites what the source does say about stored historical results."
+    },
+    {
+      "id": "c9111535-bf52-42fc-9a3a-97dfe257d431",
+      "outcome": "correct",
+      "reason": "All four rubric points covered in substance: funnel-to-MAU/ARR measurement goal, pre- and post-experiment analysis tied to central finance logic, 6+ hours to under 10 minutes, and isolated PR-based dev environment testing."
+    },
+    {
+      "id": "9a341213-be77-4ad4-a6ac-89fd8c62f61f",
+      "outcome": "correct",
+      "reason": "Acknowledges the documentation is insufficient on retention period while accurately summarizing what is stated about result storage."
+    },
+    {
+      "id": "ce432c71-82fe-4217-966b-55f66ac2a992",
+      "outcome": "correct",
+      "reason": "Identifies the fourth H2 heading correctly and explains the manual, slow, inconsistent spreadsheet-based process failing at scale."
+    },
+    {
+      "id": "b87ece0a-3b29-4b54-abbb-e7d925c8277e",
+      "outcome": "correct",
+      "reason": "Names the second list entry, post-experiment tracking, with the correct description of updating forecasts after launch and re-evaluating target progress."
+    },
+    {
+      "id": "2f8dcb23-18f5-48ce-b28c-9d3ba164ab2b",
+      "outcome": "correct",
+      "reason": "Correctly identifies execute_async() as the method used for parallel independent operations."
+    },
+    {
+      "id": "4e4d1126-91e8-43ec-9a5e-ba36ca55d395",
+      "outcome": "correct",
+      "reason": "Correctly identifies execute_async() as the method used for parallel independent operations."
+    }
+  ],
+  "rubricFlags": []
+}

@@ -1,0 +1,6 @@
+{
+  "id": "4221510a-9d3b-4dde-b3b6-f9883658f1b4",
+  "answer": "The supplied documentation does not state how long Canva retains historical analysis results before deleting them.\n\nIt only establishes that the IMPACT app stores historical results in its own database so users can revisit past analyses without re-running the estimation logic, which is useful during planning cycles or when validating previous decisions.",
+  "model": "grok-4.7",
+  "signature": "642b385d902c611b2d07f629ffb4ea6a99119962675331abb140b8f8bf7903d3"
+}

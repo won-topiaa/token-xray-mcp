@@ -1,0 +1,6 @@
+{
+  "id": "ce432c71-82fe-4217-966b-55f66ac2a992",
+  "answer": "The fourth H2 is \"The Old Way Wasn’t Scalable\".\n\nIts main point is that with hundreds of experiments and teams calculating commercial impact differently, the old process was messy: manual work that could take 6+ hours per experiment, inconsistent spreadsheets that were hard to audit or share, and widely varying assumptions that made results hard to compare or roll up.",
+  "model": "grok-4.7",
+  "signature": "7d07229f0eec43ddbba7cb17e162a5da5e7391d7188bad6aaa27b3a40d5d7150"
+}

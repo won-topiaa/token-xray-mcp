@@ -1,0 +1,6 @@
+{
+  "id": "70b8c3a9-eadf-4847-b579-e499c09ce11b",
+  "answer": "By default, cloning `https://github.com/libgit2/libgit2` creates a directory named `libgit2`.\n\nThe page shows a different destination by adding the name as an extra argument: `git clone https://github.com/libgit2/libgit2 mylibgit`, which uses `mylibgit` instead.",
+  "model": "grok-4.7",
+  "signature": "9070ae89ecfa97001ab8bb502f53c948d0a0be8b9e4c66b09dc6b98da5fa6958"
+}

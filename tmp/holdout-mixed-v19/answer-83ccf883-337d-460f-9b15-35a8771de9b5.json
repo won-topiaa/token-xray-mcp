@@ -1,0 +1,6 @@
+{
+  "id": "83ccf883-337d-460f-9b15-35a8771de9b5",
+  "answer": "- Get help by running the command with `--help` (for example, `docker run --help`).\n- Command-line options override environment variables, which override `config.json`. If both are set, `--config` overrides `DOCKER_CONFIG`.\n- For one invocation, set the daemon socket with `-H` or `--host` (for example, `docker -H tcp://174.17.0.1:2376 ps`).",
+  "model": "grok-4.7",
+  "signature": "4e580b938ae2b10f6c6fe46ab344a133863ab8ea74f17a83b3fd7cb6800da53f"
+}

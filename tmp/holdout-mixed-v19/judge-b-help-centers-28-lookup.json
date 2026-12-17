@@ -1,0 +1,56 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "e0cf75a3-cbed-4405-8604-af88485cef53",
+      "outcome": "correct",
+      "reason": "Clearly states the source gives no plan pricing and only references a separate pricing guide."
+    },
+    {
+      "id": "c422cbbd-c584-44e9-aae0-5856558829ad",
+      "outcome": "correct",
+      "reason": "Covers both required facts: categories/tags for finding similar posts and enabling comments for responses."
+    },
+    {
+      "id": "05e19ac5-3cb5-4508-bc66-f548b2abb4ac",
+      "outcome": "correct",
+      "reason": "Both key facts present: add categories and tags; enable comments."
+    },
+    {
+      "id": "e73d3f33-c34b-4b47-aa28-cbfe7d335708",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fourth H2 as 'Add content to your pages' (counting Article Summary, Watch a video, Create your site's structure) and explains sections filled with blocks or collection items."
+    },
+    {
+      "id": "968a165b-9861-4d15-8974-e5817d36bd9a",
+      "outcome": "correct",
+      "reason": "Third checklist item correctly identified as setting up shipping options for physical products."
+    },
+    {
+      "id": "7ac07200-a287-405d-886c-1dac69c46e4a",
+      "outcome": "correct",
+      "reason": "States webinars typically last one hour, matching the source."
+    },
+    {
+      "id": "7cdc10e6-b124-4268-b5ed-802c8eaf5a50",
+      "outcome": "correct",
+      "reason": "Correct heading and accurate main point about sections, blocks, and collection items."
+    },
+    {
+      "id": "b36d5b49-7324-4135-b91e-38a43e526124",
+      "outcome": "correct",
+      "reason": "All four rubric points covered in substance: navigation via pages becoming header links, content via blocks/collection items in sections, site-wide and section-level design changes, and launch checklist before publishing."
+    },
+    {
+      "id": "9ea6aad7-3d51-4472-a74f-3fc2fe81739c",
+      "outcome": "correct",
+      "reason": "Acknowledges the source lacks pricing information and points only to the separate pricing page."
+    },
+    {
+      "id": "aa762de9-ac9f-4115-97c2-4a2cf4f753da",
+      "outcome": "correct",
+      "reason": "Directly states webinars typically last one hour."
+    }
+  ],
+  "rubricFlags": []
+}

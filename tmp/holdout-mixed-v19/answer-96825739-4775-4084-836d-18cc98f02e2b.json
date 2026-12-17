@@ -1,0 +1,6 @@
+{
+  "id": "96825739-4775-4084-836d-18cc98f02e2b",
+  "answer": "The FP8 checkpoint occupies approximately **30.9 GB on disk**. That figure is disk size only, not a minimum GPU-memory requirement; serving also needs memory for context and runtime overhead, which depends on configuration and concurrency.",
+  "model": "grok-4.7",
+  "signature": "b2b34c1128772b1a7169cc324f4168fa6010ffe2c982f60a8bd69d2f6c639eff"
+}

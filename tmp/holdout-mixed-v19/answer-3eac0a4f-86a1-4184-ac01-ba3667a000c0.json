@@ -1,0 +1,6 @@
+{
+  "id": "3eac0a4f-86a1-4184-ac01-ba3667a000c0",
+  "answer": "The eighth H2 heading is **\"8. Start the app\"**.\n\nIts main instruction is to run the development server (`npm run dev`) and open `http://localhost:3000/instruments` in a browser, where the page lists the instruments.",
+  "model": "grok-4.7",
+  "signature": "b752004ae0d06d0b95c3b59a177e0e7bed096ffa31c063fbe881da4c2f6bdb0f"
+}

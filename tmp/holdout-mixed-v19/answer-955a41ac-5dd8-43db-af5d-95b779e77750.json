@@ -1,0 +1,6 @@
+{
+  "id": "955a41ac-5dd8-43db-af5d-95b779e77750",
+  "answer": "The second item tells you to set your Supabase credentials as environment variables on the platform you deploy to, rather than committing them to source control.",
+  "model": "grok-4.7",
+  "signature": "fc497e5015f4e715f203efb6f8a073e75334772b7c7aee11c8f09d001a6c3c35"
+}

@@ -1,0 +1,61 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "122feebc-717c-4447-b800-e1e962ec5434",
+      "outcome": "correct",
+      "reason": "Correctly states that reliability required passing all three attempts and gives 52/64 (81.3%) for the fine-tuned model versus 41/64 (64.1%) for the highest-ranking Qwen3.8-27B result."
+    },
+    {
+      "id": "c1d5d331-1a42-4f3c-965f-f52a0e198ec3",
+      "outcome": "correct",
+      "reason": "Covers all required summary points: dashboard, query, and incident work; self-hosting and data control; LoRA adaptation of Qwen3.8-27B using synthetic Grafana Assistant sessions; and verification because outputs may be wrong or unsupported. Additional details are consistent with the source."
+    },
+    {
+      "id": "5fcfdf52-9e56-4f0f-a052-84fba17c1a97",
+      "outcome": "correct",
+      "reason": "Explicitly states that the source does not specify the LoRA rank, which is the required not-in-source conclusion."
+    },
+    {
+      "id": "2b332c80-712e-49a7-82d8-b495d8b9e88a",
+      "outcome": "correct",
+      "reason": "Correctly reports approximately 30.9 GB on disk and accurately distinguishes disk size from GPU-memory requirements."
+    },
+    {
+      "id": "8747bad1-8646-4911-9ad5-11939b9ca1a2",
+      "outcome": "correct",
+      "reason": "Identifies the third checklist item as the Grafana MCP server and correctly says it connects to the Grafana instance and exposes task tools."
+    },
+    {
+      "id": "c0a6b03e-a5da-428c-ad0d-ec975c993c00",
+      "outcome": "correct",
+      "reason": "Names the third H2 correctly and accurately explains that a vague request can lead to signal exploration, a dashboard draft, and iterative refinement without requiring every query or panel in advance."
+    },
+    {
+      "id": "628543c0-2967-40ec-8f5d-faa1c130cd87",
+      "outcome": "correct",
+      "reason": "Correctly identifies pass^3 as all three attempts and gives the required 52/64 and 41/64 comparison, including the official o11y-bench 1.1 leaderboard context."
+    },
+    {
+      "id": "258f8558-70aa-4231-b98b-6e24acd37113",
+      "outcome": "correct",
+      "reason": "Covers the model's observability work, self-hosting rationale and data control, synthetic-session LoRA training, and the need to verify queries and conclusions. Its supporting details are sourced and do not add a material falsehood."
+    },
+    {
+      "id": "028f9692-4ac2-4cd2-8bdc-867683cd6d50",
+      "outcome": "correct",
+      "reason": "Correctly gives the third H2 heading and describes the section's plain-language dashboard drafting and follow-up refinement example."
+    },
+    {
+      "id": "296d55a0-d90d-4a67-be79-4c114d280691",
+      "outcome": "correct",
+      "reason": "Clearly says the LoRA rank is not stated and only identifies the supported training method and session context."
+    },
+    {
+      "id": "96825739-4775-4084-836d-18cc98f02e2b",
+      "outcome": "correct",
+      "reason": "Correctly reports the FP8 checkpoint as approximately 30.9 GB on disk and accurately notes that serving requires additional runtime and context memory."
+    }
+  ],
+  "rubricFlags": []
+}

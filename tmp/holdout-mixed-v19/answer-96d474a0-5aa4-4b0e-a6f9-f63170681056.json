@@ -1,0 +1,6 @@
+{
+  "id": "96d474a0-5aa4-4b0e-a6f9-f63170681056",
+  "answer": "The second entry recommends **GetRecords.IteratorAgeMilliseconds** (Kinesis Data Streams). It measures how far Firehose is behind the stream.",
+  "model": "grok-4.7",
+  "signature": "7e2ac5e4c88a1bc511b3948994eac3867f106ff8b6475369b97672016bd459fe"
+}

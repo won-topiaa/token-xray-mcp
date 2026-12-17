@@ -1,0 +1,6 @@
+{
+  "id": "8359fb04-bc68-4373-8393-e0b379aed977",
+  "answer": "By default, kubectl looks for a file named `config` in the `$HOME/.kube` directory. You can override that with the `KUBECONFIG` environment variable or the `--kubeconfig` flag.",
+  "model": "grok-4.7",
+  "signature": "1bbf9df2d82a8305dc1c76344478ca84fda2b38dbbde57b6ea2974eda49134ca"
+}

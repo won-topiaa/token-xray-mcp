@@ -1,0 +1,61 @@
+{
+  "model": "kimi-k3",
+  "grades": [
+    {
+      "id": "f47a49e5-2faa-4ace-937e-cc6412812502",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third judge as value precision: whether the proposed value belongs under the attribute."
+    },
+    {
+      "id": "8d05d83c-8162-4060-a822-b402db337296",
+      "outcome": "correct",
+      "reason": "Clearly acknowledges the source does not establish a release cadence, as required for not-in-source."
+    },
+    {
+      "id": "bc5cf78a-abd8-49a3-b607-278b4cf0cc46",
+      "outcome": "correct",
+      "reason": "Names the correct fourth H2 heading and covers the main point: later reconciliation uses richer evidence to align equivalent attributes with each other and the taxonomy without merging distinct properties."
+    },
+    {
+      "id": "a08ddb2d-f64a-4c99-ab49-a6b2132c7c46",
+      "outcome": "correct",
+      "reason": "States 90% to 95% agreement depending on the judge, matching the source."
+    },
+    {
+      "id": "3c6acd63-c69d-40cb-a9b4-2c1ab001e083",
+      "outcome": "correct",
+      "reason": "Acknowledges the source gives no release schedule while accurately noting it only describes releasing taxonomy and mappings together after review."
+    },
+    {
+      "id": "2139fb2c-cd2d-445b-b9ff-d3a27b291811",
+      "outcome": "correct",
+      "reason": "States 90% to 95% depending on the judge, fully matching the required fact."
+    },
+    {
+      "id": "4b89b0ee-791e-49c9-8594-6d963ccc736d",
+      "outcome": "correct",
+      "reason": "Correct heading and complete main point: richer post-value evidence reconciles equivalent attributes within and across categories while keeping distinct properties separate."
+    },
+    {
+      "id": "ec8e86dd-acb4-429e-98b4-e55da5dd8c22",
+      "outcome": "correct",
+      "reason": "All four rubric points are covered in substance: category-grouped merchant evidence extending the existing taxonomy, Option Mining via LLM comparison of related listings using text/metadata, Apply grouping equivalent options across merchants including mined ones, and separate evaluation of taxonomy and options."
+    },
+    {
+      "id": "72c0a218-6089-463b-854c-c9285e6255da",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third judge as value precision: whether the proposed value belongs under the attribute."
+    },
+    {
+      "id": "164a54a2-9f1f-41d0-8882-6390b1968979",
+      "outcome": "correct",
+      "reason": "Both figures are correct: more than 100 million product groups and more than 200 million distinct option name/value combinations."
+    },
+    {
+      "id": "f3528214-c7e0-4d97-8f78-9ebd9397fc49",
+      "outcome": "correct",
+      "reason": "Both figures are correct: more than 100 million product groups and more than 200 million distinct option name/value combinations."
+    }
+  ],
+  "rubricFlags": []
+}

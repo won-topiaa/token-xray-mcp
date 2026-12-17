@@ -1,0 +1,6 @@
+{
+  "id": "a0b50662-c206-4669-97a7-d42b59730c1d",
+  "answer": "The default path for Netlify functions is `netlify/functions`. That path is relative to the base directory.",
+  "model": "grok-4.7",
+  "signature": "5bd51e863ab14e0c401e15e32ab42fc93b9191a2cf37245fb7970fb8c193b60e"
+}

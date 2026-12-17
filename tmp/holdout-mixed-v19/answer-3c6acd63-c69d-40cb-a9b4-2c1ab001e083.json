@@ -1,0 +1,6 @@
+{
+  "id": "3c6acd63-c69d-40cb-a9b4-2c1ab001e083",
+  "answer": "The supplied documentation does not state how often Shopify publishes a new release of the taxonomy and its accompanying mappings. It describes releasing them together after review, and mentions early releases reviewed by taxonomists, but gives no schedule or cadence.",
+  "model": "grok-4.7",
+  "signature": "bb4f1ea2d4d128c9afe382dbafcf66fe4e63fd7ed7c21f10e69bb62ab11dcb87"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "9e820f35-e752-4388-b4dd-9bd4dada1ea7",
+  "answer": "`-var` sets one root-module input variable per use (`NAME=VALUE`; repeat the flag for more). The value is a command-line argument that must survive both shell parsing and Terraform’s parsing. Terraform errors if there is a space before or after `=`. Strings, numbers, and bools are plain values; lists, maps, sets, and `any` must be Terraform expressions, with shell quoting/escaping so Terraform receives them literally.\n\n`-var-file` loads potentially many root-module variables from a `.tfvars` file (repeat the flag for more files). Terraform parses that file directly, instead of interpreting a shell-parsed command-line string. The docs recommend this when values would need heavy quoting or escapes on the command line.",
+  "model": "grok-4.7",
+  "signature": "a55ed6d56ed9795e980c9c1083d4cbc53e32da2767ca90e0118bb5d2c4f70e05"
+}

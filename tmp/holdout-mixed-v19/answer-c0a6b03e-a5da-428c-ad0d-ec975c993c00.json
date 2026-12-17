@@ -1,0 +1,6 @@
+{
+  "id": "c0a6b03e-a5da-428c-ad0d-ec975c993c00",
+  "answer": "The third H2 is **\"From a blank dashboard to a useful first draft.\"**\n\nIt demonstrates a hands-on case where a vague request—create a first draft dashboard for machine learning service availability and performance by researching existing services and signals—led the agent to discover telemetry and draft a dashboard. A follow-up fixed “no data” panels and improved layout. The point is a useful first draft via conversation: describe what you want to understand, let the agent explore signals, and iterate, not a perfect dashboard on the first try.",
+  "model": "grok-4.7",
+  "signature": "360c9b5c7ae2cd43124ac6eb6d06a60cf453bb8a59ba98f56b66bcbde6c381a8"
+}

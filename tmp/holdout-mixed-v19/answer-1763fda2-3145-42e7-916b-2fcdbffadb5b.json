@@ -1,0 +1,6 @@
+{
+  "id": "1763fda2-3145-42e7-916b-2fcdbffadb5b",
+  "answer": "**defaultObjectAccessControls**\n\nThe documented list of Cloud Storage resources that support PATCH requests is: buckets, objects, defaultObjectAccessControls, objectAccessControls, bucketAccessControls. The third item is defaultObjectAccessControls.",
+  "model": "grok-4.7",
+  "signature": "34c0b1c5b02226cf65d44a6eb0d2f5aa3b4f7fe5fceb3af05552d447d612f6f1"
+}

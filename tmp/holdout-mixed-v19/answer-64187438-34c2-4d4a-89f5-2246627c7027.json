@@ -1,0 +1,6 @@
+{
+  "id": "64187438-34c2-4d4a-89f5-2246627c7027",
+  "answer": "**Procedural extensions.** Core SQL is a set-based declarative language for querying relational data, not an imperative language; extensions add procedural functionality such as control-of-flow constructs.",
+  "model": "grok-4.7",
+  "signature": "71b57ef2317f925c9b1a2bc4acafdab38fadc8a2683a22001e84f914a618d992"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "43fcc5f8-a78b-4c47-a88b-4d4f09f70791",
+  "answer": "Resource types are case-insensitive. You can use singular, plural, or abbreviated forms (for example, `pod`, `pods`, and `po` are equivalent).\n\nResource names are case-sensitive. If the name is omitted, details for all resources of that type are shown.",
+  "model": "grok-4.7",
+  "signature": "dffdffdecaf10fc3b9992e966503d0afc0352816fc635fb4f9a7a6ec5efd7e11"
+}

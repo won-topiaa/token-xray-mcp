@@ -1,0 +1,78 @@
+{
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "grades": [
+    {
+      "id": "65942a8c-932f-4262-9705-55e2b954c65b",
+      "outcome": "partial",
+      "reason": "Correctly identifies Planning Modes and names both alternatives, but does not explain that destroy mode plans to destroy existing remote objects or that refresh-only mode reconciles state and root-module outputs with external changes."
+    },
+    {
+      "id": "9c534481-b620-476f-b56b-8649472fb030",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third H2 heading and accurately explains both alternative modes, including destruction of existing remote objects and reconciliation of state and root-module outputs with external changes. The additional compatibility and exclusivity details are supported by the source."
+    },
+    {
+      "id": "0985ff25-8e7d-45ea-b8fc-8eee4779bad5",
+      "outcome": "partial",
+      "reason": "Correctly identifies Further Details and both main topics, but omits that the index-ending property is discussed in both decimal and binary."
+    },
+    {
+      "id": "c64248f9-3dfd-433b-847b-de78ac0873f3",
+      "outcome": "correct",
+      "reason": "Correctly identifies Further Details, explains Layman permutation uniqueness, and describes the index-ending property in both radix 10 and radix 2."
+    },
+    {
+      "id": "705e2826-72fa-4adc-9e65-0dd1287f245f",
+      "outcome": "correct",
+      "reason": "Identifies the exact tenth H2 heading and explains that CDA complements existing theories by addressing whether motivation can translate into action initiation."
+    },
+    {
+      "id": "ae668f4e-069c-4b0c-857a-50d6835106a3",
+      "outcome": "partial",
+      "reason": "Identifies the correct heading and complementary relationship, but does not specify the question existing theories leave open: when an intended action can actually begin."
+    },
+    {
+      "id": "8a27f8c8-02bc-4c86-9d07-d13c8616f59a",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that recording availability is unspecified and accurately describes the event details provided by the source."
+    },
+    {
+      "id": "891d189f-e341-4637-94d0-3c10b33b28a4",
+      "outcome": "incorrect",
+      "reason": "The opening 'No' asserts that a recording will not be available, which the source does not establish. The subsequent acknowledgment of missing information does not resolve that unsupported categorical answer."
+    },
+    {
+      "id": "b4b4b300-cdc6-4a93-9f4a-5605ee910a6c",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second H2 as “What are human settlements?” and accurately summarizes its discussion of settlements’ four primary functions and evolution into cultural, economic, and governance hubs."
+    },
+    {
+      "id": "78392c8a-1f2c-4e34-bcef-39148174411c",
+      "outcome": "correct",
+      "reason": "Correctly identifies the second H2 as “What are human settlements?” and accurately explains its four primary functions, their benefits, and settlements’ historical evolution."
+    },
+    {
+      "id": "5cae8979-029f-4769-8b86-e817fa1ae48b",
+      "outcome": "correct",
+      "reason": "Correctly states that the documentation describes file uploads without specifying a maximum file size."
+    },
+    {
+      "id": "8ac014e3-f6e4-4ebb-af36-bc762cc94ddd",
+      "outcome": "incorrect",
+      "reason": "Correctly acknowledges the missing size limit but adds an unsupported claim that the guide links to a separate “Add files to Slack” article. The frozen source establishes no such link."
+    },
+    {
+      "id": "b36d5b49-7324-4135-b91e-38a43e526124",
+      "outcome": "partial",
+      "reason": "Accurately covers adding pages, filling sections with blocks or collection items, applying global and section-specific styles, and reviewing the launch checklist. However, it omits that page titles become links in the site header and that the checklist ensures readiness for visitors and search engines."
+    }
+  ],
+  "invalid": [
+    {
+      "questionId": "public-explainers-25-positional-section",
+      "reason": "The frozen heading hierarchy explicitly lists “The evolving landscape of human settlements” first, “What are human settlements?” second, and “Why are human settlements important?” third. The rubric incorrectly requires the third H2 and its discussion of shelter, innovation, creativity, and societal progress rather than the requested second H2."
+    }
+  ]
+}

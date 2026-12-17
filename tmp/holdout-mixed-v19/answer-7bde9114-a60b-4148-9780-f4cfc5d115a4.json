@@ -1,0 +1,6 @@
+{
+  "id": "7bde9114-a60b-4148-9780-f4cfc5d115a4",
+  "answer": "The default branch is called `main`. A new branch created from it is a copy, or snapshot, of `main` as it was at that point, so at first the two branches look exactly the same.",
+  "model": "grok-4.7",
+  "signature": "4123aea03a3b860abe1e2e850fd07dc7cd7c66712c99022d8e10abf172da2246"
+}

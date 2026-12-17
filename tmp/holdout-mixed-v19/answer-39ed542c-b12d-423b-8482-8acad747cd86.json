@@ -1,0 +1,6 @@
+{
+  "id": "39ed542c-b12d-423b-8482-8acad747cd86",
+  "answer": "**Heading:** 8. Start the app\n\n**Main instruction:** Run the development server (`npm run dev`) and open `http://localhost:3000/instruments` in a browser. The page lists the instruments.",
+  "model": "grok-4.7",
+  "signature": "1ab4db3125ae04d0ddb11d807a01f5a83d4339b57f60dab37a9f2392403286eb"
+}

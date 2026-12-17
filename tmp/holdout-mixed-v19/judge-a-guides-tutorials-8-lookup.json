@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "45651112-d698-48d7-b685-9c2ed9f8436c",
+      "outcome": "correct",
+      "reason": "The answer gives both required facts: the default path is `netlify/functions`, relative to the base directory."
+    },
+    {
+      "id": "2a5f3a29-6f80-4d75-b1ba-44cd2d1602ec",
+      "outcome": "incorrect",
+      "reason": "The third H2 section is `Build image selection`, not `More build configuration resources`; the answer identifies a different section and therefore an incorrect main point."
+    },
+    {
+      "id": "d9292099-3ab4-43a9-a812-eb26fedc759e",
+      "outcome": "incorrect",
+      "reason": "The requested third H2 heading is `Build image selection`, not `More build configuration resources`; the supplied main point belongs to the fourth H2 section."
+    },
+    {
+      "id": "368828f2-f97b-481d-8f9f-dc1fb1c89ac9",
+      "outcome": "correct",
+      "reason": "The answer correctly states that configuration-file settings override UI build settings and accurately cites the root-level `netlify.toml` base-directory example."
+    },
+    {
+      "id": "340244ba-dd0c-4b5b-8648-eaec64983c3e",
+      "outcome": "correct",
+      "reason": "The answer clearly acknowledges that the supplied documentation does not specify a build timeout or duration limit."
+    },
+    {
+      "id": "054d16f6-495b-4081-ad85-573852f15182",
+      "outcome": "correct",
+      "reason": "All four required points are covered: pushes trigger builds and CDN deployment, basic setups may need a build command and publish directory, a specific subdirectory uses the base directory, and the selected image applies to production, branch, and Deploy Preview deploys."
+    },
+    {
+      "id": "dd159a90-e71c-4258-9689-31b5c333bb45",
+      "outcome": "correct",
+      "reason": "The second step in the package-directory checklist is `Select Configure`."
+    },
+    {
+      "id": "06daba58-00a6-43c8-9184-8225c265fee8",
+      "outcome": "correct",
+      "reason": "The answer correctly says configuration-file values take precedence over UI values and gives the supported root-level `netlify.toml` base-directory case as an example."
+    },
+    {
+      "id": "a0b50662-c206-4669-97a7-d42b59730c1d",
+      "outcome": "correct",
+      "reason": "The answer correctly identifies `netlify/functions` as the default and says it is relative to the base directory."
+    },
+    {
+      "id": "e2769a2f-53b8-4966-92b3-fbcc20a8cf48",
+      "outcome": "correct",
+      "reason": "The answer appropriately states that the supplied documentation does not provide a single-build timeout duration."
+    }
+  ],
+  "rubricFlags": []
+}

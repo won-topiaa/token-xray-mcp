@@ -1,0 +1,6 @@
+{
+  "id": "9254568e-3480-48bd-a66c-45fb1a0c79c1",
+  "answer": "Persona handles Etsy’s seller identity checks. A seller must provide a photo of a government ID and a clear selfie.",
+  "model": "grok-4.7",
+  "signature": "b67e92f494feb91d0f83aa1d17926ad2ea8b333a9291b7c99137b5458b88f9f0"
+}

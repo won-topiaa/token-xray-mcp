@@ -1,0 +1,56 @@
+{
+  "model": "mai-code-2",
+  "grades": [
+    {
+      "id": "7cdc10e6-b124-4268-b5ed-802c8eaf5a50",
+      "outcome": "correct",
+      "reason": "Correctly identifies the fourth H2 as “Add content to your pages” and explains that page sections are filled using blocks or collection items, depending on the section."
+    },
+    {
+      "id": "c422cbbd-c584-44e9-aae0-5856558829ad",
+      "outcome": "correct",
+      "reason": "Includes both required recommendations: add categories and tags to help visitors find similar posts, and enable comments so readers can respond."
+    },
+    {
+      "id": "968a165b-9861-4d15-8974-e5817d36bd9a",
+      "outcome": "correct",
+      "reason": "Correctly identifies the third checklist item as setting up shipping options when selling physical products."
+    },
+    {
+      "id": "e73d3f33-c34b-4b47-aa28-cbfe7d335708",
+      "outcome": "correct",
+      "reason": "Correctly names “Add content to your pages” and conveys that pages consist of sections populated with either blocks or collection items."
+    },
+    {
+      "id": "e0cf75a3-cbed-4405-8604-af88485cef53",
+      "outcome": "correct",
+      "reason": "Clearly states that the frozen documentation does not provide the monthly price of the least expensive paid plan and identifies the separate pricing guide as the source it references."
+    },
+    {
+      "id": "aa762de9-ac9f-4115-97c2-4a2cf4f753da",
+      "outcome": "correct",
+      "reason": "States the required duration: the beginner webinars typically last one hour."
+    },
+    {
+      "id": "b36d5b49-7324-4135-b91e-38a43e526124",
+      "outcome": "partial",
+      "reason": "Covers page content, site-wide and section-level design, and reviewing the launch checklist, but it does not state the key fact that added page titles become links in the site header or explicitly state that the checklist is for readiness for both visitors and search engines."
+    },
+    {
+      "id": "7ac07200-a287-405d-886c-1dac69c46e4a",
+      "outcome": "correct",
+      "reason": "Correctly states that the Getting Started with Squarespace webinars typically last one hour."
+    },
+    {
+      "id": "05e19ac5-3cb5-4508-bc66-f548b2abb4ac",
+      "outcome": "correct",
+      "reason": "Includes both required facts: categories and tags help readers find similar posts, and comments allow readers to respond."
+    },
+    {
+      "id": "9ea6aad7-3d51-4472-a74f-3fc2fe81739c",
+      "outcome": "correct",
+      "reason": "Explicitly acknowledges that the supplied documentation does not state any website-plan monthly price, including the least expensive paid plan."
+    }
+  ],
+  "rubricFlags": []
+}
