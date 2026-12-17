@@ -1,0 +1,49 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v22 --resume
+
+5/30 api-docs: https://prettier.io/docs/options
+6/30 guides-tutorials: https://docs.expo.dev/tutorial/create-your-first-app/
+1/30 api-docs: https://docs.peewee-orm.com/en/latest/peewee/querying.html
+3/30 api-docs: https://babeljs.io/docs/config-files
+7/30 guides-tutorials: https://spring.io/guides/gs/rest-service
+11/30 encyclopedia: https://www.drugs.com/metformin.html
+9/30 guides-tutorials: https://www.11ty.dev/docs/get-started/
+8/30 guides-tutorials: https://www.electronjs.org/docs/latest/tutorial/tutorial-first-app
+10/30 guides-tutorials: https://quarkus.io/guides/getting-started
+13/30 encyclopedia: https://www.appropedia.org/Solar_cooker
+12/30 encyclopedia: https://proofwiki.org/wiki/Pythagoras%27s_Theorem
+15/30 encyclopedia: https://en.wikibooks.org/wiki/Haskell/Type_basics
+16/30 engineering-articles: https://huggingface.co/blog/rlhf
+17/30 engineering-articles: https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/
+20/30 engineering-articles: https://bun.sh/blog/bun-v1.0
+19/30 engineering-articles: https://deno.com/blog/v2.0
+18/30 engineering-articles: https://github.blog/engineering/infrastructure/how-github-uses-merge-queue-to-ship-hundreds-of-changes-every-day/
+22/30 public-explainers: https://www.healthdirect.gov.au/conditions/lung-and-respiratory-diseases/asthma-in-adolescents-and-adults
+24/30 public-explainers: https://www.nccih.nih.gov/health/complementary-alternative-or-integrative-health-whats-in-a-name
+26/30 help-centers: https://www.fastmail.help/hc/en-us/articles/1500000278342-Aliases
+21/30 public-explainers: https://www.epa.gov/radon/health-risk-radon
+25/30 public-explainers: https://www.cisa.gov/secure-our-world/use-strong-passwords
+27/30 help-centers: https://keepassxc.org/docs/KeePassXC_GettingStarted
+23/30 public-explainers: https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/abdominal-pain-in-adults
+29/30 help-centers: https://proton.me/support/addresses-and-aliases
+30/30 help-centers: https://support.wix.com/en/article/connecting-a-domain-to-wix-using-the-pointing-method
+28/30 help-centers: https://help.todoist.com/hc/en-us/articles/360000636289-Introduction-to-filters
+Error: 2 page(s) failed:
+Error: https://networkx.org/documentation/stable/tutorial.html: Error: Independent rubric review rejected: summary: The question asks for a whole-page summary and names the five topics, which are spread across many sections. The quotes leave several required details unsupported: incremental add_node/add_edge, generators, graph operations and files (point 1); subscript notation (point 2); the MultiGraph and MultiDiGraph names (point 3); small differences changing the outcome (point 4); and backends being optional or adding functionality (point 5).; Error: Independent rubric review rejected: positional-section: The last H2 section is NX-Guides, and the question asks for its heading and main point without naming it. However, the quotes stop at 'There you can find tutorials,', so the rubric's 'other in-depth material' is not covered by the supplied quotes.; [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      4,
+      "quotes",
+      0
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  }
+]; Error: Independent rubric review rejected: summary: The question explicitly asks for four points drawn from at least four sections: Nodes/Edges, Attributes, Analyzing graphs and Backends. The source supports all four. However, the quotes are truncated and leave several required details unsupported: adding from collections, constructors/generators, weights/labels/colors, the example analysis functions (connected components, clustering, shortest paths), and backends being optional and separately installed to improve performance and add functionality.
+Error: https://en.wikiversity.org/wiki/Introduction_to_Computers/Processor: Error: Independent rubric review rejected: positional-item: The question asks for the authors and title of the second reference. The quotes confirm Cameron and Richardson and the title, and the neighbouring entries establish the order. However, the reference list is back matter, not a structured list, checklist or table in the main content, so the category requirement is not clearly met.; positional-section: The H2 headings run: Logic gates, Binary, Codes, so the third is Codes. The question asks for the heading and main point without naming it. The quotes support the 8-bit and 1-byte claims for EBCDIC and ASCII. The Unicode quote, however, says nothing about bits or bytes, and the source says Unicode uses 'up to 4 bytes', which is variable rather than a set number. The main point is therefore not fully supported by the quotes.; summary: The question asks about the whole page and explicitly lists five topics matching the five required points. These points span several sections: Logic gates, Binary, Codes, CPU, Speed and Future. The quotes leave several claims unsupported: 0/1 as off/on, bytes and larger units, and character codes; the ALU's logical operations; gigahertz clock rate and word size; and nanotechnology.; Error: Independent rubric review rejected: positional-item: The quotes support both required facts: the fourth entry in the order Bit, Byte, Kilobyte, Megabyte is Megabyte, and 1MB = 1024 KB. However, the 'list' is a sequence of H3 subsection headings, not a structured list, checklist or table in the main content, so the category requirement is doubtful.; Error: Independent rubric review rejected: positional-item: The second reference entry is Cameron and Richardson's 'Introduction: Information and Communications Technology and the Historian', and the quotes support this. However, the target is the back-matter reference list rather than a list, checklist or table in the main content. The list is also rendered with ↑ markers rather than visible numbers. The category requirement is therefore not clearly met.; summary: The question asks about the whole page and names four topics drawn from the Logic gates, Binary, CPU and Speed sections, matching the four required points. However, the supplied quotes do not support two rubric details. First, they do not show that 0 means off and 1 means on. Second, the cache quote says only that cache stores data soon to be used; it omits the 'speeding the process up' text that would link cache to performance.; Error: Independent rubric review rejected: positional-item: The fourth unit is Megabyte, and '1MB = 1024 KB' supports the size relation. However, the 'list' is a sequence of H3 subsection headings under Binary, not a structured list, checklist or table, so the positional-item requirement is not clearly met.; positional-section: The H2 sections run Logic gates, Binary, Codes, so the third is 'Codes', and the question asks for its heading and main point without naming it. The quotes are weak, though: the ASCII quote does not name ASCII, and the EBCDIC quote does not mention characters. They therefore do not fully support the claim that the section describes EBCDIC, ASCII and Unicode as character-coding schemes.
+    at freeze (/Users/yjw/copilot-worktrees/token-xray-mcp/won-topiaa-legendary-invention/scripts/freeze-answer-holdout.ts:172:30)

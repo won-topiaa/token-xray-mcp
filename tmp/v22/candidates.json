@@ -1,0 +1,65 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://arrow.readthedocs.io/en/latest/guide.html",
+   "https://docs.sympy.org/latest/tutorials/intro-tutorial/basic_operations.html",
+   "https://pillow.readthedocs.io/en/stable/handbook/tutorial.html",
+   "https://networkx.org/documentation/stable/tutorial.html",
+   "https://docs.scrapy.org/en/latest/topics/selectors.html",
+   "https://docs.peewee-orm.com/en/latest/peewee/querying.html",
+   "https://babeljs.io/docs/config-files",
+   "https://prettier.io/docs/options",
+   "https://graphql.org/learn/queries/",
+   "https://fastapi.tiangolo.com/tutorial/dependencies/"
+  ],
+  "guides-tutorials": [
+   "https://docs.expo.dev/tutorial/create-your-first-app/",
+   "https://spring.io/guides/gs/rest-service",
+   "https://www.electronjs.org/docs/latest/tutorial/tutorial-first-app",
+   "https://www.11ty.dev/docs/get-started/",
+   "https://quarkus.io/guides/getting-started",
+   "https://pip.pypa.io/en/stable/user_guide/",
+   "https://minikube.sigs.k8s.io/docs/start/",
+   "https://docs.readthedocs.io/en/stable/tutorial/index.html",
+   "https://code.visualstudio.com/docs/agents/agents-tutorial"
+  ],
+  "encyclopedia": [
+   "https://www.drugs.com/metformin.html",
+   "https://proofwiki.org/wiki/Pythagoras%27s_Theorem",
+   "https://www.appropedia.org/Solar_cooker",
+   "https://en.wikiversity.org/wiki/Introduction_to_Computers/Processor",
+   "https://en.wikibooks.org/wiki/Haskell/Type_basics",
+   "https://encyclopediavirginia.org/entries/hunters-iron-works/",
+   "https://simple.wikipedia.org/wiki/Volcano"
+  ],
+  "engineering-articles": [
+   "https://huggingface.co/blog/rlhf",
+   "https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/",
+   "https://github.blog/engineering/infrastructure/how-github-uses-merge-queue-to-ship-hundreds-of-changes-every-day/",
+   "https://deno.com/blog/v2.0",
+   "https://bun.sh/blog/bun-v1.0",
+   "https://www.infoq.com/articles/microservices-intro/",
+   "https://clickhouse.com/blog/clickhouse-faster-queries-with-projections-and-primary-indexes"
+  ],
+  "public-explainers": [
+   "https://www.epa.gov/radon/health-risk-radon",
+   "https://www.healthdirect.gov.au/conditions/lung-and-respiratory-diseases/asthma-in-adolescents-and-adults",
+   "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/abdominal-pain-in-adults",
+   "https://www.nccih.nih.gov/health/complementary-alternative-or-integrative-health-whats-in-a-name",
+   "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+   "https://www.hhs.gov/hipaa/for-individuals/guidance-materials-for-consumers/index.html",
+   "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/glaucoma",
+   "https://www.dol.gov/agencies/whd/minimum-wage/faq"
+  ],
+  "help-centers": [
+   "https://www.fastmail.help/hc/en-us/articles/1500000278342-Aliases",
+   "https://keepassxc.org/docs/KeePassXC_GettingStarted",
+   "https://help.todoist.com/hc/en-us/articles/360000636289-Introduction-to-filters",
+   "https://proton.me/support/addresses-and-aliases",
+   "https://support.wix.com/en/article/connecting-a-domain-to-wix-using-the-pointing-method",
+   "https://knowledge.hubspot.com/get-started/manage-your-crm-database",
+   "https://help.pythonanywhere.com/pages/Education",
+   "https://wiki.ubuntu.com/UFW"
+  ]
+ }
+}

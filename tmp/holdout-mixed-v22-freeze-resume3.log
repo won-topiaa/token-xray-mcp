@@ -1,0 +1,6 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v22 --resume
+
+14/30 encyclopedia: https://encyclopediavirginia.org/entries/hunters-iron-works/
+Frozen 180 questions on 30 pages (1b571403e5ef08b991fd8e1d95659d66620b883447f11fa579d7913da07f29d7)
