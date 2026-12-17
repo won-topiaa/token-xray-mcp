@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { createServer, summaryIntent } from "../src/mcp/server.js";
+import { createServer, positionalIntent, summaryIntent } from "../src/mcp/server.js";
 import { countTokens } from "../src/core/tokens.js";
 
 describe("section tools", () => {
@@ -495,6 +495,29 @@ describe("section tools", () => {
     const single = url.replace(/<h2><a href="https:\/\/example\.com\/blog\/third-post">[\s\S]*?<\/p>/, "");
     expect((await relevant(single, "What is the last H2 in the article body below the title?")).text)
       .toMatch(/Selected: section 4 of 4, H2 "Another post"\./);
+  });
+
+  it("counts back from the end for third-from-last, second-to-last and penultimate sections", async () => {
+    expect(positionalIntent("What is the heading of the third-from-last H2 section on the page?"))
+      .toMatchObject({ index: 3, fromEnd: true, structure: "section", headingLevel: 2 });
+    expect(positionalIntent("Which is the second to last step?")).toMatchObject({ index: 2, fromEnd: true, structure: "list" });
+    expect(positionalIntent("What does the penultimate section cover?")).toMatchObject({ index: 2, fromEnd: true, structure: "section" });
+    expect(positionalIntent("What is the third H2 section?")).not.toHaveProperty("fromEnd");
+    const url = `<main><h1>High Blood Pressure</h1><p>Intro.</p><h2>Causes</h2><p>a</p><h2>Symptoms</h2><p>b</p><h2>Treatment</h2><p>c</p>
+      <h2>Prognosis</h2><p>Treatment lowers the risk of stroke.</p><h2>More Information</h2><p>d</p><h2>Drug Information</h2><p>e</p></main>`;
+    const { text, receipt } = await relevant(url, "What is the heading of the third-from-last H2 section on the page, and what is its main point?");
+    expect(text).toMatch(/Selected: section 4 of 6, H2 "Prognosis"\.[\s\S]*Treatment lowers the risk of stroke\./);
+    expect(receipt).toMatchObject({ intent: "positional", position: 3, fromEnd: true });
+  });
+
+  it("starts counting after a page title the question names", async () => {
+    const url = `<title>Seat Belt Safety: Buckle Up America | Agency</title><main><h3>Vehicle Safety</h3><h1>Seat Belts</h1><h2>Overview</h2><p>Intro.</p>
+      <h1>Consequences</h1><p>a</p><h1>Seat Belt Safety for Adults</h1><p>b</p><h1>Myth vs. The Real Deal</h1><p>Many myths surround seat belts.</p>
+      <h1>Back Seat</h1><p>c</p></main>`;
+    const named = await relevant(url, 'Counting only the H1 headings that come after the page title "Seat Belts", what is the third section?');
+    expect(named.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Consequences; 2\. Seat Belt Safety for Adults; 3\. Myth vs\. The Real Deal; 4\. Back Seat\nSelected: section 3 of 4, H1 "Myth vs\. The Real Deal"\./);
+    // Without the named title the first H1 is still counted, as before.
+    expect((await relevant(url, "What is the third H1 heading on the page?")).text).toMatch(/Selected: section 3 of 5, H1 "Seat Belt Safety for Adults"\./);
   });
 
   it("treats a fact sheet or explainer as the page in summary requests", () => {

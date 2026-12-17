@@ -129,8 +129,17 @@ const structureOf: [RegExp, Structure][] = [
   [ko("항목|단계|규칙|팁|조건|이유|질문"), "list"],
 ];
 type Structure = "list" | "table" | "section" | "paragraph";
+// fromEnd: the index counts back from the end ("third-from-last" is index 3, fromEnd). title: the page title the
+// question names ("after the page title \"Seat Belts\""), which marks where counting starts.
 export type Positional = { index: number | "last"; structure: Structure; ordered: boolean; headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-  contents?: "include" | "exclude" | "unclear" };
+  contents?: "include" | "exclude" | "unclear"; fromEnd?: true; title?: string };
+const fromEndWords = /^\s*-?\s*(?:from|to)[\s-]+(?:the\s+)?(?:last|end|bottom)\b/;
+const namedTitle = /\b(?:page|article|post|document|guide)\s+title\s*,?\s*(?:of\s+)?["“'‘]([^"”'’]{2,120})["”'’]/i;
+/** Position in a list counted from the start: "last" and fromEnd indexes count back from its end. */
+export function positionIn<T>(items: readonly T[], intent: Pick<Positional, "index" | "fromEnd">) {
+  const at = intent.index === "last" ? items.length : intent.fromEnd ? items.length - intent.index + 1 : intent.index;
+  return at >= 1 && at <= items.length ? at : undefined;
+}
 
 // Whether a section-order question counts the page's table of contents, which is otherwise left out as chrome.
 const tocWord = String.raw`(?:table of contents|contents|toc)\b(?!\s+of\b)`;
@@ -152,10 +161,15 @@ export function positionalIntent(query: string): Positional | undefined {
   const structure = (word: string) => /^h[1-6]$/.test(word) ? "section"
     : structureOf.find(([pattern]) => pattern.test(word))?.[1];
   const ordered = /\b(?:numbered|ordered|step)\b|번호|단계/.test(text);
-  const ordinalWord = /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|(\d{1,2})(?:st|nd|rd|th))\b/gu;
+  const ordinalWord = /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|penultimate|(\d{1,2})(?:st|nd|rd|th))\b/gu;
   for (const match of text.matchAll(ordinalWord)) {
-    const index = match[2] ? Number(match[2]) : match[1] === "last" || match[1] === "final" ? "last" : ordinals[match[1]];
-    const after = text.slice(match.index + match[0].length);
+    const index: number | "last" = match[2] ? Number(match[2]) : match[1] === "last" || match[1] === "final" ? "last"
+      : match[1] === "penultimate" ? 2 : ordinals[match[1]];
+    let after = text.slice(match.index + match[0].length);
+    // "third-from-last H2", "second to last step", "penultimate section" count back from the end.
+    const back = fromEndWords.exec(after);
+    if (back) after = after.slice(back[0].length);
+    const fromEnd = (!!back && typeof index === "number") || match[1] === "penultimate";
     // "last top-level section", "fourth data row": the noun may follow up to three words (hyphens split).
     const following = (after.match(/^[\s\p{L}\p{N}-]*/u)?.[0].match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 5);
     const kind = following.map(structure).find(Boolean);
@@ -169,14 +183,15 @@ export function positionalIntent(query: string): Positional | undefined {
       const headingLevel = heading ? Number(heading[1]) as Positional["headingLevel"]
         : kind === "section" && level ? levelWords[level[1] ?? level[2]] : undefined;
       const contents = kind === "section" ? contentsRule(text) : undefined;
-      return { index, structure: kind, ordered,
-        ...(headingLevel ? { headingLevel } : {}), ...(contents ? { contents } : {}) };
+      const title = kind === "section" ? namedTitle.exec(query)?.[1].trim() : undefined;
+      return { index, structure: kind, ordered, ...(fromEnd ? { fromEnd: true as const } : {}),
+        ...(headingLevel ? { headingLevel } : {}), ...(contents ? { contents } : {}), ...(title ? { title } : {}) };
     }
     // "second of the three assumptions", "listed second among the states", "named third".
     const before = text.slice(0, match.index);
     if ((/\bthe\s+$/.test(before) && /^\s+(?:of|among)\s+(?:the\s+)?(?:\w+\s+){0,4}?\p{L}+s\b/u.test(after))
       || /\b(?:listed|named|mentioned|given|shown|appears?)\s+$/.test(before)) {
-      return { index, structure: "list", ordered };
+      return { index, structure: "list", ordered, ...(fromEnd ? { fromEnd: true as const } : {}) };
     }
   }
   const numbered = /\b(item|step|row|section|rule|tip|point|option)\s+(?:#|no\.?\s*)?(\d{1,2})\b(?![.\d])/.exec(text);
@@ -220,7 +235,8 @@ function rankPositional(report: XRayReport, query: string, intent: Positional): 
   if (intent.structure === "section") {
     if (intent.contents === "unclear") return undefined;
     const top = topLevelSections(report, intent);
-    const pick = intent.index === "last" ? top.at(-1) : top[intent.index - 1];
+    const at = positionIn(top, intent);
+    const pick = at ? top[at - 1] : undefined;
     // An unmentioned contents heading before the target may or may not be counted: send the page rather than guess.
     if (!pick || (top.contentsAt >= 0 && pick.at > top.contentsAt)) return undefined;
     return pick.parts;
@@ -324,14 +340,17 @@ function sameAsTitle(heading: string, title: string) {
 }
 
 /** Top-level article headings in source order, excluding common navigation and feedback blocks. */
-function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents">) {
+function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents" | "title">) {
   const requestedLevel = intent.headingLevel;
   const groups = headingGroups(report.sections);
   const excluded = new Set<number>();
   const countsContents = (heading: string) => intent.contents === "include" && /^(?:contents|table of contents)\b/i.test(heading);
   // "Below the page title": a site banner heading placed before the H1 is not an article section.
-  const title = groups.findIndex(group => group.level === 1);
-  for (let i = 0; i < title; i++) if (groups[i].level > 1) excluded.add(i);
+  // A title the question names ("after the page title \"Seat Belts\"") is where counting starts, at whatever level.
+  const named = intent.title ? groups.findIndex(group => titleKey(group.heading) === titleKey(intent.title!)) : -1;
+  const title = named >= 0 ? named : groups.findIndex(group => group.level === 1);
+  for (let i = 0; i < title; i++) if (groups[i].level > 1 || named >= 0) excluded.add(i);
+  if (named >= 0) excluded.add(named);
   for (let i = 0; i < groups.length; i++) {
     if (countsContents(groups[i].heading)) continue;
     if (!pageChromeHeading.test(groups[i].heading) && !recirculation.test(groups[i].heading)) continue;
@@ -476,6 +495,7 @@ export function relevantReadResult(
       partial: report.partial,
       intent: "positional",
       position: position.index,
+      ...(position.fromEnd ? { fromEnd: true } : {}),
       structure: position.structure,
       ...(position.headingLevel ? { headingLevel: position.headingLevel } : {}),
       strategy: full ? "full" : "digest",
@@ -490,7 +510,7 @@ export function relevantReadResult(
   let header = "";
   if (positional && position.structure === "section") {
     const top = topLevelSections(report, position);
-    const at = position.index === "last" ? top.length : position.index;
+    const at = positionIn(top, position)!;
     header = `Page outline (top-level sections in order): ${top.map((t, i) => `${i + 1}. ${t.heading}`).join("; ")}\nSelected: section ${at} of ${top.length}, H${top[at - 1].level} "${top[at - 1].heading}".`;
   }
   const budget = header ? maxTokens - countTokens(header) - 1 : maxTokens;
@@ -507,7 +527,8 @@ export function relevantReadResult(
     matchedSections: ranked.length,
     returnedSections: selectedCount,
     ...(omittedSectionIds.length ? { omittedSectionIds } : {}),
-    ...(positional ? { intent: "positional", position: position.index, structure: position.structure,
+    ...(positional ? { intent: "positional", position: position.index, ...(position.fromEnd ? { fromEnd: true } : {}),
+      structure: position.structure,
       ...(position.headingLevel ? { headingLevel: position.headingLevel } : {}) } : {}),
     ...(fullPageIntent(query) ? { fullPageRecommended: true } : {}),
     ...access,
@@ -558,6 +579,7 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
     ...(positional ? {
       intent: "positional",
       position: positional.index,
+      ...(positional.fromEnd ? { fromEnd: true } : {}),
       structure: positional.structure,
     } : {}),
     ...(report.partialReasons?.length ? { partialReasons: report.partialReasons } : {}),
