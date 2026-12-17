@@ -555,6 +555,18 @@ describe("section tools", () => {
     expect(countTokens(text)).toBeLessThan(8000);
   });
 
+  it("reads parenthesized levels and 'second-level' as heading levels, not positions", async () => {
+    expect(positionalIntent("What is the heading of the last top-level (H2) section below the page title?"))
+      .toMatchObject({ index: "last", structure: "section" });
+    expect(positionalIntent("Counting the table of contents as the first second-level section under the page title, what is the heading of the fifth such section?"))
+      .toMatchObject({ index: 5, structure: "section" });
+    const prose = (word: string) => `<p>${`${word} explains how the server is set up and kept running. `.repeat(6)}</p>`;
+    const url = `<main><h1>Install</h1><h2>Download</h2>${prose("Download")}<h2>Recommended server configuration</h2><p>Steps below.</p>
+      <h3>Prepare environment</h3>${prose("Prepare")}<h2>Running</h2>${prose("Running")}</main>`;
+    expect((await relevant(url, "What is the heading of the second H2 section?")).text)
+      .toContain('Selected: section 2 of 3, H2 "Recommended server configuration".');
+  });
+
   it("starts counting after a page title the question names", async () => {
     const url = `<title>Seat Belt Safety: Buckle Up America | Agency</title><main><h3>Vehicle Safety</h3><h1>Seat Belts</h1><h2>Overview</h2><p>Intro.</p>
       <h1>Consequences</h1><p>a</p><h1>Seat Belt Safety for Adults</h1><p>b</p><h1>Myth vs. The Real Deal</h1><p>Many myths surround seat belts.</p>

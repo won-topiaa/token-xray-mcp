@@ -102,7 +102,7 @@ const backMatter = /^(?:references?|sources?|notes|citations|further reading|ext
 const referenceMatter = /^(?:references?|sources?|citations?|further reading|external links|bibliography)\b/i;
 const referenceIntent = /\b(?:references?|citations?|cite|cited|bibliograph(?:y|ies)|external links|further reading)\b|\bsources?\b.{0,24}\b(?:list|include|provide|give|name|identify|link)\b|\b(?:list|include|provide|give|name|identify|link)\b.{0,24}\bsources?\b|출처|참고\s*문헌|인용|외부\s*링크/i;
 // Recirculation widgets that extraction keeps as headings but readers do not count as article sections.
-const recirculation = /^(?:recommended(?: stories| for you)?|related\b|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending|(?:other )?articles of interest|other articles)\b/i;
+const recirculation = /^(?:recommended(?: stories| for you| reading| articles| posts| content)?$|related\b|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending|(?:other )?articles of interest|other articles)\b/i;
 // "More on DTypes" is an article section and "More on Collaboration" a block of links to other posts: a
 // recirculation heading counts as a widget only when its text is mostly links or a few words.
 function linkBlock(markdown: string) {
@@ -193,7 +193,10 @@ export function positionalIntent(query: string): Positional | undefined {
     if (back) after = after.slice(back[0].length);
     const fromEnd = (!!back && typeof index === "number") || match[1] === "penultimate";
     // "last top-level section", "fourth data row": the noun may follow up to three words (hyphens split).
-    const following = (after.match(/^[\s\p{L}\p{N}-]*/u)?.[0].match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 5);
+    // "Second-level section" names a heading level, not the second section; "last level-two section" does not.
+    if (/^[\s-]*level\b(?![\s-]*(?:one|two|three|four|five|six|[1-6])\b)/.test(after)) continue;
+    // "last top-level (H2) section": parentheses do not end the noun phrase.
+    const following = (after.match(/^[\s\p{L}\p{N}()-]*/u)?.[0].match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 5);
     // "Looking only at the top-level sections, what is the heading of the last one": "one" takes the noun before it.
     const earlier = following[0] === "one" ? (text.slice(0, match.index).match(/[\p{L}\p{N}]+/gu) ?? []).reverse().map(structure).find(Boolean) : undefined;
     const kind = following.map(structure).find(Boolean) ?? earlier;
