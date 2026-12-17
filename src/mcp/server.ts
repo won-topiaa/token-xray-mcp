@@ -102,7 +102,17 @@ const backMatter = /^(?:references?|sources?|notes|citations|further reading|ext
 const referenceMatter = /^(?:references?|sources?|citations?|further reading|external links|bibliography)\b/i;
 const referenceIntent = /\b(?:references?|citations?|cite|cited|bibliograph(?:y|ies)|external links|further reading)\b|\bsources?\b.{0,24}\b(?:list|include|provide|give|name|identify|link)\b|\b(?:list|include|provide|give|name|identify|link)\b.{0,24}\bsources?\b|출처|참고\s*문헌|인용|외부\s*링크/i;
 // Recirculation widgets that extraction keeps as headings but readers do not count as article sections.
-const recirculation = /^(?:recommended(?: stories| for you)?|related(?: stories| articles| content| posts| reading)?|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending)\b/i;
+const recirculation = /^(?:recommended(?: stories| for you)?|related\b|more (?:from|in|on|stories)\b|most (?:popular|read|viewed)|top stories|read (?:more|next)|you (?:may|might) also like|trending|(?:other )?articles of interest|other articles)\b/i;
+// "More on DTypes" is an article section and "More on Collaboration" a block of links to other posts: a
+// recirculation heading counts as a widget only when its text is mostly links or a few words.
+function linkBlock(markdown: string) {
+  const body = markdown.split("\n").filter(line => !/^#{1,6}\s/.test(line)).join(" ");
+  const linked = [...body.matchAll(/\[([^\]]*)\]\([^)]*\)/g)].reduce((n, m) => n + m[1].length, 0);
+  const visible = body.replace(/\]\([^)]*\)/g, "]").replace(/[\[\]#*_`|>-]/g, "").replace(/\s+/g, " ").trim();
+  return visible.split(" ").filter(Boolean).length < 40 || linked >= 0.4 * visible.length;
+}
+// A contents heading is excluded on its own; at H1 it may sit above every real section of the page.
+const contentsHeading = /^(?:contents|table of contents|on this page|in this article)\b/i;
 const pageChromeHeading = /^(?:topics|contents|table of contents|on this page|in this article|submit correction|help improve (?:mdn|this (?:page|article|site|doc(?:ument(?:ation)?)?))|was this (?:page|article) helpful|about us|legal disclaimer|most read|popular(?: stories| articles)?|related (?:stories|articles|content))\b/i;
 const baseHeading = (heading: string) => heading.replace(/ \(\d+\/\d+\)$/, "");
 
@@ -142,7 +152,9 @@ type Structure = "list" | "table" | "section" | "paragraph";
 // fromEnd: the index counts back from the end ("third-from-last" is index 3, fromEnd). title: the page title the
 // question names ("after the page title \"Seat Belts\""), which marks where counting starts.
 export type Positional = { index: number | "last"; structure: Structure; ordered: boolean; headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-  contents?: "include" | "exclude" | "unclear"; fromEnd?: true; title?: string };
+  contents?: "include" | "exclude" | "unclear"; fromEnd?: true; title?: string; skipReferences?: true };
+// "Leaving out the references", "not counting the bibliography": reference sections are not counted.
+const skipsReferences = /\b(?:leav(?:e|ing) out|exclud(?:e|ing)|ignor(?:e|ing)|not counting|apart from|aside from|other than|setting aside|skipping|without)\b[^?.;]{0,40}?\b(?:references?|sources|bibliography|citations|notes)\b/;
 const fromEndWords = /^\s*-?\s*(?:from|to)[\s-]+(?:the\s+)?(?:last|end|bottom)\b/;
 const namedTitle = /\b(?:page|article|post|document|guide)\s+title\s*,?\s*(?:of\s+)?["“'‘]([^"”'’]{2,120})["”'’]/i;
 /** Position in a list counted from the start: "last" and fromEnd indexes count back from its end. */
@@ -182,9 +194,15 @@ export function positionalIntent(query: string): Positional | undefined {
     const fromEnd = (!!back && typeof index === "number") || match[1] === "penultimate";
     // "last top-level section", "fourth data row": the noun may follow up to three words (hyphens split).
     const following = (after.match(/^[\s\p{L}\p{N}-]*/u)?.[0].match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 5);
-    const kind = following.map(structure).find(Boolean);
-    // "Counting the table of contents as the first H2": that ordinal describes the contents, not the target.
-    if (kind === "section" && /\b(?:table of contents|contents|toc)\s+(?:as|is)\s+(?:the\s+)?$/.test(text.slice(0, match.index))) continue;
+    // "Looking only at the top-level sections, what is the heading of the last one": "one" takes the noun before it.
+    const earlier = following[0] === "one" ? (text.slice(0, match.index).match(/[\p{L}\p{N}]+/gu) ?? []).reverse().map(structure).find(Boolean) : undefined;
+    const kind = following.map(structure).find(Boolean) ?? earlier;
+    // "Counting from the first one below the title": where counting starts, not the section wanted.
+    if (kind === "section" && /\b(?:from|starting (?:at|with|from))\s+(?:the\s+)?$/.test(text.slice(0, match.index))) continue;
+    // "Counting the table of contents as the first H2", "counting the introduction as the first section": that
+    // ordinal says how to count, not which section is wanted.
+    if (kind === "section" && (/\b(?:table of contents|contents|toc)\s+(?:as|is)\s+(?:the\s+)?$/.test(text.slice(0, match.index))
+      || /\bcounting\b[^,.;?]{0,80}\bas\s+(?:the\s+)?$/.test(text.slice(0, match.index)))) continue;
     if (kind) {
       const heading = following.find(word => /^h[1-6]$/.test(word));
       // Only wording before the noun ("sixth level-two section") names its level; "at the first level" does not.
@@ -194,8 +212,10 @@ export function positionalIntent(query: string): Positional | undefined {
         : kind === "section" && level ? levelWords[level[1] ?? level[2]] : undefined;
       const contents = kind === "section" ? contentsRule(text) : undefined;
       const title = kind === "section" ? namedTitle.exec(query)?.[1].trim() : undefined;
+      const skipReferences = kind === "section" && skipsReferences.test(text);
       return { index, structure: kind, ordered, ...(fromEnd ? { fromEnd: true as const } : {}),
-        ...(headingLevel ? { headingLevel } : {}), ...(contents ? { contents } : {}), ...(title ? { title } : {}) };
+        ...(headingLevel ? { headingLevel } : {}), ...(contents ? { contents } : {}), ...(title ? { title } : {}),
+        ...(skipReferences ? { skipReferences: true as const } : {}) };
     }
     // "second of the three assumptions", "listed second among the states", "named third".
     const before = text.slice(0, match.index);
@@ -355,7 +375,7 @@ function sameAsTitle(heading: string, title: string) {
 }
 
 /** Top-level article headings in source order, excluding common navigation and feedback blocks. */
-function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents" | "title">) {
+function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents" | "title" | "skipReferences">) {
   const requestedLevel = intent.headingLevel;
   const groups = headingGroups(report.sections);
   const excluded = new Set<number>();
@@ -368,7 +388,10 @@ function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingL
   if (named >= 0) excluded.add(named);
   for (let i = 0; i < groups.length; i++) {
     if (countsContents(groups[i].heading)) continue;
-    if (!pageChromeHeading.test(groups[i].heading) && !recirculation.test(groups[i].heading)) continue;
+    if (contentsHeading.test(groups[i].heading)) { excluded.add(i); continue; }
+    const widget = recirculation.test(groups[i].heading) && linkBlock(groups[i].parts.map(part => part.markdown).join("\n"));
+    if (!pageChromeHeading.test(groups[i].heading) && !widget
+      && !(intent.skipReferences && referenceMatter.test(groups[i].heading))) continue;
     const level = groups[i].level;
     for (let j = i; j < groups.length && (j === i || groups[j].level > level); j++) excluded.add(j);
   }
@@ -451,6 +474,66 @@ export function withWholeSections(report: XRayReport, picks: Section[]) {
     for (const section of whole) if (!out.includes(section)) out.push(section);
   }
   return out;
+}
+
+// A ranked section larger than the whole budget used to take one of the maxSections places and then be dropped,
+// so the answer in the sixth-ranked section never went. Such a section is now replaced by its table rows that
+// match the question (a 28,000-token tag table → the rows naming the tag), or passed over, and the next ranked
+// section takes the place.
+function fitRanked(ranked: Section[], maxSections: number, budget: number, query: string) {
+  const out: Section[] = [];
+  let kept = 0;
+  for (const section of ranked) {
+    if (kept >= maxSections) break;
+    if (section.tokenCount <= budget) { out.push(section); kept++; continue; }
+    const rows = matchingRows(section, query, Math.min(2000, Math.floor(budget / 2)));
+    // Rows cut from an oversized table are an extra, not one of the maxSections places.
+    out.push(rows ?? section);
+  }
+  return out;
+}
+
+export function matchingRows(section: Section, query: string, rowBudget: number): Section | undefined {
+  // Pipe tables and complex tables kept as HTML (<tr>…</tr>) are both split into a header and rows.
+  const lines = section.markdown.split("\n");
+  const first = lines.findIndex(line => /^\|.*\|\s*$/.test(line));
+  let head: string, rows: string[], tail: string;
+  if (first >= 0 && /^\|[\s:|-]+\|\s*$/.test(lines[first + 1] ?? "")) {
+    head = lines.slice(0, first + 2).join("\n");
+    rows = lines.slice(first + 2).filter(line => /^\|.*\|\s*$/.test(line));
+    tail = "";
+  } else {
+    const html = section.markdown;
+    const all = [...html.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)];
+    if (all.length < 5) return undefined;
+    const headerCount = Math.max(1, all.findIndex(row => /<td\b/i.test(row[0])));
+    head = html.slice(0, all[headerCount - 1].index! + all[headerCount - 1][0].length);
+    rows = all.slice(headerCount).map(row => row[0]);
+    tail = "</tbody></table>";
+  }
+  if (rows.length < 4) return undefined;
+  const visible = (row: string) => row.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").toLowerCase();
+  const lower = rows.map(visible);
+  const terms = [...new Set([...termsFor(query.toLowerCase()), ...entityTermsFor(query)])];
+  const matchers = terms.map(term => {
+    const stem = stemOf(term);
+    const stemAt = stem ? new RegExp(`(?<![\\p{L}\\p{N}])${stem}`, "u") : undefined;
+    return (text: string) => text.includes(term) || !!stemAt?.test(text);
+  });
+  const weights = matchers.map(has => Math.log(1 + rows.length / Math.max(1, lower.filter(has).length)));
+  const scored = lower.map((row, index) => ({ index, score: matchers.reduce((n, has, k) => n + (has(row) ? weights[k] : 0), 0) }))
+    .filter(row => row.score > 0).sort((a, b) => b.score - a.score);
+  const chosen: number[] = [];
+  let tokens = countTokens(head) + countTokens(tail);
+  for (const { index } of scored) {
+    const cost = countTokens(rows[index]) + 1;
+    if (tokens + cost > rowBudget) continue;
+    chosen.push(index); tokens += cost;
+  }
+  if (!chosen.length) return undefined;
+  const markdown = [head, ...chosen.sort((a, b) => a - b).map(index => rows[index]), tail,
+    "", `_(${chosen.length} of ${rows.length} table rows that match the question)_`].filter((part, i, a) => part || i === a.length - 2).join("\n");
+  return { ...section, markdown, tokenCount: countTokens(markdown) };
 }
 
 function selectPayload(candidates: XRayReport["sections"], mode: "markdown" | "json", maxTokens?: number) {
@@ -545,7 +628,7 @@ export function relevantReadResult(
   }
   const budget = header ? maxTokens - countTokens(header) - 1 : maxTokens;
   const { sections: body, omittedSectionIds, selectedCount } =
-    selectPayload(!positional ? withWholeSections(report, ranked.slice(0, maxSections))
+    selectPayload(!positional ? withWholeSections(report, fitRanked(ranked, maxSections, Math.max(1, budget), query))
       : ranked.slice(0, position.structure === "section" ? ranked.length : Math.max(maxSections, 3)), "markdown", Math.max(1, budget));
   if (typeof body !== "string") throw new Error("Expected Markdown sections");
   const sections = header ? `${header}\n\n${body}` : body;

@@ -518,6 +518,43 @@ describe("section tools", () => {
     expect(receipt).toMatchObject({ intent: "positional", position: 3, fromEnd: true });
   });
 
+  it("reads counting instructions and 'the last one' in section-position questions", () => {
+    expect(positionalIntent("Counting the introductory statement heading as the first H2 section, what is the heading of the third H2 section?"))
+      .toMatchObject({ index: 3, structure: "section" });
+    expect(positionalIntent("Counting every H2 section in order from the first one below the page title, what is the heading of the fifth H2 section?"))
+      .toMatchObject({ index: 5, structure: "section" });
+    expect(positionalIntent("Looking only at the page's top-level sections, what is the heading of the last one?"))
+      .toMatchObject({ index: "last", structure: "section" });
+    expect(positionalIntent("Leaving out the references and related links, what is the last H2 section?"))
+      .toMatchObject({ index: "last", skipReferences: true });
+    expect(positionalIntent("What is the last H2 section?")).not.toHaveProperty("skipReferences");
+  });
+
+  it("counts article sections that merely start like recirculation widgets, and skips a contents heading alone", async () => {
+    const prose = (word: string) => `<p>${`${word} explains how values are stored and converted between types. `.repeat(6)}</p>`;
+    const url = `<main><h1>Tensors</h1><h2>Basics</h2>${prose("Basics")}<h2>More on DTypes</h2>${prose("DTypes")}
+      <h2>Sparse tensors</h2>${prose("Sparse")}<h2>More on Collaboration</h2><ul><li><a href="/a">Post A</a></li><li><a href="/b">Post B</a></li></ul></main>`;
+    const last = await relevant(url, "What is the heading of the last H2 section, and what is its main point?");
+    expect(last.text).toContain('Selected: section 3 of 3, H2 "Sparse tensors".');
+    const nlab = `<main><h1>group</h1><h2>Concepts</h2>${prose("Concepts")}<h1>Contents</h1><h2>Definition</h2>${prose("Definition")}
+      <h2>Literature</h2>${prose("Literature")}</main>`;
+    expect((await relevant(nlab, "What is the heading of the last H2 section?")).text).toContain('Selected: section 3 of 3, H2 "Literature".');
+    const refs = `<main><h1>Sleep</h1><h2>Why</h2>${prose("Why")}<h2>Everyone?</h2>${prose("Everyone")}<h2>References</h2><ol><li>Smith 2020.</li></ol></main>`;
+    expect((await relevant(refs, "Leaving out the references, what is the heading of the last H2 section?")).text)
+      .toContain('Selected: section 2 of 2, H2 "Everyone?".');
+  });
+
+  it("sends the matching rows of a table too large for the budget, and fills its place with the next section", async () => {
+    const rows = Array.from({ length: 400 }, (_, i) => `<tr><td>highway</td><td>value${i}</td><td>Road class number ${i} used for ordinary traffic on public roads.</td></tr>`).join("");
+    const target = `<tr><td>cycleway</td><td>opposite</td><td>Deprecated value for one-way streets with two-way cycling. Replaced by oneway:bicycle=no.</td></tr>`;
+    const url = `<main><h1>Key:highway</h1><h2>Values</h2><table><tr><th>Key</th><th>Value</th><th>Comment</th></tr>${rows}${target}${rows}</table>
+      <h2>Usage</h2><p>Highway values describe roads.</p></main>`;
+    const { text } = await relevant(url, "Which tag replaces the deprecated cycleway value for one-way streets?");
+    expect(text).toContain("Replaced by oneway:bicycle=no.");
+    expect(text).toMatch(/table rows that match the question/);
+    expect(countTokens(text)).toBeLessThan(8000);
+  });
+
   it("starts counting after a page title the question names", async () => {
     const url = `<title>Seat Belt Safety: Buckle Up America | Agency</title><main><h3>Vehicle Safety</h3><h1>Seat Belts</h1><h2>Overview</h2><p>Intro.</p>
       <h1>Consequences</h1><p>a</p><h1>Seat Belt Safety for Adults</h1><p>b</p><h1>Myth vs. The Real Deal</h1><p>Many myths surround seat belts.</p>
