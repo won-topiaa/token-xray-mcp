@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { createServer, positionalIntent, summaryIntent } from "../src/mcp/server.js";
+import { createServer, positionalIntent, stemOf, summaryIntent, withWholeSections } from "../src/mcp/server.js";
+import type { XRayReport } from "../src/core/analyzer.js";
 import { countTokens } from "../src/core/tokens.js";
 
 describe("section tools", () => {
@@ -130,7 +131,7 @@ describe("section tools", () => {
       <h2>Sharing</h2><p>Lift state to the closest common parent.</p>
       <h2>References</h2><p>Official React documentation.</p></main>`;
     const query = "What are the page’s main recommendations for organizing, updating, and sharing state in React?";
-    const automatic = await client.callTool({ name: "read_adaptive", arguments: { url, query, maxSections: 1 } });
+    const automatic = await client.callTool({ name: "read_adaptive", arguments: { url, query, maxSections: 1, minSavedTokens: 0 } });
     const declared = await client.callTool({ name: "read_adaptive", arguments: { url, query, maxSections: 1, intent: "summary" } });
     expect(automatic.isError).not.toBe(true);
     expect(declared.isError).not.toBe(true);
@@ -198,10 +199,17 @@ describe("section tools", () => {
   it("keeps ordinary reads selective and respects an explicit full-page token cap", async () => {
     const url = `<main><h1>Guide</h1><h2>Background</h2><p>${"unrelated detail ".repeat(100)}</p>
       <h2>Checklist</h2><ol><li>First instruction.</li><li>Second instruction.</li></ol></main>`;
-    const selected = await client.callTool({ name: "read_adaptive", arguments: { url, query: "What does the checklist say?" } });
+    const selected = await client.callTool({ name: "read_adaptive", arguments: { url, query: "What does the checklist say?", minSavedTokens: 0 } });
     expect(selected.isError).not.toBe(true);
     if (!Array.isArray(selected.content) || selected.content[0]?.type !== "text") throw new Error("Missing adaptive response");
     expect(selected.content[0].text).not.toContain("unrelated detail");
+    // By default a selection that saves fewer than 1,000 tokens is not worth leaving the rest of the page out.
+    const small = await client.callTool({ name: "read_adaptive", arguments: { url, query: "What does the checklist say?" } });
+    if (!Array.isArray(small.content) || small.content[0]?.type !== "text" || small.content[1]?.type !== "text") {
+      throw new Error("Missing adaptive response");
+    }
+    expect(small.content[0].text).toContain("unrelated detail");
+    expect(JSON.parse(small.content[1].text)).toMatchObject({ strategy: "full", reason: "sections-save-too-little" });
 
     const capped = await client.callTool({ name: "read_adaptive", arguments: {
       url, query: "What is the second item in the checklist?", maxTokens: 1,
@@ -524,6 +532,31 @@ describe("section tools", () => {
     expect(summaryIntent("How does the fact sheet explain malaria as a whole: how it spreads and how to prevent it?")).toBe(true);
     expect(summaryIntent("What does this explainer say overall about data breaches?")).toBe(true);
     expect(summaryIntent("What does the fact sheet say about bed nets?")).toBe(false);
+  });
+
+  it("treats a request to explain the page as a whole as a summary, whatever the page is called", () => {
+    expect(summaryIntent("How would you explain this TypeScript 5.0 announcement as a whole to a colleague?")).toBe(true);
+    expect(summaryIntent("How would you explain CDA as a whole: what problem does it address and how is it treated?")).toBe(true);
+    expect(summaryIntent("Which section describes the economy as a whole?")).toBe(false);
+    expect(summaryIntent("How would you explain the term \"cell\"?")).toBe(false);
+  });
+
+  it("matches inflected question words at the start of page words", async () => {
+    expect([stemOf("tests"), stemOf("configured"), stemOf("studies"), stemOf("running"), stemOf("port")])
+      .toEqual(["test", "configur", "stud", undefined, undefined]);
+    const url = `<main><h1>Guide</h1><h2>Alpha</h2><p>Use the default value here.</p>
+      <h2>Beta</h2><p>Set test-port to the default value.</p></main>`;
+    const { text } = await relevant(url, "Which default value applies in tests?", { maxSections: 1 });
+    expect(text).toContain("test-port");
+  });
+
+  it("sends a long section's sibling parts with the part that matched when they are small", () => {
+    const section = (id: string, heading: string, tokenCount: number) => ({ id, heading, tokenCount, level: 2, markdown: heading }) as unknown as XRayReport["sections"][number];
+    const parts = [section("a", "Intro", 50), section("b", "Testing (1/3)", 300), section("c", "Testing (2/3)", 300),
+      section("d", "Testing (3/3)", 20), section("e", "Testing — Table: ports", 100), section("f", "Huge (1/2)", 900), section("g", "Huge (2/2)", 900)];
+    const report = { sections: parts } as unknown as XRayReport;
+    expect(withWholeSections(report, [parts[1], parts[0]]).map(s => s.id)).toEqual(["b", "c", "d", "e", "a"]);
+    expect(withWholeSections(report, [parts[5]]).map(s => s.id)).toEqual(["f"]);
   });
 
   it("sends the whole page for summaries when it fits, otherwise a condensed page covering every section", async () => {

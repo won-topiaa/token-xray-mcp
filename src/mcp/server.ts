@@ -27,6 +27,12 @@ const querySynonyms = new Map<string, string[]>([
   ["stimulate", ["spur", "boost"]],
   ["stimulating", ["spur", "boost"]],
 ]);
+/** A short English stem for word-start matching ("tests" → "test", "running" → "run", "studies" → "stud"). */
+export function stemOf(word: string) {
+  if (!/^[a-z]+$/.test(word) || word.length < 5) return undefined;
+  const stem = word.replace(/(?:ing|ed|ies|es|s)$/, "").replace(/(.)\1$/, "$1");
+  return stem.length >= 4 && stem !== word ? stem : undefined;
+}
 const termsFor = (text: string) => {
   return [...new Set(queryWords(text).flatMap(word => [word, ...(querySynonyms.get(word) ?? [])]))];
 };
@@ -48,7 +54,7 @@ function search(report: XRayReport, term: string) {
   return rankSections(report, term).map(s => s.section);
 }
 
-function rankSections(report: XRayReport, term: string): Scored[] {
+export function rankSections(report: XRayReport, term: string): Scored[] {
   if (!term) return report.sections.map((section, i) => ({ section, score: report.sections.length - i }));
   const query = term.trim().toLowerCase();
   const asksForSources = /\b(?:references?|sources?|citations?|bibliography)\b/.test(query);
@@ -67,9 +73,13 @@ function rankSections(report: XRayReport, term: string): Scored[] {
   const scores = searchable.map(section => ({ section, title: section.heading.toLowerCase(),
     body: section.markdown.toLowerCase(), score: 0 }));
   for (const word of terms) {
-    const hits = scores.filter(s => s.body.includes(word) || s.title.includes(word));
+    // "tests" should find "test-port" and "running" should find "run": a stem also matches at a word start.
+    const stem = stemOf(word);
+    const stemAt = stem ? new RegExp(`(?<![\\p{L}\\p{N}])${stem}`, "u") : undefined;
+    const has = (text: string) => text.includes(word) || !!stemAt?.test(text);
+    const hits = scores.filter(s => has(s.body) || has(s.title));
     const weight = Math.log(1 + scores.length / (1 + hits.length));
-    for (const hit of hits) hit.score += weight * (hit.title.includes(word) ? 2 : 1);
+    for (const hit of hits) hit.score += weight * (has(hit.title) ? 2 : 1);
     // The top-level page introduction often defines the named API and its limits.
     const intro = scores.find(s => s.section.level === 1 && s.title.includes(word));
     if (intro && report.title.toLowerCase().includes(word)) intro.score += 2 * weight;
@@ -204,13 +214,18 @@ export function positionalIntent(query: string): Positional | undefined {
   return undefined;
 }
 
+const pageNoun = String.raw`(?:page|article|tutorial|guide|post|document|doc|fact ?sheet|explainer|announcement|release notes|entry|essay|chapter|lesson|write-?up)`;
+const wholePage = new RegExp(String.raw`\b(?:this|the)\s+(?:[\w.-]+\s+){0,3}?${pageNoun}\b.{0,60}\b(?:as a whole|overall)\b|\bwhole\s+${pageNoun}\b`, "i");
+const pageReference = new RegExp(String.raw`\b(?:this|the)\s+(?:[\w.-]+\s+){0,3}?${pageNoun}\b`, "i");
+// A request to "explain … as a whole" wants the whole thing, whatever the page is called; "Which section
+// describes the economy as a whole?" is a lookup, so the request has to open the question.
+const explainWhole = /^\s*(?:(?:how\s+(?:would|could|should|do|can)\s+(?:you|I|we)|(?:can|could|would)\s+you|please)\s+)?(?:explain|describe|summari[sz]e|recap|walk\s+(?:\w+\s+)?through)\b[^?]{0,120}\bas a whole\b/i;
+
 export function summaryIntent(query: string) {
   // Whole-page requests only; "Summary of Economic Projections" or "overview table" are ordinary lookups.
-  const wholePage = /\b(?:this|the)\s+(?:page|article|tutorial|guide|post|document|doc|fact ?sheet|explainer)\b.{0,60}\b(?:as a whole|overall)\b|\bwhole\s+(?:page|article|tutorial|guide|post|document|doc|fact ?sheet|explainer)\b/i;
-  const pageReference = /\b(?:this|the)\s+(?:page|article|tutorial|guide|post|document|doc|fact ?sheet|explainer)\b/i.test(query);
   const questionClauses = query.match(/\b(?:what|how|why|which|where|when|who)\b/gi)?.length ?? 0;
   return /\b(?:summari[sz]e|tl;?dr|gist of|main (?:points|ideas|takeaways|arguments)|key (?:points|takeaways))\b|\b(?:give|provide|write)\b.{0,12}\b(?:summary|overview)\b|\b(?:summary|overview) of (?:this|the) (?:page|article|post|document|doc)\b|\bhow (?:does|do) (?:the|this) (?:page|article|tutorial|guide|post|document) (?:guide|walk|take|lead|turn|move|progress|build)s?\b|요약|개요|핵심\s*(?:내용|정리|요점)|전체\s*내용/i
-    .test(query) || wholePage.test(query) || (pageReference && questionClauses >= 4);
+    .test(query) || wholePage.test(query) || explainWhole.test(query) || (pageReference.test(query) && questionClauses >= 4);
 }
 
 /** Questions whose accuracy needs the whole page: Nth list item or table row, and whole-page summaries. */
@@ -423,6 +438,21 @@ function outlineFor(report: XRayReport, offset: number, limit: number | undefine
   return page;
 }
 
+// Long sections are split into parts ("Testing (1/3)") and their tables into "Testing — Table: …" chunks. When
+// one part is picked, the answer is often in a sibling part, so a picked part brings its whole section along,
+// in page order, if the whole section stays small.
+const wholeSectionCap = 1000;
+export function withWholeSections(report: XRayReport, picks: Section[]) {
+  const out: Section[] = [];
+  for (const pick of picks) {
+    const base = baseHeading(pick.heading.split(" — Table:")[0]);
+    const group = report.sections.filter(s => baseHeading(s.heading.split(" — Table:")[0]) === base);
+    const whole = group.length > 1 && group.reduce((n, s) => n + s.tokenCount, 0) <= wholeSectionCap ? group : [pick];
+    for (const section of whole) if (!out.includes(section)) out.push(section);
+  }
+  return out;
+}
+
 function selectPayload(candidates: XRayReport["sections"], mode: "markdown" | "json", maxTokens?: number) {
   const payload = (selected: XRayReport["sections"]) => mode === "markdown"
     ? selected.map(s => s.markdown).join("\n\n")
@@ -515,8 +545,8 @@ export function relevantReadResult(
   }
   const budget = header ? maxTokens - countTokens(header) - 1 : maxTokens;
   const { sections: body, omittedSectionIds, selectedCount } =
-    selectPayload(ranked.slice(0, !positional ? maxSections
-      : position.structure === "section" ? ranked.length : Math.max(maxSections, 3)), "markdown", Math.max(1, budget));
+    selectPayload(!positional ? withWholeSections(report, ranked.slice(0, maxSections))
+      : ranked.slice(0, position.structure === "section" ? ranked.length : Math.max(maxSections, 3)), "markdown", Math.max(1, budget));
   if (typeof body !== "string") throw new Error("Expected Markdown sections");
   const sections = header ? `${header}\n\n${body}` : body;
   const deliveredTokens = countTokens(sections);
@@ -544,12 +574,14 @@ export const adaptiveReadOptions = z.object({
   maxSections: z.number().int().positive().max(250).default(5),
   maxTokens: z.number().int().positive().max(8000).optional()
     .describe("Optional hard limit for the returned Markdown; without it, full-page intents may return the whole page"),
+  minSavedTokens: z.number().int().min(0).max(100_000).default(1000)
+    .describe("Send the whole page unless selecting sections saves at least this many tokens (default 1000)"),
 });
 
 const nearFullShare = 0.7;
 
 export function adaptiveReadResult(report: XRayReport, options: z.input<typeof adaptiveReadOptions>) {
-  const { includeImageLinks, query, intent: declaredIntent, maxSections, maxTokens } = adaptiveReadOptions.parse(options);
+  const { includeImageLinks, query, intent: declaredIntent, maxSections, maxTokens, minSavedTokens } = adaptiveReadOptions.parse(options);
   const summary = declaredIntent === "summary" || (summaryIntent(query) && !positionalIntent(query));
   const needsSources = referenceIntent.test(query);
   const bodyOnly = summary && !needsSources;
@@ -586,15 +618,17 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
     ...(report.access?.rendered ? { rendered: true } : {}),
     ...(report.access?.note ? { accessNote: report.access.note } : {}),
   };
-  const full = {
-    content: [
-      { type: "text" as const, text: completeMarkdown },
-      { type: "text" as const, text: JSON.stringify(fullReceipt) },
-    ],
-  };
-  const shouldReturnFull = fullFits && (intent || nearFull
-    || countTokens(JSON.stringify(full.content)) <= countTokens(JSON.stringify(selected.content)));
-  if (shouldReturnFull) return full;
+  const fullContent = (receipt: typeof fullReceipt) => [
+    { type: "text" as const, text: completeMarkdown },
+    { type: "text" as const, text: JSON.stringify(receipt) },
+  ];
+  // A selection that saves only a few hundred tokens is not worth the risk of leaving out the answer.
+  const extraTokens = countTokens(JSON.stringify(fullContent(fullReceipt))) - countTokens(JSON.stringify(selected.content));
+  const shouldReturnFull = fullFits && (intent || nearFull || extraTokens <= minSavedTokens);
+  if (shouldReturnFull) {
+    const reason = fullReceipt.reason === "full-page-costs-no-more" && extraTokens > 0 ? "sections-save-too-little" : fullReceipt.reason;
+    return { content: fullContent({ ...fullReceipt, reason }) };
+  }
 
   const receiptBlock = selected.content[1];
   if (receiptBlock.type !== "text") throw new Error("Expected a text receipt");
@@ -714,7 +748,7 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
 
   server.tool(
     "read_adaptive",
-    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Summary reads omit references, citations and external-link sections unless sources are requested; the receipt lists omitted headings. Nth-item/row/paragraph questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown only when its response costs no more than ranked sections. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text.",
+    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Summary reads omit references, citations and external-link sections unless sources are requested; the receipt lists omitted headings. Nth-item/row/paragraph questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown when ranked sections would save fewer than minSavedTokens (default 1,000). A ranked part of a long section brings its sibling parts when they total at most 1,000 tokens. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text.",
     { url: z.string().describe("HTTP(S) URL or raw HTML"), ...adaptiveReadOptions.shape, snapshotHash: z.string().optional() },
     async ({ url, snapshotHash, ...options }) => adaptiveReadResult(
       await snapshot(url, snapshotHash, options.includeImageLinks), options),
