@@ -1,0 +1,778 @@
+{
+ "pages": [
+  {
+   "url": "https://kubernetes.io/docs/reference/kubectl/"
+  },
+  {
+   "url": "https://docs.docker.com/reference/cli/docker/"
+  },
+  {
+   "url": "https://docs.cloud.google.com/storage/docs/json_api"
+  },
+  {
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+  },
+  {
+   "url": "https://docs.gitlab.com/ci/pipelines/"
+  },
+  {
+   "url": "https://docs.github.com/en/get-started/using-github/hello-world"
+  },
+  {
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"
+  },
+  {
+   "url": "https://docs.netlify.com/build/configure-builds/overview/"
+  },
+  {
+   "url": "https://docs.railway.com/quick-start"
+  },
+  {
+   "url": "https://supabase.com/docs/guides/getting-started/quickstarts/nextjs"
+  },
+  {
+   "url": "https://ourworldindata.org/co2-and-greenhouse-gas-emissions"
+  },
+  {
+   "url": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+   "url": "https://mathworld.wolfram.com/FibonacciNumber.html"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/SQL"
+  },
+  {
+   "url": "https://encyclopedia.pub/entry/58214"
+  },
+  {
+   "url": "https://shopify.engineering/option-standardization"
+  },
+  {
+   "url": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/"
+  },
+  {
+   "url": "https://www.canva.dev/blog/engineering/measuring-commerical-impact-at-scale/"
+  },
+  {
+   "url": "https://aws.amazon.com/blogs/architecture/how-united-airlines-streams-database-changes-to-apache-iceberg-with-amazon-data-firehose/"
+  },
+  {
+   "url": "https://engineering.grab.com/how-grab-built-scarlet-blog"
+  },
+  {
+   "url": "https://www.nhs.uk/conditions/anaphylaxis/"
+  },
+  {
+   "url": "https://www.consumerfinance.gov/consumer-tools/guide-to-filing-your-taxes/"
+  },
+  {
+   "url": "https://www.irs.gov/government-entities/indian-tribal-governments"
+  },
+  {
+   "url": "https://www.ready.gov/alerts"
+  },
+  {
+   "url": "https://www.un.org/en/global-issues/human-settlements"
+  },
+  {
+   "url": "https://slack.com/help/articles/360059928654-How-to-use-Slack--your-quick-start-guide"
+  },
+  {
+   "url": "https://help.dropbox.com/installs/locate-dropbox-folder"
+  },
+  {
+   "url": "https://support.squarespace.com/hc/en-us/articles/360043623311-Building-your-first-Squarespace-site"
+  },
+  {
+   "url": "https://help.etsy.com/hc/en-us/articles/115015672808-How-to-Open-an-Etsy-Shop"
+  },
+  {
+   "url": "https://support.1password.com/getting-started-mac/"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Photosynthesis"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Plate_tectonics"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Coral_reef"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Antibiotic"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Volcano"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+  },
+  {
+   "url": "https://docs.python.org/3/library/asyncio-task.html"
+  },
+  {
+   "url": "https://docs.python.org/3/tutorial/classes.html"
+  },
+  {
+   "url": "https://docs.python.org/3/library/pathlib.html"
+  },
+  {
+   "url": "https://docs.python.org/3/howto/logging.html"
+  },
+  {
+   "url": "https://nodejs.org/api/fs.html"
+  },
+  {
+   "url": "https://nodejs.org/api/events.html"
+  },
+  {
+   "url": "https://nodejs.org/api/worker_threads.html"
+  },
+  {
+   "url": "https://martinfowler.com/articles/feature-toggles.html"
+  },
+  {
+   "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+  },
+  {
+   "url": "https://martinfowler.com/articles/microservices.html"
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/explainers/what-is-inflation"
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/explainers/what-is-money"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Mitochondrion"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/TCP_congestion_control"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Black_hole"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hanseatic_League"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Penicillin"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures"
+  },
+  {
+   "url": "https://docs.python.org/3/library/functools.html"
+  },
+  {
+   "url": "https://docs.python.org/3/tutorial/errors.html"
+  },
+  {
+   "url": "https://docs.python.org/3/library/dataclasses.html"
+  },
+  {
+   "url": "https://docs.python.org/3/howto/regex.html"
+  },
+  {
+   "url": "https://nodejs.org/api/http.html"
+  },
+  {
+   "url": "https://nodejs.org/api/buffer.html"
+  },
+  {
+   "url": "https://nodejs.org/api/child_process.html"
+  },
+  {
+   "url": "https://martinfowler.com/articles/branching-patterns.html"
+  },
+  {
+   "url": "https://martinfowler.com/articles/continuousIntegration.html"
+  },
+  {
+   "url": "https://martinfowler.com/articles/mocksArentStubs.html"
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/explainers/what-are-interest-rates"
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/explainers/what-is-quantitative-easing"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/CRISPR"
+  },
+  {
+   "url": "https://nodejs.org/api/stream.html"
+  },
+  {
+   "url": "https://martinfowler.com/articles/deterministic-simulation-testing.html"
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/explainers"
+  },
+  {
+   "url": "https://a.example/doc"
+  },
+  {
+   "url": "https://a.example/new"
+  },
+  {
+   "url": "https://a.example/old"
+  },
+  {
+   "url": "https://a.example/one"
+  },
+  {
+   "url": "https://arstechnica.com/"
+  },
+  {
+   "url": "https://b.example/doc"
+  },
+  {
+   "url": "https://b.example/two"
+  },
+  {
+   "url": "https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas"
+  },
+  {
+   "url": "https://c.example/doc"
+  },
+  {
+   "url": "https://c.example/new"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Response"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Security"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html"
+  },
+  {
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/assets/usd_assets_camera_depth_sensors.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/import_urdf.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/index.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_container.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_python.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/physics/new_physics_engine.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/physics/simulation_fundamentals.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/reference_material/sim_performance_optimization_handbook.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_getting_started.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/tutorial_replicator_sdg_workflows.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/robot_setup_tutorials/tutorial_pickplace_example.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/robot_simulation/articulation_controller.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/tutorial_series/tutorial_ros2_turtlebot.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/sensors/isaacsim_sensors_camera.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/sensors/isaacsim_sensors_physics_contact.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/sensors/isaacsim_sensors_physics_imu.html"
+  },
+  {
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/sensors/isaacsim_sensors_rtx_lidar.html"
+  },
+  {
+   "url": "https://docs.python.org/3.14/faq/${slug}.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Interfaces.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Composition.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Security.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/How-To-Guides/Launching-composable-nodes.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Tutorials/Advanced/Simulators/Simulation-Main.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html"
+  },
+  {
+   "url": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Creating-Launch-Files.html"
+  },
+  {
+   "url": "https://edition.cnn.com/business"
+  },
+  {
+   "url": "https://example.test/doc"
+  },
+  {
+   "url": "https://example.test/guide"
+  },
+  {
+   "url": "https://example.test/long"
+  },
+  {
+   "url": "https://isaac-sim.github.io/IsaacLab/main/index.html"
+  },
+  {
+   "url": "https://isaac-sim.github.io/IsaacLab/main/source/concepts/task_workflows.html"
+  },
+  {
+   "url": "https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/environments.html"
+  },
+  {
+   "url": "https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html"
+  },
+  {
+   "url": "https://local.invalid/"
+  },
+  {
+   "url": "https://r.jina.ai/${sample.url}"
+  },
+  {
+   "url": "https://react.dev/learn"
+  },
+  {
+   "url": "https://react.dev/learn/preserving-and-resetting-state"
+  },
+  {
+   "url": "https://react.dev/learn/state-a-components-memory"
+  },
+  {
+   "url": "https://react.dev/learn/thinking-in-react"
+  },
+  {
+   "url": "https://react.dev/learn/you-might-not-need-an-effect"
+  },
+  {
+   "url": "https://react.dev/reference/react"
+  },
+  {
+   "url": "https://react.dev/reference/react-dom"
+  },
+  {
+   "url": "https://react.dev/reference/react-dom/client/hydrateRoot"
+  },
+  {
+   "url": "https://react.dev/reference/react-dom/components/common"
+  },
+  {
+   "url": "https://react.dev/reference/react-dom/createPortal"
+  },
+  {
+   "url": "https://react.dev/reference/react/Suspense"
+  },
+  {
+   "url": "https://react.dev/reference/react/hooks"
+  },
+  {
+   "url": "https://react.dev/reference/react/useCallback"
+  },
+  {
+   "url": "https://react.dev/reference/react/useContext"
+  },
+  {
+   "url": "https://react.dev/reference/react/useDebugValue"
+  },
+  {
+   "url": "https://react.dev/reference/react/useDeferredValue"
+  },
+  {
+   "url": "https://react.dev/reference/react/useEffect"
+  },
+  {
+   "url": "https://react.dev/reference/react/useId"
+  },
+  {
+   "url": "https://react.dev/reference/react/useImperativeHandle"
+  },
+  {
+   "url": "https://react.dev/reference/react/useLayoutEffect"
+  },
+  {
+   "url": "https://react.dev/reference/react/useMemo"
+  },
+  {
+   "url": "https://react.dev/reference/react/useOptimistic"
+  },
+  {
+   "url": "https://react.dev/reference/react/useReducer"
+  },
+  {
+   "url": "https://react.dev/reference/react/useRef"
+  },
+  {
+   "url": "https://react.dev/reference/react/useState"
+  },
+  {
+   "url": "https://react.dev/reference/react/useSyncExternalStore"
+  },
+  {
+   "url": "https://react.dev/reference/react/useTransition"
+  },
+  {
+   "url": "https://store.google.com/category/phones"
+  },
+  {
+   "url": "https://wiki.example/one"
+  },
+  {
+   "url": "https://wiki.example/three"
+  },
+  {
+   "url": "https://wiki.example/two"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/"
+  },
+  {
+   "url": "https://www.amazon.com/"
+  },
+  {
+   "url": "https://www.amazon.com/dp/B09G9FPHY6"
+  },
+  {
+   "url": "https://www.apple.com/iphone-16/specs/"
+  },
+  {
+   "url": "https://www.apple.com/iphone/"
+  },
+  {
+   "url": "https://www.bbc.com/news"
+  },
+  {
+   "url": "https://www.bbc.com/news/articles/c6y80zv435k3o"
+  },
+  {
+   "url": "https://www.bbc.com/news/articles/ckq6e3jy6gv5o"
+  },
+  {
+   "url": "https://www.bbc.com/news/articles/cm4gn138dl9wo"
+  },
+  {
+   "url": "https://www.bbc.com/news/business"
+  },
+  {
+   "url": "https://www.bbc.com/news/science_and_environment"
+  },
+  {
+   "url": "https://www.bbc.com/news/technology"
+  },
+  {
+   "url": "https://www.bbc.com/news/world"
+  },
+  {
+   "url": "https://www.bestbuy.com/site/laptops/pc-laptops/abcat0502001.c"
+  },
+  {
+   "url": "https://www.cnbc.com/world/"
+  },
+  {
+   "url": "https://www.cnet.com/tech/computing/"
+  },
+  {
+   "url": "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2023-to-2024/companies-house-annual-report-and-accounts-2023-to-2024"
+  },
+  {
+   "url": "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2024-to-2025/companies-house-annual-report-and-accounts-2024-to-2025"
+  },
+  {
+   "url": "https://www.npr.org/sections/news/"
+  },
+  {
+   "url": "https://www.sec.gov/edgar/browse/?CIK=320193&owner=exclude&action=getcompany"
+  },
+  {
+   "url": "https://www.sec.gov/edgar/searchedgar/companysearch"
+  },
+  {
+   "url": "https://www.target.com/c/laptop-computers-electronics/-/N-5xt94"
+  },
+  {
+   "url": "https://www.techcrunch.com/"
+  },
+  {
+   "url": "https://www.theguardian.com/business"
+  },
+  {
+   "url": "https://www.theguardian.com/technology"
+  },
+  {
+   "url": "https://www.theguardian.com/uk-news"
+  },
+  {
+   "url": "https://www.theguardian.com/world"
+  },
+  {
+   "url": "https://www.theverge.com/tech"
+  },
+  {
+   "url": "https://www.tomsguide.com/best-picks/best-laptops"
+  },
+  {
+   "url": "https://www.washingtonpost.com/"
+  }
+ ]
+}
