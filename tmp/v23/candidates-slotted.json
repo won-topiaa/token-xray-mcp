@@ -1,0 +1,55 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://www.tensorflow.org/guide/tensor",
+   "https://docs.sentry.io/platforms/python/configuration/options/",
+   "https://docs.xarray.dev/en/stable/user-guide/indexing.html",
+   "https://pyyaml.org/wiki/PyYAMLDocumentation",
+   "https://lxml.de/tutorial.html",
+   "https://docs.sqlalchemy.org/en/20/orm/quickstart.html",
+   "https://www.attrs.org/en/stable/examples.html",
+   "https://docs.aiohttp.org/en/stable/client_quickstart.html"
+  ],
+  "guides-tutorials": [
+   "https://docs.ultralytics.com/quickstart/",
+   "https://docs.wagtail.org/en/stable/getting_started/tutorial.html",
+   "https://docs.platformio.org/en/latest/tutorials/espressif32/arduino_debugging_unit_testing.html",
+   "https://wiki.archlinux.org/title/Installation_guide",
+   "https://www.gatsbyjs.com/docs/tutorial/getting-started/part-0/",
+   "https://docs.micropython.org/en/latest/esp8266/tutorial/intro.html"
+  ],
+  "encyclopedia": [
+   "https://wiki.openstreetmap.org/wiki/Key:highway",
+   "https://ncatlab.org/nlab/show/group",
+   "https://minecraft.wiki/w/Redstone_Dust",
+   "https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/Disks",
+   "https://www.mnopedia.org/event/great-hinckley-fire-1894"
+  ],
+  "engineering-articles": [
+   "https://brandur.org/idempotency-keys",
+   "https://planetscale.com/blog/btrees-and-database-indexes",
+   "https://www.joshwcomeau.com/css/stacking-contexts/",
+   "https://www.brendangregg.com/usemethod.html",
+   "https://www.anthropic.com/engineering/building-effective-agents"
+  ],
+  "public-explainers": [
+   "https://www.health.harvard.edu/staying-healthy/understanding-acute-and-chronic-inflammation",
+   "https://www.cancer.org/cancer/risk-prevention/sun-and-uv/uv-radiation.html",
+   "https://www.sleepfoundation.org/sleep-hygiene",
+   "https://www.unicef.org/immunization",
+   "https://www.aao.org/eye-health/diseases/what-is-glaucoma",
+   "https://www.alzheimers.org.uk/about-dementia/types-dementia/what-is-dementia",
+   "https://www2.hse.ie/conditions/chickenpox/",
+   "https://kidshealth.org/en/parents/fever.html"
+  ],
+  "help-centers": [
+   "https://support.airtable.com/docs/formula-field-reference",
+   "https://support.typora.io/Markdown-Reference/",
+   "https://help.vivaldi.com/desktop/tabs/tab-stacks/",
+   "https://support.plex.tv/articles/200288286-what-is-plex/",
+   "https://www.overleaf.com/learn/latex/Tables",
+   "https://docs.krita.org/en/user_manual/layers_and_masks.html",
+   "https://www.zotero.org/support/quick_start_guide"
+  ]
+ }
+}

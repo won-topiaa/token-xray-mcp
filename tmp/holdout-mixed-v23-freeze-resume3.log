@@ -1,0 +1,6 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v23 --resume
+
+18/30 engineering-articles: https://www.joshwcomeau.com/css/stacking-contexts/
+Frozen 180 questions on 30 pages (7a45fa0374bfa073235eb1d673f7f5487bca457d7732b3e1fbd891540126019e)
