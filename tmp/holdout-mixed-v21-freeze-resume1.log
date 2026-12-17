@@ -1,0 +1,6 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v21 --resume
+
+17/30 engineering-articles: https://fly.io/blog/holding-the-door-for-agents/
+Frozen 180 questions on 30 pages (f1fa5096988e13d5681004d497584d240d2b72519cb984d14fede2990adb475d)

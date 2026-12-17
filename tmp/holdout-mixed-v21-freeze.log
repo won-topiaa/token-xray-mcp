@@ -1,0 +1,36 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v21
+
+5/30 api-docs: https://lit.dev/docs/components/properties/
+1/30 api-docs: https://docs.celeryq.dev/en/stable/getting-started/first-steps-with-celery.html
+4/30 api-docs: https://www.chartjs.org/docs/latest/axes/
+3/30 api-docs: https://matplotlib.org/stable/users/explain/axes/axes_intro.html
+2/30 api-docs: https://click.palletsprojects.com/en/stable/options/
+8/30 guides-tutorials: https://kotlinlang.org/docs/coroutines-basics.html
+7/30 guides-tutorials: https://guides.rubyonrails.org/active_record_validations.html
+6/30 guides-tutorials: https://docs.streamlit.io/get-started/fundamentals/main-concepts
+12/30 encyclopedia: https://www.chessprogramming.org/Alpha-Beta
+10/30 guides-tutorials: https://go.dev/doc/tutorial/getting-started
+9/30 guides-tutorials: https://docs.gradle.org/current/userguide/part1_gradle_init.html
+11/30 encyclopedia: https://animaldiversity.org/accounts/Ursus_arctos/
+13/30 encyclopedia: https://esolangs.org/wiki/Brainfuck
+15/30 encyclopedia: https://www.nwf.org/Educational-Resources/Wildlife-Guide/Mammals/Black-Bear
+14/30 encyclopedia: https://www.merckmanuals.com/home/heart-and-blood-vessel-disorders/high-blood-pressure/high-blood-pressure
+16/30 engineering-articles: https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/
+18/30 engineering-articles: https://v8.dev/blog/pointer-compression
+20/30 engineering-articles: https://engineering.atspotify.com/2023/04/spotifys-shift-to-a-fleet-first-mindset-part-1
+22/30 public-explainers: https://www.mayoclinic.org/diseases-conditions/high-blood-pressure/symptoms-causes/syc-20373410
+19/30 engineering-articles: https://developer.chrome.com/blog/inside-browser-part1
+24/30 public-explainers: https://www.alz.org/alzheimers-dementia/what-is-alzheimers
+23/30 public-explainers: https://www.nhtsa.gov/vehicle-safety/seat-belts
+25/30 public-explainers: https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_inflation.en.html
+28/30 help-centers: https://support.microsoft.com/en-us/windows/back-up-your-windows-pc-87a81f8a-78fa-456e-b521-ac0560e32338
+27/30 help-centers: https://duckduckgo.com/duckduckgo-help-pages/privacy/web-tracking-protections/
+26/30 help-centers: https://docs.joinmastodon.org/user/moving/
+21/30 public-explainers: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes
+30/30 help-centers: https://support.zendesk.com/hc/en-us/articles/4408886828698-Forwarding-incoming-email-from-your-existing-email-address-to-Zendesk-Support
+29/30 help-centers: https://support.spotify.com/us/article/listen-offline/
+Error: 1 page(s) failed:
+Error: https://www.cockroachlabs.com/blog/living-without-atomic-clocks/: Error: Independent rubric review rejected: positional-item: The fifth tag is correctly 'truetime' and the quote supports it. However, the hashtag topic labels after the closing text are page metadata, not a structured list, checklist or table in the main content. The category requirement is therefore not met.; summary: The question asks for all four points about the whole article, and they span at least four sections. However, the quotes only partly support the required facts. Nothing is quoted for clocks rarely being in sync or there being no absolute time. Nothing is quoted for TrueTime's bound enabling linearizability. Nothing is quoted for CockroachDB's looser synchronization or restarting at a later timestamp.; Error: Independent rubric review rejected: positional-item: Within the supplied heading outline, the second H3 entry is 'Serializability', so the question is answerable. However, the heading outline is document structure, not a structured list, checklist or table in the main content, so it does not meet the positional-item requirement.; Error: Independent rubric review rejected: positional-item: The fifth tag is #truetime, so the answer is correct and supported by the quote. However, the hashtag tag list is page metadata or footer chrome, not a structured list, checklist or table in the main content, so the category requirement is not met.; summary: The question explicitly asks about all four topics, and the four points span several sections of the whole page. However, the quotes do not fully support the required facts. Nothing is quoted for clocks rarely being in sync or there being no absolute time. Nothing is quoted for CockroachDB's provisional timestamp, uncertainty interval or restarts beyond 'sometimes retries reads'. The TrueTime tight bound is also not quoted.; Error: Independent rubric review rejected: positional-item: "Serializability" is correctly the third heading below the title. However, the heading outline is document structure, not a structured list, checklist or table in the main content, so the category requirement is not met.
+    at freeze (/Users/yjw/copilot-worktrees/token-xray-mcp/won-topiaa-legendary-invention/scripts/freeze-answer-holdout.ts:172:30)

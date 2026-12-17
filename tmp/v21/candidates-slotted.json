@@ -1,0 +1,63 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://docs.celeryq.dev/en/stable/getting-started/first-steps-with-celery.html",
+   "https://click.palletsprojects.com/en/stable/options/",
+   "https://matplotlib.org/stable/users/explain/axes/axes_intro.html",
+   "https://www.chartjs.org/docs/latest/axes/",
+   "https://lit.dev/docs/components/properties/",
+   "https://fastapi.tiangolo.com/tutorial/dependencies/",
+   "https://docs.npmjs.com/cli/v10/commands/npm-install/",
+   "https://docs.djangoproject.com/en/5.1/topics/http/sessions/"
+  ],
+  "guides-tutorials": [
+   "https://docs.streamlit.io/get-started/fundamentals/main-concepts",
+   "https://guides.rubyonrails.org/active_record_validations.html",
+   "https://kotlinlang.org/docs/coroutines-basics.html",
+   "https://docs.gradle.org/current/userguide/part1_gradle_init.html",
+   "https://go.dev/doc/tutorial/getting-started",
+   "https://code.visualstudio.com/docs/agents/agents-tutorial"
+  ],
+  "encyclopedia": [
+   "https://animaldiversity.org/accounts/Ursus_arctos/",
+   "https://www.chessprogramming.org/Alpha-Beta",
+   "https://esolangs.org/wiki/Brainfuck",
+   "https://www.merckmanuals.com/home/heart-and-blood-vessel-disorders/high-blood-pressure/high-blood-pressure",
+   "https://www.nwf.org/Educational-Resources/Wildlife-Guide/Mammals/Black-Bear",
+   "https://www.drugs.com/metformin.html",
+   "https://proofwiki.org/wiki/Pythagoras%27s_Theorem",
+   "https://encyclopediavirginia.org/entries/hunters-iron-works/",
+   "https://simple.wikipedia.org/wiki/Volcano"
+  ],
+  "engineering-articles": [
+   "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/",
+   "https://fly.io/blog/holding-the-door-for-agents/",
+   "https://v8.dev/blog/pointer-compression",
+   "https://developer.chrome.com/blog/inside-browser-part1",
+   "https://engineering.atspotify.com/2023/04/spotifys-shift-to-a-fleet-first-mindset-part-1"
+  ],
+  "public-explainers": [
+   "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+   "https://www.mayoclinic.org/diseases-conditions/high-blood-pressure/symptoms-causes/syc-20373410",
+   "https://www.nhtsa.gov/vehicle-safety/seat-belts",
+   "https://www.alz.org/alzheimers-dementia/what-is-alzheimers",
+   "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_inflation.en.html",
+   "https://www.epa.gov/radon/health-risk-radon",
+   "https://www.healthdirect.gov.au/conditions/lung-and-respiratory-diseases/asthma-in-adolescents-and-adults",
+   "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/abdominal-pain-in-adults",
+   "https://www.nccih.nih.gov/health/complementary-alternative-or-integrative-health-whats-in-a-name"
+  ],
+  "help-centers": [
+   "https://docs.joinmastodon.org/user/moving/",
+   "https://duckduckgo.com/duckduckgo-help-pages/privacy/web-tracking-protections/",
+   "https://support.microsoft.com/en-us/windows/back-up-your-windows-pc-87a81f8a-78fa-456e-b521-ac0560e32338",
+   "https://support.spotify.com/us/article/listen-offline/",
+   "https://support.zendesk.com/hc/en-us/articles/4408886828698-Forwarding-incoming-email-from-your-existing-email-address-to-Zendesk-Support",
+   "https://proton.me/support/addresses-and-aliases",
+   "https://support.wix.com/en/article/connecting-a-domain-to-wix-using-the-pointing-method",
+   "https://knowledge.hubspot.com/get-started/manage-your-crm-database",
+   "https://help.pythonanywhere.com/pages/Education",
+   "https://wiki.ubuntu.com/UFW"
+  ]
+ }
+}
