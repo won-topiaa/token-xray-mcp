@@ -1,0 +1,56 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://docs.dask.org/en/stable/dataframe-best-practices.html",
+   "https://scikit-image.org/docs/stable/user_guide/data_types.html",
+   "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+   "https://sequelize.org/docs/v6/core-concepts/model-querying-basics/",
+   "https://mongoosejs.com/docs/queries.html",
+   "https://numba.readthedocs.io/en/stable/user/5minguide.html",
+   "https://pptr.dev/guides/page-interactions",
+   "https://docs.pydantic.dev/latest/concepts/validators/"
+  ],
+  "guides-tutorials": [
+   "https://www.home-assistant.io/getting-started/onboarding/",
+   "https://docs.n8n.io/try-it-out/quickstart/",
+   "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html",
+   "https://kafka.apache.org/quickstart",
+   "https://docs.ray.io/en/latest/ray-overview/getting-started.html",
+   "https://docs.micropython.org/en/latest/esp8266/tutorial/intro.html"
+  ],
+  "encyclopedia": [
+   "https://wiki.debian.org/SSH",
+   "https://wiki.nixos.org/wiki/Flakes",
+   "https://terraria.wiki.gg/wiki/Biomes",
+   "https://wiki.factorio.com/Oil_processing",
+   "https://dwarffortresswiki.org/index.php/Farming",
+   "https://wiki.leagueoflegends.com/en-us/Ward"
+  ],
+  "engineering-articles": [
+   "https://www.crunchydata.com/blog/postgres-indexes-for-newbies",
+   "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+   "https://without.boats/blog/why-async-rust/",
+   "https://smallcultfollowing.com/babysteps/blog/2023/03/16/must-move-types/",
+   "https://fasterthanli.me/articles/a-half-hour-to-learn-rust"
+  ],
+  "public-explainers": [
+   "https://www.versusarthritis.org/about-arthritis/conditions/osteoarthritis/",
+   "https://www.sja.org.uk/get-advice/first-aid-advice/unresponsive-casualty/how-to-do-cpr-on-an-adult/",
+   "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy",
+   "https://www.asthmaandlung.org.uk/conditions/asthma/what-asthma",
+   "https://www.alzheimers.org.uk/about-dementia/types-dementia/what-is-dementia",
+   "https://www2.hse.ie/conditions/chickenpox/",
+   "https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/anxiety",
+   "https://kidshealth.org/en/parents/fever.html"
+  ],
+  "help-centers": [
+   "https://wiki.musicbrainz.org/Beginners_Guide",
+   "https://www.mediawiki.org/wiki/Help:Formatting",
+   "https://handbrake.fr/docs/en/latest/workflow/adjust-quality.html",
+   "https://www.videolan.org/support/faq.html",
+   "https://docs.darktable.org/usermanual/4.6/en/overview/workflow/process/",
+   "https://docs.krita.org/en/user_manual/layers_and_masks.html",
+   "https://www.zotero.org/support/quick_start_guide"
+  ]
+ }
+}

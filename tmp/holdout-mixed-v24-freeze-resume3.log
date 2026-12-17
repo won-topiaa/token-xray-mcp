@@ -1,0 +1,6 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v24 --resume
+
+28/30 help-centers: https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webgui.html
+Frozen 180 questions on 30 pages (576a09e221c872f2ce78486ef8332688fabb0853e5acdf13dc416579d2a94bd6)

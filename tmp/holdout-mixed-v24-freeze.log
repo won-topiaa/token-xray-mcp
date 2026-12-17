@@ -1,0 +1,50 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-mixed-v24
+
+4/30 api-docs: https://sequelize.org/docs/v6/core-concepts/model-querying-basics/
+1/30 api-docs: https://docs.dask.org/en/stable/dataframe-best-practices.html
+5/30 api-docs: https://mongoosejs.com/docs/queries.html
+3/30 api-docs: https://openpyxl.readthedocs.io/en/stable/tutorial.html
+2/30 api-docs: https://scikit-image.org/docs/stable/user_guide/data_types.html
+6/30 guides-tutorials: https://www.home-assistant.io/getting-started/onboarding/
+10/30 guides-tutorials: https://docs.ray.io/en/latest/ray-overview/getting-started.html
+8/30 guides-tutorials: https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html
+7/30 guides-tutorials: https://docs.n8n.io/try-it-out/quickstart/
+9/30 guides-tutorials: https://kafka.apache.org/quickstart
+11/30 encyclopedia: https://wiki.debian.org/SSH
+12/30 encyclopedia: https://wiki.nixos.org/wiki/Flakes
+14/30 encyclopedia: https://wiki.factorio.com/Oil_processing
+15/30 encyclopedia: https://dwarffortresswiki.org/index.php/Farming
+13/30 encyclopedia: https://terraria.wiki.gg/wiki/Biomes
+17/30 engineering-articles: https://www.redblobgames.com/pathfinding/a-star/introduction.html
+20/30 engineering-articles: https://fasterthanli.me/articles/a-half-hour-to-learn-rust
+19/30 engineering-articles: https://smallcultfollowing.com/babysteps/blog/2023/03/16/must-move-types/
+16/30 engineering-articles: https://www.crunchydata.com/blog/postgres-indexes-for-newbies
+21/30 public-explainers: https://www.versusarthritis.org/about-arthritis/conditions/osteoarthritis/
+23/30 public-explainers: https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy
+18/30 engineering-articles: https://without.boats/blog/why-async-rust/
+22/30 public-explainers: https://www.sja.org.uk/get-advice/first-aid-advice/unresponsive-casualty/how-to-do-cpr-on-an-adult/
+24/30 public-explainers: https://www.asthmaandlung.org.uk/conditions/asthma/what-asthma
+25/30 public-explainers: https://www.alzheimers.org.uk/about-dementia/types-dementia/what-is-dementia
+Error: 5 page(s) failed:
+Error: https://www.videolan.org/support/faq.html: Error: claude-opus-5-5 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached
+Error: https://wiki.musicbrainz.org/Beginners_Guide: [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      4,
+      "quotes",
+      0
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  }
+]; Error: Independent rubric review rejected: summary: The question explicitly names all four required topics, which span the Web interface, Definitions, Adding a release and Software sections. However, the third required point includes checking for an existing disc ID first, and none of the supplied quotes covers the disc ID check or the 'search by hand' step. That part is supported by the source but not by the quotes, so quote support is incomplete.; Error: claude-opus-5-5 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached
+Error: https://www.mediawiki.org/wiki/Help:Formatting: Error: Independent rubric review rejected: lookup: The source answers the question: 4 or more headings trigger an automatic table of contents. However, the required fact also includes the __NOTOC__ exception, which the question does not ask for. The supplied quote is truncated before the '(unless setting the magic word __NOTOC__)' clause, so it does not support that part.; summary: The question explicitly asks about the whole page and names four topics supported by the intro, Paragraphs, HTML tags and Inserting symbols sections. However, the quotes do not support the required mention of operating system or browser options and the WikiEditor/VisualEditor as insertion methods, since only the 'multitude of ways' and 'HTML character references' sentences are quoted.; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached
+Error: https://handbrake.fr/docs/en/latest/workflow/adjust-quality.html: Error: Independent rubric review rejected: summary: The question asks about the whole page and explicitly names four points drawn from the intro, Using the quality control, Recommended quality settings, and Display size sections. However, the third required fact says higher resolution can use higher RF values, and the question specifically asks how RF values change. The quotes only say 'lower quality values'; neither the RF tables nor the statement that a higher RF means lower quality is quoted. The RF-specific claim is therefore not directly supported by the supplied quotes.; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached
+Error: https://docs.darktable.org/usermanual/4.6/en/overview/workflow/process/: Error: claude-opus-5-5 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached
+    at freeze (/Users/yjw/copilot-worktrees/token-xray-mcp/won-topiaa-legendary-invention/scripts/freeze-answer-holdout.ts:172:30)
