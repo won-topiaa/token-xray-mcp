@@ -51,3 +51,7 @@ V26 (192 developer-documentation questions) measured D10: section-position quest
 **Decision:** revert D10; `read_adaptive` sends the full page for section-position questions when it fits `maxTokens`. `read_relevant` keeps the outline-and-section answer for callers who choose it.
 **Why:** the reader of a full page counts headings itself and was right 95.7% (v19–v25) and 96.9% (v26) of the time. The saving on these questions is not worth the losses, and the product's case rests on fact lookups (D9).
 
+### D12 · Append matching lines from unsent sections; send small subtrees of intro-only headings (2026-12-18)
+Most remaining fact losses (15 of 22 over v19–v27) were retrieval misses. Section reads now add up to five best-matching lines from sections not sent (at most ~220 tokens), and an H2 with a short introduction brings its small subtree.
+**Why:** the answer is often one sentence in a section whose heading does not match the question, or in a subsection under an intro-only heading. A few lines cost far less than more sections. Offline quote retention rose from 948 to 959 of 976 with none lost, for 7.2% more adaptive tokens; to be confirmed on new pages (v28) under the D9 primary gate.
+

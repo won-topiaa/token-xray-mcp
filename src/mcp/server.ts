@@ -475,9 +475,21 @@ export function withWholeSections(report: XRayReport, picks: Section[]) {
     const group = report.sections.filter(s => baseHeading(s.heading.split(" — Table:")[0]) === base);
     const whole = group.length > 1 && group.reduce((n, s) => n + s.tokenCount, 0) <= wholeSectionCap ? group : [pick];
     for (const section of whole) if (!out.includes(section)) out.push(section);
+    // A heading whose own text is only an introduction ("This section describes the limits…") indexes its
+    // subsections, where the facts are ("### Max jobs per block"): send the small subtree with it.
+    const at = report.sections.indexOf(pick);
+    if (at >= 0 && pick.level === 2 && pick.tokenCount <= introTokens) {
+      let end = at + 1;
+      while (end < report.sections.length && (report.sections[end].level === 0 || report.sections[end].level > pick.level)) end++;
+      const subtree = report.sections.slice(at + 1, end);
+      if (subtree.length && subtree.reduce((n, s) => n + s.tokenCount, pick.tokenCount) <= wholeSectionCap) {
+        for (const section of subtree) if (!out.includes(section)) out.push(section);
+      }
+    }
   }
   return out;
 }
+const introTokens = 150;
 
 // A ranked section larger than the whole budget used to take one of the maxSections places and then be dropped,
 // so the answer in the sixth-ranked section never went. Such a section is now replaced by its table rows that
@@ -537,6 +549,56 @@ export function matchingRows(section: Section, query: string, rowBudget: number)
   const markdown = [head, ...chosen.sort((a, b) => a - b).map(index => rows[index]), tail,
     "", `_(${chosen.length} of ${rows.length} table rows that match the question)_`].filter((part, i, a) => part || i === a.length - 2).join("\n");
   return { ...section, markdown, tokenCount: countTokens(markdown) };
+}
+
+const otherLinesBudget = 220;
+const otherLinesMax = 5;
+
+/** The lines of sections not sent that best match the question's terms, labelled with their section headings. */
+export function otherMatchingLines(report: XRayReport, sent: Set<string>, query: string, budget: number) {
+  if (budget < 40) return "";
+  const units: { heading: string; text: string; lower: string; order: number }[] = [];
+  for (const section of report.sections) {
+    if (sent.has(section.id) || backMatter.test(baseHeading(section.heading).trim())) continue;
+    let fenced = false;
+    for (const line of section.markdown.split("\n")) {
+      if (/^\s*(?:```|~~~)/.test(line)) { fenced = !fenced; continue; }
+      if (fenced || /^#{1,6}\s/.test(line) || /^\|[\s:|-]+\|\s*$/.test(line)) continue;
+      // A short paragraph stays whole ("Only build steps can define commands. You cannot use commands with…").
+      const pieces = /^\s*\|/.test(line) || line.length <= 320 ? [line] : line.split(/(?<=[.!?])\s+(?=[A-Z`*_\[("])/);
+      for (const piece of pieces) {
+        const text = piece.trim();
+        if (text.length < 25 || text.length > 600) continue;
+        const lower = text.replace(/\]\([^)]*\)/g, "]").toLowerCase();
+        units.push({ heading: baseHeading(section.heading), text, lower, order: units.length });
+      }
+    }
+  }
+  if (!units.length) return "";
+  const terms = [...new Set([...termsFor(query.toLowerCase()), ...entityTermsFor(query)])];
+  const matchers = terms.map(term => {
+    const stem = stemOf(term);
+    const at = new RegExp(`(?<![\\p{L}\\p{N}])(?:${(stem ?? term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "u");
+    return (text: string) => at.test(text);
+  });
+  const weights = matchers.map(has => Math.log(1 + units.length / Math.max(1, units.filter(u => has(u.lower)).length)));
+  // Two distinct question terms in one line, so a line that only repeats the page's topic word is not sent.
+  const scored = units.map(unit => {
+    const hits = matchers.map((has, k) => has(unit.lower) ? weights[k] : 0);
+    return { unit, score: hits.reduce((a, b) => a + b, 0), distinct: hits.filter(Boolean).length };
+  }).filter(x => x.distinct >= Math.min(2, terms.length)).sort((a, b) => b.score - a.score);
+  const intro = "Other lines on this page that match the question (from sections not included above):";
+  let used = countTokens(intro);
+  const chosen: typeof units = [];
+  for (const { unit } of scored) {
+    if (chosen.length >= otherLinesMax) break;
+    if (chosen.some(c => c.text === unit.text)) continue;
+    const cost = countTokens(`- (${unit.heading}) ${unit.text}`) + 1;
+    if (used + cost > budget) continue;
+    chosen.push(unit); used += cost;
+  }
+  if (!chosen.length) return "";
+  return [intro, ...chosen.sort((a, b) => a.order - b.order).map(unit => `- (${unit.heading}) ${unit.text}`)].join("\n");
 }
 
 function selectPayload(candidates: XRayReport["sections"], mode: "markdown" | "json", maxTokens?: number) {
@@ -630,11 +692,15 @@ export function relevantReadResult(
     header = `Page outline (top-level sections in order): ${top.map((t, i) => `${i + 1}. ${t.heading}`).join("; ")}\nSelected: section ${at} of ${top.length}, H${top[at - 1].level} "${top[at - 1].heading}".`;
   }
   const budget = header ? maxTokens - countTokens(header) - 1 : maxTokens;
-  const { sections: body, omittedSectionIds, selectedCount } =
-    selectPayload(!positional ? withWholeSections(report, fitRanked(ranked, maxSections, Math.max(1, budget), query))
-      : ranked.slice(0, position.structure === "section" ? ranked.length : Math.max(maxSections, 3)), "markdown", Math.max(1, budget));
+  const candidates = !positional ? withWholeSections(report, fitRanked(ranked, maxSections, Math.max(1, budget), query))
+    : ranked.slice(0, position.structure === "section" ? ranked.length : Math.max(maxSections, 3));
+  const { sections: body, omittedSectionIds, selectedCount } = selectPayload(candidates, "markdown", Math.max(1, budget));
   if (typeof body !== "string") throw new Error("Expected Markdown sections");
-  const sections = header ? `${header}\n\n${body}` : body;
+  // A fact the ranking missed often sits in one sentence of another section ("A block can have up to 50 jobs."):
+  // send the few best-matching lines from the sections left out.
+  const sent = new Set(candidates.filter(c => !omittedSectionIds.includes(c.id)).map(c => c.id));
+  const lines = positional ? "" : otherMatchingLines(report, sent, query, Math.min(otherLinesBudget, budget - countTokens(body) - 1));
+  const sections = header ? `${header}\n\n${body}` : lines ? `${body}\n\n${lines}` : body;
   const deliveredTokens = countTokens(sections);
   const receipt = {
     ...savings(report, deliveredTokens),

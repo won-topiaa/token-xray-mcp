@@ -361,6 +361,19 @@ describe("section tools", () => {
     return { text: String(result.content[0].text), receipt: JSON.parse(String(result.content[1].text)) };
   }
 
+  it("adds the best-matching lines of sections it did not send, and the subsections of an intro-only heading", async () => {
+    const filler = (word: string) => `<p>${`${word} explains a separate part of the pipeline setup in detail. `.repeat(30)}</p>`;
+    const url = `<main><h1>Jobs</h1><h2>Create a job</h2>${filler("Creating")}<h2>Agents</h2>${filler("Agents")}
+      <h2>Plugin commands</h2>${filler("Plugin service commands")}<h2>Containers</h2>${filler("Containers")}<p>Only build steps can define commands. You cannot use commands with plugins or services.</p>
+      <h2>Limits</h2><p>This section lists the limits.</p><h3>Max jobs per block</h3><p>A block can have up to 50 jobs. This limit is not configurable.</p>
+      <h2>Artifacts</h2>${filler("Artifacts")}</main>`;
+    const limits = await relevant(url, "What are the limits?", { maxSections: 1 });
+    expect(limits.text).toMatch(/^## Limits\n\nThis section lists the limits\.\n\n### Max jobs per block\n\nA block can have up to 50 jobs\./);
+    const plugins = await relevant(url, "Can a plugin step or a service define commands?", { maxSections: 1 });
+    expect(plugins.text).toContain("Other lines on this page that match the question");
+    expect(plugins.text).toContain("Only build steps can define commands. You cannot use commands with plugins or services.");
+  });
+
   it("answers ordinal questions from the numbered list, not from bullet lists or topic-free ranking", async () => {
     const url = `<main><h2>Remember</h2><ul><li>Stay calm.</li><li>Ask someone you trust.</li></ul>
       <h2>About us</h2><p>Warning signs appear in many places.</p>
