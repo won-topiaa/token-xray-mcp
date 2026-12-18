@@ -1,0 +1,6 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-dev-v26 --resume
+
+21/32 engineering-articles: https://zerodha.tech/blog/scaling-with-common-sense/
+Frozen 192 questions on 32 pages (2303c3a79a1f2961007873a965b171f4669264c70780e4698d8513375383eaad)

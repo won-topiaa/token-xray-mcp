@@ -1,0 +1,57 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://playwright.dev/docs/locators",
+   "https://jestjs.io/docs/mock-functions",
+   "https://www.python-httpx.org/advanced/clients/",
+   "https://hono.dev/docs/api/context",
+   "https://docs.rs/serde_json/latest/serde_json/",
+   "https://hexdocs.pm/elixir/GenServer.html",
+   "https://docs.pola.rs/user-guide/expressions/basic-operations/",
+   "https://magicstack.github.io/asyncpg/current/usage.html",
+   "https://docs.julialang.org/en/v1/manual/functions/",
+   "https://laravel.com/docs/11.x/routing"
+  ],
+  "guides-tutorials": [
+   "https://caddyserver.com/docs/getting-started",
+   "https://docs.astral.sh/uv/guides/projects/",
+   "https://pnpm.io/workspaces",
+   "https://podman.io/docs/installation",
+   "https://www.mkdocs.org/getting-started/",
+   "https://docusaurus.io/docs/installation",
+   "https://alpinejs.dev/start-here",
+   "https://www.linode.com/docs/guides/how-to-install-and-use-nginx-on-ubuntu-20-04/",
+   "https://svelte.dev/docs/kit/routing",
+   "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+  ],
+  "engineering-articles": [
+   "https://jakearchibald.com/2015/tasks-microtasks-queues-and-schedules/",
+   "https://matklad.github.io/2021/09/04/fast-rust-builds.html",
+   "https://sookocheff.com/post/kafka/kafka-in-a-nutshell/",
+   "https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/",
+   "https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/",
+   "https://www.citusdata.com/blog/2018/02/15/when-postgresql-blocks/",
+   "https://www.backblaze.com/blog/vault-cloud-storage-architecture/",
+   "https://www.ralfj.de/blog/2018/07/24/pointers-and-bytes.html",
+   "https://tigerbeetle.com/blog/2023-07-11-we-put-a-distributed-database-in-the-browser/",
+   "https://zerodha.tech/blog/scaling-with-common-sense/",
+   "https://andrewkelley.me/post/zig-cc-powerful-drop-in-replacement-gcc-clang.html",
+   "https://kentcdodds.com/blog/write-tests",
+   "https://cloud.google.com/blog/products/devops-sre/how-sre-teams-are-organized-and-how-to-get-started"
+  ],
+  "help-centers": [
+   "https://devcenter.heroku.com/articles/config-vars",
+   "https://render.com/docs/deploys",
+   "https://circleci.com/docs/env-vars/",
+   "https://docs.codecov.com/docs/codecov-yaml",
+   "https://support.pagerduty.com/main/docs/escalation-policies",
+   "https://neon.com/docs/connect/connection-pooling",
+   "https://www.jetbrains.com/help/idea/run-debug-configuration.html",
+   "https://docs.sonarsource.com/sonarqube-cloud/getting-started/github/",
+   "https://www.twilio.com/docs/usage/troubleshooting/debugging-your-application",
+   "https://docs.travis-ci.com/user/environment-variables/",
+   "https://developers.cloudflare.com/workers/configuration/environment-variables/",
+   "https://docs.digitalocean.com/products/app-platform/how-to/use-environment-variables/"
+  ]
+ }
+}
