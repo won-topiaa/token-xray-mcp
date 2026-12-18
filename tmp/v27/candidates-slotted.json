@@ -1,0 +1,60 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://redux.js.org/usage/writing-tests",
+   "https://swr.vercel.app/docs/mutation",
+   "https://kysely.dev/docs/getting-started",
+   "https://mikro-orm.io/docs/entity-manager",
+   "https://keras.io/guides/functional_api/",
+   "https://www.apollographql.com/docs/react/data/queries",
+   "https://docs.scala-lang.org/tour/pattern-matching.html",
+   "https://effect.website/docs/error-management/expected-errors/",
+   "https://mobx.js.org/observable-state.html",
+   "https://ocaml.org/docs/lists",
+   "https://formik.org/docs/guides/validation",
+   "https://orm.drizzle.team/docs/select",
+   "https://altair-viz.github.io/user_guide/encodings/index.html",
+   "https://docs.bokeh.org/en/latest/docs/user_guide/basic/lines.html"
+  ],
+  "guides-tutorials": [
+   "https://esbuild.github.io/getting-started/",
+   "https://webpack.js.org/guides/getting-started/",
+   "https://rollupjs.org/tutorial/",
+   "https://eslint.org/docs/latest/use/getting-started",
+   "https://httpd.apache.org/docs/2.4/vhosts/examples.html",
+   "https://nix.dev/tutorials/first-steps/declarative-shell",
+   "https://storybook.js.org/docs/get-started/install",
+   "https://symfony.com/doc/current/setup.html",
+   "https://www.gradio.app/guides/quickstart",
+   "https://guides.emberjs.com/release/tutorial/part-1/orientation/",
+   "https://book.cakephp.org/5/en/quickstart.html"
+  ],
+  "engineering-articles": [
+   "https://duckdb.org/2021/08/27/external-sorting.html",
+   "https://www.enterprisedb.com/blog/postgresql-vacuum-and-analyze-best-practice-tips",
+   "https://www.influxdata.com/blog/the-plan-for-influxdb-3-0-open-source/",
+   "https://www.dragonflydb.io/blog/scaling-real-time-leaderboards-with-dragonfly",
+   "https://blog.sentry.io/javascript-sdk-package-reduced/",
+   "https://research.google/blog/announcing-scann-efficient-vector-similarity-search/",
+   "https://www.prisma.io/blog/prisma-orm-without-rust-latest-performance-benchmarks",
+   "https://www.docker.com/blog/how-to-use-the-official-nginx-docker-image/",
+   "https://blog.container-solutions.com/kubernetes-deployment-strategies"
+  ],
+  "help-centers": [
+   "https://docs.stripe.com/webhooks",
+   "https://dokku.com/docs/deployment/application-deployment/",
+   "https://woodpecker-ci.org/docs/usage/workflow-syntax",
+   "https://docs.codeberg.org/getting-started/first-repository/",
+   "https://upcloud.com/docs/guides/connecting-to-your-server/",
+   "https://docs.semaphoreci.com/using-semaphore/jobs",
+   "https://clerk.com/docs/authentication/configuration/session-options",
+   "https://posthog.com/docs/feature-flags/creating-feature-flags",
+   "https://www.koyeb.com/docs/build-and-deploy/environment-variables",
+   "https://coolify.io/docs/knowledge-base/environment-variables",
+   "https://buildkite.com/docs/pipelines/configure/environment-variables",
+   "https://docs.doppler.com/docs/install-cli",
+   "https://postmarkapp.com/support/article/1002-getting-started-with-postmark",
+   "https://typesense.org/docs/guide/install-typesense.html"
+  ]
+ }
+}

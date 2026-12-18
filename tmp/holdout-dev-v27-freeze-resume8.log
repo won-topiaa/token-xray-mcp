@@ -1,0 +1,6 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-dev-v27 --resume
+
+16/32 guides-tutorials: https://symfony.com/doc/current/setup.html
+Frozen 192 questions on 32 pages (9d8bb0859b82d1dd74bdbf23abc2bd464f0b84f13a259ac8e2277e80425506f2)

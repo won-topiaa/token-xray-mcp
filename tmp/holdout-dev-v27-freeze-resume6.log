@@ -1,0 +1,7 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-dev-v27 --resume
+
+Error: 1 page(s) failed:
+Error: https://qwik.dev/docs/getting-started/: Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached; Error: claude-fable-5-2 CLI usage limit reached
+    at freeze (/Users/yjw/copilot-worktrees/token-xray-mcp/won-topiaa-legendary-invention/scripts/freeze-answer-holdout.ts:180:30)

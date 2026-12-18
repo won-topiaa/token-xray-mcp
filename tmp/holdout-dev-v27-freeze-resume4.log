@@ -1,0 +1,48 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-dev-v27 --resume
+
+Error: 1 page(s) failed:
+Error: https://docs.adonisjs.com/guides/getting-started/installation: [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      3,
+      "quotes",
+      2
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  },
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      5,
+      "quotes",
+      3
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  }
+]; Error: Independent rubric review rejected: positional-section: Prerequisites is the first H2 below the Installation title, as the 'On this page' list confirms. The question asks for its heading and main point without naming the section. However, the required fact includes npm 11.x or later, and none of the supplied quotes contain 'npm ≥ 11.x', so the quotes do not fully support the required facts.; [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      5,
+      "quotes",
+      3
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  }
+]
+    at freeze (/Users/yjw/copilot-worktrees/token-xray-mcp/won-topiaa-legendary-invention/scripts/freeze-answer-holdout.ts:180:30)

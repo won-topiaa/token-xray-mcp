@@ -1,0 +1,27 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-dev-v27 --resume
+
+21/32 engineering-articles: https://blog.sentry.io/javascript-sdk-package-reduced/
+5/32 api-docs: https://keras.io/guides/functional_api/
+13/32 guides-tutorials: https://httpd.apache.org/docs/2.4/vhosts/examples.html
+30/32 help-centers: https://docs.semaphoreci.com/using-semaphore/jobs
+31/32 help-centers: https://clerk.com/docs/authentication/configuration/session-options
+Error: 2 page(s) failed:
+Error: https://docs.adonisjs.com/guides/getting-started/installation: Error: Independent rubric review rejected: exception: The question asks only which arguments are mandatory. It does not ask whether or why the initializer cannot display prompts, so the first required fact is not explicitly requested. Both quotes support the required facts, and the topic is an explicit condition or restriction for non-interactive environments.; positional-section: The on-page TOC suggests the H2 sections are Prerequisites, Creating a new application, and so on, so the second H2 is 'Creating a new application', and the question does not name it. However, the rubric's main point includes the npm create command and the creation of a project directory with files, dependencies and configuration. The supplied quotes only cover the heading and the initializer sentence, not those details.; [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 12,
+    "inclusive": true,
+    "path": [
+      "questions",
+      3,
+      "quotes",
+      1
+    ],
+    "message": "Too small: expected string to have >=12 characters"
+  }
+]; Error: Independent rubric review rejected: config-detail: The question asks only for the default package manager. The rubric also requires the accepted values (npm, yarn, pnpm), which the question never asks for. Both quotes come verbatim from the --pkg option description and support both facts. The default of a CLI option is a valid config-detail.; exception: The question states that prompts can't be shown as a premise and asks only what must be supplied. The required fact that the initializer cannot display prompts is therefore not asked for. Both quotes come verbatim from the Tip and support the facts. The requirement to pass the destination directory and --kit is an explicit conditional restriction.; positional-section: The question asks for the heading and main point of the last top-level section without naming it, and the source answers it ('Next steps'). However, the quotes leave out the heading text and the link targets 'Tutorial' and 'Folder Structure', so they do not fully support the required facts.
+Error: https://docs.renovatebot.com/getting-started/installing-onboarding/: Error: Independent rubric review rejected: exception: The quotes support both required facts, and the Group-only restriction is a valid exception. However, the question only asks whether a user-account install is possible. It never asks about future plans or timelines, so the second required fact (User installations planned with no timeline) is not explicitly solicited.; not-in-source: The source never gives the default value or the config level of onboardingRebaseCheckbox, and the rubric requires stating that the documentation is insufficient. No quotes are supplied, but the rubric still asserts a source-backed fact (that self-hosted users should enable the option to add the rebase/retry checkbox). That violates the no-source-backed-facts condition.; positional-section: The question asks for the heading and main point of the first section below the title without naming it, and the heading identification is correct. The quotes support the heading and the pointer to the Security and Permissions page. However, they do not include the listed topics (security stance, certified software, disclosure process, permissions, privacy) that the main-point fact enumerates.; Error: Independent rubric review rejected: not-in-source: No quotes are supplied, and the rubric makes no source-backed claim. However, the source says self-hosters must 'enable the onboardingRebaseCheckbox config option first' to get the checkbox. This strongly implies the default is disabled, and the self-hosting context hints at the config level. The rubric's claim that the source gives neither the default nor the level is therefore questionable, so this is marked false due to uncertainty.; Error: Independent rubric review rejected: exception: The quotes support both required facts, and the Group-only restriction is an explicit scope limitation. However, the question asks only whether user-account installation is possible or limited. It does not ask about future plans or timelines, so the required 'planned but no timeline' fact is not explicitly requested.; positional-section: The question asks for the heading and main point of the last top-level section without naming it, and 'Repository re-configuration' is plausibly the last H2. However, the quotes omit the 'Reconfigure via PR' approach and the 'when you need to change your config' framing, so they do not fully support the stated main point. The flattened source also leaves the heading levels somewhat uncertain.
+    at freeze (/Users/yjw/copilot-worktrees/token-xray-mcp/won-topiaa-legendary-invention/scripts/freeze-answer-holdout.ts:180:30)
