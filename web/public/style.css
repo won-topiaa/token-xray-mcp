@@ -106,3 +106,20 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .evidence strong { color: var(--accent); }
 @media (prefers-color-scheme: dark) { .evidence strong { color: var(--ink); } }
 .foot { padding: 10px 20px 40px; color: var(--muted); font-size: 0.85rem; }
+
+.home { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 4px; }
+.tile-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.tile strong { font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile small { color: var(--muted); font-size: 0.82rem; }
+.days { display: grid; gap: 4px; margin-top: 12px; }
+.day { display: grid; grid-template-columns: 48px 1fr 80px; gap: 10px; align-items: center; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.day-label, .day-num { color: var(--muted); }
+.day-num { text-align: right; }
+.day-bars { position: relative; height: 12px; }
+.day-bars span { position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px; }
+.day-full { background: var(--line); }
+.day-sent { background: var(--accent); min-width: 0; }
+.plain { padding-left: 1.1em; margin: 0; display: grid; gap: 6px; }
+.top-links { margin: 14px 0 0; font-size: 0.95rem; }

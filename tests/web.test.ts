@@ -3,7 +3,9 @@ import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { analyze, fetchHtml } from "../src/core/analyzer.js";
 import { assertPublicUrl, isPrivateAddress } from "../src/core/guard.js";
-import { createWebServer, rateLimiter, xray } from "../src/web/server.js";
+import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { createWebServer, mcpUsage, rateLimiter, setUsageStore, xray } from "../src/web/server.js";
+import { MemoryUsageStore, S3UsageStore, usageSummary } from "../src/web/usage.js";
 
 const html = readFileSync(new URL("./fixtures/sample.html", import.meta.url), "utf8");
 
@@ -38,6 +40,52 @@ describe("public address guard", () => {
       if (before === undefined) delete process.env.TOKEN_XRAY_PUBLIC_ONLY;
       else process.env.TOKEN_XRAY_PUBLIC_ONLY = before;
     }
+  });
+});
+
+describe("usage accounting", () => {
+  it("ignores failed calls and non-tool messages", () => {
+    const delta = mcpUsage(
+      [{ jsonrpc: "2.0", id: 1, method: "tools/list" }, { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "read_sections" } }],
+      [{ id: 1, result: { tools: [] } }, { id: 2, result: { isError: true, content: [{ type: "text", text: "Unknown section" }] } }],
+      [],
+    );
+    expect([delta.toolCalls, delta.readCalls, delta.baselineMarkdownTokens]).toEqual([0, 0, undefined]);
+  });
+
+  it("retries a conditional write that lost a race, and keeps a running total", async () => {
+    const objects = new Map<string, { body: string; etag: string }>();
+    let version = 0;
+    let raced = false;
+    const send = async (command: GetObjectCommand | PutObjectCommand) => {
+      const key = command.input.Key!;
+      if (command instanceof GetObjectCommand) {
+        const object = objects.get(key);
+        if (!object) throw Object.assign(new Error("NoSuchKey"), { name: "NoSuchKey", $metadata: { httpStatusCode: 404 } });
+        return { ETag: object.etag, Body: { transformToString: async () => object.body } };
+      }
+      const input = (command as PutObjectCommand).input;
+      const current = objects.get(key);
+      if (!raced && key.endsWith("2026-12-19.json")) {
+        // Another instance writes first.
+        raced = true;
+        objects.set(key, { body: JSON.stringify({ toolCalls: 5 }), etag: `"v${++version}"` });
+        throw Object.assign(new Error("PreconditionFailed"), { $metadata: { httpStatusCode: 412 } });
+      }
+      if ((input.IfNoneMatch && current) || (input.IfMatch && current?.etag !== input.IfMatch)) {
+        throw Object.assign(new Error("PreconditionFailed"), { $metadata: { httpStatusCode: 412 } });
+      }
+      objects.set(key, { body: String(input.Body), etag: `"v${++version}"` });
+      return {};
+    };
+    const store = new S3UsageStore("bucket", "usage/test", send);
+    await store.add("2026-12-19", { toolCalls: 1, byTool: { read_adaptive: 1 } });
+    await store.add("2026-12-19", { toolCalls: 2, byTool: { read_adaptive: 2 } });
+    expect((await store.get("2026-12-19"))?.toolCalls).toBe(8);
+    expect((await store.get("total"))?.byTool).toEqual({ read_adaptive: 3 });
+    expect([...objects.keys()].every(key => key.startsWith("usage/test/"))).toBe(true);
+    const summary = await usageSummary(store, 2, new Date("2026-12-19T12:00:00Z"));
+    expect(summary.days.map(d => [d.day, d.toolCalls])).toEqual([["2026-12-18", 0], ["2026-12-19", 8]]);
   });
 });
 
@@ -87,6 +135,28 @@ describe("web API", () => {
         params: { name: "inspect_outline", arguments: { url: html } } });
       expect(JSON.parse((await call.json()).result.content[0].text).totalSections).toBeGreaterThan(0);
       expect((await fetch(`${base}/mcp`)).status).toBe(405);
+    });
+
+    it("counts tool calls conservatively and serves the totals", async () => {
+      const store = new MemoryUsageStore();
+      setUsageStore(store);
+      const call = (id: number, name: string, args: Record<string, unknown>) =>
+        rpc({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }).then(r => r.json());
+      await call(1, "inspect_outline", { url: html });
+      await call(2, "read_adaptive", { url: html, query: "What is in the test document?" });
+      const usage = await (await fetch(`${base}/api/usage`)).json();
+      const t = usage.total;
+      expect([t.toolCalls, t.readCalls, t.overheadCalls]).toEqual([2, 1, 1]);
+      expect(t.byTool).toEqual({ inspect_outline: 1, read_adaptive: 1 });
+      expect(t.overheadTokens).toBeGreaterThan(0);
+      expect(t.readTokens).toBeGreaterThan(0);
+      // Only the read call brings a baseline: the outline is not credited with a page of its own.
+      const page = await analyze(html);
+      expect(t.baselineMarkdownTokens).toBe(page.markdownTokens);
+      expect(t.deliveredTokens).toBe(t.readTokens + t.overheadTokens);
+      expect(usage.days.at(-1).toolCalls).toBe(2);
+      expect(usage.days).toHaveLength(30);
+      setUsageStore(new MemoryUsageStore());
     });
 
     it("rejects bad input and private targets on the API", async () => {

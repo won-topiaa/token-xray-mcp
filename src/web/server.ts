@@ -8,6 +8,7 @@ import pricing from "../../config/pricing.json" with { type: "json" };
 import { analyze, countTokens, type AnalyzeOptions, type XRayReport } from "../core/analyzer.js";
 import { BlockedAddressError } from "../core/guard.js";
 import { createServer as createMcpServer } from "../mcp/server.js";
+import { readTools, today, usageStoreFromEnv, usageSummary, type UsageCounts, type UsageStore } from "./usage.js";
 
 // The hosted app only ever reads public pages: no rendering, no credentials, no private addresses.
 process.env.TOKEN_XRAY_PUBLIC_ONLY ??= "1";
@@ -42,6 +43,89 @@ export function rateLimiter(limit: number, windowMs = 60_000) {
     return entry.count <= limit;
   };
 }
+let usageStore: UsageStore = usageStoreFromEnv();
+/** Tests swap in their own store. */
+export function setUsageStore(store: UsageStore) {
+  usageStore = store;
+  summaryCache = undefined;
+}
+let summaryCache: { at: number; value: Promise<Awaited<ReturnType<typeof usageSummary>> & { pricing: typeof pricing }> } | undefined;
+
+/** Counting must never break a request: failures are logged and dropped. */
+async function record(delta: Partial<UsageCounts>) {
+  try {
+    await usageStore.add(today(), delta);
+  } catch (error) {
+    console.error(JSON.stringify({ usage: "record failed", error: error instanceof Error ? error.message : String(error) }));
+  }
+}
+
+const textTokens = (result: unknown) => countTokens(textOf(result));
+
+/**
+ * Usage of one MCP POST, from its JSON-RPC request and response bodies and the pages it read.
+ * See usage.ts for the accounting rules.
+ */
+export function mcpUsage(request: unknown, response: unknown, pagesRead: XRayReport[]): Partial<UsageCounts> {
+  const calls = new Map<unknown, string>();
+  for (const message of [request].flat() as { id?: unknown; method?: string; params?: { name?: unknown } }[]) {
+    if (message?.method === "tools/call" && typeof message.params?.name === "string") calls.set(message.id, message.params.name);
+  }
+  const delta: Partial<UsageCounts> & { byTool: Record<string, number> } = {
+    mcpRequests: 1, toolCalls: 0, readCalls: 0, overheadCalls: 0, readTokens: 0, overheadTokens: 0, byTool: {},
+  };
+  for (const message of [response].flat() as { id?: unknown; result?: { isError?: boolean } }[]) {
+    const tool = calls.get(message?.id);
+    if (!tool || !message.result || message.result.isError) continue;
+    const tokens = textTokens(message.result);
+    delta.toolCalls! += 1;
+    delta.byTool[tool] = (delta.byTool[tool] ?? 0) + 1;
+    if (readTools.has(tool)) {
+      delta.readCalls! += 1;
+      delta.readTokens! += tokens;
+    } else {
+      delta.overheadCalls! += 1;
+      delta.overheadTokens! += tokens;
+    }
+  }
+  if (delta.readCalls) {
+    const pages = new Map(pagesRead.map(report => [`${report.url}\0${report.snapshotHash}`, report]));
+    delta.baselineMarkdownTokens = [...pages.values()].reduce((sum, r) => sum + r.markdownTokens, 0);
+    delta.baselineRawTokens = [...pages.values()].reduce((sum, r) => sum + r.rawTokens, 0);
+  }
+  return delta;
+}
+
+/**
+ * Holds a response's body until `beforeEnd` has run, so work such as counting finishes before the
+ * response does (the platform may freeze the process once a response ends).
+ */
+function holdResponse(res: ServerResponse, beforeEnd: (body: string) => Promise<void>) {
+  const chunks: Buffer[] = [];
+  const write = res.write.bind(res) as (chunk: Buffer) => boolean;
+  const end = res.end.bind(res) as (callback?: () => void) => ServerResponse;
+  const take = (chunk: unknown, encoding?: unknown) => {
+    if (chunk === undefined || chunk === null || typeof chunk === "function") return;
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk as string, typeof encoding === "string" ? encoding as BufferEncoding : "utf8"));
+  };
+  res.write = ((chunk: unknown, encoding?: unknown, callback?: unknown) => {
+    take(chunk, encoding);
+    const done = [encoding, callback].find(arg => typeof arg === "function") as (() => void) | undefined;
+    done?.();
+    return true;
+  }) as typeof res.write;
+  res.end = ((chunk?: unknown, encoding?: unknown, callback?: unknown) => {
+    take(chunk, encoding);
+    const done = [chunk, encoding, callback].find(arg => typeof arg === "function") as (() => void) | undefined;
+    const body = Buffer.concat(chunks);
+    void beforeEnd(body.toString("utf8")).finally(() => {
+      if (body.length) write(body);
+      end(done);
+    });
+    return res;
+  }) as typeof res.end;
+}
+
 const xrayLimit = rateLimiter(20);
 const mcpLimit = rateLimiter(120);
 
@@ -145,7 +229,18 @@ async function handleXray(req: IncomingMessage, res: ServerResponse) {
     throw new HttpError(400, "Send an absolute http(s) URL");
   }
   if (!["http:", "https:"].includes(parsed.protocol) || url.length > 2048) throw new HttpError(400, "Send an absolute http(s) URL");
-  send(res, 200, await xray(parsed.toString(), question || undefined));
+  const result = await xray(parsed.toString(), question || undefined);
+  await record({ webAnalyses: 1 });
+  send(res, 200, result);
+}
+
+async function handleUsage(req: IncomingMessage, res: ServerResponse) {
+  if (req.method !== "GET") throw new HttpError(405, "Use GET");
+  if (!summaryCache || Date.now() - summaryCache.at > 60_000) {
+    summaryCache = { at: Date.now(), value: usageSummary(usageStore).then(summary => ({ ...summary, pricing })) };
+    summaryCache.value.catch(() => { summaryCache = undefined; });
+  }
+  send(res, 200, await summaryCache.value, { "cache-control": "public, max-age=60" });
 }
 
 async function handleMcp(req: IncomingMessage, res: ServerResponse) {
@@ -164,7 +259,20 @@ async function handleMcp(req: IncomingMessage, res: ServerResponse) {
     return send(res, 429, { jsonrpc: "2.0", error: { code: -32000, message: "Too many requests" }, id: null });
   }
   const body = await readJson(req);
-  const server = createMcpServer(cachedAnalyze);
+  const pagesRead: XRayReport[] = [];
+  const server = createMcpServer((url, options) => cachedAnalyze(url, options).then(report => {
+    pagesRead.push(report);
+    return report;
+  }));
+  holdResponse(res, async text => {
+    let response: unknown;
+    try {
+      response = JSON.parse(text);
+    } catch {
+      return; // not a JSON-RPC answer (for example an empty 202 for a notification)
+    }
+    await record(mcpUsage(body, response, pagesRead));
+  });
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   res.on("close", () => {
     void transport.close();
@@ -198,6 +306,7 @@ export function createWebServer(staticRoot?: string) {
     try {
       if (path === "/api/health") return send(res, 200, { ok: true });
       if (path === "/api/xray") return await handleXray(req, res);
+      if (path === "/api/usage") return await handleUsage(req, res);
       if (path === "/mcp" || path === "/mcp/") return await handleMcp(req, res);
       if (staticRoot && req.method === "GET") return await serveStatic(staticRoot, path, res);
       throw new HttpError(404, "Not found");
