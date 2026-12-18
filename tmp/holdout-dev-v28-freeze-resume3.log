@@ -1,0 +1,7 @@
+
+> token-xray-mcp@1.0.0 benchmark:answers:holdout:freeze
+> tsx scripts/freeze-answer-holdout.ts tmp/holdout-dev-v28 --resume
+
+9/32 guides-tutorials: https://openresty.org/en/getting-started.html
+17/32 engineering-articles: https://encore.dev/blog/event-driven-architecture
+Frozen 192 questions on 32 pages (a35732c17a07ddfb88eeef0b1e4fffe2bbc6cc070c434c45e654c858af58cb64)

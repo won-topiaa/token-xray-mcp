@@ -1,0 +1,56 @@
+{
+ "categories": {
+  "api-docs": [
+   "https://docs.litestar.dev/latest/usage/routing/overview.html",
+   "https://tortoise.github.io/query.html",
+   "https://sanic.dev/en/guide/basics/routing.html",
+   "https://angular.dev/guide/signals",
+   "https://testing-library.com/docs/queries/about",
+   "https://react-redux.js.org/api/hooks",
+   "https://d3js.org/d3-scale/linear",
+   "https://docs.phaser.io/phaser/concepts/scenes",
+   "https://reactrouter.com/start/framework/routing",
+   "https://grpc.io/docs/languages/python/basics/",
+   "https://www.passportjs.org/concepts/authentication/strategies/",
+   "https://plotly.com/python/line-charts/",
+   "https://pkg.go.dev/context"
+  ],
+  "guides-tutorials": [
+   "https://openresty.org/en/getting-started.html",
+   "https://istio.io/latest/docs/setup/getting-started/",
+   "https://linkerd.io/2/getting-started/",
+   "https://skaffold.dev/docs/quickstart/",
+   "https://asdf-vm.com/guide/getting-started.html",
+   "https://docs.localstack.cloud/getting-started/installation/",
+   "https://www.haproxy.com/documentation/haproxy-configuration-tutorials/core-concepts/frontends/",
+   "https://www.maturin.rs/tutorial.html",
+   "https://www.envoyproxy.io/docs/envoy/latest/start/quick-start/run-envoy",
+   "https://mise.jdx.dev/getting-started.html",
+   "https://pyo3.rs/v0.22.0/getting-started",
+   "https://www.atlassian.com/git/tutorials/using-branches/git-merge"
+  ],
+  "engineering-articles": [
+   "https://encore.dev/blog/event-driven-architecture",
+   "https://xata.io/blog/postgres-free-tier",
+   "https://motherduck.com/blog/duckdb-the-great-federator/",
+   "https://temporal.io/blog/workflow-engine-principles",
+   "https://www.inngest.com/blog/building-the-inngest-queue-pt-i-fairness-multi-tenancy",
+   "https://ably.com/blog/websockets-vs-long-polling",
+   "https://signoz.io/blog/opentelemetry-collector-complete-guide/",
+   "https://www.tinybird.co/blog-posts/clickhouse-query-optimization",
+   "https://launchdarkly.com/blog/what-are-feature-flags/",
+   "https://last9.io/blog/what-is-high-cardinality/",
+   "https://www.databricks.com/blog/2017/02/23/working-complex-data-formats-structured-streaming-apache-spark-2-1.html"
+  ],
+  "help-centers": [
+   "https://docs.rollbar.com/docs/notifications",
+   "https://help.ovhcloud.com/csm/en-public-cloud-compute-getting-started?id=kb_article_view&sysparm_article=KB0050937",
+   "https://docs.codemagic.io/yaml-basic-configuration/yaml-getting-started/",
+   "https://www.appveyor.com/docs/build-configuration/",
+   "https://milvus.io/docs/manage-collections.md",
+   "https://qdrant.tech/documentation/concepts/collections/",
+   "https://weaviate.io/developers/weaviate/config-refs/schema",
+   "https://docs.photoprism.app/getting-started/docker-compose/"
+  ]
+ }
+}
