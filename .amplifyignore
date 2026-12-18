@@ -1,0 +1,9 @@
+# Only what the build needs goes to the build service.
+/docs/
+/tests/
+/tmp/
+/*.json
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/tsconfig.build.json

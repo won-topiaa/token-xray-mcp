@@ -1,0 +1,15 @@
+{
+  "name": "token-xray",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  // build:web bundles the server into one ESM file (the AWS Node runtime refuses require() of
+  // ES modules, which jsdom's dependencies need). The Node.js adapter then packages it:
+  // /api and /mcp go to the server, everything else is served from web/public.
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build:web && npx @aws-amplifygen3/adapter-nodejs@1.0.0 build --entrypoint build/web/server.mjs --route /api --route /mcp --static-dir web/public",
+    "output_directory": ".amplify"
+  }
+}
