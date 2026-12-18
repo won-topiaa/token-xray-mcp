@@ -277,7 +277,13 @@ function rankPositional(report: XRayReport, query: string, intent: Positional): 
     const pick = at ? top[at - 1] : undefined;
     // An unmentioned contents heading before the target may or may not be counted: send the page rather than guess.
     if (!pick || (top.contentsAt >= 0 && pick.at > top.contentsAt)) return undefined;
-    return pick.parts;
+    // The count is a judgment call (a site widget, a split heading, a different reading of "level"): send the
+    // pick first, then the section at the same position when nothing is left out, then its neighbours.
+    const atEvery = positionIn(top.every, intent);
+    const others = [atEvery ? top.every[atEvery - 1] : undefined, top[at! - 2], top[at!]];
+    const out = [...pick.parts];
+    for (const other of others) for (const part of other?.parts ?? []) if (!out.includes(part)) out.push(part);
+    return out;
   }
   const topic = new Map(rankSections(report, query).map(({ section, score }) => [section.id, score]));
   const need = intent.index === "last" ? 1 : intent.index;
@@ -378,7 +384,7 @@ function sameAsTitle(heading: string, title: string) {
 }
 
 /** Top-level article headings in source order, excluding common navigation and feedback blocks. */
-function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents" | "title" | "skipReferences">) {
+export function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents" | "title" | "skipReferences">) {
   const requestedLevel = intent.headingLevel;
   const groups = headingGroups(report.sections);
   const excluded = new Set<number>();
@@ -417,7 +423,7 @@ function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingL
     const peers = kept.filter(group => group.level === top);
     const below = levels.filter(level => level > top);
     if (peers.length && below.length && (peers.length === 1 || sameAsTitle(peers[0].heading, report.title))) {
-      if (peers.length > 1) return Object.assign([], { contentsAt: -1 }); // Title-like heading with sibling sections: unclear, send the page.
+      if (peers.length > 1) return Object.assign([], { contentsAt: -1, every: [] }); // Title-like heading with sibling sections: unclear, send the page.
       top = Math.min(...below);
     }
   }
@@ -426,14 +432,21 @@ function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingL
     && /^(?:contents|table of contents|on this page|in this article)\b/i.test(group.heading));
   const starts = groups.flatMap((group, i) => !excluded.has(i) && group.level === top ? [i] : []);
   // The question counts the table of contents, but the page has none at this level: numbering would be off.
-  if (intent.contents === "include" && !starts.some(at => countsContents(groups[at].heading))) return Object.assign([], { contentsAt });
+  if (intent.contents === "include" && !starts.some(at => countsContents(groups[at].heading))) return Object.assign([], { contentsAt, every: [] });
+  // Every heading at the counted level after the title, including the ones left out above: a reader may count
+  // a widget or a contents heading, so the section at the same position in this list is sent too.
+  const everyStart = groups.flatMap((group, i) => i > title && group.level === top ? [i] : []);
+  const every = everyStart.map((at, k) => ({
+    at, heading: groups[at].heading, level: groups[at].level, excluded: excluded.has(at),
+    parts: groups.slice(at, everyStart[k + 1] ?? groups.length).flatMap(group => group.parts),
+  }));
   return Object.assign(starts.map((at, k) => ({
     at,
     heading: groups[at].heading,
     level: groups[at].level,
     parts: groups.slice(at, starts[k + 1] ?? groups.length)
       .filter((_, i) => !excluded.has(at + i)).flatMap(group => group.parts),
-  })), { contentsAt });
+  })), { contentsAt, every });
 }
 
 function outlineFor(report: XRayReport, offset: number, limit: number | undefined, query: string) {
@@ -627,7 +640,12 @@ export function relevantReadResult(
   if (positional && position.structure === "section") {
     const top = topLevelSections(report, position);
     const at = positionIn(top, position)!;
-    header = `Page outline (top-level sections in order): ${top.map((t, i) => `${i + 1}. ${t.heading}`).join("; ")}\nSelected: section ${at} of ${top.length}, H${top[at - 1].level} "${top[at - 1].heading}".`;
+    // Headings left out of the count stay in the outline, marked, so the reader can see what was counted.
+    const counted = new Map(top.map((t, i) => [t.at, i + 1]));
+    const listed = [...new Map([...top, ...top.every].map(t => [t.at, t])).values()].sort((a, b) => a.at - b.at);
+    header = `Page outline (top-level sections in order): ${listed.map(t => counted.has(t.at) ? `${counted.get(t.at)}. ${t.heading}` : `(not counted: ${t.heading})`).join("; ")}\n`
+      + `Selected: section ${at} of ${top.length}, H${top[at - 1].level} "${top[at - 1].heading}".`
+      + (ranked.length > top[at - 1].parts.length ? " The sections a different count would pick follow it." : "");
   }
   const budget = header ? maxTokens - countTokens(header) - 1 : maxTokens;
   const { sections: body, omittedSectionIds, selectedCount } =

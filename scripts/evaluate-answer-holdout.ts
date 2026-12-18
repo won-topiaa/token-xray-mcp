@@ -320,10 +320,19 @@ async function main(command: string, dir: string, option?: string) {
       accuracyLoss: overall.fullCorrect - overall.adaptiveCorrect <= overall.questions * 0.05,
       savings: overall.savings >= 0.3,
     };
+    // Primary gate (decision D9): questions the full page answered and the adaptive read did not, which does not
+    // depend on how strong the answer model is. Invalid rubrics stay in the denominator of neither arm.
+    const maxLossRate = Number(process.env.HOLDOUT_MAX_LOSS_RATE ?? 0.03);
+    const primaryGates = {
+      sampleSize: gates.sampleSize,
+      pairedLossRate: overall.pairedLosses <= overall.valid * maxLossRate,
+      savings: gates.savings,
+    };
     const summary = { hash, adaptiveTool: prepared.adaptiveTool, generator: answers[0]?.model, reviewers: reviews.map(r => r.model),
       adjudicators: adjudication.models, disagreements: disagreements.length, judgeAgreement: 1 - disagreements.length / ids.length,
       invalid: adjudication.invalid, rubricFlags: flags, overall, families, categories, gates,
-      adaptiveGate: Object.values(gates).every(Boolean), gateMinimums: { valid: minValid, family: minFamily } };
+      adaptiveGate: Object.values(gates).every(Boolean), primaryGates, primaryGate: Object.values(primaryGates).every(Boolean),
+      maxLossRate, gateMinimums: { valid: minValid, family: minFamily } };
     await save("results", { ...summary, rows });
     console.log(JSON.stringify(summary, null, 2));
     return;

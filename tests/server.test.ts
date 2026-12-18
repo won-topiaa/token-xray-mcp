@@ -362,10 +362,11 @@ describe("section tools", () => {
       <h2>Deploy</h2><ol><li>Build.</li><li>Upload.</li><li>Verify the health check.</li></ol>
       <h2>Topics</h2><ul><li>Other guides</li></ul><h2>Submit correction</h2><p>Report a documentation issue.</p></main>`;
     const second = await relevant(url, "What does the second section say?");
-    expect(second.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 2 of 3, H2 "Configure"\.\n\n## Configure[\s\S]*Tune the cache\.$/);
+    // Headings left out of the count stay in the outline, marked; the neighbouring sections follow the pick.
+    expect(second.text).toMatch(/^Page outline \(top-level sections in order\): \(not counted: Recommended Stories\); 1\. Install; 2\. Configure; 3\. Deploy; \(not counted: Topics\); \(not counted: Submit correction\)\nSelected: section 2 of 3, H2 "Configure"\. The sections a different count would pick follow it\.\n\n## Configure[\s\S]*Tune the cache\.\n\n## Install[\s\S]*## Deploy/);
     expect(second.receipt.deliveredTokens).toBe(countTokens(second.text));
     const explicitH2 = await relevant(url, "What is the heading of the last H2 section below the page title, and what does it explain?");
-    expect(explicitH2.text).toMatch(/^Page outline \(top-level sections in order\): 1\. Install; 2\. Configure; 3\. Deploy\nSelected: section 3 of 3, H2 "Deploy"\.\n\n## Deploy/);
+    expect(explicitH2.text).toMatch(/^Page outline \(top-level sections in order\): .*3\. Deploy;.*\nSelected: section 3 of 3, H2 "Deploy"\.[^\n]*\n\n## Deploy[\s\S]*## Submit correction/);
     expect(explicitH2.receipt).toMatchObject({ intent: "positional", position: "last", structure: "section", headingLevel: 2 });
     const missing = await relevant(url, "What is the fourth H2 section below the page title?");
     expect(missing.text).toContain("Report a documentation issue.");
@@ -375,7 +376,7 @@ describe("section tools", () => {
     expect(korean.text).toContain("Verify the health check");
     expect(korean.receipt).toMatchObject({ intent: "positional", position: "last" });
     expect((await relevant(url, "When was the first release?")).receipt.intent).toBeUndefined();
-    expect((await relevant(url, "What is the heading of the last top-level section below the page title?")).text).toMatch(/Selected: section 3 of 3, H2 "Deploy"\.\n\n## Deploy/);
+    expect((await relevant(url, "What is the heading of the last top-level section below the page title?")).text).toMatch(/Selected: section 3 of 3, H2 "Deploy"\.[^\n]*\n\n## Deploy/);
     for (const [query, index] of [["What is the second of the three deployment steps?", 2], ["Which step is listed third?", 3]] as const) {
       expect((await relevant(url, query)).receipt).toMatchObject({ intent: "positional", position: index });
     }
@@ -475,7 +476,7 @@ describe("section tools", () => {
     const url = `<main><h1>Explainers</h1><p>Intro.</p><h2>Inflation</h2><p>Prices rise.</p><h2>Interest rates</h2><p>Bank Rate.</p>
       <h2>The basics</h2><p>Money and banks.</p><h3>Do you have a question?</h3><p>Contact us.</p></main>`;
     const { text, receipt } = await relevant(url, "What is the last second-level section?");
-    expect(text).toMatch(/^Page outline \(top-level sections in order\): 1\. Inflation; 2\. Interest rates; 3\. The basics\nSelected: section 3 of 3, H2 "The basics"\.\n\n## The basics[\s\S]*### Do you have a question\?/);
+    expect(text).toMatch(/^Page outline \(top-level sections in order\): 1\. Inflation; 2\. Interest rates; 3\. The basics\nSelected: section 3 of 3, H2 "The basics"\.[^\n]*\n\n## The basics[\s\S]*### Do you have a question\?/);
     expect(receipt).toMatchObject({ intent: "positional", position: "last", headingLevel: 2 });
   });
 
@@ -498,7 +499,7 @@ describe("section tools", () => {
       <h2><a href="https://example.com/blog/other-post">Another post</a></h2><p>Teaser.</p>
       <h2><a href="https://example.com/blog/third-post">A third post</a></h2><p>Teaser.</p></main>`;
     expect((await relevant(url, "What is the last H2 in the article body below the title, excluding recommended posts?")).text)
-      .toMatch(/^Page outline \(top-level sections in order\): 1\. Before shared channels; 2\. Architecture; 3\. What's next\nSelected: section 3 of 3, H2 "What's next"\./);
+      .toMatch(/^Page outline \(top-level sections in order\): 1\. Before shared channels; 2\. Architecture; 3\. What's next; \(not counted: Another post\); \(not counted: A third post\)\nSelected: section 3 of 3, H2 "What's next"\./);
     // A single linked heading at the end may be a real section, so it is still counted.
     const single = url.replace(/<h2><a href="https:\/\/example\.com\/blog\/third-post">[\s\S]*?<\/p>/, "");
     expect((await relevant(single, "What is the last H2 in the article body below the title?")).text)

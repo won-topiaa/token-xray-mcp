@@ -42,3 +42,7 @@ Seven blind paired holdouts (v19–v25, 1,259 questions on 210 unseen pages) pas
 **Decision:** position the MCP for developers and coding agents reading documentation, and measure it mainly on fact lookups there by paired loss rate, which does not depend on the answer model. Summaries and "Nth item" questions keep routing to the full page. Section-position answers stay supported but become conservative (D10).
 **Why:** developers pay for their agents' context, and coding agents look up the same kind of facts in docs many times a session, so the saving repeats. It is also where the data says selective reading is safe.
 
+### D10 · Section-position reads show their count and send the neighbours (2026-12-18)
+The adaptive read used to send one section with "Selected: section N of M". When the count differed from the reader's (a widget heading, a contents block, a split section), the answer repeated a confident wrong position. The outline now lists uncounted headings as "(not counted: …)", and the payload adds the section a no-exclusion count would pick and the sections either side of the pick.
+**Why:** full Markdown answered these questions 95.7% vs 87.1% for the adaptive read over v19–v25, and the reader of a full page counts the headings itself. Showing the count's basis and the likely alternatives keeps most of the saving (74% vs 89% on those questions) without asserting a number the reader cannot check. Measured by v26 under the primary paired-loss gate fixed in D9.
+
