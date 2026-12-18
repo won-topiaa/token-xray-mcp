@@ -1,5 +1,6 @@
+import { fmt, serverError, setupSwitch, t } from "/i18n.js";
+
 const $ = id => document.getElementById(id);
-const fmt = n => n.toLocaleString("en-US");
 const pct = (part, whole) => whole ? Math.round((1 - part / whole) * 1000) / 10 : 0;
 const money = usd => usd >= 1 ? `$${usd.toFixed(2)}` : `$${usd.toFixed(3)}`;
 const el = (tag, props = {}, ...children) => {
@@ -8,19 +9,10 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
-const bucketNames = {
-  scripts_styles: ["Scripts & styles", "--b-scripts"],
-  chrome_nav: ["Navigation & page chrome", "--b-chrome"],
-  ads_recommendations: ["Ads & recommendations", "--b-ads"],
-  main_content: ["Main content", "--b-main"],
+const bucketColor = {
+  scripts_styles: "--b-scripts", chrome_nav: "--b-chrome", ads_recommendations: "--b-ads", main_content: "--b-main",
 };
-const partialText = {
-  truncated: "Page was larger than 5 MB and was cut off",
-  login_wall: "Looks like a login wall",
-  blocked: "The site may have blocked the request",
-  js_required: "Page needs JavaScript; this site reads static HTML only",
-  thin_content: "Very little readable content",
-};
+const bucketName = bucket => t(`bucket.${bucket}`);
 
 // Remote MCP config, pointing at this deployment.
 const endpoint = `${location.origin}/mcp`;
@@ -29,93 +21,98 @@ $("cmd-json").textContent = JSON.stringify({ mcpServers: { "token-xray": { type:
 document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText($(button.dataset.copy).textContent);
-    button.textContent = "Copied";
+    button.textContent = t("copied");
   } catch {
-    button.textContent = "Select and copy";
+    button.textContent = t("copyManual");
   }
-  setTimeout(() => { button.textContent = "Copy"; }, 1600);
+  setTimeout(() => { button.textContent = t("copy"); }, 1600);
 }));
 
-function status(text, error = false) {
-  $("status").textContent = text;
-  $("status").classList.toggle("error", error);
+// The status line keeps its message key, so a language switch can redraw it.
+let statusState = { key: "", vars: {}, raw: "", error: false };
+function status(state) {
+  statusState = { key: "", vars: {}, raw: "", error: false, ...state };
+  $("status").textContent = statusState.key ? t(statusState.key, statusState.vars) : serverError(statusState.raw);
+  $("status").classList.toggle("error", statusState.error);
 }
 
+let current; // the result on screen, redrawn when the language changes
 function render(data) {
-  const t = data.tokens;
-  const read = t.read ?? t.outline;
+  current = data;
+  const tk = data.tokens;
+  const read = tk.read ?? tk.outline;
   const perThousand = tokens => tokens / 1_000_000 * data.pricing.pricePerMillionInputTokens * 1000;
 
   $("result-title").textContent = data.title || data.url;
   $("result-url").textContent = data.url;
   $("result-url").href = data.url;
-  $("flags").textContent = (data.partialReasons ?? []).map(r => `⚠ ${partialText[r] ?? r}`).join(" · ");
+  $("flags").textContent = (data.partialReasons ?? []).map(r => `⚠ ${t(`partial.${r}`)}`).join(" · ");
 
-  const vsMarkdown = pct(read, t.markdown);
-  $("saved-pct").textContent = vsMarkdown > 0 ? `${vsMarkdown}%` : "Full page";
-  $("saved-label").textContent = vsMarkdown > 0 ? "fewer tokens than the full Markdown" : "";
-  $("saved-note").textContent = t.read === undefined
-    ? "Outline only. Add a question to see what the MCP would send for it."
-    : vsMarkdown > 0
-      ? `${pct(read, t.raw)}% fewer than the raw HTML an agent's fetch tool would pass along.`
-      : "This page is short enough that sending it whole is the cheaper, safer read. The MCP decides that per question.";
+  const vsMarkdown = pct(read, tk.markdown);
+  $("saved-pct").textContent = vsMarkdown > 0 ? `${vsMarkdown}%` : t("fullPage");
+  $("saved-label").textContent = vsMarkdown > 0 ? t("fewerThanMarkdown") : "";
+  $("saved-note").textContent = tk.read === undefined ? t("outlineOnlyNote")
+    : vsMarkdown > 0 ? t("vsRaw", { pct: pct(read, tk.raw) }) : t("shortPage");
 
   const rows = [
-    ["Raw HTML", t.raw, false],
-    ["Full Markdown", t.markdown, false],
-    [t.read === undefined ? "Outline (inspect_outline)" : "Token X-Ray (read_adaptive)", read, true],
+    [t("row.raw"), tk.raw, false],
+    [t("row.markdown"), tk.markdown, false],
+    [tk.read === undefined ? t("row.outline") : t("row.ours"), read, true],
   ];
   const max = Math.max(...rows.map(r => r[1]));
   $("compare").replaceChildren(...rows.map(([name, tokens, ours]) => el("div", { className: `row${ours ? " ours" : ""}` },
     el("span", { className: "name", textContent: name }),
     el("span", { className: "bar", ariaHidden: "true" }, el("span", { className: "fill", style: `width:${Math.max(0.4, tokens / max * 100)}%` })),
-    el("span", { className: "num" }, `${fmt(tokens)} tokens`, el("small", { textContent: `${money(perThousand(tokens))} per 1,000 reads` })),
+    el("span", { className: "num" }, t("tokens", { n: fmt(tokens) }), el("small", { textContent: t("perThousand", { usd: money(perThousand(tokens)) }) })),
   )));
-  $("price-note").textContent = `Priced at $${data.pricing.pricePerMillionInputTokens} per million input tokens (${data.pricing.model}). Tokenizer ${data.tokenizer}.`;
+  $("price-note").textContent = t("priceNote", { price: data.pricing.pricePerMillionInputTokens, model: data.pricing.model, tokenizer: data.tokenizer });
 
   const total = data.buckets.reduce((sum, b) => sum + b.tokens, 0) || 1;
   $("buckets").replaceChildren(...data.buckets.map(b => el("span", {
-    title: `${bucketNames[b.bucket]?.[0] ?? b.bucket}: ${fmt(b.tokens)} tokens`,
-    style: `flex:${b.tokens / total};background:var(${bucketNames[b.bucket]?.[1] ?? "--muted"})`,
+    title: `${bucketName(b.bucket)}: ${t("tokens", { n: fmt(b.tokens) })}`,
+    style: `flex:${b.tokens / total};background:var(${bucketColor[b.bucket] ?? "--muted"})`,
   })));
-  $("buckets").setAttribute("aria-label", data.buckets.map(b => `${bucketNames[b.bucket]?.[0]} ${b.pctOfRaw}%`).join(", "));
+  $("buckets").setAttribute("aria-label", data.buckets.map(b => `${bucketName(b.bucket)} ${b.pctOfRaw}%`).join(", "));
   $("bucket-legend").replaceChildren(...data.buckets.map(b => el("li", {},
-    el("i", { style: `background:var(${bucketNames[b.bucket]?.[1] ?? "--muted"})` }),
-    `${bucketNames[b.bucket]?.[0] ?? b.bucket} ${b.pctOfRaw}% · ${fmt(b.tokens)}`)));
+    el("i", { style: `background:var(${bucketColor[b.bucket] ?? "--muted"})` }),
+    `${bucketName(b.bucket)} ${b.pctOfRaw}% · ${fmt(b.tokens)}`)));
 
-  $("outline-cost").textContent = `(${fmt(t.outline)} tokens)`;
+  $("outline-cost").textContent = t("tokensParen", { n: fmt(tk.outline) });
   $("outline").replaceChildren(...data.sections.map(s => el("li", { className: `l${s.level}` },
     el("span", { textContent: s.heading.replace(/#(?=$| —| \()/g, "") || "(intro)" }), el("span", { className: "t", textContent: fmt(s.tokenCount) }))));
-  $("outline-more").textContent = data.sectionCount > data.sections.length ? `First ${data.sections.length} of ${data.sectionCount} sections.` : "";
+  $("outline-more").textContent = data.sectionCount > data.sections.length
+    ? t("firstSections", { shown: data.sections.length, total: data.sectionCount }) : "";
 
   if (data.read) {
-    $("read-cost").textContent = `(${fmt(t.read)} tokens)`;
-    $("read-reason").textContent = `Question: “${data.question}” · ${data.read.strategy === "full" ? "sent the full page" : "sent the matching sections"}${data.read.reason ? ` (${data.read.reason})` : ""}`;
-    $("excerpt").textContent = data.read.excerpt + (data.read.excerpt.endsWith("…") ? "\n\n[first 4,000 characters shown]" : "");
+    $("read-cost").textContent = t("tokensParen", { n: fmt(tk.read) });
+    const how = `${data.read.strategy === "full" ? t("sentFull") : t("sentSections")}${data.read.reason ? ` (${data.read.reason})` : ""}`;
+    $("read-reason").textContent = t("readReason", { question: data.question, how });
+    $("excerpt").textContent = data.read.excerpt + (data.read.excerpt.endsWith("…") ? `\n\n${t("excerptCut")}` : "");
   } else {
     $("read-cost").textContent = "";
     $("read-reason").textContent = "";
-    $("excerpt").textContent = "No question given.";
+    $("excerpt").textContent = t("noQuestion");
   }
   $("license").replaceChildren();
   if (data.sample) {
-    $("license").append("Sample content © its authors, ", el("a", { href: data.sample.licenseUrl, textContent: data.sample.license, target: "_blank", rel: "noopener noreferrer" }),
-      `. Measured ${new Date(data.fetchedAt).toISOString().slice(0, 10)}.`);
+    const link = el("a", { href: data.sample.licenseUrl, textContent: data.sample.license, target: "_blank", rel: "noopener noreferrer" });
+    const [before, after] = t("license", { link: "\u0000", date: new Date(data.fetchedAt).toISOString().slice(0, 10) }).split("\u0000");
+    $("license").append(before, link, after);
   }
   $("result").hidden = false;
 }
 
 let quiet = true; // the first sample loads on arrival without scrolling the page
-async function run(load, label) {
+async function run(load, labelKey) {
   $("go").disabled = true;
-  status(label);
+  status({ key: labelKey });
   try {
     render(await load());
-    status("");
+    status({});
     if (quiet) quiet = false;
     else $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   } catch (error) {
-    status(error.message, true);
+    status(error.statusKey ? { key: error.statusKey, vars: error.vars, error: true } : { raw: error.message, error: true });
   } finally {
     $("go").disabled = false;
   }
@@ -123,22 +120,29 @@ async function run(load, label) {
 
 async function json(response) {
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error ?? `Request failed (${response.status})`);
+  if (!response.ok) {
+    if (body.error) throw new Error(body.error);
+    throw Object.assign(new Error(`Request failed (${response.status})`), { statusKey: "requestFailed", vars: { status: response.status } });
+  }
   return body;
 }
 
 const samples = await fetch("/samples/index.json").then(json).catch(() => []);
-$("samples").replaceChildren(...samples.map(sample => {
-  const button = el("button", { type: "button", className: "sample", ariaPressed: "false" },
-    el("strong", { textContent: sample.family }), el("span", { textContent: sample.title }));
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".sample").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
-    $("url").value = sample.url;
-    $("question").value = sample.question;
-    run(() => fetch(`/samples/${sample.id}.json`).then(json), "Loading sample…");
-  });
-  return button;
-}));
+function drawSamples() {
+  const pressed = document.querySelector('.sample[aria-pressed="true"]')?.dataset.id;
+  $("samples").replaceChildren(...samples.map(sample => {
+    const button = el("button", { type: "button", className: "sample", ariaPressed: String(sample.id === pressed) },
+      el("strong", { textContent: t(`family.${sample.id}`) }), el("span", { textContent: sample.title }));
+    button.dataset.id = sample.id;
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".sample").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      $("url").value = sample.url;
+      $("question").value = sample.question;
+      run(() => fetch(`/samples/${sample.id}.json`).then(json), "loadingSample");
+    });
+    return button;
+  }));
+}
 
 $("form").addEventListener("submit", event => {
   event.preventDefault();
@@ -146,7 +150,13 @@ $("form").addEventListener("submit", event => {
   const url = $("url").value.trim();
   const question = $("question").value.trim();
   run(() => fetch("/api/xray", { method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ url, question }) }).then(json), "Fetching and measuring the page… (up to 15 s)");
+    body: JSON.stringify({ url, question }) }).then(json), "fetching");
 });
 
+setupSwitch("home.title", () => {
+  drawSamples();
+  if (current) render(current);
+  if (statusState.key || statusState.raw) status(statusState);
+});
+drawSamples();
 if (samples[0]) document.querySelector(".sample")?.click();

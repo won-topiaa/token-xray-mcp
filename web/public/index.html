@@ -11,27 +11,28 @@
 <body>
   <header class="top">
     <div class="wrap">
-      <p class="brand"><span class="mark" aria-hidden="true">✕</span> Token X-Ray</p>
-      <h1>Your agent reads the whole page. It needs one section.</h1>
-      <p class="lede">Paste a documentation URL and a question. Token X-Ray shows where the page's tokens go, then reads it the way the MCP server does: an outline first, then only the sections that answer.</p>
-      <p class="top-links"><a href="/dashboard">Live usage: tokens agents saved through this server →</a></p>
+      <div class="brand-row"><p class="brand"><span class="mark" aria-hidden="true">✕</span> Token X-Ray</p>
+        <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button></div></div>
+      <h1 data-i18n="home.h1">Your agent reads the whole page. It needs one section.</h1>
+      <p class="lede" data-i18n="home.lede">Paste a documentation URL and a question. Token X-Ray shows where the page's tokens go, then reads it the way the MCP server does: an outline first, then only the sections that answer.</p>
+      <p class="top-links"><a href="/dashboard" data-i18n="home.dashLink">Live usage: tokens agents saved through this server →</a></p>
     </div>
   </header>
 
   <main class="wrap">
     <section class="panel" aria-labelledby="try">
       <h2 id="try" class="visually-hidden">Try a page</h2>
-      <p class="label">Samples <span class="muted">(measured ahead of time, no server call)</span></p>
+      <p class="label" data-i18n-html="home.samples">Samples <span class="muted">(measured ahead of time, no server call)</span></p>
       <div id="samples" class="samples" role="group" aria-label="Sample pages"></div>
 
       <form id="form" class="form">
-        <label>Page URL
+        <label><span data-i18n="home.url">Page URL</span>
           <input id="url" type="url" required placeholder="https://nodejs.org/api/path.html" autocomplete="off">
         </label>
-        <label><span>Question <span class="muted">(optional)</span></span>
+        <label><span data-i18n-html="home.question">Question <span class="muted">(optional)</span></span>
           <input id="question" type="text" maxlength="300" placeholder="What does path.basename return when a suffix is given?" autocomplete="off">
         </label>
-        <button id="go" type="submit">X-Ray it</button>
+        <button id="go" type="submit" data-i18n="home.go">X-Ray it</button>
       </form>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
@@ -48,22 +49,22 @@
         <p id="saved-note" class="muted"></p>
       </div>
 
-      <h3>What one read costs</h3>
+      <h3 data-i18n="home.readCosts">What one read costs</h3>
       <div id="compare" class="compare"></div>
       <p class="muted small" id="price-note"></p>
 
-      <h3>Where the raw HTML goes</h3>
+      <h3 data-i18n="home.whereRaw">Where the raw HTML goes</h3>
       <div id="buckets" class="buckets" role="img"></div>
       <ul id="bucket-legend" class="legend"></ul>
 
       <div class="two-col">
         <div>
-          <h3>Outline the agent sees first <span class="muted" id="outline-cost"></span></h3>
+          <h3><span data-i18n="home.outlineFirst">Outline the agent sees first</span> <span class="muted" id="outline-cost"></span></h3>
           <ol id="outline" class="outline"></ol>
           <p id="outline-more" class="muted small"></p>
         </div>
         <div>
-          <h3>What the agent received <span class="muted" id="read-cost"></span></h3>
+          <h3><span data-i18n="home.received">What the agent received</span> <span class="muted" id="read-cost"></span></h3>
           <p id="read-reason" class="muted small"></p>
           <pre id="excerpt" class="excerpt" tabindex="0"></pre>
           <p id="license" class="muted small"></p>
@@ -72,23 +73,23 @@
     </section>
 
     <section class="panel" aria-labelledby="connect">
-      <h2 id="connect">Use it from your agent</h2>
-      <p>This site is also a remote MCP server. Point Claude Code, Cursor or any MCP client at it; no install, no account.</p>
+      <h2 id="connect" data-i18n="home.connectTitle">Use it from your agent</h2>
+      <p data-i18n="home.connectBody">This site is also a remote MCP server. Point Claude Code, Cursor or any MCP client at it; no install, no account.</p>
       <p class="label">Claude Code</p>
-      <div class="copy"><pre id="cmd-claude"></pre><button type="button" data-copy="cmd-claude">Copy</button></div>
-      <p class="label">Cursor, Claude Desktop and other clients (<code>mcpServers</code> JSON)</p>
-      <div class="copy"><pre id="cmd-json"></pre><button type="button" data-copy="cmd-json">Copy</button></div>
-      <p class="muted small">Tools: <code>inspect_outline</code>, <code>read_sections</code>, <code>read_relevant</code>, <code>read_adaptive</code>, <code>rank_pages</code>. The hosted server reads public pages only.</p>
+      <div class="copy"><pre id="cmd-claude"></pre><button type="button" data-copy="cmd-claude" data-i18n="copy">Copy</button></div>
+      <p class="label" data-i18n-html="home.otherClients">Cursor, Claude Desktop and other clients (<code>mcpServers</code> JSON)</p>
+      <div class="copy"><pre id="cmd-json"></pre><button type="button" data-copy="cmd-json" data-i18n="copy">Copy</button></div>
+      <p class="muted small" data-i18n-html="home.tools">Tools: <code>inspect_outline</code>, <code>read_sections</code>, <code>read_relevant</code>, <code>read_adaptive</code>, <code>rank_pages</code>. The hosted server reads public pages only.</p>
     </section>
 
     <section class="panel evidence" aria-labelledby="evidence">
-      <h2 id="evidence">Does reading less lose answers?</h2>
-      <p>On 96 developer documentation pages the system had never seen (holdouts v26–v28), an answering model given the MCP's read got <strong>473 of 480</strong> fact questions right; given the full page, <strong>475 of 480</strong>. The last holdout (v28, 32 new pages) had <strong>no question the full page got right and the MCP read got wrong</strong>, at 51.9% fewer tokens. Questions were written and judged blind by separate models.</p>
+      <h2 id="evidence" data-i18n="home.evidenceTitle">Does reading less lose answers?</h2>
+      <p data-i18n-html="home.evidence">On 96 developer documentation pages the system had never seen (holdouts v26–v28), an answering model given the MCP's read got <strong>473 of 480</strong> fact questions right; given the full page, <strong>475 of 480</strong>. The last holdout (v28, 32 new pages) had <strong>no question the full page got right and the MCP read got wrong</strong>, at 51.9% fewer tokens. Questions were written and judged blind by separate models.</p>
     </section>
   </main>
 
   <footer class="wrap foot">
-    <p>Token counts use the <code>o200k_base</code> tokenizer; dollar figures use the input price in <code>config/pricing.json</code>. Pages are fetched as static HTML: no JavaScript rendering on this site.</p>
+    <p data-i18n-html="home.foot">Token counts use the <code>o200k_base</code> tokenizer; dollar figures use the input price in <code>config/pricing.json</code>. Pages are fetched as static HTML: no JavaScript rendering on this site.</p>
   </footer>
   <script src="/app.js" type="module"></script>
 </body>

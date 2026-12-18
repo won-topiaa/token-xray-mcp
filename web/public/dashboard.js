@@ -1,5 +1,6 @@
+import { fmt, setupSwitch, t } from "/i18n.js";
+
 const $ = id => document.getElementById(id);
-const fmt = n => n.toLocaleString("en-US");
 const compact = n => n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `${(n / 1e3).toFixed(1)}k` : fmt(n);
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -7,43 +8,56 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
-try {
-  const response = await fetch("/api/usage");
-  if (!response.ok) throw new Error(`Could not load usage (${response.status})`);
-  const { days, total: t, pricing } = await response.json();
-  const pricePerMillion = pricing.pricePerMillionInputTokens;
+let data;
+let failure;
 
-  const pct = t.baselineMarkdownTokens ? Math.round(t.savedTokens / t.baselineMarkdownTokens * 1000) / 10 : 0;
-  $("t-saved").textContent = compact(Math.max(0, t.savedTokens));
-  $("t-saved-pct").textContent = t.baselineMarkdownTokens ? `${pct}% less than full pages` : "no reads yet";
-  $("t-reads").textContent = fmt(t.readCalls);
-  $("t-calls").textContent = `${fmt(t.toolCalls)} tool calls in all`;
-  $("t-delivered").textContent = compact(t.deliveredTokens);
-  $("t-baseline").textContent = `of ${compact(t.baselineMarkdownTokens)} tokens in full`;
-  $("t-usd").textContent = `$${(Math.max(0, t.savedTokens) / 1e6 * pricePerMillion).toFixed(2)}`;
-  $("t-price").textContent = `at $${pricePerMillion} per million input tokens`;
-  $("raw-note").textContent = t.baselineRawTokens
-    ? `${Math.round((1 - t.deliveredTokens / t.baselineRawTokens) * 1000) / 10}% less than the ${compact(t.baselineRawTokens)} tokens of raw HTML`
-    : "no reads yet";
-  $("web-count").textContent = fmt(t.webAnalyses);
+function render() {
+  if (failure) {
+    $("status").textContent = t("dash.loadFailed", { status: failure });
+    $("status").classList.add("error");
+    return;
+  }
+  if (!data) return;
+  const { days, total: tt, pricing } = data;
+  const price = pricing.pricePerMillionInputTokens;
+  const pct = tt.baselineMarkdownTokens ? Math.round(tt.savedTokens / tt.baselineMarkdownTokens * 1000) / 10 : 0;
+  $("t-saved").textContent = compact(Math.max(0, tt.savedTokens));
+  $("t-saved-pct").textContent = tt.baselineMarkdownTokens ? t("dash.savedPct", { pct }) : t("dash.noReads");
+  $("t-reads").textContent = fmt(tt.readCalls);
+  $("t-calls").textContent = t("dash.calls", { n: fmt(tt.toolCalls) });
+  $("t-delivered").textContent = compact(tt.deliveredTokens);
+  $("t-baseline").textContent = t("dash.ofFull", { n: compact(tt.baselineMarkdownTokens) });
+  $("t-usd").textContent = `$${(Math.max(0, tt.savedTokens) / 1e6 * price).toFixed(2)}`;
+  $("t-price").textContent = t("dash.price", { price });
+  $("raw-note").textContent = tt.baselineRawTokens
+    ? t("dash.rawNote", { pct: Math.round((1 - tt.deliveredTokens / tt.baselineRawTokens) * 1000) / 10, n: compact(tt.baselineRawTokens) })
+    : t("dash.noReads");
+  $("web-count").textContent = fmt(tt.webAnalyses);
 
   // Start at the first day with use (at most 30 days back, at least the last 7).
   const first = days.findIndex(d => d.toolCalls > 0);
   const shown = days.slice(Math.min(first < 0 ? days.length : first, days.length - 7));
   const max = Math.max(1, ...shown.map(d => Math.max(d.baselineMarkdownTokens, d.deliveredTokens)));
-  $("days").replaceChildren(...shown.map(d => {
-    const row = el("div", { className: "day", title: `${d.day}: ${fmt(d.readCalls)} reads, ${fmt(d.deliveredTokens)} of ${fmt(d.baselineMarkdownTokens)} tokens` },
-      el("span", { className: "day-label", textContent: d.day.slice(5) }),
-      el("span", { className: "day-bars" },
-        el("span", { className: "day-full", style: `width:${d.baselineMarkdownTokens / max * 100}%` }),
-        el("span", { className: "day-sent", style: `width:${d.deliveredTokens / max * 100}%` })),
-      el("span", { className: "day-num", textContent: d.readCalls ? `${fmt(d.readCalls)} reads` : "" }));
-    return row;
-  }));
+  $("days").replaceChildren(...shown.map(d => el("div", {
+    className: "day",
+    title: t("dash.dayTitle", { day: d.day, reads: fmt(d.readCalls), sent: fmt(d.deliveredTokens), full: fmt(d.baselineMarkdownTokens) }),
+  },
+  el("span", { className: "day-label", textContent: d.day.slice(5) }),
+  el("span", { className: "day-bars" },
+    el("span", { className: "day-full", style: `width:${d.baselineMarkdownTokens / max * 100}%` }),
+    el("span", { className: "day-sent", style: `width:${d.deliveredTokens / max * 100}%` })),
+  el("span", { className: "day-num", textContent: d.readCalls ? t("dash.dayReads", { n: fmt(d.readCalls) }) : "" }))));
   $("tiles").hidden = false;
   $("daily").hidden = false;
   $("status").textContent = "";
-} catch (error) {
-  $("status").textContent = error.message;
-  $("status").classList.add("error");
 }
+
+setupSwitch("dash.title", render);
+try {
+  const response = await fetch("/api/usage");
+  if (!response.ok) failure = response.status;
+  else data = await response.json();
+} catch {
+  failure = "network";
+}
+render();
