@@ -9,44 +9,52 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header class="top">
+  <header class="topbar">
     <div class="wrap">
-      <div class="brand-row"><p class="brand"><a href="/" class="home"><span class="mark" aria-hidden="true">✕</span> Token X-Ray</a></p>
-        <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button></div></div>
-      <h1 data-i18n="dash.h1">Live usage</h1>
-      <p class="lede" data-i18n="dash.lede">Every read an agent makes through this site's MCP endpoint, counted. Only numbers are stored: no URLs, page content, questions or addresses.</p>
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">✕</span><span class="name">Token X-Ray</span></a>
+      <nav class="nav" aria-label="Main">
+        <button type="button" class="link" data-guide data-i18n="nav.guide">How it works</button>
+        <a href="/#try" class="hide-sm" data-i18n="nav.try">Try it</a>
+        <a href="/#beta" class="cta" data-i18n="nav.beta">Join the beta</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button></div>
     </div>
   </header>
 
   <main class="wrap">
+    <section class="hero">
+      <h1 data-i18n="dash.h1">Live usage</h1>
+      <p class="lede" data-i18n="dash.lede">Every read an agent makes through this site's MCP server, added up. Only numbers are kept: no URLs, page content, questions or who asked.</p>
+    </section>
+
     <p id="status" class="status" role="status" aria-live="polite" data-i18n="dash.loading">Loading…</p>
 
-    <section id="tiles" class="tiles" hidden aria-label="Totals since launch">
-      <div class="tile"><span class="tile-label" data-i18n="dash.saved">Tokens saved</span><strong id="t-saved"></strong><small id="t-saved-pct"></small></div>
+    <section id="tiles" class="tiles" hidden aria-label="Totals">
+      <div class="tile ours"><span class="tile-label" data-i18n="dash.saved">Tokens saved</span><strong id="t-saved"></strong><small id="t-saved-pct"></small></div>
       <div class="tile"><span class="tile-label" data-i18n="dash.reads">Agent reads</span><strong id="t-reads"></strong><small id="t-calls"></small></div>
       <div class="tile"><span class="tile-label" data-i18n="dash.delivered">Delivered vs full pages</span><strong id="t-delivered"></strong><small id="t-baseline"></small></div>
       <div class="tile"><span class="tile-label" data-i18n="dash.usd">Input cost avoided</span><strong id="t-usd"></strong><small id="t-price"></small></div>
     </section>
 
-    <section id="daily" class="panel" hidden aria-labelledby="daily-title">
+    <section id="daily" class="card" hidden aria-labelledby="daily-title">
       <h2 id="daily-title" data-i18n="dash.byDay">By day</h2>
       <p class="muted small" data-i18n="dash.byDayNote">Per day (UTC): full Markdown of the pages agents read, against what the MCP actually sent, outline calls included.</p>
-      <ul class="legend"><li><i style="background:var(--line)"></i><span data-i18n="dash.full">Full pages</span></li><li><i style="background:var(--accent)"></i><span data-i18n="dash.sent">Sent by the MCP</span></li></ul>
+      <ul class="legend"><li><i style="background:var(--soft);outline:1px solid var(--line)"></i><span data-i18n="dash.full">Full pages</span></li><li><i style="background:var(--accent)"></i><span data-i18n="dash.sent">Sent by the MCP</span></li></ul>
       <div id="days" class="days"></div>
     </section>
 
-    <section class="panel" aria-labelledby="how">
+    <section class="card" aria-labelledby="how">
       <h2 id="how" data-i18n="dash.howTitle">How it is counted</h2>
       <ul class="plain">
         <li data-i18n-html="dash.how1"><strong>Reads</strong> (<code>read_sections</code>, <code>read_relevant</code>, <code>read_adaptive</code>) are compared with the full Markdown of the page they read.</li>
         <li data-i18n-html="dash.how2"><strong>Outline and ranking calls</strong> (<code>inspect_outline</code>, <code>rank_pages</code>) are counted as pure cost: their tokens are added to what was sent and they bring no page of their own, so a two-step read is not counted twice.</li>
-        <li data-i18n-html="dash.how3">The baseline is the page's full Markdown, not its raw HTML; against raw HTML the saving is larger (<span id="raw-note">shown below</span>).</li>
+        <li data-i18n-html="dash.how3">The baseline is the page's full Markdown, not its raw HTML; against raw HTML the saving is larger (<span id="raw-note"></span>).</li>
         <li data-i18n-html="dash.how4">Demo runs on the home page are counted apart (<span id="web-count">0</span> so far) and are not in the totals above.</li>
         <li data-i18n-html="dash.how5">Token counts use the <code>o200k_base</code> tokenizer; dollars use the input price in <code>config/pricing.json</code>.</li>
       </ul>
     </section>
   </main>
-  <footer class="wrap foot"><p><a href="/" data-i18n="dash.back">← Try it on a page</a></p></footer>
+  <footer class="wrap foot"></footer>
   <script src="/dashboard.js" type="module"></script>
 </body>
 </html>

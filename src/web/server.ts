@@ -8,6 +8,7 @@ import pricing from "../../config/pricing.json" with { type: "json" };
 import { analyze, countTokens, type AnalyzeOptions, type XRayReport } from "../core/analyzer.js";
 import { BlockedAddressError } from "../core/guard.js";
 import { createServer as createMcpServer } from "../mcp/server.js";
+import { betaStoreFromEnv, cleanNote, normaliseEmail, type BetaStore } from "./beta.js";
 import { readTools, today, usageStoreFromEnv, usageSummary, type UsageCounts, type UsageStore } from "./usage.js";
 
 // The hosted app only ever reads public pages: no rendering, no credentials, no private addresses.
@@ -126,11 +127,25 @@ function holdResponse(res: ServerResponse, beforeEnd: (body: string) => Promise<
   }) as typeof res.end;
 }
 
+let betaStore: BetaStore = betaStoreFromEnv();
+/** Tests swap in their own store. */
+export function setBetaStore(store: BetaStore) {
+  betaStore = store;
+}
+
 const xrayLimit = rateLimiter(20);
+const betaLimit = rateLimiter(5);
 const mcpLimit = rateLimiter(120);
 
-const clientAddress = (req: IncomingMessage) =>
-  String(req.headers["x-forwarded-for"] ?? "").split(",")[0].trim() || req.socket.remoteAddress || "unknown";
+/**
+ * The caller's address for rate limits. On Amplify, CloudFront sets cloudfront-viewer-address ("ip:port")
+ * itself, while x-forwarded-for starts with whatever the caller chose to send, so only the former is trusted.
+ * Locally there is no CloudFront, and the socket address is used.
+ */
+export const clientAddress = (req: Pick<IncomingMessage, "headers" | "socket">) => {
+  const viewer = String(req.headers["cloudfront-viewer-address"] ?? "");
+  return viewer.replace(/:\d+$/, "") || req.socket.remoteAddress || "unknown";
+};
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
   const chunks: Buffer[] = [];
@@ -234,6 +249,27 @@ async function handleXray(req: IncomingMessage, res: ServerResponse) {
   send(res, 200, result);
 }
 
+async function handleBeta(req: IncomingMessage, res: ServerResponse) {
+  if (req.method !== "POST") throw new HttpError(405, "Use POST");
+  if (!betaLimit(clientAddress(req))) throw new HttpError(429, "Too many requests; try again in a minute");
+  const body = await readJson(req) as { email?: unknown; use?: unknown; consent?: unknown; website?: unknown; lang?: unknown } | undefined;
+  // A hidden field people never see: a bot that fills it gets a normal answer and nothing is stored.
+  if (typeof body?.website === "string" && body.website.trim()) return send(res, 200, { ok: true });
+  const email = normaliseEmail(body?.email);
+  if (!email) throw new HttpError(400, "Enter a valid email address");
+  if (body?.consent !== true) throw new HttpError(400, "Consent is required to store your email");
+  const use = cleanNote(body?.use);
+  const lang = body?.lang === "ko" ? "ko" : "en";
+  try {
+    await betaStore.save({ email, use, lang });
+  } catch (error) {
+    // Never log the address itself.
+    console.error(JSON.stringify({ beta: "save failed", error: error instanceof Error ? error.name : "unknown" }));
+    throw new HttpError(503, "Could not save your sign-up; please try again later");
+  }
+  send(res, 200, { ok: true });
+}
+
 async function handleUsage(req: IncomingMessage, res: ServerResponse) {
   if (req.method !== "GET") throw new HttpError(405, "Use GET");
   if (!summaryCache || Date.now() - summaryCache.at > 60_000) {
@@ -289,7 +325,8 @@ const types: Record<string, string> = {
 
 /** Local development only: on Amplify the static directory is served by the CDN. */
 async function serveStatic(root: string, path: string, res: ServerResponse) {
-  const file = normalize(join(root, path.endsWith("/") ? `${path}index.html` : path));
+  // Like the deployed routes: /dashboard and /start are served from their .html files.
+  const file = normalize(join(root, path.endsWith("/") ? `${path}index.html` : extname(path) ? path : `${path}.html`));
   if (!file.startsWith(root + sep) && file !== root) throw new HttpError(404, "Not found");
   try {
     const data = await readFile(file);
@@ -307,6 +344,7 @@ export function createWebServer(staticRoot?: string) {
       if (path === "/api/health") return send(res, 200, { ok: true });
       if (path === "/api/xray") return await handleXray(req, res);
       if (path === "/api/usage") return await handleUsage(req, res);
+      if (path === "/api/beta") return await handleBeta(req, res);
       if (path === "/mcp" || path === "/mcp/") return await handleMcp(req, res);
       if (staticRoot && req.method === "GET") return await serveStatic(staticRoot, path, res);
       throw new HttpError(404, "Not found");

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token X-Ray — beta start guide</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">✕</span><span class="name">Token X-Ray</span></a>
+      <nav class="nav" aria-label="Main">
+        <button type="button" class="link" data-guide data-i18n="nav.guide">How it works</button>
+        <a href="/#try" class="hide-sm" data-i18n="nav.try">Try it</a>
+        <a href="/dashboard" data-i18n="nav.dashboard">Live usage</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="start.eyebrow">For beta testers</p>
+      <h1 data-i18n="start.h1">Connected in three minutes</h1>
+      <p class="lede" data-i18n="start.lede">Token X-Ray is a remote MCP server. Add the address below to your AI tool: there is nothing to install and no account to make.</p>
+    </section>
+
+    <section class="card" aria-labelledby="addr-title">
+      <p class="label" id="addr-title" data-i18n="start.addr">Server address</p>
+      <div class="copy"><pre id="endpoint"></pre><button type="button" data-copy="endpoint" data-i18n="copy">Copy</button></div>
+    </section>
+
+    <section class="card">
+      <ol class="steps">
+        <li id="step-connect">
+          <div>
+            <h2 data-i18n="start.s1.t">Connect your tool</h2>
+            <p class="muted" data-i18n="start.s1.b">Choose the tool you use.</p>
+            <div class="tabs" role="tablist" aria-label="Tool">
+              <button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" data-i18n="tab.claude">Claude Code</button>
+              <button type="button" role="tab" id="tab-cursor" aria-controls="panel-cursor" data-i18n="tab.cursor">Cursor</button>
+              <button type="button" role="tab" id="tab-app" aria-controls="panel-app" data-i18n="tab.app">Claude app</button>
+              <button type="button" role="tab" id="tab-other" aria-controls="panel-other" data-i18n="tab.other">Other tools</button>
+            </div>
+            <div role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+              <p data-i18n="start.claude.b">Run this once in a terminal:</p>
+              <div class="copy"><pre id="cmd-claude"></pre><button type="button" data-copy="cmd-claude" data-i18n="copy">Copy</button></div>
+              <p class="muted" data-i18n-html="start.claude.after">Then type <code>/mcp</code> in Claude Code: when <strong>token-xray</strong> shows as connected, you are done.</p>
+            </div>
+            <div role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" hidden>
+              <p data-i18n-html="start.cursor.b">Open Cursor Settings → MCP → <strong>Add new MCP server</strong>, or put this in <code>~/.cursor/mcp.json</code>:</p>
+              <div class="copy"><pre id="cmd-cursor"></pre><button type="button" data-copy="cmd-cursor" data-i18n="copy">Copy</button></div>
+            </div>
+            <div role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
+              <p data-i18n-html="start.app.b">In the Claude app (desktop or web), open Settings → Connectors → <strong>Add custom connector</strong>. Name it <strong>token-xray</strong> and paste the server address above. Custom connectors depend on your plan.</p>
+            </div>
+            <div role="tabpanel" id="panel-other" aria-labelledby="tab-other" hidden>
+              <p data-i18n="start.other.b">In any other MCP client, add a remote (HTTP) server with this configuration:</p>
+              <div class="copy"><pre id="cmd-json"></pre><button type="button" data-copy="cmd-json" data-i18n="copy">Copy</button></div>
+            </div>
+          </div>
+        </li>
+        <li id="step-ask">
+          <div>
+            <h2 data-i18n="start.s2.t">Ask as usual</h2>
+            <p data-i18n="start.s2.b">Give your agent a documentation URL and a question, and ask it to read the page with token-xray. Try this first:</p>
+            <div class="copy"><pre id="example" class="example-pre" data-i18n="start.s2.example">Read https://nodejs.org/api/path.html with token-xray and tell me what path.extname returns.</pre><button type="button" data-copy="example" data-i18n="copy">Copy</button></div>
+            <p class="muted" data-i18n="start.s2.after">The agent looks at the outline first and pulls in only the sections that answer.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2 data-i18n="start.s3.t">See what was saved</h2>
+            <p data-i18n-html="start.s3.b">The <a href="/dashboard">live usage</a> page adds up the tokens all beta testers saved. Only numbers are kept, never who read what.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2 data-i18n="start.s4.t">Tell me how it went</h2>
+            <p data-i18n="start.s4.b">Reply to the email that brought you here with what worked and what did not. It helps a lot.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card note" aria-labelledby="notes-title">
+      <h2 id="notes-title" data-i18n="start.notes">Good to know</h2>
+      <ul class="plain">
+        <li data-i18n="start.n1">It reads public web pages only: pages behind a login or on a private network are refused.</li>
+        <li data-i18n="start.n2">Pages that are drawn by JavaScript may show little content.</li>
+        <li data-i18n-html="start.n3">Tools: <code>inspect_outline</code> (outline), <code>read_adaptive</code> (read for a question), <code>read_sections</code>, <code>read_relevant</code>, <code>rank_pages</code> (pick among pages).</li>
+        <li data-i18n="start.n4">Up to 120 requests a minute per address.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap foot"></footer>
+  <script src="/start.js" type="module"></script>
+</body>
+</html>

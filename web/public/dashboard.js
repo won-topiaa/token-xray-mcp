@@ -1,4 +1,5 @@
 import { fmt, setupSwitch, t } from "/i18n.js";
+import { setupGuide } from "/ui.js";
 
 const $ = id => document.getElementById(id);
 const compact = n => n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `${(n / 1e3).toFixed(1)}k` : fmt(n);
@@ -52,7 +53,14 @@ function render() {
   $("status").textContent = "";
 }
 
-setupSwitch("dash.title", render);
+const guide = setupGuide("dashboard", [
+  { key: "guide.dash.1", target: "#tiles" },
+  { key: "guide.dash.2", target: "#daily" },
+]);
+setupSwitch("dash.title", () => {
+  render();
+  guide.redraw();
+});
 try {
   const response = await fetch("/api/usage");
   if (!response.ok) failure = response.status;

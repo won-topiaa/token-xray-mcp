@@ -92,6 +92,22 @@ Claude Desktop, Cursor and other clients take the same command as JSON:
 
 From a local checkout: `npm install` (builds `dist/`), then `claude mcp add token-xray -- node /abs/path/dist/src/mcp/server.js`.
 
+The hosted server needs nothing installed: `claude mcp add --transport http token-xray https://token-xray.amplify.app/mcp`.
+
+### Beta sign-ups (owner)
+
+The site (English and Korean, with a short first-visit guide on each page) collects beta sign-ups: an email, an optional note and consent. Each sign-up is one private S3 object keyed by a hash of the address; addresses are never logged. The owner sends each person the start page (`/start`, not linked from the site) by hand:
+
+```
+npm run beta                         # who has not been sent the link yet
+npm run beta -- --invite             # the same, each with a ready-to-send email (Korean or English)
+npm run beta -- --sent a@b.com       # after sending
+npm run beta -- --delete a@b.com     # when someone asks to be removed
+npm run beta -- --csv                # everyone, as CSV
+```
+
+It uses your own AWS login and the `usage_counters` integration's bucket; add `--env preview` for the preview environment.
+
 ## 4. Repository layout
 
 ```

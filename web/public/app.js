@@ -1,4 +1,5 @@
-import { fmt, serverError, setupSwitch, t } from "/i18n.js";
+import { fmt, lang, serverError, setupSwitch, t } from "/i18n.js";
+import { setupGuide } from "/ui.js";
 
 const $ = id => document.getElementById(id);
 const pct = (part, whole) => whole ? Math.round((1 - part / whole) * 1000) / 10 : 0;
@@ -13,20 +14,6 @@ const bucketColor = {
   scripts_styles: "--b-scripts", chrome_nav: "--b-chrome", ads_recommendations: "--b-ads", main_content: "--b-main",
 };
 const bucketName = bucket => t(`bucket.${bucket}`);
-
-// Remote MCP config, pointing at this deployment.
-const endpoint = `${location.origin}/mcp`;
-$("cmd-claude").textContent = `claude mcp add --transport http token-xray ${endpoint}`;
-$("cmd-json").textContent = JSON.stringify({ mcpServers: { "token-xray": { type: "http", url: endpoint } } }, null, 2);
-document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText($(button.dataset.copy).textContent);
-    button.textContent = t("copied");
-  } catch {
-    button.textContent = t("copyManual");
-  }
-  setTimeout(() => { button.textContent = t("copy"); }, 1600);
-}));
 
 // The status line keeps its message key, so a language switch can redraw it.
 let statusState = { key: "", vars: {}, raw: "", error: false };
@@ -153,10 +140,69 @@ $("form").addEventListener("submit", event => {
     body: JSON.stringify({ url, question }) }).then(json), "fetching");
 });
 
+// Beta sign-up: the owner reads the list and sends each person the start link by hand.
+const betaForm = $("beta-form");
+let betaState = { key: "", raw: "", error: false };
+let signedUp = "";
+function betaStatus(state) {
+  betaState = { key: "", raw: "", error: false, ...state };
+  $("beta-status").textContent = betaState.key ? t(betaState.key) : serverError(betaState.raw);
+  $("beta-status").classList.toggle("error", betaState.error);
+}
+function drawDone() {
+  if (signedUp) $("beta-done-body").textContent = t("beta.doneBody", { email: signedUp });
+}
+betaForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = $("beta-email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    betaStatus({ key: "beta.needEmail", error: true });
+    return $("beta-email").focus();
+  }
+  if (!$("beta-consent").checked) {
+    betaStatus({ key: "beta.needConsent", error: true });
+    return $("beta-consent").focus();
+  }
+  $("beta-submit").disabled = true;
+  betaStatus({ key: "beta.sending" });
+  try {
+    await fetch("/api/beta", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      email, use: $("beta-use").value.trim(), consent: true, website: $("beta-website").value, lang,
+    }) }).then(json);
+    signedUp = email;
+    drawDone();
+    betaStatus({});
+    betaForm.hidden = true;
+    $("beta-done").hidden = false;
+    $("beta-done").focus();
+  } catch (error) {
+    betaStatus(error.statusKey ? { key: error.statusKey, error: true } : { raw: error.message, error: true });
+  } finally {
+    $("beta-submit").disabled = false;
+  }
+});
+$("beta-again").addEventListener("click", () => {
+  betaForm.reset();
+  signedUp = "";
+  $("beta-done").hidden = true;
+  betaForm.hidden = false;
+  $("beta-email").focus();
+});
+
+const guide = setupGuide("home", [
+  { key: "guide.home.1" },
+  { key: "guide.home.2", target: "#samples" },
+  { key: "guide.home.3", target: "#compare" },
+  { key: "guide.home.4", target: "#beta" },
+]);
+
 setupSwitch("home.title", () => {
   drawSamples();
   if (current) render(current);
   if (statusState.key || statusState.raw) status(statusState);
+  if (betaState.key || betaState.raw) betaStatus(betaState);
+  drawDone();
+  guide.redraw();
 });
 drawSamples();
 if (samples[0]) document.querySelector(".sample")?.click();

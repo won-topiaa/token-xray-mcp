@@ -46,6 +46,7 @@
     "benchmark:truncation": "tsx scripts/evaluate-truncation.ts",
     "web": "npm run build && WEB_STATIC_DIR=web/public node dist/src/web/main.js",
     "web:samples": "tsx scripts/build-web-samples.ts",
+    "beta": "tsx scripts/beta-signups.ts",
     "build:web": "tsc -p tsconfig.build.json && node scripts/bundle-web.mjs"
   },
   "keywords": [],

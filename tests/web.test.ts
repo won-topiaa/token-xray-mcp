@@ -3,8 +3,9 @@ import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { analyze, fetchHtml } from "../src/core/analyzer.js";
 import { assertPublicUrl, isPrivateAddress } from "../src/core/guard.js";
-import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
-import { createWebServer, mcpUsage, rateLimiter, setUsageStore, xray } from "../src/web/server.js";
+import { DeleteObjectCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
+import { cleanNote, MemoryBetaStore, normaliseEmail, S3BetaStore, signupKey } from "../src/web/beta.js";
+import { clientAddress, createWebServer, mcpUsage, rateLimiter, setBetaStore, setUsageStore, xray } from "../src/web/server.js";
 import { MemoryUsageStore, S3UsageStore, usageSummary } from "../src/web/usage.js";
 
 const html = readFileSync(new URL("./fixtures/sample.html", import.meta.url), "utf8");
@@ -89,6 +90,15 @@ describe("usage accounting", () => {
   });
 });
 
+describe("client address", () => {
+  it("trusts CloudFront's viewer address, not a forwarded-for header the caller can write", () => {
+    const socket = { remoteAddress: "169.254.100.1" } as never;
+    expect(clientAddress({ headers: { "cloudfront-viewer-address": "1.253.59.138:54915", "x-forwarded-for": "1.2.3.4, 1.253.59.138" }, socket })).toBe("1.253.59.138");
+    expect(clientAddress({ headers: { "cloudfront-viewer-address": "2001:db8::7:443" }, socket })).toBe("2001:db8::7");
+    expect(clientAddress({ headers: { "x-forwarded-for": "1.2.3.4" }, socket })).toBe("169.254.100.1");
+  });
+});
+
 describe("rate limiter", () => {
   it("allows the limit per window, then resets", () => {
     const allow = rateLimiter(2, 1000);
@@ -168,5 +178,78 @@ describe("web API", () => {
       expect((await blocked.json()).error).toMatch(/Private/);
       expect((await fetch(`${base}/api/health`)).status).toBe(200);
     });
+
+    it("takes beta sign-ups, ignores bots and limits repeats", async () => {
+      const store = new MemoryBetaStore();
+      setBetaStore(store);
+      const post = (body: unknown) => fetch(`${base}/api/beta`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      expect((await fetch(`${base}/api/beta`)).status).toBe(405);
+      expect((await post({ email: " Ada@Example.COM ", use: "API docs", consent: true, lang: "ko" })).status).toBe(200);
+      expect((await post({ email: "ada@example.com", use: "", consent: true, lang: "xx" })).status).toBe(200);
+      const bad = await post({ email: "not-an-email", consent: true });
+      expect(bad.status).toBe(400);
+      expect((await bad.json()).error).toMatch(/valid email/);
+      expect((await post({ email: "bob@example.com" })).status).toBe(400);
+      // A filled hidden field looks like success to the bot, and nothing is stored.
+      expect((await post({ email: "bot@example.com", consent: true, website: "http://spam" })).status).toBe(200);
+      expect((await post({ email: "eve@example.com", consent: true })).status).toBe(429);
+      const rows = await store.list();
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({ email: "ada@example.com", use: "", lang: "en" });
+      setBetaStore(new MemoryBetaStore());
+    });
+  });
+});
+
+describe("beta sign-ups", () => {
+  it("accepts ordinary addresses only", () => {
+    expect(normaliseEmail(" Ada.Lovelace+beta@Mail.Example.org ")).toBe("ada.lovelace+beta@mail.example.org");
+    expect(cleanNote(" docs\u001b[2J\u0007 and\u202e more ")).toBe("docs[2J and more");
+    expect(cleanNote("x".repeat(600))).toHaveLength(500);
+    for (const bad of ["a\u001b[2J@b.com", "", "a@b", "a@-b.com", "a b@c.com", "<a@b.com>", "a@b..com", `${"a".repeat(65)}@b.com`, 42, undefined]) {
+      expect(normaliseEmail(bad)).toBeUndefined();
+    }
+  });
+
+  it("keeps one record per address in S3, with invites and deletion", async () => {
+    const objects = new Map<string, string>();
+    const send = async (command: unknown) => {
+      const input = (command as { input: { Key?: string; Body?: string; IfNoneMatch?: string; Prefix?: string } }).input;
+      if (command instanceof PutObjectCommand) {
+        if (input.IfNoneMatch && objects.has(input.Key!)) throw Object.assign(new Error("exists"), { $metadata: { httpStatusCode: 412 } });
+        objects.set(input.Key!, input.Body!);
+        return {};
+      }
+      if (command instanceof GetObjectCommand) {
+        const body = objects.get(input.Key!);
+        if (body === undefined) throw Object.assign(new Error("missing"), { name: "NoSuchKey", $metadata: { httpStatusCode: 404 } });
+        return { Body: { transformToString: async () => body } };
+      }
+      if (command instanceof ListObjectsV2Command) {
+        return { Contents: [...objects.keys()].filter(key => key.startsWith(input.Prefix!)).map(Key => ({ Key })) };
+      }
+      if (command instanceof DeleteObjectCommand) {
+        objects.delete(input.Key!);
+        return {};
+      }
+      throw new Error("unexpected command");
+    };
+    const store = new S3BetaStore("bucket", "beta/test", send as never);
+    const first = new Date("2026-12-19T01:00:00Z");
+    expect(await store.save({ email: "ada@example.com", use: "docs", lang: "ko" }, first)).toBe("new");
+    expect(await store.markInvited("ada@example.com", new Date("2026-12-19T02:00:00Z"))).toBe(true);
+    expect(await store.save({ email: "ada@example.com", use: "more docs", lang: "ko" }, new Date("2026-12-19T03:00:00Z"))).toBe("updated");
+    expect(await store.save({ email: "bob@example.com", use: "", lang: "en" }, new Date("2026-12-19T04:00:00Z"))).toBe("new");
+    // The key is a hash: no address appears in an object name.
+    expect([...objects.keys()]).toContain(`beta/test/${signupKey("ada@example.com")}.json`);
+    expect([...objects.keys()].join()).not.toContain("@");
+    const rows = await store.list();
+    expect(rows.map(r => r.email)).toEqual(["ada@example.com", "bob@example.com"]);
+    expect(rows[0]).toMatchObject({ use: "more docs", createdAt: first.toISOString(), invitedAt: "2026-12-19T02:00:00.000Z" });
+    expect(await store.remove("bob@example.com")).toBe(true);
+    expect(await store.remove("bob@example.com")).toBe(false);
+    expect(await store.markInvited("nobody@example.com")).toBe(false);
+    expect((await store.list()).map(r => r.email)).toEqual(["ada@example.com"]);
   });
 });
