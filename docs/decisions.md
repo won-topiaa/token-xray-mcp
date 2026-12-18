@@ -54,4 +54,5 @@ V26 (192 developer-documentation questions) measured D10: section-position quest
 ### D12 · Append matching lines from unsent sections; send small subtrees of intro-only headings (2026-12-18)
 Most remaining fact losses (15 of 22 over v19–v27) were retrieval misses. Section reads now add up to five best-matching lines from sections not sent (at most ~220 tokens), and an H2 with a short introduction brings its small subtree.
 **Why:** the answer is often one sentence in a section whose heading does not match the question, or in a subsection under an intro-only heading. A few lines cost far less than more sections. Offline quote retention rose from 948 to 959 of 976 with none lost, for 7.2% more adaptive tokens; to be confirmed on new pages (v28) under the D9 primary gate.
+**Result (v28, 2026-12-18):** 192 questions on 32 new pages: 0 paired losses, 2 gains, 51.9% fewer tokens; fact questions 159/160 vs 157/160 full at 64.7% fewer tokens. D12 stays.
 
