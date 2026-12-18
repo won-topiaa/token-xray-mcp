@@ -11,11 +11,17 @@
     ".": "./dist/src/core/analyzer.js",
     "./client": "./dist/src/client/adaptive.js"
   },
+  "files": [
+    "dist/src",
+    "dist/config",
+    "README.md"
+  ],
   "directories": {
     "doc": "docs"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.build.json",
     "read": "node dist/src/client/cli.js",
     "test": "vitest run",
     "benchmark": "tsx scripts/benchmark.ts",
