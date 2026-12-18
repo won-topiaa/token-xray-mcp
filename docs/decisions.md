@@ -46,3 +46,8 @@ Seven blind paired holdouts (v19–v25, 1,259 questions on 210 unseen pages) pas
 The adaptive read used to send one section with "Selected: section N of M". When the count differed from the reader's (a widget heading, a contents block, a split section), the answer repeated a confident wrong position. The outline now lists uncounted headings as "(not counted: …)", and the payload adds the section a no-exclusion count would pick and the sections either side of the pick.
 **Why:** full Markdown answered these questions 95.7% vs 87.1% for the adaptive read over v19–v25, and the reader of a full page counts the headings itself. Showing the count's basis and the likely alternatives keeps most of the saving (74% vs 89% on those questions) without asserting a number the reader cannot check. Measured by v26 under the primary paired-loss gate fixed in D9.
 
+### D11 · Section-position questions read the full page; D10 reversed (2026-12-18)
+V26 (192 developer-documentation questions) measured D10: section-position questions fell to 19/32 adaptive vs 31/32 full, mostly because the answer model read the appended neighbouring sections as page order or repeated the outline's numbering. Fact questions were 158/160 vs 159/160 at 42.3% fewer tokens.
+**Decision:** revert D10; `read_adaptive` sends the full page for section-position questions when it fits `maxTokens`. `read_relevant` keeps the outline-and-section answer for callers who choose it.
+**Why:** the reader of a full page counts headings itself and was right 95.7% (v19–v25) and 96.9% (v26) of the time. The saving on these questions is not worth the losses, and the product's case rests on fact lookups (D9).
+

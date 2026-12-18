@@ -277,13 +277,7 @@ function rankPositional(report: XRayReport, query: string, intent: Positional): 
     const pick = at ? top[at - 1] : undefined;
     // An unmentioned contents heading before the target may or may not be counted: send the page rather than guess.
     if (!pick || (top.contentsAt >= 0 && pick.at > top.contentsAt)) return undefined;
-    // The count is a judgment call (a site widget, a split heading, a different reading of "level"): send the
-    // pick first, then the section at the same position when nothing is left out, then its neighbours.
-    const atEvery = positionIn(top.every, intent);
-    const others = [atEvery ? top.every[atEvery - 1] : undefined, top[at! - 2], top[at!]];
-    const out = [...pick.parts];
-    for (const other of others) for (const part of other?.parts ?? []) if (!out.includes(part)) out.push(part);
-    return out;
+    return pick.parts;
   }
   const topic = new Map(rankSections(report, query).map(({ section, score }) => [section.id, score]));
   const need = intent.index === "last" ? 1 : intent.index;
@@ -384,7 +378,7 @@ function sameAsTitle(heading: string, title: string) {
 }
 
 /** Top-level article headings in source order, excluding common navigation and feedback blocks. */
-export function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents" | "title" | "skipReferences">) {
+function topLevelSections(report: XRayReport, intent: Pick<Positional, "headingLevel" | "contents" | "title" | "skipReferences">) {
   const requestedLevel = intent.headingLevel;
   const groups = headingGroups(report.sections);
   const excluded = new Set<number>();
@@ -423,7 +417,7 @@ export function topLevelSections(report: XRayReport, intent: Pick<Positional, "h
     const peers = kept.filter(group => group.level === top);
     const below = levels.filter(level => level > top);
     if (peers.length && below.length && (peers.length === 1 || sameAsTitle(peers[0].heading, report.title))) {
-      if (peers.length > 1) return Object.assign([], { contentsAt: -1, every: [] }); // Title-like heading with sibling sections: unclear, send the page.
+      if (peers.length > 1) return Object.assign([], { contentsAt: -1 }); // Title-like heading with sibling sections: unclear, send the page.
       top = Math.min(...below);
     }
   }
@@ -432,21 +426,14 @@ export function topLevelSections(report: XRayReport, intent: Pick<Positional, "h
     && /^(?:contents|table of contents|on this page|in this article)\b/i.test(group.heading));
   const starts = groups.flatMap((group, i) => !excluded.has(i) && group.level === top ? [i] : []);
   // The question counts the table of contents, but the page has none at this level: numbering would be off.
-  if (intent.contents === "include" && !starts.some(at => countsContents(groups[at].heading))) return Object.assign([], { contentsAt, every: [] });
-  // Every heading at the counted level after the title, including the ones left out above: a reader may count
-  // a widget or a contents heading, so the section at the same position in this list is sent too.
-  const everyStart = groups.flatMap((group, i) => i > title && group.level === top ? [i] : []);
-  const every = everyStart.map((at, k) => ({
-    at, heading: groups[at].heading, level: groups[at].level, excluded: excluded.has(at),
-    parts: groups.slice(at, everyStart[k + 1] ?? groups.length).flatMap(group => group.parts),
-  }));
+  if (intent.contents === "include" && !starts.some(at => countsContents(groups[at].heading))) return Object.assign([], { contentsAt });
   return Object.assign(starts.map((at, k) => ({
     at,
     heading: groups[at].heading,
     level: groups[at].level,
     parts: groups.slice(at, starts[k + 1] ?? groups.length)
       .filter((_, i) => !excluded.has(at + i)).flatMap(group => group.parts),
-  })), { contentsAt, every });
+  })), { contentsAt });
 }
 
 function outlineFor(report: XRayReport, offset: number, limit: number | undefined, query: string) {
@@ -640,12 +627,7 @@ export function relevantReadResult(
   if (positional && position.structure === "section") {
     const top = topLevelSections(report, position);
     const at = positionIn(top, position)!;
-    // Headings left out of the count stay in the outline, marked, so the reader can see what was counted.
-    const counted = new Map(top.map((t, i) => [t.at, i + 1]));
-    const listed = [...new Map([...top, ...top.every].map(t => [t.at, t])).values()].sort((a, b) => a.at - b.at);
-    header = `Page outline (top-level sections in order): ${listed.map(t => counted.has(t.at) ? `${counted.get(t.at)}. ${t.heading}` : `(not counted: ${t.heading})`).join("; ")}\n`
-      + `Selected: section ${at} of ${top.length}, H${top[at - 1].level} "${top[at - 1].heading}".`
-      + (ranked.length > top[at - 1].parts.length ? " The sections a different count would pick follow it." : "");
+    header = `Page outline (top-level sections in order): ${top.map((t, i) => `${i + 1}. ${t.heading}`).join("; ")}\nSelected: section ${at} of ${top.length}, H${top[at - 1].level} "${top[at - 1].heading}".`;
   }
   const budget = header ? maxTokens - countTokens(header) - 1 : maxTokens;
   const { sections: body, omittedSectionIds, selectedCount } =
@@ -703,13 +685,16 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
   // When the selection is already most of the page, the rest costs little and may hold the answer or show its absence.
   const selectedText = selected.content[0];
   const nearFull = !intent && selectedText.type === "text" && countTokens(selectedText.text) >= nearFullShare * deliveredTokens;
+  // "The Nth section": a reader of the full page counts the headings itself; a count made for it by the server
+  // (and any outline it sends) turned into confident wrong positions in the v19–v26 holdouts (decision D11).
+  const sectionOrder = !intent && positional?.structure === "section";
   const fullReceipt = {
     ...savings(report, deliveredTokens),
     model: pricing.model,
     partial: report.partial,
     strategy: bodyOnly ? "body" : "full",
     reason: bodyOnly ? "summary-without-references" : intent ? "intent-needs-full-page"
-      : nearFull ? "selection-covers-most-of-page" : "full-page-costs-no-more",
+      : sectionOrder ? "section-position-needs-full-page" : nearFull ? "selection-covers-most-of-page" : "full-page-costs-no-more",
     ...(omittedSections.length ? { omittedSections } : {}),
     ...(declaredIntent === "summary" || (summaryIntent(query) && !positional) ? { intent: "summary" } : {}),
     ...(positional ? {
@@ -728,7 +713,7 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
   ];
   // A selection that saves only a few hundred tokens is not worth the risk of leaving out the answer.
   const extraTokens = countTokens(JSON.stringify(fullContent(fullReceipt))) - countTokens(JSON.stringify(selected.content));
-  const shouldReturnFull = fullFits && (intent || nearFull || extraTokens <= minSavedTokens);
+  const shouldReturnFull = fullFits && (intent || sectionOrder || nearFull || extraTokens <= minSavedTokens);
   if (shouldReturnFull) {
     const reason = fullReceipt.reason === "full-page-costs-no-more" && extraTokens > 0 ? "sections-save-too-little" : fullReceipt.reason;
     return { content: fullContent({ ...fullReceipt, reason }) };
@@ -742,7 +727,7 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
     content: [
       selected.content[0],
       { type: "text" as const, text: JSON.stringify({ ...receipt, strategy: receipt.strategy ?? "sections",
-        reason: intent ? "full-page-exceeds-maxTokens" : "sections-cost-less" }) },
+        reason: intent || sectionOrder ? "full-page-exceeds-maxTokens" : "sections-cost-less" }) },
     ],
   };
 }
