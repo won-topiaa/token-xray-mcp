@@ -76,6 +76,22 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 - **Is**: able to read your own signed-in pages when you opt in. `TOKEN_XRAY_AUTH_FILE` names a local JSON file keyed by host, for example `{ "example.com": { "headers": { "cookie": "…" }, "storageState": "/abs/state.json" } }`. A key also covers subdomains. Headers go only to that host scope; redirects are followed manually and credentials are dropped when a redirect leaves it. `storageState` is used by the Playwright renderer for login walls.
 - **Is not**: an LLM summarizer. No model is in the path; the savings are structural, measurable and reproducible.
 
+## Connect
+
+Once the repository is public, Claude Code can run it straight from GitHub (it builds on install):
+
+```
+claude mcp add token-xray -- npx -y github:won-topiaa/token-xray-mcp
+```
+
+Claude Desktop, Cursor and other clients take the same command as JSON:
+
+```json
+{ "mcpServers": { "token-xray": { "command": "npx", "args": ["-y", "github:won-topiaa/token-xray-mcp"] } } }
+```
+
+From a local checkout: `npm install` (builds `dist/`), then `claude mcp add token-xray -- node /abs/path/dist/src/mcp/server.js`.
+
 ## 4. Repository layout
 
 ```
@@ -90,7 +106,7 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 
 ## 5. Status
 
-**Stage 1 prototype.** The strict mixed-holdout gate (95% overall, 90% per family, at most 5% paired loss, 30% savings) passed on v21, v22 and v24 and failed on v19, v20, v23 and v25. Most failures came from "Nth section heading" questions and from encyclopedia and public-explainer pages, so the product now targets fact lookups in developer documentation (decision D9). The original 49-URL benchmark does not establish answer retention or actual MCP response cost. The `npx` entry point and deployment are not yet verified.
+**Stage 1 prototype.** The strict mixed-holdout gate (95% overall, 90% per family, at most 5% paired loss, 30% savings) passed on v21, v22 and v24 and failed on v19, v20, v23 and v25. Most failures came from "Nth section heading" questions and from encyclopedia and public-explainer pages, so the product now targets fact lookups in developer documentation (decision D9). The original 49-URL benchmark does not establish answer retention or actual MCP response cost. The `npx` entry point was verified on 2026-12-18 from a git install into an empty folder with a fresh npm cache: the package builds itself on install (`prepare`), lists all five tools and answers a `read_adaptive` call. It is not on the npm registry yet, and the repository is still private. Deployment is not yet verified.
 
 ## 6. How we will measure it
 
