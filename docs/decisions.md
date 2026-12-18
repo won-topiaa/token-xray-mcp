@@ -36,3 +36,9 @@ Section selection is structural (headings, tables, buckets), not model-ranked.
 ### D8 · Honesty rules for numbers (2026-12-15)
 Public benchmark figures are cited as citations. Our own claims wait for `benchmark-results.json`, and every savings claim ships with a `bodyRetention` number next to it. Pages we cannot handle (SPAs, paywalls) are flagged `partial`, never silently returned as clean successes.
 **Why:** the judging criterion most likely to be probed is "how is this different from Jina/Readability?" — the answer has to survive a skeptical check.
+
+### D9 · Target fact lookups in developer documentation (2026-12-18)
+Seven blind paired holdouts (v19–v25, 1,259 questions on 210 unseen pages) passed the strict gate three times and failed four times. 19 of the 43 paired losses were "what is the Nth section heading?" questions, where the server counts headings itself and sidebars, widgets and split sections throw the count off; full Markdown answered those 95.7% vs 87.1%. Encyclopedias and public-service explainers produced 24 of the 43 losses. Fact lookups in developer documentation (API docs, guides, engineering posts, help centers) were 96.4% vs 97.9% for full Markdown at 55.8% fewer tokens.
+**Decision:** position the MCP for developers and coding agents reading documentation, and measure it mainly on fact lookups there by paired loss rate, which does not depend on the answer model. Summaries and "Nth item" questions keep routing to the full page. Section-position answers stay supported but become conservative (D10).
+**Why:** developers pay for their agents' context, and coding agents look up the same kind of facts in docs many times a session, so the saving repeats. It is also where the data says selective reading is safe.
+

@@ -1,11 +1,14 @@
 # Token X-Ray & 2-Step Section-Selective MCP
 
-**See where a web page burns your AI agent's tokens — then let the agent read only the sections it actually needs.**
+**A documentation-reading MCP for developers and coding agents: send only the sections of a docs page that answer the question, and show the token bill.**
 
 An entry for [AWS Amplify Your Ideas](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas) (deadline **2027-01-16 16:59 KST**).
 
 - Target categories: **`#commercial-potential`** (primary) · **`#workplace-efficiency`**
-- One-line pitch: *A Token X-Ray for the open web + an MCP server that hands an agent an outline first (~150 tokens) and only the sections it asks for afterwards, with a savings receipt on every call.*
+- One-line pitch: *Coding agents look things up in docs all day ("what is this option's default?", "which exception does this raise?"). Token X-Ray MCP returns the sections of the page that answer the question instead of the whole page, with a receipt on every call.*
+- Who it is for: developers who pay for their agent's context, and coding or research agents that read API references, guides, engineering posts and help centers.
+
+**Measured so far (blind paired holdouts v19–v25, 1,259 questions on 210 pages never seen before each run).** On fact lookups in developer documentation (API docs, guides, engineering articles, help centers; 420 questions), `read_adaptive` answered **96.4%** correctly against **97.9%** for the full page, with **55.8% fewer tokens**. Across all six page families, fact lookups (630 questions) were 95.9% vs 97.8% at 66.4% fewer tokens. Whole-page summaries and "Nth item" questions are routed to the full page, so they cost about the same as the full page and do not lose accuracy. "What is the Nth section heading?" questions are where selective reading loses most (87.1% vs 95.7% over 209 questions), because the server counts the headings itself; see [section-position handling](#conservative-summary-and-section-position-routing). Details and every failed run are in [§6](#6-how-we-will-measure-it).
 
 ---
 
@@ -67,7 +70,7 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 
 ## 3. What this is / is not
 
-- **Is**: a token accounting + selective-reading layer for agents that browse (research agents, coding agents reading docs, procurement/price checks, compliance review).
+- **Is**: a token accounting + selective-reading layer for agents that read developer documentation: coding agents checking an API reference or a migration guide, research agents comparing engineering posts, support agents reading help centers. Other pages work too, but encyclopedias and public-service explainers lost more answers in the holdouts (24 of the 43 paired losses in v19–v25).
 - **Is**: self-hostable (`npx`), and usable as a remote MCP endpoint from the Amplify deployment.
 - **Is not**: a browser by default. Static HTML is fetched first. With the optional `playwright` peer dependency installed (`npx playwright install chromium --only-shell`), `render: "auto"` (default, or `TOKEN_XRAY_RENDER`) renders only pages that look like JavaScript shells, block pages, or HTTP 401/403/429 responses; `never` and `always` override it. Reports carry `partialReasons` (`truncated`, `login_wall`, `blocked`, `js_required`, `thin_content`) and `access` (`rendered`, `authenticated`, `note`). Without Playwright, such pages stay flagged rather than silently emptied.
 - **Is**: able to read your own signed-in pages when you opt in. `TOKEN_XRAY_AUTH_FILE` names a local JSON file keyed by host, for example `{ "example.com": { "headers": { "cookie": "…" }, "storageState": "/abs/state.json" } }`. A key also covers subdomains. Headers go only to that host scope; redirects are followed manually and credentials are dropped when a redirect leaves it. `storageState` is used by the Playwright renderer for login walls.
@@ -87,7 +90,7 @@ The page analysis runs free rule-based logic and needs no LLM API calls, which k
 
 ## 5. Status
 
-**Stage 1 prototype; accuracy gate not met.** The original 49-URL benchmark does not establish answer retention or actual MCP response cost. The `npx` entry point and deployment are not yet verified.
+**Stage 1 prototype.** The strict mixed-holdout gate (95% overall, 90% per family, at most 5% paired loss, 30% savings) passed on v21, v22 and v24 and failed on v19, v20, v23 and v25. Most failures came from "Nth section heading" questions and from encyclopedia and public-explainer pages, so the product now targets fact lookups in developer documentation (decision D9). The original 49-URL benchmark does not establish answer retention or actual MCP response cost. The `npx` entry point and deployment are not yet verified.
 
 ## 6. How we will measure it
 
@@ -453,7 +456,9 @@ TBD — decided before submission.
 
 ## 한국어 요약
 
-**Token X-Ray & 2-Step Section-Selective MCP** — AI 에이전트가 웹페이지를 읽을 때 어디서 토큰이 낭비되는지 해부하고, 필요한 섹션만 떼어 오게 만드는 MCP 서버입니다.
+**Token X-Ray & 2-Step Section-Selective MCP** — 개발자와 코딩 에이전트를 위한 문서 읽기 MCP 서버입니다. 에이전트가 API 문서·가이드·도움말에서 사실을 찾을 때 페이지 전체 대신 질문에 맞는 섹션만 보내고, 토큰이 어디서 쓰였는지 영수증으로 보여 줍니다.
+
+- **측정 결과(v19–v25 블라인드 홀드아웃)**: 개발자 문서의 사실 찾기 질문 420개에서 정답률 96.4%(전체 페이지 97.9%), 토큰 55.8% 절감. 요약과 "N번째 항목" 질문은 전체 페이지를 보내 정확도를 지키고, "N번째 섹션 제목" 질문은 가장 약한 부분(87.1% 대 95.7%)입니다.
 
 - **문제**: 실제 웹페이지는 스크립트·네비·광고가 전체의 85~94%. 기존 마크다운 변환기(Jina·Readability 등)는 본문을 통째로 넘기기 때문에, 에이전트는 필요 없는 문단까지 토큰을 쓰고 정작 뒤쪽에 있는 표·결론은 놓칩니다.
 - **해결**: ① `inspect_outline(url)`로 **목차와 섹션별 토큰 수만 ~150토큰**으로 먼저 받고 → ② `read_sections(url, ids)`로 **필요한 조각만** 받습니다. 매 호출마다 `receipt`(원본 대비·전체 마크다운 대비 절감률, 예상 비용 절감액)가 함께 나옵니다.
