@@ -1,0 +1,78 @@
+{
+ "url": "https://go.dev/blog/errors-are-values",
+ "title": "Errors are values - The Go Programming Language",
+ "fetchedAt": "2026-12-18T15:09:50.170Z",
+ "tokenizer": "o200k_base",
+ "pricing": {
+  "model": "gpt-4o-input",
+  "pricePerMillionInputTokens": 2.5
+ },
+ "partialReasons": [],
+ "buckets": [
+  {
+   "bucket": "scripts_styles",
+   "tokens": 444,
+   "pctOfRaw": 4.94
+  },
+  {
+   "bucket": "chrome_nav",
+   "tokens": 3129,
+   "pctOfRaw": 34.8
+  },
+  {
+   "bucket": "ads_recommendations",
+   "tokens": 0,
+   "pctOfRaw": 0
+  },
+  {
+   "bucket": "main_content",
+   "tokens": 5418,
+   "pctOfRaw": 60.26
+  }
+ ],
+ "sections": [
+  {
+   "id": "s0",
+   "level": 1,
+   "heading": "The Go Blog",
+   "tokenCount": 9
+  },
+  {
+   "id": "s1",
+   "level": 1,
+   "heading": "Errors are values (1/2)",
+   "tokenCount": 1171
+  },
+  {
+   "id": "s2",
+   "level": 1,
+   "heading": "Errors are values (2/2)",
+   "tokenCount": 898
+  }
+ ],
+ "sectionCount": 3,
+ "tokens": {
+  "raw": 8991,
+  "markdown": 2079,
+  "outline": 119,
+  "read": 2149,
+  "twoStep": 2268
+ },
+ "usd": {
+  "raw": 0.022478,
+  "markdown": 0.005198,
+  "read": 0.005372
+ },
+ "question": "What does the errWriter type do?",
+ "read": {
+  "strategy": "full",
+  "reason": "selection-covers-most-of-page",
+  "excerpt": "# [The Go Blog](/blog/)\n\n# Errors are values\n\nRob Pike  \n12 January 2015\n\nA common point of discussion among Go programmers, especially those new to the language, is how to handle errors. The conversation often turns into a lament at the number of times the sequence\n\n```go\nif err != nil {\n    return err\n}\n```\n\nshows up. We recently scanned all the open source projects we could find and discovered that this snippet occurs only once per page or two, less often than some would have you believe. Still, if the perception persists that one must type\n\n```go\nif err != nil\n```\n\nall the time, something must be wrong, and the obvious target is Go itself.\n\nThis is unfortunate, misleading, and easily corrected. Perhaps what is happening is that programmers new to Go ask, “How does one handle errors?”, learn this pattern, and stop there. In other languages, one might use a try-catch block or other such mechanism to handle errors. Therefore, the programmer thinks, when I would have used a try-catch in my old language, I will just type `if` `err` `!=` `nil` in Go. Over time the Go code collects many such snippets, and the result feels clumsy.\n\nRegardless of whether this explanation fits, it is clear that these Go programmers miss a fundamental point about errors: _Errors are values._\n\nValues can be programmed, and since errors are values, errors can be programmed.\n\nOf course a common statement involving an error value is to test whether it is nil, but there are countless other things one can do with an error value, and application of some of those other things can make your program better, eliminating much of the boilerplate that arises if every error is checked with a rote if statement.\n\nHere’s a simple example from the `bufio` package’s [`Scanner`](/pkg/bufio/#Scanner) type. Its [`Scan`](/pkg/bufio/#Scanner.Scan) method performs the underlying I/O, which can of course lead to an error. Yet the `Scan` method does not expose an error at all. Instead, it returns a boolean, and a separate method, to be run at the end of the scan, reports whether an error occurred. Client code looks like this:\n\n```go\nscanner := bufio.NewScanner(input)\nfor scanner.Scan() {\n    token := scanner.Text()\n    // process token\n}\nif err := scanner.Err(); err != nil {\n    // process the error\n}\n```\n\nSure, there is a nil check for an error, but it appears and executes only once. The `Scan` method could instead have been defined as\n\n```go\nfunc (s *Scanner) Scan() (token []byte, error)\n```\n\nand then the example user code might be (depending on how the token is retrieved),\n\n```go\nscanner := bufio.NewScanner(input)\nfor {\n    token, err := scanner.Scan()\n    if err != nil {\n        return err // or maybe break\n    }\n    // process token\n}\n```\n\nThis isn’t very different, but there is one important distinction. In this code, the client must check for an error on every iteration, but in the real `Scanner` API, the error handling is abstracted away from the key API element, which is iterating over tokens. With the real API, the client’s code therefore feels more natural: loop until done, then worry about errors. Error handling does not obscure the flow of control.\n\nUnder the covers what’s happening, of course, is that as soon as `Scan` encounters an I/O error, it records it and returns `false`. A separate method, [`Err`](/pkg/bufio/#Scanner.Err), reports the error value when the client asks. Trivial though this is, it’s not the same as putting\n\n```go\nif err != nil\n```\n\neverywhere or asking the client to check for an error after every token. It’s programming with error values. Simple programming, yes, but programming nonetheless.\n\nIt’s worth stressing that whatever the design, it’s critical that the program check the errors however they are exposed. The discussion here is not about how to avoid checking errors, it’s about using the language to handle errors with grace.\n\nThe topic of repetitive error-checking code arose when I attended the autumn 2014 GoCon in Tokyo. An enthusiastic…"
+ },
+ "sample": {
+  "id": "engineering",
+  "family": "Engineering article",
+  "license": "CC BY 4.0 (The Go Authors)",
+  "licenseUrl": "https://go.dev/copyright"
+ }
+}

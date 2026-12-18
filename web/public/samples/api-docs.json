@@ -1,0 +1,264 @@
+{
+ "url": "https://nodejs.org/api/path.html",
+ "title": "Path | Node.js v26.15.1 Documentation",
+ "fetchedAt": "2026-12-18T15:09:49.427Z",
+ "tokenizer": "o200k_base",
+ "pricing": {
+  "model": "gpt-4o-input",
+  "pricePerMillionInputTokens": 2.5
+ },
+ "partialReasons": [],
+ "buckets": [
+  {
+   "bucket": "scripts_styles",
+   "tokens": 14857,
+   "pctOfRaw": 43.4
+  },
+  {
+   "bucket": "chrome_nav",
+   "tokens": 3055,
+   "pctOfRaw": 8.93
+  },
+  {
+   "bucket": "ads_recommendations",
+   "tokens": 0,
+   "pctOfRaw": 0
+  },
+  {
+   "bucket": "main_content",
+   "tokens": 16317,
+   "pctOfRaw": 47.67
+  }
+ ],
+ "sections": [
+  {
+   "id": "s0",
+   "level": 2,
+   "heading": "Path#",
+   "tokenCount": 91
+  },
+  {
+   "id": "s1",
+   "level": 3,
+   "heading": "Windows vs. POSIX#",
+   "tokenCount": 353
+  },
+  {
+   "id": "s2",
+   "level": 3,
+   "heading": "path.basename(path[, suffix])# (1/2)",
+   "tokenCount": 28
+  },
+  {
+   "id": "s3",
+   "level": 0,
+   "heading": "path.basename(path[, suffix])# — Table: Version Changes",
+   "tokenCount": 33
+  },
+  {
+   "id": "s4",
+   "level": 3,
+   "heading": "path.basename(path[, suffix])# (2/2)",
+   "tokenCount": 313
+  },
+  {
+   "id": "s5",
+   "level": 3,
+   "heading": "path.delimiter#",
+   "tokenCount": 215
+  },
+  {
+   "id": "s6",
+   "level": 3,
+   "heading": "path.dirname(path)# (1/2)",
+   "tokenCount": 23
+  },
+  {
+   "id": "s7",
+   "level": 0,
+   "heading": "path.dirname(path)# — Table: Version Changes",
+   "tokenCount": 33
+  },
+  {
+   "id": "s8",
+   "level": 3,
+   "heading": "path.dirname(path)# (2/2)",
+   "tokenCount": 147
+  },
+  {
+   "id": "s9",
+   "level": 3,
+   "heading": "path.extname(path)# (1/2)",
+   "tokenCount": 26
+  },
+  {
+   "id": "sa",
+   "level": 0,
+   "heading": "path.extname(path)# — Table: Version Changes",
+   "tokenCount": 33
+  },
+  {
+   "id": "sb",
+   "level": 3,
+   "heading": "path.extname(path)# (2/2)",
+   "tokenCount": 241
+  },
+  {
+   "id": "sc",
+   "level": 3,
+   "heading": "path.format(pathObject)# (1/2)",
+   "tokenCount": 25
+  },
+  {
+   "id": "sd",
+   "level": 0,
+   "heading": "path.format(pathObject)# — Table: Version Changes",
+   "tokenCount": 33
+  },
+  {
+   "id": "se",
+   "level": 3,
+   "heading": "path.format(pathObject)# (2/2)",
+   "tokenCount": 589
+  },
+  {
+   "id": "sf",
+   "level": 3,
+   "heading": "path.matchesGlob(path, pattern)# (1/2)",
+   "tokenCount": 35
+  },
+  {
+   "id": "sg",
+   "level": 0,
+   "heading": "path.matchesGlob(path, pattern)# — Table: Version Changes",
+   "tokenCount": 32
+  },
+  {
+   "id": "sh",
+   "level": 3,
+   "heading": "path.matchesGlob(path, pattern)# (2/2)",
+   "tokenCount": 194
+  },
+  {
+   "id": "si",
+   "level": 3,
+   "heading": "path.isAbsolute(path)#",
+   "tokenCount": 316
+  },
+  {
+   "id": "sj",
+   "level": 3,
+   "heading": "path.join([...paths])#",
+   "tokenCount": 235
+  },
+  {
+   "id": "sk",
+   "level": 3,
+   "heading": "path.normalize(path)#",
+   "tokenCount": 437
+  },
+  {
+   "id": "sl",
+   "level": 3,
+   "heading": "path.parse(path)#",
+   "tokenCount": 620
+  },
+  {
+   "id": "sm",
+   "level": 3,
+   "heading": "path.posix# (1/2)",
+   "tokenCount": 23
+  },
+  {
+   "id": "sn",
+   "level": 0,
+   "heading": "path.posix# — Table: Version Changes",
+   "tokenCount": 31
+  },
+  {
+   "id": "so",
+   "level": 3,
+   "heading": "path.posix# (2/2)",
+   "tokenCount": 73
+  },
+  {
+   "id": "sp",
+   "level": 3,
+   "heading": "path.relative(from, to)# (1/2)",
+   "tokenCount": 26
+  },
+  {
+   "id": "sq",
+   "level": 0,
+   "heading": "path.relative(from, to)# — Table: Version Changes",
+   "tokenCount": 37
+  },
+  {
+   "id": "sr",
+   "level": 3,
+   "heading": "path.relative(from, to)# (2/2)",
+   "tokenCount": 283
+  },
+  {
+   "id": "ss",
+   "level": 3,
+   "heading": "path.resolve([...paths])#",
+   "tokenCount": 389
+  },
+  {
+   "id": "st",
+   "level": 3,
+   "heading": "path.sep#",
+   "tokenCount": 178
+  },
+  {
+   "id": "su",
+   "level": 3,
+   "heading": "path.toNamespacedPath(path)#",
+   "tokenCount": 170
+  },
+  {
+   "id": "sv",
+   "level": 3,
+   "heading": "path.win32# (1/2)",
+   "tokenCount": 23
+  },
+  {
+   "id": "sw",
+   "level": 0,
+   "heading": "path.win32# — Table: Version Changes",
+   "tokenCount": 31
+  },
+  {
+   "id": "sx",
+   "level": 3,
+   "heading": "path.win32# (2/2)",
+   "tokenCount": 72
+  }
+ ],
+ "sectionCount": 34,
+ "tokens": {
+  "raw": 34229,
+  "markdown": 5400,
+  "outline": 144,
+  "read": 1287,
+  "twoStep": 1431
+ },
+ "usd": {
+  "raw": 0.085573,
+  "markdown": 0.0135,
+  "read": 0.003217
+ },
+ "question": "What does path.basename return when a suffix is given?",
+ "read": {
+  "strategy": "sections",
+  "reason": "sections-cost-less",
+  "excerpt": "### `path.basename(path[, suffix])`[#](#pathbasenamepath-suffix)\n\nAdded in: v0.1.25History\n\n| Version | Changes |\n|---|---|\n| v6.0.0 | Passing a non-string as the `path` argument will throw now. |\n\n-   `path` [`<string>`](https://developer.mozilla.org/docs/Web/JavaScript/Data_structures#string_type)\n-   `suffix` [`<string>`](https://developer.mozilla.org/docs/Web/JavaScript/Data_structures#string_type) An optional suffix to remove\n-   Returns: [`<string>`](https://developer.mozilla.org/docs/Web/JavaScript/Data_structures#string_type)\n\nThe `path.basename()` method returns the last portion of a `path`, similar to the Unix `basename` command. Trailing [directory separators](#pathsep) are ignored.\n\n```\npath.basename('/foo/bar/baz/asdf/quux.html');\n// Returns: 'quux.html'\n\npath.basename('/foo/bar/baz/asdf/quux.html', '.html');\n// Returns: 'quux'\njscopy\n```\n\nAlthough Windows usually treats file names, including file extensions, in a case-insensitive manner, this function does not. For example, `C:\\\\foo.html` and `C:\\\\foo.HTML` refer to the same file, but `basename` treats the extension as a case-sensitive string:\n\n```\npath.win32.basename('C:\\\\foo.html', '.html');\n// Returns: 'foo'\n\npath.win32.basename('C:\\\\foo.HTML', '.html');\n// Returns: 'foo.HTML'\njscopy\n```\n\nA [`TypeError`](errors.html#class-typeerror) is thrown if `path` is not a string or if `suffix` is given and is not a string.\n\n### `path.extname(path)`[#](#pathextnamepath)\n\nAdded in: v0.1.25History\n\n| Version | Changes |\n|---|---|\n| v6.0.0 | Passing a non-string as the `path` argument will throw now. |\n\n-   `path` [`<string>`](https://developer.mozilla.org/docs/Web/JavaScript/Data_structures#string_type)\n-   Returns: [`<string>`](https://developer.mozilla.org/docs/Web/JavaScript/Data_structures#string_type)\n\nThe `path.extname()` method returns the extension of the `path`, from the last occurrence of the `.` (period) character to end of string in the last portion of the `path`. If there is no `.` in the last portion of the `path`, or if there are no `.` characters other than the first character of the basename of `path` (see `path.basename()`) , an empty string is returned.\n\n```\npath.extname('index.html');\n// Returns: '.html'\n\npath.extname('index.coffee.md');\n// Returns: '.md'\n\npath.extname('index.');\n// Returns: '.'\n\npath.extname('index');\n// Returns: ''\n\npath.extname('.index');\n// Returns: ''\n\npath.extname('.index.md');\n// Returns: '.md'\njscopy\n```\n\nA [`TypeError`](errors.html#class-typeerror) is thrown if `path` is not a string.\n\n### `path.isAbsolute(path)`[#](#pathisabsolutepath)\n\nAdded in: v0.11.2\n\n-   `path` [`<string>`](https://developer.mozilla.org/docs/Web/JavaScript/Data_structures#string_type)\n-   Returns: [`<boolean>`](https://developer.mozilla.org/docs/Web/JavaScript/Data_structures#boolean_type)\n\nThe `path.isAbsolute()` method determines if the literal `path` is absolute. Therefore, it’s not safe for mitigating path traversals.\n\nIf the given `path` is a zero-length string, `false` will be returned.\n\nFor example, on POSIX:\n\n```\npath.isAbsolute('/foo/bar');   // true\npath.isAbsolute('/baz/..');    // true\npath.isAbsolute('/baz/../..'); // true\npath.isAbsolute('qux/');       // false\npath.isAbsolute('.');          // false\njscopy\n```\n\nOn Windows:\n\n```\npath.isAbsolute('//server');    // true\npath.isAbsolute('\\\\\\\\server');  // true\npath.isAbsolute('C:/foo/..');   // true\npath.isAbsolute('C:\\\\foo\\\\..'); // true\npath.isAbsolute('bar\\\\baz');    // false\npath.isAbsolute('bar/baz');     // false\npath.isAbsolute('.');           // false\njscopy\n```\n\nA [`TypeError`](errors.html#class-typeerror) is thrown if `path` is not a string.\n\nOther lines on this page that match the question (from sections not included above):\n- (Windows vs. POSIX#) So using `path.basename()` might yield different results on POSIX and Windows:\n- (path.normalize(path)#) The `path.normalize()` method normalizes the given `path`, resolving `'..'` and `'.'` segments.\n- (path.resolve([...paths])#) For instan…"
+ },
+ "sample": {
+  "id": "api-docs",
+  "family": "API reference",
+  "license": "MIT (Node.js documentation)",
+  "licenseUrl": "https://github.com/nodejs/node/blob/main/LICENSE"
+ }
+}

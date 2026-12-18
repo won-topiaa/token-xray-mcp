@@ -9,3 +9,4 @@ coverage/
 # benchmark output that includes raw page dumps stays local
 tmp/
 .cache/
+/.amplify/

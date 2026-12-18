@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { marked } from "marked";
 import type { Token } from "parse5";
 import { countTokens, encodeTokens, tokenByteLength } from "./tokens.js";
+import { assertPublicUrl, publicOnly } from "./guard.js";
 import { authFor, playwrightRenderer, RendererUnavailableError, sameAuthScope, type Renderer } from "./access.js";
 
 export { countTokens } from "./tokens.js";
@@ -351,6 +352,7 @@ export async function fetchHtml(input: string, timeoutMs = 10_000, headers: Reco
     let response: Response;
     let authenticated = Object.keys(headers).length > 0;
     for (let hops = 0; ; hops++) {
+      if (publicOnly()) await assertPublicUrl(new URL(current));
       response = await fetch(current, {
         headers: { "user-agent": "Token-X-Ray-MCP/1.0 (+static HTML)", ...(authenticated ? headers : {}) },
         redirect: "manual",
@@ -408,6 +410,8 @@ const isHttpUrl = (input: string) => {
 export async function analyze(input: string, options: AnalyzeOptions = {}): Promise<XRayReport> {
   const mode = options.render ?? (process.env.TOKEN_XRAY_RENDER as AnalyzeOptions["render"]) ?? "auto";
   const timeoutMs = options.timeoutMs ?? 10_000;
+  // Hosted mode never renders and never sends configured credentials.
+  if (publicOnly()) return analyzeFetched(await fetchHtml(input, timeoutMs), options);
   if (!isHttpUrl(input) || mode === "never") return analyzeFetched(await fetchHtml(input, timeoutMs, authFor(input)?.headers), options);
 
   const auth = authFor(input);

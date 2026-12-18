@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token X-Ray — what a docs page costs your AI agent</title>
+  <meta name="description" content="See where a documentation page burns your AI agent's tokens, and what it costs to read only the part that answers the question.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="brand"><span class="mark" aria-hidden="true">✕</span> Token X-Ray</p>
+      <h1>Your agent reads the whole page. It needs one section.</h1>
+      <p class="lede">Paste a documentation URL and a question. Token X-Ray shows where the page's tokens go, then reads it the way the MCP server does: an outline first, then only the sections that answer.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-labelledby="try">
+      <h2 id="try" class="visually-hidden">Try a page</h2>
+      <p class="label">Samples <span class="muted">(measured ahead of time, no server call)</span></p>
+      <div id="samples" class="samples" role="group" aria-label="Sample pages"></div>
+
+      <form id="form" class="form">
+        <label>Page URL
+          <input id="url" type="url" required placeholder="https://nodejs.org/api/path.html" autocomplete="off">
+        </label>
+        <label><span>Question <span class="muted">(optional)</span></span>
+          <input id="question" type="text" maxlength="300" placeholder="What does path.basename return when a suffix is given?" autocomplete="off">
+        </label>
+        <button id="go" type="submit">X-Ray it</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="result" hidden aria-labelledby="result-title">
+      <div class="result-head">
+        <h2 id="result-title"></h2>
+        <a id="result-url" class="url" target="_blank" rel="noopener noreferrer"></a>
+        <p id="flags" class="flags"></p>
+      </div>
+
+      <div class="headline">
+        <div class="big"><span id="saved-pct"></span><small id="saved-label"></small></div>
+        <p id="saved-note" class="muted"></p>
+      </div>
+
+      <h3>What one read costs</h3>
+      <div id="compare" class="compare"></div>
+      <p class="muted small" id="price-note"></p>
+
+      <h3>Where the raw HTML goes</h3>
+      <div id="buckets" class="buckets" role="img"></div>
+      <ul id="bucket-legend" class="legend"></ul>
+
+      <div class="two-col">
+        <div>
+          <h3>Outline the agent sees first <span class="muted" id="outline-cost"></span></h3>
+          <ol id="outline" class="outline"></ol>
+          <p id="outline-more" class="muted small"></p>
+        </div>
+        <div>
+          <h3>What the agent received <span class="muted" id="read-cost"></span></h3>
+          <p id="read-reason" class="muted small"></p>
+          <pre id="excerpt" class="excerpt" tabindex="0"></pre>
+          <p id="license" class="muted small"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="connect">
+      <h2 id="connect">Use it from your agent</h2>
+      <p>This site is also a remote MCP server. Point Claude Code, Cursor or any MCP client at it; no install, no account.</p>
+      <p class="label">Claude Code</p>
+      <div class="copy"><pre id="cmd-claude"></pre><button type="button" data-copy="cmd-claude">Copy</button></div>
+      <p class="label">Cursor, Claude Desktop and other clients (<code>mcpServers</code> JSON)</p>
+      <div class="copy"><pre id="cmd-json"></pre><button type="button" data-copy="cmd-json">Copy</button></div>
+      <p class="muted small">Tools: <code>inspect_outline</code>, <code>read_sections</code>, <code>read_relevant</code>, <code>read_adaptive</code>, <code>rank_pages</code>. The hosted server reads public pages only.</p>
+    </section>
+
+    <section class="panel evidence" aria-labelledby="evidence">
+      <h2 id="evidence">Does reading less lose answers?</h2>
+      <p>On 96 developer documentation pages the system had never seen (holdouts v26–v28), an answering model given the MCP's read got <strong>473 of 480</strong> fact questions right; given the full page, <strong>475 of 480</strong>. The last holdout (v28, 32 new pages) had <strong>no question the full page got right and the MCP read got wrong</strong>, at 51.9% fewer tokens. Questions were written and judged blind by separate models.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Token counts use the <code>o200k_base</code> tokenizer; dollar figures use the input price in <code>config/pricing.json</code>. Pages are fetched as static HTML: no JavaScript rendering on this site.</p>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

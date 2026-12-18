@@ -1,0 +1,150 @@
+{
+ "url": "https://docs.github.com/en/actions/reference/limits",
+ "title": "Actions limits - GitHub Docs",
+ "fetchedAt": "2026-12-18T15:09:50.628Z",
+ "tokenizer": "o200k_base",
+ "pricing": {
+  "model": "gpt-4o-input",
+  "pricePerMillionInputTokens": 2.5
+ },
+ "partialReasons": [],
+ "buckets": [
+  {
+   "bucket": "scripts_styles",
+   "tokens": 60863,
+   "pctOfRaw": 48.85
+  },
+  {
+   "bucket": "chrome_nav",
+   "tokens": 54676,
+   "pctOfRaw": 43.89
+  },
+  {
+   "bucket": "ads_recommendations",
+   "tokens": 0,
+   "pctOfRaw": 0
+  },
+  {
+   "bucket": "main_content",
+   "tokens": 9048,
+   "pctOfRaw": 7.26
+  }
+ ],
+ "sections": [
+  {
+   "id": "s0",
+   "level": 0,
+   "heading": "Summary / Intro",
+   "tokenCount": 3
+  },
+  {
+   "id": "s1",
+   "level": 1,
+   "heading": "Actions limits",
+   "tokenCount": 150
+  },
+  {
+   "id": "s2",
+   "level": 2,
+   "heading": "In this article",
+   "tokenCount": 70
+  },
+  {
+   "id": "s3",
+   "level": 2,
+   "heading": "Existing system limits",
+   "tokenCount": 12
+  },
+  {
+   "id": "s4",
+   "level": 0,
+   "heading": "Existing system limits — Table: Limit category Limit Threshold Description Can GitHub Suppor",
+   "tokenCount": 1123
+  },
+  {
+   "id": "s5",
+   "level": 3,
+   "heading": "Workflow file size",
+   "tokenCount": 96
+  },
+  {
+   "id": "s6",
+   "level": 3,
+   "heading": "Job concurrency limits for GitHub-hosted runners (1/2)",
+   "tokenCount": 51
+  },
+  {
+   "id": "s7",
+   "level": 0,
+   "heading": "Job concurrency limits for GitHub-hosted runners — Table: Runner type GitHub plan Total concurrent jobs Maximum concur",
+   "tokenCount": 142
+  },
+  {
+   "id": "s8",
+   "level": 3,
+   "heading": "Job concurrency limits for GitHub-hosted runners (2/2)",
+   "tokenCount": 59
+  },
+  {
+   "id": "s9",
+   "level": 3,
+   "heading": "Storage limits for all GitHub-hosted runners (1/2)",
+   "tokenCount": 39
+  },
+  {
+   "id": "sa",
+   "level": 0,
+   "heading": "Storage limits for all GitHub-hosted runners — Table: Plan Artifact storage Included compute usage (per month) Cac",
+   "tokenCount": 141
+  },
+  {
+   "id": "sb",
+   "level": 3,
+   "heading": "Storage limits for all GitHub-hosted runners (2/2)",
+   "tokenCount": 42
+  },
+  {
+   "id": "sc",
+   "level": 3,
+   "heading": "Private IP scaling for vnet injection on larger runners",
+   "tokenCount": 152
+  },
+  {
+   "id": "sd",
+   "level": 2,
+   "heading": "Commonly hit dependent service limits",
+   "tokenCount": 799
+  },
+  {
+   "id": "se",
+   "level": 3,
+   "heading": "Docker Hub's rate limit for GitHub Actions",
+   "tokenCount": 97
+  }
+ ],
+ "sectionCount": 15,
+ "tokens": {
+  "raw": 124587,
+  "markdown": 2978,
+  "outline": 150,
+  "read": 1861,
+  "twoStep": 2011
+ },
+ "usd": {
+  "raw": 0.311468,
+  "markdown": 0.007445,
+  "read": 0.004653
+ },
+ "question": "What is the maximum job execution time on a GitHub-hosted runner?",
+ "read": {
+  "strategy": "sections",
+  "reason": "sections-cost-less",
+  "excerpt": "| Limit category | Limit | Threshold | Description | Can GitHub Support increase? |\n|---|---|---|---|---|\n| Workflow execution limit | Workflow run time | 35 days / workflow run | If a workflow run reaches this limit, the workflow run is cancelled. This period includes execution duration, and time spent on waiting and approval. |  |\n| Workflow execution limit | Gate approval time | 30 days | A workflow may wait for up to [30 days on environment approvals](/en/actions/reference/workflows-and-actions/deployments-and-environments#wait-timer). |  |\n| Workflow execution limit | Job Matrix | 256 jobs / workflow run | A job matrix can generate a maximum of 256 jobs per workflow run. This limit applies to both GitHub-hosted and self-hosted runners. |  |\n| Workflow execution limit | Re-run | 50 re-runs | A workflow run can be re-run a maximum of 50 times. This limit includes both full re-runs and re-runs of a subset of jobs. | Support ticket |\n| Workflow file | Workflow file size | 500 KB per file | A workflow file larger than 500 KB will not start runs. See [Workflow file size](#workflow-file-size). |  |\n| Checks | Check runs per check suite | 50,000 check runs / check suite | A check suite can have a maximum of 50,000 check runs. This limit applies to check runs created through the Checks API and by GitHub Actions workflow runs. When a check suite reaches this limit, additional check runs cannot be created for that check suite. |  |\n| Workflows queuing | Workflow trigger event rate limit | 1500 events / 10 seconds / repository | Each repository is limited to events triggering a workflow run. | Support ticket |\n| Workflows queuing | Workflow run queued | 500 workflow runs / 10 seconds | When the limit is reached, the workflow runs that were supposed to be triggered by the webhook events will be blocked and will not be queued. Reusable workflows are viewed as a single entity. For example, a run with 30 reusable workflows counts as 1 in this instance. |  |\n| Workflows queuing | Concurrency group queue | 100 workflow runs / concurrency group | When using `queue: max` in the `concurrency` section, up to 100 jobs or workflow runs can be queued per concurrency group. Runs beyond this limit will be rejected. |  |\n| Self-hosted | Runner registrations | 1500 runners / 5 minutes / repository/org/enterprise | Runners can be registered per repository/organization/enterprise. |  |\n| Self-hosted | Runners per runner group | 10,000 runners | Runners registered at the same time per runner group. |  |\n| Self-hosted | Job execution time | 5 days | Each job in a workflow can run for up to 5 days of execution time. If a job reaches this limit, the job is terminated and fails. |  |\n| Self-hosted | Job queue time | 24 hours | A job can be in the queue for 24 hours before it is automatically cancelled. |  |\n| All GitHub-hosted runners | Job Concurrency | Varies | See [Job concurrency limits for GitHub-hosted runners](#job-concurrency-limits-for-github-hosted-runners). | Support ticket |\n| All GitHub-hosted runners | Job execution time | 6 hours | Each job in a workflow can run for up to 6 hours of execution time. If a job reaches this limit, the job is terminated and fails. |  |\n| All GitHub-hosted runners | Storage limits | Varies | For more information, see [Storage limits for all GitHub-hosted runners](#storage-limits-for-all-github-hosted-runners). |  |\n| Larger runners | Per runner concurrency limit | Varies by runner type | Established when setting up a runner. Normally 1,000 max for Linux CPU runners, but varies by type. See [Job concurrency limits for GitHub-hosted runners](#job-concurrency-limits-for-github-hosted-runners). | Support ticket |\n| Larger runners | Static IP limits | 10 IPs | 10 IPs per enterprise and organization. | Support ticket |\n| Larger runners | Private IP scaling for vnet injection | 30% buffer | You need a buffer to accommodate the maximum job concurrency you anticipate. See [Private IP scaling for vnet injection on larger run…"
+ },
+ "sample": {
+  "id": "help-center",
+  "family": "Help center",
+  "license": "CC BY 4.0 (GitHub, Inc.)",
+  "licenseUrl": "https://github.com/github/docs/blob/main/LICENSE"
+ }
+}

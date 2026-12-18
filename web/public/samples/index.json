@@ -1,0 +1,30 @@
+[
+ {
+  "id": "api-docs",
+  "family": "API reference",
+  "title": "Path | Node.js v26.15.1 Documentation",
+  "url": "https://nodejs.org/api/path.html",
+  "question": "What does path.basename return when a suffix is given?"
+ },
+ {
+  "id": "guide",
+  "family": "Guide / tutorial",
+  "title": "Using the Fetch API - Web APIs | MDN",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+  "question": "How do you cancel a fetch request?"
+ },
+ {
+  "id": "engineering",
+  "family": "Engineering article",
+  "title": "Errors are values - The Go Programming Language",
+  "url": "https://go.dev/blog/errors-are-values",
+  "question": "What does the errWriter type do?"
+ },
+ {
+  "id": "help-center",
+  "family": "Help center",
+  "title": "Actions limits - GitHub Docs",
+  "url": "https://docs.github.com/en/actions/reference/limits",
+  "question": "What is the maximum job execution time on a GitHub-hosted runner?"
+ }
+]

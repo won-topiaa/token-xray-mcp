@@ -1,0 +1,180 @@
+{
+ "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+ "title": "Using the Fetch API - Web APIs | MDN",
+ "fetchedAt": "2026-12-18T15:09:49.608Z",
+ "tokenizer": "o200k_base",
+ "pricing": {
+  "model": "gpt-4o-input",
+  "pricePerMillionInputTokens": 2.5
+ },
+ "partialReasons": [],
+ "buckets": [
+  {
+   "bucket": "scripts_styles",
+   "tokens": 25452,
+   "pctOfRaw": 51.89
+  },
+  {
+   "bucket": "chrome_nav",
+   "tokens": 9344,
+   "pctOfRaw": 19.05
+  },
+  {
+   "bucket": "ads_recommendations",
+   "tokens": 0,
+   "pctOfRaw": 0
+  },
+  {
+   "bucket": "main_content",
+   "tokens": 14254,
+   "pctOfRaw": 29.06
+  }
+ ],
+ "sections": [
+  {
+   "id": "s0",
+   "level": 1,
+   "heading": "Using the Fetch API",
+   "tokenCount": 591
+  },
+  {
+   "id": "s1",
+   "level": 2,
+   "heading": "Making a request",
+   "tokenCount": 176
+  },
+  {
+   "id": "s2",
+   "level": 3,
+   "heading": "Setting the method",
+   "tokenCount": 128
+  },
+  {
+   "id": "s3",
+   "level": 3,
+   "heading": "Setting a body",
+   "tokenCount": 722
+  },
+  {
+   "id": "s4",
+   "level": 3,
+   "heading": "Setting headers",
+   "tokenCount": 388
+  },
+  {
+   "id": "s5",
+   "level": 3,
+   "heading": "Sending data in a GET request",
+   "tokenCount": 146
+  },
+  {
+   "id": "s6",
+   "level": 3,
+   "heading": "Making cross-origin requests",
+   "tokenCount": 422
+  },
+  {
+   "id": "s7",
+   "level": 3,
+   "heading": "Including credentials",
+   "tokenCount": 736
+  },
+  {
+   "id": "s8",
+   "level": 3,
+   "heading": "Creating a Request object",
+   "tokenCount": 413
+  },
+  {
+   "id": "s9",
+   "level": 2,
+   "heading": "Canceling a request",
+   "tokenCount": 355
+  },
+  {
+   "id": "sa",
+   "level": 2,
+   "heading": "Handling the response",
+   "tokenCount": 63
+  },
+  {
+   "id": "sb",
+   "level": 3,
+   "heading": "Checking response status",
+   "tokenCount": 252
+  },
+  {
+   "id": "sc",
+   "level": 3,
+   "heading": "Checking the response type",
+   "tokenCount": 248
+  },
+  {
+   "id": "sd",
+   "level": 3,
+   "heading": "Checking headers",
+   "tokenCount": 189
+  },
+  {
+   "id": "se",
+   "level": 3,
+   "heading": "Reading the response body",
+   "tokenCount": 338
+  },
+  {
+   "id": "sf",
+   "level": 3,
+   "heading": "Streaming the response body",
+   "tokenCount": 503
+  },
+  {
+   "id": "sg",
+   "level": 3,
+   "heading": "Processing a text file line by line",
+   "tokenCount": 328
+  },
+  {
+   "id": "sh",
+   "level": 3,
+   "heading": "Locked and disturbed streams",
+   "tokenCount": 544
+  },
+  {
+   "id": "si",
+   "level": 2,
+   "heading": "See also",
+   "tokenCount": 108
+  },
+  {
+   "id": "sj",
+   "level": 2,
+   "heading": "Help improve MDN",
+   "tokenCount": 539
+  }
+ ],
+ "sectionCount": 20,
+ "tokens": {
+  "raw": 49050,
+  "markdown": 7199,
+  "outline": 142,
+  "read": 2191,
+  "twoStep": 2333
+ },
+ "usd": {
+  "raw": 0.122625,
+  "markdown": 0.017997,
+  "read": 0.005477
+ },
+ "question": "How do you cancel a fetch request?",
+ "read": {
+  "strategy": "sections",
+  "reason": "sections-cost-less",
+  "excerpt": "### [Making cross-origin requests](#making_cross-origin_requests)\n\nWhether a request can be made cross-origin or not is determined by the value of the [`RequestInit.mode`](/en-US/docs/Web/API/RequestInit#mode) option. This may take one of three values: `cors`, `same-origin`, or `no-cors`.\n\n-   For fetch requests the default value of `mode` is `cors`, meaning that if the request is cross-origin then it will use the [Cross-Origin Resource Sharing (CORS)](/en-US/docs/Web/HTTP/Guides/CORS) mechanism. This means that:\n    \n    -   if the request is a [simple request](/en-US/docs/Web/HTTP/Guides/CORS#simple_requests), then the request will always be sent, but the server must respond with the correct [`Access-Control-Allow-Origin`](/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin) header or the browser will not share the response with the caller.\n    -   if the request is not a simple request, then the browser will send a [preflighted request](/en-US/docs/Web/HTTP/Guides/CORS#preflighted_requests) to check that the server understands CORS and allows the request, and the real request will not be sent unless the server responds to the preflighted request with the appropriate CORS headers.\n-   Setting `mode` to `same-origin` disallows cross-origin requests completely.\n    \n-   Setting `mode` to `no-cors` disables CORS for cross-origin requests. This restricts the headers that may be set, and restricts methods to GET, HEAD, and POST. The response is _opaque_, meaning that its headers and body are not available to JavaScript. Most of the time a website should not use `no-cors`: the main application of it is for certain service worker use cases.\n    \n\nSee the reference documentation for [`RequestInit.mode`](/en-US/docs/Web/API/RequestInit#mode) for more details.\n\n## [Canceling a request](#canceling_a_request)\n\nTo make a request cancelable, create an [`AbortController`](/en-US/docs/Web/API/AbortController), and assign its [`AbortSignal`](/en-US/docs/Web/API/AbortSignal) to the request's `signal` property.\n\nTo cancel the request, call the controller's [`abort()`](/en-US/docs/Web/API/AbortController/abort \"abort()\") method. The `fetch()` call will reject the promise with an `AbortError` exception.\n\njs\n\n```\nconst controller = new AbortController();\n\nconst fetchButton = document.querySelector(\"#fetch\");\nfetchButton.addEventListener(\"click\", async () => {\n  try {\n    console.log(\"Starting fetch\");\n    const response = await fetch(\"https://example.org/get\", {\n      signal: controller.signal,\n    });\n    console.log(`Response: ${response.status}`);\n  } catch (e) {\n    console.error(`Error: ${e}`);\n  }\n});\n\nconst cancelButton = document.querySelector(\"#cancel\");\ncancelButton.addEventListener(\"click\", () => {\n  controller.abort();\n  console.log(\"Canceled fetch\");\n});\n```\n\nIf the request is aborted after the `fetch()` call has been fulfilled but before the response body has been read, then attempting to read the response body will reject with an `AbortError` exception.\n\njs\n\n```\nasync function get() {\n  const controller = new AbortController();\n  const request = new Request(\"https://example.org/get\", {\n    signal: controller.signal,\n  });\n\n  const response = await fetch(request);\n  controller.abort();\n  // The next line will throw `AbortError`\n  const text = await response.text();\n  console.log(text);\n}\n```\n\n# Using the Fetch API\n\nThe [Fetch API](/en-US/docs/Web/API/Fetch_API) provides a JavaScript interface for making HTTP requests and processing the responses.\n\nFetch is the modern replacement for [`XMLHttpRequest`](/en-US/docs/Web/API/XMLHttpRequest): unlike `XMLHttpRequest`, which uses callbacks, Fetch is promise-based and is integrated with features of the modern web such as [service workers](/en-US/docs/Web/API/Service_Worker_API) and [Cross-Origin Resource Sharing (CORS)](/en-US/docs/Web/HTTP/Guides/CORS).\n\nWith the Fetch API, you make a request by calling [`fetch()`](/en-US/docs/Web/API/Window/fetch \"fetch()\"), which is availa…"
+ },
+ "sample": {
+  "id": "guide",
+  "family": "Guide / tutorial",
+  "license": "CC BY-SA 2.5 (MDN contributors)",
+  "licenseUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
+ }
+}

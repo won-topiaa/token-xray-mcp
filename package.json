@@ -43,7 +43,9 @@
     "benchmark:text-only": "tsx scripts/benchmark-text-only.ts",
     "benchmark:text-only:freeze": "tsx scripts/freeze-text-only-questions.ts",
     "dev": "tsx src/mcp/server.ts",
-    "benchmark:truncation": "tsx scripts/evaluate-truncation.ts"
+    "benchmark:truncation": "tsx scripts/evaluate-truncation.ts",
+    "web": "npm run build && WEB_STATIC_DIR=web/public node dist/src/web/main.js",
+    "web:samples": "tsx scripts/build-web-samples.ts"
   },
   "keywords": [],
   "author": "",

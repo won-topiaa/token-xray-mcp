@@ -1,0 +1,212 @@
+import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join, normalize, sep } from "node:path";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import pricing from "../../config/pricing.json" with { type: "json" };
+import { analyze, countTokens, type AnalyzeOptions, type XRayReport } from "../core/analyzer.js";
+import { BlockedAddressError } from "../core/guard.js";
+import { createServer as createMcpServer } from "../mcp/server.js";
+
+// The hosted app only ever reads public pages: no rendering, no credentials, no private addresses.
+process.env.TOKEN_XRAY_PUBLIC_ONLY ??= "1";
+
+const maxBody = 64 * 1024;
+const cacheMs = 5 * 60_000;
+
+/** Pages fetched in the last few minutes, shared by every MCP session and API call on this instance. */
+const pages = new Map<string, { at: number; report: Promise<XRayReport> }>();
+export function cachedAnalyze(url: string, options: AnalyzeOptions = {}) {
+  const key = `${options.includeImageLinks ? 1 : 0}\0${url}`;
+  const hit = pages.get(key);
+  if (hit && Date.now() - hit.at < cacheMs) return hit.report;
+  const report = analyze(url, { ...options, timeoutMs: 15_000 });
+  pages.set(key, { at: Date.now(), report });
+  report.catch(() => pages.delete(key));
+  if (pages.size > 64) pages.delete(pages.keys().next().value!);
+  return report;
+}
+
+/** A fixed-window counter per client address. Best effort: each instance counts on its own. */
+export function rateLimiter(limit: number, windowMs = 60_000) {
+  const hits = new Map<string, { start: number; count: number }>();
+  return (key: string, now = Date.now()) => {
+    const entry = hits.get(key);
+    if (!entry || now - entry.start >= windowMs) {
+      hits.set(key, { start: now, count: 1 });
+      if (hits.size > 10_000) hits.clear();
+      return true;
+    }
+    entry.count += 1;
+    return entry.count <= limit;
+  };
+}
+const xrayLimit = rateLimiter(20);
+const mcpLimit = rateLimiter(120);
+
+const clientAddress = (req: IncomingMessage) =>
+  String(req.headers["x-forwarded-for"] ?? "").split(",")[0].trim() || req.socket.remoteAddress || "unknown";
+
+async function readJson(req: IncomingMessage): Promise<unknown> {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > maxBody) throw new HttpError(413, "Request body too large");
+    chunks.push(chunk);
+  }
+  if (!size) return undefined;
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw new HttpError(400, "Body must be JSON");
+  }
+}
+
+class HttpError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message);
+  }
+}
+
+function send(res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) {
+  res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers });
+  res.end(JSON.stringify(body));
+}
+
+const textOf = (result: unknown) => ((result as { content?: { type: string; text?: string }[] }).content ?? [])
+  .map(block => block.type === "text" ? block.text ?? "" : "").join("\n");
+
+/**
+ * What an agent would receive for one page, measured by calling the real MCP tools in process:
+ * raw HTML, the full Markdown, the outline (inspect_outline) and the answer read (read_adaptive).
+ */
+export async function xray(url: string, question?: string, analyzePage = cachedAnalyze) {
+  const report = await analyzePage(url);
+  const mcp = createMcpServer(analyzePage);
+  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: "token-xray-web", version: "1.0.0" });
+  await Promise.all([mcp.connect(serverSide), client.connect(clientSide)]);
+  try {
+    const outline = textOf(await client.callTool({ name: "inspect_outline",
+      arguments: { url, snapshotHash: report.snapshotHash } }));
+    const read = question
+      ? await client.callTool({ name: "read_adaptive", arguments: { url, query: question, snapshotHash: report.snapshotHash } })
+      : undefined;
+    const blocks = (read?.content ?? []) as { type: string; text?: string }[];
+    const receipt = blocks.length > 1 ? JSON.parse(blocks.at(-1)!.text ?? "{}") as Record<string, unknown> : undefined;
+    const answerText = read ? textOf(read) : "";
+    const body = blocks.length > 1 ? blocks.slice(0, -1).map(b => b.text ?? "").join("\n") : answerText;
+    const usd = (tokens: number) => Number((tokens / 1_000_000 * pricing.pricePerMillionInputTokens).toFixed(6));
+    const outlineTokens = countTokens(outline);
+    const readTokens = read ? countTokens(answerText) : undefined;
+    return {
+      url: report.url,
+      title: report.title,
+      fetchedAt: report.fetchedAt,
+      tokenizer: report.tokenizer,
+      pricing,
+      partialReasons: report.partialReasons,
+      buckets: report.buckets.map(({ bucket, tokens, pctOfRaw }) => ({ bucket, tokens, pctOfRaw })),
+      sections: report.sections.slice(0, 60).map(({ id, level, heading, tokenCount }) => ({ id, level, heading, tokenCount })),
+      sectionCount: report.sections.length,
+      tokens: {
+        raw: report.rawTokens,
+        markdown: report.markdownTokens,
+        outline: outlineTokens,
+        ...(readTokens === undefined ? {} : { read: readTokens, twoStep: outlineTokens + readTokens }),
+      },
+      usd: { raw: usd(report.rawTokens), markdown: usd(report.markdownTokens), ...(readTokens === undefined ? {} : { read: usd(readTokens) }) },
+      ...(question ? {
+        question,
+        read: {
+          strategy: receipt?.strategy, reason: receipt?.reason,
+          excerpt: body.length > 4000 ? `${body.slice(0, 4000)}…` : body,
+        },
+      } : {}),
+    };
+  } finally {
+    await client.close();
+    await mcp.close();
+  }
+}
+
+async function handleXray(req: IncomingMessage, res: ServerResponse) {
+  if (req.method !== "POST") throw new HttpError(405, "Use POST");
+  if (!xrayLimit(clientAddress(req))) throw new HttpError(429, "Too many requests; try again in a minute");
+  const body = await readJson(req) as { url?: unknown; question?: unknown } | undefined;
+  const url = typeof body?.url === "string" ? body.url.trim() : "";
+  const question = typeof body?.question === "string" ? body.question.trim().slice(0, 300) : "";
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new HttpError(400, "Send an absolute http(s) URL");
+  }
+  if (!["http:", "https:"].includes(parsed.protocol) || url.length > 2048) throw new HttpError(400, "Send an absolute http(s) URL");
+  send(res, 200, await xray(parsed.toString(), question || undefined));
+}
+
+async function handleMcp(req: IncomingMessage, res: ServerResponse) {
+  res.setHeader("access-control-allow-origin", "*");
+  res.setHeader("access-control-expose-headers", "mcp-session-id");
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, { "access-control-allow-methods": "POST, GET, DELETE, OPTIONS",
+      "access-control-allow-headers": "content-type, mcp-protocol-version, mcp-session-id, authorization, accept" });
+    return void res.end();
+  }
+  if (req.method !== "POST") {
+    // Stateless server: no standalone SSE stream and no sessions to delete.
+    return send(res, 405, { jsonrpc: "2.0", error: { code: -32000, message: "Method not allowed" }, id: null }, { allow: "POST" });
+  }
+  if (!mcpLimit(clientAddress(req))) {
+    return send(res, 429, { jsonrpc: "2.0", error: { code: -32000, message: "Too many requests" }, id: null });
+  }
+  const body = await readJson(req);
+  const server = createMcpServer(cachedAnalyze);
+  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+  res.on("close", () => {
+    void transport.close();
+    void server.close();
+  });
+  await server.connect(transport);
+  await transport.handleRequest(req, res, body);
+}
+
+const types: Record<string, string> = {
+  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon",
+};
+
+/** Local development only: on Amplify the static directory is served by the CDN. */
+async function serveStatic(root: string, path: string, res: ServerResponse) {
+  const file = normalize(join(root, path.endsWith("/") ? `${path}index.html` : path));
+  if (!file.startsWith(root + sep) && file !== root) throw new HttpError(404, "Not found");
+  try {
+    const data = await readFile(file);
+    res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
+    res.end(data);
+  } catch {
+    throw new HttpError(404, "Not found");
+  }
+}
+
+export function createWebServer(staticRoot?: string) {
+  return createHttpServer(async (req, res) => {
+    const path = new URL(req.url ?? "/", "http://localhost").pathname;
+    try {
+      if (path === "/api/health") return send(res, 200, { ok: true });
+      if (path === "/api/xray") return await handleXray(req, res);
+      if (path === "/mcp" || path === "/mcp/") return await handleMcp(req, res);
+      if (staticRoot && req.method === "GET") return await serveStatic(staticRoot, path, res);
+      throw new HttpError(404, "Not found");
+    } catch (error) {
+      if (res.headersSent) return void res.end();
+      const status = error instanceof HttpError ? error.status : error instanceof BlockedAddressError ? 400 : 502;
+      const message = error instanceof Error ? error.message : String(error);
+      if (status >= 500) console.error(JSON.stringify({ path, error: message }));
+      send(res, status, { error: message });
+    }
+  });
+}
