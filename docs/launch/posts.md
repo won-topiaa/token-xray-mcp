@@ -23,7 +23,7 @@ Facts used below (keep them in step with the site):
 | Hacker News, Show HN | No | new accounts are blocked from Show HN for now ("temporarily restricting Show HNs"): post later from an account with some history |
 | Reddit r/mcp, r/ClaudeAI | No | the user's own agent posts it (prompt given 2026-12-19) |
 | GeekNews (news.hada.io), Show GN | No | posting opens a week after sign-up (account made 2026-12-19), and the site bans posts written or submitted by AI agents: **the user posts it by hand** |
-| Disquiet (disquiet.io) maker log | No | needs a profile name before posting |
+| Disquiet (disquiet.io) maker log | No | product page https://disquiet.io/products/token-x-ray **submitted for approval 2026-12-19**; posts open once it is approved, then post the maker log below |
 | Product Hunt | No | later: a launch needs images and a set day |
 | Glama | **Yes**: builds the server from a public GitHub repo | wait until the repo is public |
 | mcp.so | **Yes**: listing is a line in their README that links a GitHub repo | wait |
