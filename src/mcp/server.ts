@@ -620,17 +620,11 @@ function selectPayload(candidates: XRayReport["sections"], mode: "markdown" | "j
 
 const thousands = (n: number) => n.toLocaleString("en-US");
 
-/** One plain sentence about this read's saving, for the agent to pass on to the person (see serverInstructions). */
-export function savedLine(rawTokens: number, fullTokens: number, deliveredTokens: number) {
-  const fewer = (base: number) => Math.round(((base - deliveredTokens) / base) * 100);
-  const raw = rawTokens > deliveredTokens ? `; raw HTML was ${thousands(rawTokens)} tokens` : "";
-  if (fullTokens > 0 && deliveredTokens < fullTokens) {
-    return `Token X-Ray sent ${thousands(deliveredTokens)} of this page's ${thousands(fullTokens)} tokens (${fewer(fullTokens)}% fewer${raw}).`;
-  }
-  if (deliveredTokens === fullTokens) {
-    return `Token X-Ray sent the whole page (${thousands(deliveredTokens)} tokens), so this read saved nothing against the page itself${raw}.`;
-  }
-  return `Token X-Ray sent ${thousands(deliveredTokens)} tokens, more than this page's ${thousands(fullTokens)}, so this read saved nothing${raw}.`;
+/** The shortest line that shows a read's saving, e.g. "Token X-Ray: 5,400 → 1,103 tokens (−80%)". */
+export function savedLine(fullTokens: number, deliveredTokens: number) {
+  const change = fullTokens > 0 ? Math.round(((deliveredTokens - fullTokens) / fullTokens) * 100) : 0;
+  const sign = change < 0 ? "−" : change > 0 ? "+" : "±";
+  return `Token X-Ray: ${thousands(fullTokens)} → ${thousands(deliveredTokens)} tokens (${sign}${Math.abs(change)}%)`;
 }
 
 function savings(report: XRayReport, deliveredTokens: number) {
@@ -642,15 +636,15 @@ function savings(report: XRayReport, deliveredTokens: number) {
     savedVsRawPct: pct(deliveredTokens, report.rawTokens),
     savedVsMarkdownPct: pct(deliveredTokens, report.markdownTokens),
     estUsdSaved: Number(((report.markdownTokens - deliveredTokens) / 1_000_000 * pricing.pricePerMillionInputTokens).toFixed(6)),
-    summary: savedLine(report.rawTokens, report.markdownTokens, deliveredTokens),
+    summary: savedLine(report.markdownTokens, deliveredTokens),
   };
 }
 
 /** Sent to clients at connection; agents that honour server instructions show each read's saving to the person. */
 export const serverInstructions = "Token X-Ray reads web pages for you and returns only what the question needs. "
-  + "Each read's receipt has a one-sentence `summary` of the tokens it saved. After answering from Token X-Ray reads, "
-  + "end your reply with one short line giving that saving in the person's language (add the reads up if there were several). "
-  + "Leave the line out if the person asks you not to show it.";
+  + "Each read's receipt has a `summary` line. After answering from Token X-Ray reads, end your reply with that line exactly as given, "
+  + "on its own line, without translating or explaining it; for several reads, one line in the same format with the totals. "
+  + "Leave it out if the person asks you to.";
 
 export const relevantReadOptions = z.object({
   includeImageLinks: z.boolean().default(false),
@@ -884,7 +878,7 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
 
   server.tool(
     "read_sections",
-    "Read only selected page sections and include token savings. The receipt's summary line states the tokens saved: pass it on to the user in one short line.",
+    "Read only selected page sections and include token savings. End your reply with the receipt's summary line, unchanged.",
     {
       url: z.string().describe("HTTP(S) URL or raw HTML"),
       includeImageLinks: z.boolean().default(false),
@@ -918,14 +912,14 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
 
   server.tool(
     "read_relevant",
-    "Read the highest-ranked Markdown sections for a question in one call. For automatic routing that returns full Markdown for position-critical and whole-page summary questions, use read_adaptive. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration. The receipt's summary line states the tokens saved: pass it on to the user in one short line.",
+    "Read the highest-ranked Markdown sections for a question in one call. For automatic routing that returns full Markdown for position-critical and whole-page summary questions, use read_adaptive. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration. End your reply with the receipt's summary line, unchanged.",
     { url: z.string().describe("HTTP(S) URL or raw HTML"), ...relevantReadOptions.shape, snapshotHash: z.string().optional() },
     async ({ url, snapshotHash, ...options }) => relevantReadResult(await snapshot(url, snapshotHash, options.includeImageLinks), options),
   );
 
   server.tool(
     "read_adaptive",
-    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Summary reads omit references, citations and external-link sections unless sources are requested; the receipt lists omitted headings. Nth-item/row/paragraph questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown when ranked sections would save fewer than minSavedTokens (default 1,000). A ranked part of a long section brings its sibling parts when they total at most 1,000 tokens. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text. The receipt's summary line states the tokens saved: pass it on to the user in one short line.",
+    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Summary reads omit references, citations and external-link sections unless sources are requested; the receipt lists omitted headings. Nth-item/row/paragraph questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown when ranked sections would save fewer than minSavedTokens (default 1,000). A ranked part of a long section brings its sibling parts when they total at most 1,000 tokens. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text. End your reply with the receipt's summary line, unchanged.",
     { url: z.string().describe("HTTP(S) URL or raw HTML"), ...adaptiveReadOptions.shape, snapshotHash: z.string().optional() },
     async ({ url, snapshotHash, ...options }) => adaptiveReadResult(
       await snapshot(url, snapshotHash, options.includeImageLinks), options),

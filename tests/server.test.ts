@@ -60,14 +60,14 @@ describe("section tools", () => {
     const content = read.content as { text: string }[];
     const receipt = JSON.parse(content[1].text);
     expect(receipt.deliveredTokens).toBeLessThan(receipt.fullMarkdownTokens);
-    expect(receipt.summary).toBe(savedLine(receipt.rawTokens, receipt.fullMarkdownTokens, receipt.deliveredTokens));
-    expect(receipt.summary).toMatch(/^Token X-Ray sent [\d,]+ of this page's [\d,]+ tokens \(\d+% fewer/);
+    expect(receipt.summary).toBe(savedLine(receipt.fullMarkdownTokens, receipt.deliveredTokens));
+    expect(receipt.summary).toMatch(/^Token X-Ray: [\d,]+ → [\d,]+ tokens \(−\d+%\)$/);
   });
 
-  it("words the saving line for partial and whole-page reads", () => {
-    expect(savedLine(34_229, 5_400, 1_103)).toBe("Token X-Ray sent 1,103 of this page's 5,400 tokens (80% fewer; raw HTML was 34,229 tokens).");
-    expect(savedLine(9_000, 2_000, 2_000)).toBe("Token X-Ray sent the whole page (2,000 tokens), so this read saved nothing against the page itself; raw HTML was 9,000 tokens.");
-    expect(savedLine(100, 100, 120)).toBe("Token X-Ray sent 120 tokens, more than this page's 100, so this read saved nothing.");
+  it("keeps the saving line short", () => {
+    expect(savedLine(5_400, 1_103)).toBe("Token X-Ray: 5,400 → 1,103 tokens (−80%)");
+    expect(savedLine(2_000, 2_000)).toBe("Token X-Ray: 2,000 → 2,000 tokens (±0%)");
+    expect(savedLine(100, 120)).toBe("Token X-Ray: 100 → 120 tokens (+20%)");
   });
 
   it("finds formatted headings by their visible text", async () => {
