@@ -17,8 +17,8 @@ Facts used below (keep them in step with the site):
 | Channel | Public repo needed? | Status |
 |---|---|---|
 | Official MCP Registry (feeds GitHub's MCP Registry and other directories) | No: remote-only entry under `io.github.won-topiaa` | `server.json` ready; publish with `mcp-publisher` |
-| Dify GitHub Discussions, Show and tell | No | post below |
-| Flowise GitHub Discussions, Show and tell | No | post below |
+| Dify GitHub Discussions, Show and tell | No | **posted 2026-12-19**: https://github.com/langgenius/dify/discussions/48918 |
+| Flowise GitHub Discussions, Show and tell | No | GitHub refuses new discussions from outside accounts (FORBIDDEN, every category): post in their Discord instead |
 | n8n community forum, "Built with n8n" | No | post below; needs a forum account |
 | Hacker News, Show HN | No | post below; needs an HN account |
 | Reddit r/mcp, r/ClaudeAI | No | post below; needs a Reddit account with some history (new accounts are often filtered) |
