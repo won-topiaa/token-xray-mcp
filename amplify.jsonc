@@ -3,6 +3,7 @@
   "routes": {
     "/dashboard": { "to": "/dashboard.html" },
     "/start": { "to": "/start.html" },
+    "/connect": { "to": "/start.html" },
     "/privacy": { "to": "/privacy.html" },
     "/terms": { "to": "/terms.html" }
   },

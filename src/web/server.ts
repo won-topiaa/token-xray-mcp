@@ -325,6 +325,7 @@ const types: Record<string, string> = {
 
 /** Local development only: on Amplify the static directory is served by the CDN. */
 async function serveStatic(root: string, path: string, res: ServerResponse) {
+  if (path === "/connect") path = "/start";
   // Like the deployed routes: /dashboard and /start are served from their .html files.
   const file = normalize(join(root, path.endsWith("/") ? `${path}index.html` : extname(path) ? path : `${path}.html`));
   if (!file.startsWith(root + sep) && file !== root) throw new HttpError(404, "Not found");

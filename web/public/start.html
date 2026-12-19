@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Token X-Ray — beta start guide</title>
-  <meta name="robots" content="noindex">
+  <title>Token X-Ray — connect in three minutes</title>
+  <meta name="description" content="Connect Token X-Ray, a remote MCP server that sends your agent only the part of a docs page it needs, to Claude Code, Cursor, Dify, n8n or Flowise. One URL, no install, no account.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -23,7 +23,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow" data-i18n="start.eyebrow">For beta testers</p>
+      <p class="eyebrow" data-i18n="start.eyebrow">Free public beta · no account</p>
       <h1 data-i18n="start.h1">Connected in three minutes</h1>
       <p class="lede" data-i18n="start.lede">Token X-Ray is a remote MCP server. Add the address below to your AI tool: there is nothing to install and no account to make.</p>
     </section>
@@ -43,6 +43,9 @@
               <button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" data-i18n="tab.claude">Claude Code</button>
               <button type="button" role="tab" id="tab-cursor" aria-controls="panel-cursor" data-i18n="tab.cursor">Cursor</button>
               <button type="button" role="tab" id="tab-app" aria-controls="panel-app" data-i18n="tab.app">Claude app</button>
+              <button type="button" role="tab" id="tab-dify" aria-controls="panel-dify" data-i18n="tab.dify">Dify</button>
+              <button type="button" role="tab" id="tab-n8n" aria-controls="panel-n8n" data-i18n="tab.n8n">n8n</button>
+              <button type="button" role="tab" id="tab-flowise" aria-controls="panel-flowise" data-i18n="tab.flowise">Flowise</button>
               <button type="button" role="tab" id="tab-other" aria-controls="panel-other" data-i18n="tab.other">Other tools</button>
             </div>
             <div role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
@@ -56,6 +59,16 @@
             </div>
             <div role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
               <p data-i18n-html="start.app.b">In the Claude app (desktop or web), open Settings → Connectors → <strong>Add custom connector</strong>. Name it <strong>token-xray</strong> and paste the server address above. Custom connectors depend on your plan.</p>
+            </div>
+            <div role="tabpanel" id="panel-dify" aria-labelledby="tab-dify" hidden>
+              <p data-i18n-html="start.dify.b">In Dify, open <strong>Tools → MCP → Add MCP Server (HTTP)</strong>. Paste the server address, name it <strong>Token X-Ray</strong> and use <strong>token-xray</strong> as the server ID. Its tools then show up in your agents and workflows.</p>
+            </div>
+            <div role="tabpanel" id="panel-n8n" aria-labelledby="tab-n8n" hidden>
+              <p data-i18n-html="start.n8n.b">Add an <strong>AI Agent</strong> node, then attach an <strong>MCP Client Tool</strong> to it. Choose the <strong>HTTP Streamable</strong> transport, paste the server address as the endpoint, and leave authentication at None. The server keeps no sessions, so every call stands on its own.</p>
+            </div>
+            <div role="tabpanel" id="panel-flowise" aria-labelledby="tab-flowise" hidden>
+              <p data-i18n-html="start.flowise.b">Add a <strong>Custom MCP</strong> tool to your agent and paste this as its MCP server config:</p>
+              <div class="copy"><pre id="cmd-flowise"></pre><button type="button" data-copy="cmd-flowise" data-i18n="copy">Copy</button></div>
             </div>
             <div role="tabpanel" id="panel-other" aria-labelledby="tab-other" hidden>
               <p data-i18n="start.other.b">In any other MCP client, add a remote (HTTP) server with this configuration:</p>
@@ -74,13 +87,13 @@
         <li>
           <div>
             <h2 data-i18n="start.s3.t">See what was saved</h2>
-            <p data-i18n-html="start.s3.b">The <a href="/dashboard">live usage</a> page adds up the tokens all beta testers saved. Only numbers are kept, never who read what.</p>
+            <p data-i18n-html="start.s3.b">The <a href="/dashboard">live usage</a> page adds up the tokens everyone saved. Only numbers are kept, never who read what.</p>
           </div>
         </li>
         <li>
           <div>
             <h2 data-i18n="start.s4.t">Tell me how it went</h2>
-            <p data-i18n="start.s4.b">Reply to the email that brought you here with what worked and what did not. It helps a lot.</p>
+            <p data-i18n="start.s4.b">Send what worked and what did not through the Contact link at the bottom of the page. It helps a lot.</p>
           </div>
         </li>
       </ol>
@@ -93,6 +106,7 @@
         <li data-i18n="start.n2">Pages that are drawn by JavaScript may show little content.</li>
         <li data-i18n-html="start.n3">Tools: <code>inspect_outline</code> (outline), <code>read_adaptive</code> (read for a question), <code>read_sections</code>, <code>read_relevant</code>, <code>rank_pages</code> (pick among pages).</li>
         <li data-i18n="start.n4">Up to 120 requests a minute per address.</li>
+        <li data-i18n-html="start.n6">Building a support or docs bot? Tell it in its instructions to read your help-center pages with token-xray’s <code>read_adaptive</code> before answering.</li>
         <li data-i18n-html="start.n5">Using the beta means you agree to the <a href="/terms">terms of use</a>. Only send pages you are allowed to read, and nothing with personal information in it.</li>
       </ul>
     </section>

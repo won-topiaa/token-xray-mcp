@@ -8,6 +8,7 @@ document.getElementById("endpoint").textContent = endpoint;
 document.getElementById("cmd-claude").textContent = `claude mcp add --transport http token-xray ${endpoint}`;
 document.getElementById("cmd-cursor").textContent = JSON.stringify({ mcpServers: { "token-xray": { url: endpoint } } }, null, 2);
 document.getElementById("cmd-json").textContent = config;
+document.getElementById("cmd-flowise").textContent = JSON.stringify({ url: endpoint }, null, 2);
 
 // Tool tabs: arrow keys move between them, as in any tab list.
 const tabs = [...document.querySelectorAll('[role="tab"]')];

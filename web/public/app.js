@@ -193,7 +193,7 @@ const guide = setupGuide("home", [
   { key: "guide.home.1" },
   { key: "guide.home.2", target: "#samples" },
   { key: "guide.home.3", target: "#compare" },
-  { key: "guide.home.4", target: "#beta" },
+  { key: "guide.home.4", target: ".hero .btn.secondary" },
 ]);
 
 setupSwitch("home.title", () => {
