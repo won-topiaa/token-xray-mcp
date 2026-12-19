@@ -2,7 +2,9 @@
   "name": "token-xray",
   "routes": {
     "/dashboard": { "to": "/dashboard.html" },
-    "/start": { "to": "/start.html" }
+    "/start": { "to": "/start.html" },
+    "/privacy": { "to": "/privacy.html" },
+    "/terms": { "to": "/terms.html" }
   },
   "env": {
     "production": {},

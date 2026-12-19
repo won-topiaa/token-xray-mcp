@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token X-Ray — 개인정보 처리방침</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">✕</span><span class="name">Token X-Ray</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#try" class="hide-sm" data-i18n="nav.try">Try it</a>
+        <a href="/dashboard" data-i18n="nav.dashboard">Live usage</a>
+        <a href="/#beta" class="cta" data-i18n="nav.beta">Join the beta</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Korean is the governing text. Keep both versions and CONSENT_VERSION (src/web/beta.ts) in step. -->
+    <article class="card doc" data-doc="ko" lang="ko">
+      <h1>개인정보 처리방침</h1>
+      <p class="muted">시행일: 2026년 12월 19일</p>
+      <p>Token X-Ray(이하 “서비스”)의 운영자(wontopia, 이하 “운영자”)는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 빠르게 처리하기 위해 다음과 같이 개인정보 처리방침을 둡니다.</p>
+
+      <h2>1. 처리하는 개인정보, 목적, 보유 기간</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>구분</th><th>항목</th><th>목적</th><th>보유 기간</th></tr></thead>
+        <tbody>
+          <tr><td>베타 신청 (동의)</td><td>이메일(필수), 사용 용도(선택), 화면 언어, 신청·수정·발송 시각, 동의한 안내문 버전</td><td>베타 연결 링크와 사용법 발송, 베타 관련 문의 답변과 공지</td><td>베타 종료 후 30일 안에 파기. 삭제를 요청하면 지체 없이 파기</td></tr>
+          <tr><td>접속 기록 (자동 생성)</td><td>IP 주소, 접속 국가, 브라우저 정보, 요청 주소, 응답 결과, 시각</td><td>서비스 보안, 오류 확인, 부정 이용 방지</td><td>전체 요청의 약 5%만 표본으로 남으며 7일 뒤 자동 삭제</td></tr>
+          <tr><td>요청 수 제한 (자동 생성)</td><td>IP 주소</td><td>1분당 요청 수 제한(과부하·남용 방지)</td><td>서버 메모리에만 잠시 두며 저장하지 않음. 서버가 다시 시작되면 사라짐</td></tr>
+        </tbody>
+      </table></div>
+      <p>서비스는 회원가입이 없으며 위 항목 외의 개인정보를 수집하지 않습니다.</p>
+      <ul>
+        <li>공개 사용량 페이지(/dashboard)는 날짜별 호출 수와 토큰 수 같은 숫자만 남기며, 누가 어떤 페이지를 읽었는지는 기록하지 않습니다.</li>
+        <li>분석 기능과 MCP 서버에 넣은 주소(URL)와 질문은 분석에만 쓰고 저장하지 않습니다. 같은 페이지를 반복해서 가져오지 않도록 분석 결과를 서버 메모리에 최대 5분 동안 둡니다. 개인정보가 담긴 주소나 질문은 넣지 마세요.</li>
+      </ul>
+
+      <h2>2. 개인정보의 제3자 제공</h2>
+      <p>운영자는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 특별한 규정이 있거나 수사기관이 법령에 정한 절차에 따라 요구하는 경우는 예외로 합니다.</p>
+
+      <h2>3. 처리 위탁과 국외 이전</h2>
+      <p>서비스는 클라우드 서버에서 운영되므로 아래와 같이 개인정보 처리(보관)를 위탁하며, 이 과정에서 개인정보가 국외로 이전됩니다.</p>
+      <div class="table-scroll"><table>
+        <tbody>
+          <tr><th>이전받는 자(수탁자)</th><td>Amazon Web Services, Inc. (연락처: <a href="https://aws.amazon.com/contact-us/">aws.amazon.com/contact-us</a>)</td></tr>
+          <tr><th>이전 국가</th><td>호주 (AWS 아시아 태평양 시드니 리전)</td></tr>
+          <tr><th>이전 시기와 방법</th><td>베타 신청 또는 서비스 접속 시, 암호화된 네트워크(HTTPS)로 전송</td></tr>
+          <tr><th>이전 항목</th><td>1번 표의 베타 신청 정보와 접속 기록</td></tr>
+          <tr><th>이용 목적</th><td>서버와 저장소 운영(클라우드 호스팅)</td></tr>
+          <tr><th>보유 기간</th><td>1번 표의 보유 기간과 같음</td></tr>
+          <tr><th>거부 방법과 효과</th><td>베타 신청을 하지 않으면 신청 정보는 이전되지 않습니다. 접속 기록은 서비스 제공에 꼭 필요하므로, 원하지 않으시면 서비스를 이용하지 않으시면 됩니다.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>4. 개인정보의 파기 절차와 방법</h2>
+      <p>보유 기간이 끝나거나 처리 목적을 이루면 지체 없이 파기합니다. 전자 파일은 복구할 수 없도록 저장소에서 삭제하며, 개인정보를 종이로 출력하거나 보관하지 않습니다.</p>
+
+      <h2>5. 이용자의 권리와 행사 방법</h2>
+      <p>이용자는 언제든지 자신의 개인정보 열람, 정정, 삭제, 처리 정지를 요구하고 동의를 철회할 수 있습니다. 아래 보호책임자 이메일로 요청해 주세요. 신청한 이메일 주소에서 보내 주시면 그것으로 본인을 확인하며, 요청을 받은 날부터 10일 안에 처리하고 결과를 알려 드립니다. 법정대리인이나 위임을 받은 사람도 요청할 수 있습니다.</p>
+
+      <h2>6. 안전성 확보 조치</h2>
+      <ul>
+        <li>베타 신청 정보는 외부에 공개되지 않는 저장소에 보관하며, 운영자 계정만 접근할 수 있습니다.</li>
+        <li>모든 전송 구간은 HTTPS로 암호화하며, 저장된 데이터도 암호화(AES-256)합니다.</li>
+        <li>이메일 주소는 서버 기록(로그)에 남기지 않으며, 저장 파일의 이름도 주소를 알아볼 수 없는 값(해시)으로 만듭니다.</li>
+      </ul>
+
+      <h2>7. 쿠키 등 자동 수집 장치</h2>
+      <p>서비스는 쿠키와 광고·분석용 추적 도구를 쓰지 않습니다. 브라우저 저장소(localStorage)에 화면 언어와 사용법 안내를 이미 봤는지만 저장하며, 이 값은 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 지워집니다.</p>
+
+      <h2>8. 만 14세 미만 아동</h2>
+      <p>만 14세 미만 아동의 베타 신청은 받지 않습니다. 만 14세 미만 아동의 정보가 수집된 것을 알게 되면 지체 없이 파기합니다.</p>
+
+      <h2>9. 개인정보 보호책임자</h2>
+      <p>개인정보 보호책임자: 운영자(wontopia)<br>이메일: <a href="mailto:yangjoodol1@gmail.com">yangjoodol1@gmail.com</a></p>
+
+      <h2>10. 권익 침해 구제 방법</h2>
+      <p>개인정보 침해로 상담이나 구제가 필요하시면 아래 기관에 문의하실 수 있습니다.</p>
+      <ul>
+        <li>개인정보분쟁조정위원회: 1833-6972 (<a href="https://www.kopico.go.kr">www.kopico.go.kr</a>)</li>
+        <li>개인정보침해신고센터: 국번 없이 118 (<a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a>)</li>
+        <li>대검찰청: 국번 없이 1301 (<a href="https://www.spo.go.kr">www.spo.go.kr</a>)</li>
+        <li>경찰청: 국번 없이 182 (<a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a>)</li>
+      </ul>
+
+      <h2>11. 처리방침의 변경</h2>
+      <p>이 처리방침이 바뀌면 시행 7일 전부터 이 페이지에 알리고, 중요한 변경은 베타 신청자에게 이메일로도 알립니다. 영문본과 내용이 다를 경우 국문본이 우선합니다.</p>
+    </article>
+
+    <article class="card doc" data-doc="en" lang="en" hidden>
+      <h1>Privacy policy</h1>
+      <p class="muted">Effective 19 December 2026</p>
+      <p>Token X-Ray (the “service”) is run by an individual operator, wontopia (the “operator”). This policy explains what personal information the service handles and why, as required by the Korean Personal Information Protection Act.</p>
+
+      <h2>1. What is handled, why, and for how long</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>When</th><th>What</th><th>Why</th><th>Kept for</th></tr></thead>
+        <tbody>
+          <tr><td>Beta sign-up (consent)</td><td>Email (required), what you will use it for (optional), page language, sign-up, update and invite times, the version of the notice you agreed to</td><td>To send you the beta link and how-to, and to answer you or tell you about the beta</td><td>Deleted within 30 days after the beta ends, or without delay when you ask</td></tr>
+          <tr><td>Access logs (automatic)</td><td>IP address, country, browser details, requested path, response, time</td><td>Security, fixing errors, preventing abuse</td><td>About 5% of requests are sampled; deleted automatically after 7 days</td></tr>
+          <tr><td>Rate limiting (automatic)</td><td>IP address</td><td>Limiting requests per minute (overload and abuse)</td><td>Held only in server memory, never stored; gone when the server restarts</td></tr>
+        </tbody>
+      </table></div>
+      <p>There are no accounts, and nothing beyond the above is collected.</p>
+      <ul>
+        <li>The public usage page (/dashboard) keeps only numbers, such as calls and tokens per day, never who read what.</li>
+        <li>URLs and questions sent to the analyzer or the MCP server are used only to answer and are not stored. Results are held in server memory for up to 5 minutes so the same page is not fetched twice. Please do not send URLs or questions that contain personal information.</li>
+      </ul>
+
+      <h2>2. Sharing with third parties</h2>
+      <p>Your information is not given to anyone else, except where a law specifically requires it or an authority asks under a procedure set by law.</p>
+
+      <h2>3. Processors and transfer abroad</h2>
+      <p>The service runs on cloud servers, so storage is entrusted to the processor below, and your information is transferred outside Korea.</p>
+      <div class="table-scroll"><table>
+        <tbody>
+          <tr><th>Recipient (processor)</th><td>Amazon Web Services, Inc. (contact: <a href="https://aws.amazon.com/contact-us/">aws.amazon.com/contact-us</a>)</td></tr>
+          <tr><th>Country</th><td>Australia (AWS Asia Pacific, Sydney region)</td></tr>
+          <tr><th>When and how</th><td>When you sign up or use the service, over an encrypted connection (HTTPS)</td></tr>
+          <tr><th>What</th><td>The beta sign-up details and access logs in section 1</td></tr>
+          <tr><th>Purpose</th><td>Running the servers and storage (cloud hosting)</td></tr>
+          <tr><th>Kept for</th><td>As in section 1</td></tr>
+          <tr><th>How to refuse</th><td>If you do not sign up, no sign-up details are transferred. Access logs are needed to serve any request; if you do not want them, please do not use the service.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>4. Deletion</h2>
+      <p>Information is deleted without delay when its period ends or its purpose is met. Files are deleted from storage so they cannot be recovered; nothing is printed or kept on paper.</p>
+
+      <h2>5. Your rights</h2>
+      <p>You may at any time ask to see, correct or delete your information, ask that it no longer be processed, or withdraw your consent. Email the contact below; a message from the address you signed up with is enough to confirm it is you. Requests are handled within 10 days. A legal representative or someone you authorise may ask on your behalf.</p>
+      <p>If you are in the EU or UK: sign-ups rely on your consent and access logs on legitimate interests (security). You may also complain to your local data protection authority.</p>
+
+      <h2>6. Security</h2>
+      <ul>
+        <li>Sign-ups are kept in private storage that only the operator's account can reach.</li>
+        <li>All traffic uses HTTPS, and stored data is encrypted (AES-256).</li>
+        <li>Email addresses are never written to server logs, and stored files are named with a hash that does not reveal the address.</li>
+      </ul>
+
+      <h2>7. Cookies and similar technologies</h2>
+      <p>The service uses no cookies and no advertising or analytics trackers. Your browser's local storage keeps only your language and whether you have seen the how-to guide; these are never sent to the server. Clearing the site's data in your browser removes them.</p>
+
+      <h2>8. Children</h2>
+      <p>People under 14 may not sign up for the beta. If we learn that a child under 14 signed up, the information is deleted without delay.</p>
+
+      <h2>9. Contact (privacy officer)</h2>
+      <p>Privacy officer: the operator (wontopia)<br>Email: <a href="mailto:yangjoodol1@gmail.com">yangjoodol1@gmail.com</a></p>
+
+      <h2>10. Remedies in Korea</h2>
+      <ul>
+        <li>Personal Information Dispute Mediation Committee: +82 1833-6972 (<a href="https://www.kopico.go.kr">www.kopico.go.kr</a>)</li>
+        <li>Personal Information Infringement Report Center: 118 in Korea (<a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a>)</li>
+        <li>Supreme Prosecutors' Office: 1301 in Korea (<a href="https://www.spo.go.kr">www.spo.go.kr</a>)</li>
+        <li>Korean National Police Agency: 182 in Korea (<a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a>)</li>
+      </ul>
+
+      <h2>11. Changes</h2>
+      <p>Changes are posted on this page at least 7 days before they take effect; important ones are also emailed to beta sign-ups. If this English text and the Korean text differ, the Korean text prevails.</p>
+    </article>
+  </main>
+
+  <footer class="wrap foot">
+    <p class="legal"><a href="/privacy"><strong data-i18n="foot.privacy">Privacy policy</strong></a><a href="/terms" data-i18n="foot.terms">Terms of use</a><a href="mailto:yangjoodol1@gmail.com" data-i18n="foot.contact">Contact</a></p>
+    <p data-i18n="foot.tm">Claude is a trademark of Anthropic; Cursor of Anysphere; AWS and Amplify of Amazon.com, Inc. or its affiliates. Token X-Ray is an independent beta and is not affiliated with or endorsed by them.</p>
+  </footer>
+  <script src="/legal.js" type="module"></script>
+</body>
+</html>

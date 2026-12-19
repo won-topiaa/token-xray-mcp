@@ -14,9 +14,14 @@ export interface BetaSignup {
   createdAt: string;
   updatedAt: string;
   invitedAt?: string;
+  /** Effective date of the collection notice the person agreed to (see web/public/privacy.html). */
+  consent?: string;
 }
 
-export type NewSignup = Pick<BetaSignup, "email" | "use" | "lang">;
+export type NewSignup = Pick<BetaSignup, "email" | "use" | "lang"> & { consent?: string };
+
+/** Bump with the date whenever the notice beside the sign-up form or the privacy policy changes. */
+export const CONSENT_VERSION = "2026-12-19";
 
 export interface BetaStore {
   save(signup: NewSignup, now?: Date): Promise<"new" | "updated">;

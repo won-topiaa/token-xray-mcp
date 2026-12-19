@@ -120,7 +120,17 @@
               <textarea id="beta-use" maxlength="500" data-i18n-placeholder="beta.usePh" placeholder="e.g. our internal API docs, read through Claude Code"></textarea>
             </label>
             <label class="hp" aria-hidden="true">Website <input id="beta-website" type="text" tabindex="-1" autocomplete="off"></label>
-            <label class="check"><input id="beta-consent" type="checkbox"> <span data-i18n="beta.consent">Store my email to send me the beta link. It is used for nothing else and deleted whenever I ask.</span></label>
+            <div class="consent-box" role="group" aria-labelledby="consent-title">
+              <p class="consent-title" id="consent-title" data-i18n="beta.noticeTitle">Collection and use of personal information</p>
+              <ul>
+                <li data-i18n-html="beta.n.items"><strong>What</strong>Email (required), what you will use it for (optional), page language</li>
+                <li data-i18n-html="beta.n.purpose"><strong>Why</strong>To send you the beta link and how-to, and to answer you about the beta</li>
+                <li data-i18n-html="beta.n.keep"><strong>How long</strong>Deleted within 30 days after the beta ends, or right away when you ask</li>
+                <li data-i18n-html="beta.n.where"><strong>Where</strong>Stored with Amazon Web Services in Sydney, Australia (a transfer abroad)</li>
+                <li data-i18n-html="beta.n.refuse"><strong>Saying no</strong>You may decline; you just won't receive the beta link. Details: <a href="/privacy">privacy policy</a></li>
+              </ul>
+              <label class="check"><input id="beta-consent" type="checkbox" required> <span data-i18n="beta.consent">I am 14 or older and agree to my personal information being collected and used as described above.</span></label>
+            </div>
             <button id="beta-submit" type="submit" data-i18n="beta.submit">Sign up</button>
             <p id="beta-status" class="status" role="status" aria-live="polite"></p>
           </form>
@@ -136,6 +146,8 @@
 
   <footer class="wrap foot">
     <p data-i18n-html="home.foot">Token counts use the <code>o200k_base</code> tokenizer; dollar figures use the input price in <code>config/pricing.json</code>. Pages are fetched as static HTML: no JavaScript rendering.</p>
+    <p class="legal"><a href="/privacy"><strong data-i18n="foot.privacy">Privacy policy</strong></a><a href="/terms" data-i18n="foot.terms">Terms of use</a><a href="mailto:yangjoodol1@gmail.com" data-i18n="foot.contact">Contact</a></p>
+    <p data-i18n="foot.tm">Claude is a trademark of Anthropic; Cursor of Anysphere; AWS and Amplify of Amazon.com, Inc. or its affiliates. Token X-Ray is an independent beta and is not affiliated with or endorsed by them.</p>
   </footer>
   <script src="/app.js" type="module"></script>
 </body>

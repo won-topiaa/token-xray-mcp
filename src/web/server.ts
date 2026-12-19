@@ -8,7 +8,7 @@ import pricing from "../../config/pricing.json" with { type: "json" };
 import { analyze, countTokens, type AnalyzeOptions, type XRayReport } from "../core/analyzer.js";
 import { BlockedAddressError } from "../core/guard.js";
 import { createServer as createMcpServer } from "../mcp/server.js";
-import { betaStoreFromEnv, cleanNote, normaliseEmail, type BetaStore } from "./beta.js";
+import { betaStoreFromEnv, cleanNote, CONSENT_VERSION, normaliseEmail, type BetaStore } from "./beta.js";
 import { readTools, today, usageStoreFromEnv, usageSummary, type UsageCounts, type UsageStore } from "./usage.js";
 
 // The hosted app only ever reads public pages: no rendering, no credentials, no private addresses.
@@ -261,7 +261,7 @@ async function handleBeta(req: IncomingMessage, res: ServerResponse) {
   const use = cleanNote(body?.use);
   const lang = body?.lang === "ko" ? "ko" : "en";
   try {
-    await betaStore.save({ email, use, lang });
+    await betaStore.save({ email, use, lang, consent: CONSENT_VERSION });
   } catch (error) {
     // Never log the address itself.
     console.error(JSON.stringify({ beta: "save failed", error: error instanceof Error ? error.name : "unknown" }));

@@ -59,6 +59,10 @@ function invite(row: BetaSignup) {
     "써 보시고 불편한 점이나 좋았던 점을 이 메일에 답장으로 알려 주시면 큰 도움이 됩니다.",
     "",
     "감사합니다.",
+    "",
+    "--",
+    "Token X-Ray 베타에 신청하신 분께만 보내는 안내 메일입니다. 신청 정보 삭제를 원하시면 이 메일에 답장해 주세요.",
+    `개인정보 처리방침: ${site ?? "<site>"}/privacy · 이용약관: ${site ?? "<site>"}/terms`,
   ] : [
     "Subject: Your Token X-Ray beta link",
     "",
@@ -71,6 +75,10 @@ function invite(row: BetaSignup) {
     "Replies to this email with anything that worked or didn't are very welcome.",
     "",
     "Thanks!",
+    "",
+    "--",
+    "You are getting this because you signed up for the Token X-Ray beta. Reply to this email to have your details deleted.",
+    `Privacy policy: ${site ?? "<site>"}/privacy · Terms: ${site ?? "<site>"}/terms`,
   ];
 }
 

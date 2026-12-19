@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { analyze, fetchHtml } from "../src/core/analyzer.js";
 import { assertPublicUrl, isPrivateAddress } from "../src/core/guard.js";
 import { DeleteObjectCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
-import { cleanNote, MemoryBetaStore, normaliseEmail, S3BetaStore, signupKey } from "../src/web/beta.js";
+import { cleanNote, CONSENT_VERSION, MemoryBetaStore, normaliseEmail, S3BetaStore, signupKey } from "../src/web/beta.js";
 import { clientAddress, createWebServer, mcpUsage, rateLimiter, setBetaStore, setUsageStore, xray } from "../src/web/server.js";
 import { MemoryUsageStore, S3UsageStore, usageSummary } from "../src/web/usage.js";
 
@@ -196,7 +196,7 @@ describe("web API", () => {
       expect((await post({ email: "eve@example.com", consent: true })).status).toBe(429);
       const rows = await store.list();
       expect(rows).toHaveLength(1);
-      expect(rows[0]).toMatchObject({ email: "ada@example.com", use: "", lang: "en" });
+      expect(rows[0]).toMatchObject({ email: "ada@example.com", use: "", lang: "en", consent: CONSENT_VERSION });
       setBetaStore(new MemoryBetaStore());
     });
   });
