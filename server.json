@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.won-topiaa/token-xray",
+  "title": "Token X-Ray",
+  "description": "Reads docs pages for agents: an outline first, then only the sections that answer the question.",
+  "version": "1.0.0",
+  "websiteUrl": "https://token-xray.amplify.app/connect?lang=en",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://token-xray.amplify.app/mcp" }
+  ]
+}
