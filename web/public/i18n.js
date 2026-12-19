@@ -330,6 +330,8 @@ const fromUrl = new URLSearchParams(location.search).get("lang");
 export let lang = supported(fromUrl) ? fromUrl
   : supported(saved) ? saved
   : /^ko\b/i.test(navigator.language ?? "") ? "ko" : "en";
+// A link with ?lang= (such as one shared in an English community) keeps that language on the next pages too.
+if (supported(fromUrl)) { try { localStorage.setItem("lang", fromUrl); } catch { /* private mode */ } }
 
 export function t(key, vars = {}) {
   const template = text[lang][key] ?? text.en[key] ?? key;
