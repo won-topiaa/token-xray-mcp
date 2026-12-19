@@ -19,11 +19,11 @@ Facts used below (keep them in step with the site):
 | Official MCP Registry (feeds GitHub's MCP Registry and other directories) | No: remote-only entry under `io.github.won-topiaa` | **published 2026-12-19**: `io.github.won-topiaa/token-xray` 1.0.0, active. A new version needs a higher `version` in `server.json` |
 | Dify GitHub Discussions, Show and tell | No | **posted 2026-12-19**: https://github.com/langgenius/dify/discussions/48918 |
 | Flowise GitHub Discussions, Show and tell | No | GitHub refuses new discussions from outside accounts (FORBIDDEN, every category): post in their Discord instead |
-| n8n community forum, "Built with n8n" | No | post below; needs a forum account |
-| Hacker News, Show HN | No | post below; needs an HN account |
-| Reddit r/mcp, r/ClaudeAI | No | post below; needs a Reddit account with some history (new accounts are often filtered) |
-| GeekNews (news.hada.io), Show GN | No | post below; needs an account |
-| Disquiet (disquiet.io) maker log | No | post below; needs an account |
+| n8n community forum, "Built with n8n" | No | **posted 2026-12-19**: https://community.n8n.io/t/cut-tokens-when-your-ai-agent-reads-docs-token-x-ray-mcp-server-one-url-no-auth/338056 |
+| Hacker News, Show HN | No | new accounts are blocked from Show HN for now ("temporarily restricting Show HNs"): post later from an account with some history |
+| Reddit r/mcp, r/ClaudeAI | No | the user's own agent posts it (prompt given 2026-12-19) |
+| GeekNews (news.hada.io), Show GN | No | posting opens a week after sign-up (account made 2026-12-19), and the site bans posts written or submitted by AI agents: **the user posts it by hand** |
+| Disquiet (disquiet.io) maker log | No | needs a profile name before posting |
 | Product Hunt | No | later: a launch needs images and a set day |
 | Glama | **Yes**: builds the server from a public GitHub repo | wait until the repo is public |
 | mcp.so | **Yes**: listing is a line in their README that links a GitHub repo | wait |
