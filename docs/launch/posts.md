@@ -16,7 +16,7 @@ Facts used below (keep them in step with the site):
 
 | Channel | Public repo needed? | Status |
 |---|---|---|
-| Official MCP Registry (feeds GitHub's MCP Registry and other directories) | No: remote-only entry under `io.github.won-topiaa` | `server.json` ready; publish with `mcp-publisher` |
+| Official MCP Registry (feeds GitHub's MCP Registry and other directories) | No: remote-only entry under `io.github.won-topiaa` | **published 2026-12-19**: `io.github.won-topiaa/token-xray` 1.0.0, active. A new version needs a higher `version` in `server.json` |
 | Dify GitHub Discussions, Show and tell | No | **posted 2026-12-19**: https://github.com/langgenius/dify/discussions/48918 |
 | Flowise GitHub Discussions, Show and tell | No | GitHub refuses new discussions from outside accounts (FORBIDDEN, every category): post in their Discord instead |
 | n8n community forum, "Built with n8n" | No | post below; needs a forum account |
