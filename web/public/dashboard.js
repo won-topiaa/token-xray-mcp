@@ -52,10 +52,21 @@ function render() {
   const sources = Object.entries(tt.bySource ?? {})
     .filter(([, c]) => c.visits || c.readCalls)
     .sort((a, b) => b[1].readCalls - a[1].readCalls || b[1].visits - a[1].visits);
-  $("source-rows").replaceChildren(...sources.map(([name, c]) => el("tr", {},
-    el("td", { textContent: name }), el("td", { textContent: fmt(c.visits) }), el("td", { textContent: fmt(c.readCalls) }),
-    el("td", { textContent: fmt(Math.max(0, c.baselineMarkdownTokens - c.deliveredTokens)) }))));
-  $("sources").hidden = !sources.length;
+  const sum = key => sources.reduce((n, [, c]) => n + (c[key] ?? 0), 0);
+  // Reads through the plain address (no ?ref=) make up the rest, so the rows add up to the totals above.
+  // Visits are only counted for links that name a channel, so that cell stays empty.
+  const direct = {
+    readCalls: Math.max(0, tt.readCalls - sum("readCalls")),
+    saved: (tt.baselineMarkdownTokens - sum("baselineMarkdownTokens")) - (tt.deliveredTokens - sum("deliveredTokens")),
+  };
+  const row = (name, visits, reads, saved, className = "") => el("tr", { className },
+    el("td", { textContent: name }), el("td", { textContent: visits }), el("td", { textContent: reads }),
+    el("td", { textContent: fmt(Math.max(0, saved)) }));
+  const rows = sources.map(([name, c]) =>
+    row(name, fmt(c.visits), fmt(c.readCalls), c.baselineMarkdownTokens - c.deliveredTokens));
+  if (direct.readCalls) rows.push(row(t("dash.srcDirect"), "–", fmt(direct.readCalls), direct.saved, "direct"));
+  $("source-rows").replaceChildren(...rows);
+  $("sources").hidden = !rows.length;
   $("tiles").hidden = false;
   $("daily").hidden = false;
   $("status").textContent = "";
