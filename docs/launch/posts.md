@@ -17,9 +17,9 @@ Facts used below (keep them in step with the site):
 | Channel | Public repo needed? | Status |
 |---|---|---|
 | Official MCP Registry (feeds GitHub's MCP Registry and other directories) | No: remote-only entry under `io.github.won-topiaa` | **published 2026-12-19**: `io.github.won-topiaa/token-xray` 1.0.0, active. A new version needs a higher `version` in `server.json` |
-| Dify GitHub Discussions, Show and tell | No | **posted 2026-12-19**: https://github.com/langgenius/dify/discussions/48918 |
+| Dify GitHub Discussions, Show and tell | No | **posted 2026-12-19**: https://github.com/langgenius/dify/discussions/48918; second post (rank_pages → read_adaptive pattern, `ref=dify`) **2026-12-21**: https://github.com/langgenius/dify/discussions/49031 |
 | Flowise GitHub Discussions, Show and tell | No | GitHub refuses new discussions from outside accounts (FORBIDDEN, every category): post in their Discord instead |
-| n8n community forum, "Built with n8n" | No | **posted 2026-12-19**: https://community.n8n.io/t/cut-tokens-when-your-ai-agent-reads-docs-token-x-ray-mcp-server-one-url-no-auth/338056 |
+| n8n community forum, "Built with n8n" | No | **posted 2026-12-19**: https://community.n8n.io/t/cut-tokens-when-your-ai-agent-reads-docs-token-x-ray-mcp-server-one-url-no-auth/338056; second post (docs Q&A agent pattern, `ref=n8n`) **2026-12-21**: https://community.n8n.io/t/docs-q-a-agent-pattern-rank-candidate-pages-then-read-only-the-section-that-answers-mcp-client-tool-no-auth/338621 |
 | Hacker News, Show HN | No | new accounts are blocked from Show HN for now ("temporarily restricting Show HNs"): post later from an account with some history |
 | Reddit r/mcp, r/ClaudeAI | No | the user's own agent posts it (prompt given 2026-12-19) |
 | GeekNews (news.hada.io), Show GN | No | posting opens a week after sign-up (account made 2026-12-19), and the site bans posts written or submitted by AI agents: **the user posts it by hand** |
