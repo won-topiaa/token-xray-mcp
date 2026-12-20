@@ -1,5 +1,6 @@
 import { fmt, lang, serverError, setupSwitch, t } from "/i18n.js";
 import { setupGuide } from "/ui.js";
+import "/ref.js";
 
 const $ = id => document.getElementById(id);
 const pct = (part, whole) => whole ? Math.round((1 - part / whole) * 1000) / 10 : 0;

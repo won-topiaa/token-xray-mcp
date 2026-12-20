@@ -169,6 +169,33 @@ describe("web API", () => {
       setUsageStore(new MemoryUsageStore());
     });
 
+    it("splits visits and reads by the channel a link names, with unknown names folded into other", async () => {
+      const store = new MemoryUsageStore();
+      setUsageStore(store);
+      const visit = (ref: unknown) => fetch(`${base}/api/visit`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ref }) });
+      expect((await visit("n8n")).status).toBe(204);
+      await visit("N8N");
+      await visit("my-spam-key");
+      await visit("");
+      const read = await fetch(`${base}/mcp?ref=n8n`, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call",
+          params: { name: "read_adaptive", arguments: { url: html, query: "What is in the test document?" } } }),
+      });
+      expect(read.status).toBe(200);
+      await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+      const t = (await (await fetch(`${base}/api/usage`)).json()).total;
+      expect(Object.keys(t.bySource).sort()).toEqual(["n8n", "other"]);
+      expect(t.bySource.other.visits).toBe(1);
+      const n8n = t.bySource.n8n;
+      expect([n8n.visits, n8n.mcpRequests, n8n.readCalls]).toEqual([2, 1, 1]);
+      expect(n8n.baselineMarkdownTokens).toBe(t.baselineMarkdownTokens);
+      expect(n8n.deliveredTokens).toBe(t.deliveredTokens);
+      setUsageStore(new MemoryUsageStore());
+    });
+
     it("rejects bad input and private targets on the API", async () => {
       const post = (body: unknown) => fetch(`${base}/api/xray`, { method: "POST", body: JSON.stringify(body) });
       expect((await post({ url: "not a url" })).status).toBe(400);

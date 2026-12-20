@@ -39,6 +39,7 @@
       <p>서비스는 회원가입이 없으며 위 항목 외의 개인정보를 수집하지 않습니다.</p>
       <ul>
         <li>공개 사용량 페이지(/dashboard)는 날짜별 호출 수와 토큰 수 같은 숫자만 남기며, 누가 어떤 페이지를 읽었는지는 기록하지 않습니다.</li>
+        <li>링크나 연결 주소에 글을 올린 곳의 이름(예: <code>?ref=n8n</code>)이 붙어 있으면 그곳별 방문 수와 읽기 횟수의 합계만 셉니다. 방문자를 알아볼 수 있는 정보는 남기지 않습니다.</li>
         <li>분석 기능과 MCP 서버에 넣은 주소(URL)와 질문은 분석에만 쓰고 저장하지 않습니다. 같은 페이지를 반복해서 가져오지 않도록 분석 결과를 서버 메모리에 최대 5분 동안 둡니다. 개인정보가 담긴 주소나 질문은 넣지 마세요.</li>
       </ul>
 
@@ -111,6 +112,7 @@
       <p>There are no accounts, and nothing beyond the above is collected.</p>
       <ul>
         <li>The public usage page (/dashboard) keeps only numbers, such as calls and tokens per day, never who read what.</li>
+        <li>When a link or connection address names where it was shared (such as <code>?ref=n8n</code>), only the number of visits and reads per place is counted. Nothing that could identify a visitor is kept.</li>
         <li>URLs and questions sent to the analyzer or the MCP server are used only to answer and are not stored. Results are held in server memory for up to 5 minutes so the same page is not fetched twice. Please do not send URLs or questions that contain personal information.</li>
       </ul>
 

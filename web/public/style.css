@@ -257,3 +257,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); 
 .doc thead th, .doc tbody th { background: var(--soft); font-weight: 650; }
 .doc tbody th { width: 9.5em; }
 @media (max-width: 560px) { .doc { padding: 22px 18px; } .doc table { min-width: 560px; } }
+.sources-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.sources-table th, .sources-table td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: right; }
+.sources-table th:first-child, .sources-table td:first-child { text-align: left; }
+.sources-table thead th { font-weight: 650; color: var(--muted, inherit); }

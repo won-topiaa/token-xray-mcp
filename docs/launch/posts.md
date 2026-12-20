@@ -35,11 +35,19 @@ and add a license.
 
 ---
 
+## Source links (?ref=)
+
+Every post links with its own `ref`, so /dashboard ("By source") shows which channel brought visits and reads.
+Allowed names (src/web/usage.ts): registry, dify, n8n, flowise, disquiet, geeknews, hn, reddit, discord, x,
+glama, mcpso, github; anything else counts as `other`. The MCP address carries it too (`/mcp?ref=reddit`);
+in a shell command, quote that address (zsh treats `?` as a pattern).
+The Dify and n8n posts went up before this and use plain links.
+
 ## Show HN (English)
 
 **Title** (78 chars): `Show HN: Token X-Ray – an MCP server that reads only the docs section you need`
 
-**URL**: `https://token-xray.amplify.app/?lang=en`
+**URL**: `https://token-xray.amplify.app/?lang=en&ref=hn`
 
 **Text** (first comment):
 
@@ -51,7 +59,7 @@ and add a license.
 > Token X-Ray sent, and 475 of 480 from the full page. In the last test it sent 52% fewer tokens with no answer
 > lost. The saving is largest on help centers (61%) and long API references (47%; 76% on pages over 40k tokens).
 >
-> It is one URL (https://token-xray.amplify.app/mcp), no install and no account, and works in Claude Code,
+> It is one URL (https://token-xray.amplify.app/mcp?ref=hn), no install and no account, and works in Claude Code,
 > Cursor, Dify, n8n, Flowise and other MCP clients. Each answer ends with one line such as
 > "Token X-Ray: 5,400 → 1,103 tokens (−80%)", so you can see what a read saved.
 >
@@ -68,8 +76,8 @@ and add a license.
 > I built Token X-Ray, a remote MCP server for reading documentation. Instead of dumping a whole page into
 > context, the agent gets an outline, then only the sections that answer its question.
 >
-> **Connect** (no install, no account): `https://token-xray.amplify.app/mcp`
-> Setup for Claude Code, Cursor, Dify, n8n and Flowise: https://token-xray.amplify.app/connect?lang=en
+> **Connect** (no install, no account): `https://token-xray.amplify.app/mcp?ref=reddit`
+> Setup for Claude Code, Cursor, Dify, n8n and Flowise: https://token-xray.amplify.app/connect?lang=en&ref=reddit
 >
 > **Does it lose answers?** On 96 unseen developer docs pages: 473/480 correct from Token X-Ray's read vs
 > 475/480 from the full page. Last test: 52% fewer tokens, zero answers lost.
@@ -90,7 +98,7 @@ and add a license.
 > Claude Code's web fetch pulls in the whole page. Token X-Ray, a remote MCP server, gives Claude an outline
 > first and then only the sections that answer the question.
 >
-> `claude mcp add --transport http token-xray https://token-xray.amplify.app/mcp`
+> `claude mcp add --transport http token-xray "https://token-xray.amplify.app/mcp?ref=reddit"`
 >
 > Then ask as usual, e.g. "Read https://nodejs.org/api/path.html with token-xray and tell me what
 > path.extname returns." The reply ends with one line like `Token X-Ray: 5,400 → 1,103 tokens (−80%)`.
@@ -98,7 +106,7 @@ and add a license.
 > Tested on 96 unseen docs pages: 473/480 answers right vs 475/480 from the full page; 52% fewer tokens in the
 > last run with no answer lost. Biggest wins on help centers and long API references.
 >
-> Free beta, no account. Try it in the browser first: https://token-xray.amplify.app/?lang=en
+> Free beta, no account. Try it in the browser first: https://token-xray.amplify.app/?lang=en&ref=reddit
 
 ## Dify GitHub Discussions, Show and tell (English)
 
@@ -134,7 +142,7 @@ and add a license.
 > **Add it to Flowise**: add a Custom MCP tool to your agent and use this MCP server config:
 >
 > ```json
-> { "url": "https://token-xray.amplify.app/mcp" }
+> { "url": "https://token-xray.amplify.app/mcp?ref=flowise" }
 > ```
 >
 > No auth, no account, stateless.
@@ -143,7 +151,7 @@ and add a license.
 > page; help centers 61% fewer tokens, API references 47%.
 >
 > Limits: public static HTML only, 120 requests a minute. Free during the beta.
-> Setup guide: https://token-xray.amplify.app/connect?lang=en
+> Setup guide: https://token-xray.amplify.app/connect?lang=en&ref=flowise
 
 ## n8n community forum, Built with n8n (English)
 
@@ -166,7 +174,7 @@ and add a license.
 
 **제목**: `Show GN: Token X-Ray – 문서에서 필요한 부분만 AI 에이전트에게 주는 MCP 서버`
 
-**URL**: `https://token-xray.amplify.app/`
+**URL**: `https://token-xray.amplify.app/?ref=geeknews`
 
 **본문**:
 
@@ -176,7 +184,7 @@ and add a license.
 > - 처음 보는 개발 문서 96개로 시험했습니다. 정답은 Token X-Ray로 읽었을 때 480문제 중 473개, 페이지 전체를 읽었을 때 475개였습니다.
 > - 마지막 시험에서는 토큰을 52% 덜 쓰면서 틀린 답이 하나도 늘지 않았습니다.
 > - 도움말 센터는 61%, API 문서는 47%, 4만 토큰이 넘는 긴 문서는 76% 줄었습니다.
-> - 설치·가입 없이 주소 하나(`https://token-xray.amplify.app/mcp`)로 Claude Code, Cursor, Dify, n8n, Flowise에서 쓸 수 있습니다.
+> - 설치·가입 없이 주소 하나(`https://token-xray.amplify.app/mcp?ref=geeknews`)로 Claude Code, Cursor, Dify, n8n, Flowise에서 쓸 수 있습니다.
 > - 답변 끝에 "Token X-Ray: 5,400 → 1,103 tokens (−80%)"처럼 얼마나 아꼈는지 한 줄로 나옵니다.
 > - 한계: 공개된 정적 HTML만 읽습니다(JavaScript로 그리는 페이지는 내용이 적게 나옴). 1분에 120번까지 요청할 수 있습니다.
 > - 사용량은 숫자만 모으며, 어떤 주소나 질문을 넣었는지는 저장하지 않습니다.
@@ -201,7 +209,7 @@ and add a license.
 > - Dify, n8n, Flowise로 고객지원 봇이나 문서 Q&A 봇을 만드는 팀
 >
 > 설치나 가입 없이 주소 하나로 연결합니다. 베타 기간에는 무료입니다.
-> https://token-xray.amplify.app/connect
+> https://token-xray.amplify.app/connect?ref=disquiet
 
 ---
 

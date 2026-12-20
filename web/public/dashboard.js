@@ -1,5 +1,6 @@
 import { fmt, setupSwitch, t } from "/i18n.js";
 import { setupGuide } from "/ui.js";
+import "/ref.js";
 
 const $ = id => document.getElementById(id);
 const compact = n => n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `${(n / 1e3).toFixed(1)}k` : fmt(n);
@@ -48,6 +49,13 @@ function render() {
     el("span", { className: "day-full", style: `width:${d.baselineMarkdownTokens / max * 100}%` }),
     el("span", { className: "day-sent", style: `width:${d.deliveredTokens / max * 100}%` })),
   el("span", { className: "day-num", textContent: d.readCalls ? t("dash.dayReads", { n: fmt(d.readCalls) }) : "" }))));
+  const sources = Object.entries(tt.bySource ?? {})
+    .filter(([, c]) => c.visits || c.readCalls)
+    .sort((a, b) => b[1].readCalls - a[1].readCalls || b[1].visits - a[1].visits);
+  $("source-rows").replaceChildren(...sources.map(([name, c]) => el("tr", {},
+    el("td", { textContent: name }), el("td", { textContent: fmt(c.visits) }), el("td", { textContent: fmt(c.readCalls) }),
+    el("td", { textContent: fmt(Math.max(0, c.baselineMarkdownTokens - c.deliveredTokens)) }))));
+  $("sources").hidden = !sources.length;
   $("tiles").hidden = false;
   $("daily").hidden = false;
   $("status").textContent = "";

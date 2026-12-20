@@ -9,7 +9,7 @@ import { analyze, countTokens, type AnalyzeOptions, type XRayReport } from "../c
 import { BlockedAddressError } from "../core/guard.js";
 import { createServer as createMcpServer } from "../mcp/server.js";
 import { betaStoreFromEnv, cleanNote, CONSENT_VERSION, normaliseEmail, type BetaStore } from "./beta.js";
-import { readTools, today, usageStoreFromEnv, usageSummary, type UsageCounts, type UsageStore } from "./usage.js";
+import { normaliseSource, readTools, today, usageStoreFromEnv, usageSummary, type UsageCounts, type UsageStore } from "./usage.js";
 
 // The hosted app only ever reads public pages: no rendering, no credentials, no private addresses.
 process.env.TOKEN_XRAY_PUBLIC_ONLY ??= "1";
@@ -67,7 +67,7 @@ const textTokens = (result: unknown) => countTokens(textOf(result));
  * Usage of one MCP POST, from its JSON-RPC request and response bodies and the pages it read.
  * See usage.ts for the accounting rules.
  */
-export function mcpUsage(request: unknown, response: unknown, pagesRead: XRayReport[]): Partial<UsageCounts> {
+export function mcpUsage(request: unknown, response: unknown, pagesRead: XRayReport[], source?: string): Partial<UsageCounts> {
   const calls = new Map<unknown, string>();
   for (const message of [request].flat() as { id?: unknown; method?: string; params?: { name?: unknown } }[]) {
     if (message?.method === "tools/call" && typeof message.params?.name === "string") calls.set(message.id, message.params.name);
@@ -93,6 +93,12 @@ export function mcpUsage(request: unknown, response: unknown, pagesRead: XRayRep
     const pages = new Map(pagesRead.map(report => [`${report.url}\0${report.snapshotHash}`, report]));
     delta.baselineMarkdownTokens = [...pages.values()].reduce((sum, r) => sum + r.markdownTokens, 0);
     delta.baselineRawTokens = [...pages.values()].reduce((sum, r) => sum + r.rawTokens, 0);
+  }
+  if (source) {
+    delta.bySource = { [source]: {
+      visits: 0, mcpRequests: 1, readCalls: delta.readCalls ?? 0, baselineMarkdownTokens: delta.baselineMarkdownTokens ?? 0,
+      deliveredTokens: (delta.readTokens ?? 0) + (delta.overheadTokens ?? 0),
+    } };
   }
   return delta;
 }
@@ -136,6 +142,7 @@ export function setBetaStore(store: BetaStore) {
 const xrayLimit = rateLimiter(20);
 const betaLimit = rateLimiter(5);
 const mcpLimit = rateLimiter(120);
+const visitLimit = rateLimiter(10);
 
 /**
  * The caller's address for rate limits. On Amplify, CloudFront sets cloudfront-viewer-address ("ip:port")
@@ -270,6 +277,18 @@ async function handleBeta(req: IncomingMessage, res: ServerResponse) {
   send(res, 200, { ok: true });
 }
 
+/** One page view that arrived through a link naming a channel (?ref=). Only the per-channel total is kept. */
+async function handleVisit(req: IncomingMessage, res: ServerResponse) {
+  if (req.method !== "POST") throw new HttpError(405, "Use POST");
+  const body = await readJson(req) as { ref?: unknown } | undefined;
+  const source = normaliseSource(body?.ref);
+  if (source && visitLimit(clientAddress(req))) {
+    await record({ bySource: { [source]: { visits: 1, mcpRequests: 0, readCalls: 0, baselineMarkdownTokens: 0, deliveredTokens: 0 } } });
+  }
+  res.writeHead(204, { "cache-control": "no-store" });
+  res.end();
+}
+
 async function handleUsage(req: IncomingMessage, res: ServerResponse) {
   if (req.method !== "GET") throw new HttpError(405, "Use GET");
   if (!summaryCache || Date.now() - summaryCache.at > 60_000) {
@@ -279,7 +298,7 @@ async function handleUsage(req: IncomingMessage, res: ServerResponse) {
   send(res, 200, await summaryCache.value, { "cache-control": "public, max-age=60" });
 }
 
-async function handleMcp(req: IncomingMessage, res: ServerResponse) {
+async function handleMcp(req: IncomingMessage, res: ServerResponse, source?: string) {
   res.setHeader("access-control-allow-origin", "*");
   res.setHeader("access-control-expose-headers", "mcp-session-id");
   if (req.method === "OPTIONS") {
@@ -307,7 +326,7 @@ async function handleMcp(req: IncomingMessage, res: ServerResponse) {
     } catch {
       return; // not a JSON-RPC answer (for example an empty 202 for a notification)
     }
-    await record(mcpUsage(body, response, pagesRead));
+    await record(mcpUsage(body, response, pagesRead, source));
   });
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   res.on("close", () => {
@@ -340,13 +359,15 @@ async function serveStatic(root: string, path: string, res: ServerResponse) {
 
 export function createWebServer(staticRoot?: string) {
   return createHttpServer(async (req, res) => {
-    const path = new URL(req.url ?? "/", "http://localhost").pathname;
+    const url = new URL(req.url ?? "/", "http://localhost");
+    const path = url.pathname;
     try {
       if (path === "/api/health") return send(res, 200, { ok: true });
       if (path === "/api/xray") return await handleXray(req, res);
       if (path === "/api/usage") return await handleUsage(req, res);
       if (path === "/api/beta") return await handleBeta(req, res);
-      if (path === "/mcp" || path === "/mcp/") return await handleMcp(req, res);
+      if (path === "/api/visit") return await handleVisit(req, res);
+      if (path === "/mcp" || path === "/mcp/") return await handleMcp(req, res, normaliseSource(url.searchParams.get("ref")));
       if (staticRoot && req.method === "GET") return await serveStatic(staticRoot, path, res);
       throw new HttpError(404, "Not found");
     } catch (error) {

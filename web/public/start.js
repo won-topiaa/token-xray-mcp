@@ -1,11 +1,13 @@
 import { setupSwitch } from "/i18n.js";
 import { setupCopy, setupGuide } from "/ui.js";
+import { ref } from "/ref.js";
 
 // Connection settings, pointing at this deployment.
-const endpoint = `${location.origin}/mcp`;
+// A link from a community post (?ref=n8n) keeps its channel in the address, so later reads count for it.
+const endpoint = `${location.origin}/mcp${ref ? `?ref=${ref}` : ""}`;
 const config = JSON.stringify({ mcpServers: { "token-xray": { type: "http", url: endpoint } } }, null, 2);
 document.getElementById("endpoint").textContent = endpoint;
-document.getElementById("cmd-claude").textContent = `claude mcp add --transport http token-xray ${endpoint}`;
+document.getElementById("cmd-claude").textContent = `claude mcp add --transport http token-xray ${ref ? `"${endpoint}"` : endpoint}`;
 document.getElementById("cmd-cursor").textContent = JSON.stringify({ mcpServers: { "token-xray": { url: endpoint } } }, null, 2);
 document.getElementById("cmd-json").textContent = config;
 document.getElementById("cmd-flowise").textContent = JSON.stringify({ url: endpoint }, null, 2);

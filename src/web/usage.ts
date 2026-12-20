@@ -22,17 +22,46 @@ export interface UsageCounts {
   overheadTokens: number;
   webAnalyses: number;
   byTool: Record<string, number>;
+  /** The same counts split by the channel a link or connection address named (?ref=), plus page visits per channel. */
+  bySource: Record<string, SourceCounts>;
+}
+
+export interface SourceCounts {
+  visits: number;
+  mcpRequests: number;
+  readCalls: number;
+  baselineMarkdownTokens: number;
+  deliveredTokens: number;
+}
+
+/**
+ * Channels a shared link can name with ?ref=. Anything else counts as "other", so callers cannot add
+ * keys of their own to the public usage file.
+ */
+export const sources = ["registry", "dify", "n8n", "flowise", "disquiet", "geeknews", "hn", "reddit", "discord",
+  "x", "glama", "mcpso", "github", "other"] as const;
+
+export function normaliseSource(value: unknown): string | undefined {
+  if (typeof value !== "string" || !value.trim()) return undefined;
+  const ref = value.trim().toLowerCase();
+  return (sources as readonly string[]).includes(ref) ? ref : "other";
 }
 
 export const emptyCounts = (): UsageCounts => ({
   mcpRequests: 0, toolCalls: 0, readCalls: 0, overheadCalls: 0, baselineMarkdownTokens: 0, baselineRawTokens: 0,
-  readTokens: 0, overheadTokens: 0, webAnalyses: 0, byTool: {},
+  readTokens: 0, overheadTokens: 0, webAnalyses: 0, byTool: {}, bySource: {},
 });
 
 export function addCounts(into: UsageCounts, delta: Partial<UsageCounts>) {
   for (const key of Object.keys(delta) as (keyof UsageCounts)[]) {
     if (key === "byTool") {
       for (const [tool, n] of Object.entries(delta.byTool ?? {})) into.byTool[tool] = (into.byTool[tool] ?? 0) + n;
+    } else if (key === "bySource") {
+      into.bySource ??= {};
+      for (const [source, counts] of Object.entries(delta.bySource ?? {})) {
+        const target = into.bySource[source] ??= { visits: 0, mcpRequests: 0, readCalls: 0, baselineMarkdownTokens: 0, deliveredTokens: 0 };
+        for (const [name, n] of Object.entries(counts) as [keyof SourceCounts, number][]) target[name] = (target[name] ?? 0) + (n ?? 0);
+      }
     } else {
       into[key] = (into[key] ?? 0) + (delta[key] ?? 0);
     }
