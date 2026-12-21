@@ -65,6 +65,19 @@ describe("usage accounting", () => {
     expect([delta.readCalls, delta.baselineMarkdownTokens, delta.baselineRawTokens]).toEqual([1, 900, 9000]);
   });
 
+  it("keeps read_pages' unread candidates out of a batch's other reads", () => {
+    const page = (url: string, markdownTokens: number) => ({ url, snapshotHash: "h", markdownTokens, rawTokens: 10 * markdownTokens });
+    const receipt = { pagesRead: 1, fullMarkdownTokens: 900, rawTokens: 9000, totalTokens: 300 };
+    const delta = mcpUsage(
+      [{ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "read_pages", arguments: { urls: ["a", "b"] } } },
+        { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "read_adaptive", arguments: { url: "c" } } }],
+      [{ id: 1, result: { content: [{ type: "text", text: "page text" }, { type: "text", text: JSON.stringify(receipt) }] } },
+        { id: 2, result: { content: [{ type: "text", text: "text" }, { type: "text", text: "{}" }] } }],
+      [page("a", 900), page("b", 5000), page("c", 400)] as never,
+    );
+    expect([delta.readCalls, delta.baselineMarkdownTokens, delta.baselineRawTokens]).toEqual([2, 1300, 13000]);
+  });
+
   it("retries a conditional write that lost a race, and keeps a running total", async () => {
     const objects = new Map<string, { body: string; etag: string }>();
     let version = 0;

@@ -69,8 +69,15 @@ const textTokens = (result: unknown) => countTokens(textOf(result));
  */
 export function mcpUsage(request: unknown, response: unknown, pagesRead: XRayReport[], source?: string): Partial<UsageCounts> {
   const calls = new Map<unknown, string>();
-  for (const message of [request].flat() as { id?: unknown; method?: string; params?: { name?: unknown } }[]) {
-    if (message?.method === "tools/call" && typeof message.params?.name === "string") calls.set(message.id, message.params.name);
+  // URLs that read_pages only ranked must not count as pages read by another read in the same batch.
+  const pagesCallUrls = new Set<string>();
+  const otherReadUrls = new Set<string>();
+  for (const message of [request].flat() as { id?: unknown; method?: string; params?: { name?: unknown; arguments?: { url?: unknown; urls?: unknown } } }[]) {
+    if (message?.method !== "tools/call" || typeof message.params?.name !== "string") continue;
+    calls.set(message.id, message.params.name);
+    const args = message.params.arguments;
+    if (message.params.name === "read_pages" && Array.isArray(args?.urls)) for (const url of args.urls) if (typeof url === "string") pagesCallUrls.add(url);
+    if (readTools.has(message.params.name) && typeof args?.url === "string") otherReadUrls.add(args.url);
   }
   const delta: Partial<UsageCounts> & { byTool: Record<string, number> } = {
     mcpRequests: 1, toolCalls: 0, readCalls: 0, overheadCalls: 0, readTokens: 0, overheadTokens: 0, byTool: {},
@@ -104,7 +111,8 @@ export function mcpUsage(request: unknown, response: unknown, pagesRead: XRayRep
     delta.baselineRawTokens = pagesBaseline.raw;
   }
   if (delta.readCalls && (!pagesBaseline || otherReads)) {
-    const pages = new Map(pagesRead.map(report => [`${report.url}\0${report.snapshotHash}`, report]));
+    const own = pagesBaseline ? pagesRead.filter(report => !pagesCallUrls.has(report.url) || otherReadUrls.has(report.url)) : pagesRead;
+    const pages = new Map(own.map(report => [`${report.url}\0${report.snapshotHash}`, report]));
     delta.baselineMarkdownTokens = (delta.baselineMarkdownTokens ?? 0) + [...pages.values()].reduce((sum, r) => sum + r.markdownTokens, 0);
     delta.baselineRawTokens = (delta.baselineRawTokens ?? 0) + [...pages.values()].reduce((sum, r) => sum + r.rawTokens, 0);
   }

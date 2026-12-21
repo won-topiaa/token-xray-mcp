@@ -33,13 +33,16 @@ const asked: Record<Aspect, RegExp> = {
   errors: /\b(?:errors?|troubleshoot\w*|fail(?:s|ed|ing|ures?)?|exceptions?|not working)\b|오류|에러|실패/i,
 };
 
+// Every repetition next to a digit or a term is bounded ({0,24}, {0,40}): with `*` or `+`, a page line of tens of
+// thousands of digits made these tests quadratic (92 s for 80,000 digits). Lines are also cut to maxLine.
+const maxLine = 4000;
 // A figure: digits, or a number word that counts something ("no more than one message per second").
 const figure = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|fifty|hundred|thousand|million|billion)\s+(?:[a-z-]+\s+)?(?:per|requests?|messages?|calls?|minutes?|seconds?|hours?|days?|times?|items?|connections?)\b/i;
 // A quantity: a number with a unit or a rate ("128 MB", "5,000 requests per hour", "1,800 seconds", "50/request").
-const quantity = /\d[\d,.]*\s*(?:%|[kmgtp]i?b\b|bytes?\b|ms\b|s\b|sec|seconds?\b|minutes?\b|hours?\b|days?\b|requests?\b|calls?\b|messages?\b|rows?\b|items?\b|operations?\b|connections?\b|times?\b|per\b|\/)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:[a-z-]+\s+)?(?:per|requests?|messages?|calls?)\b/i;
-const limitWord = /\blimits?\b|\bquotas?\b|\bmaximum\b|\bmax\b|\bat most\b|\bup to\b|\bno more than\b|\bcap(?:s|ped)?\b|\bthrottl|\btimeouts?\b|\bexceed/i;
-const priceWord = /\b(?:pric|billed|billing|charge|cost|fee|per (?:month|hour|million|gb|request))/i;
-const money = /\$\s?\d|€\s?\d|\b\d[\d.,]*\s?(?:usd|eur)\b/i;
+const quantity = /\d[\d,.]{0,24}\s{0,3}(?:%|[kmgtp]i?b\b|bytes?\b|ms\b|s\b|sec|seconds?\b|minutes?\b|hours?\b|days?\b|requests?\b|calls?\b|messages?\b|rows?\b|items?\b|operations?\b|connections?\b|times?\b|per\b|\/|개|건|회|번|초|분|시간|일|바이트|자|[kmgt]?바이트)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:[a-z-]+\s+)?(?:per|requests?|messages?|calls?)\b/i;
+const limitWord = /\blimits?\b|\bquotas?\b|\bmaximum\b|\bmax\b|\bat most\b|\bup to\b|\bno more than\b|\bcap(?:s|ped)?\b|\bthrottl|\btimeouts?\b|\bexceed|제한|한도|최대|최소|까지|이하|초과|넘(?:을|으면|길)/i;
+const priceWord = /\b(?:pric|billed|billing|charge|cost|fee|per (?:month|hour|million|gb|request))|요금|가격|비용|과금|청구|수수료|월\s?\d|매월/i;
+const money = /\$\s?\d|€\s?\d|₩\s?\d|\b\d[\d.,]{0,24}\s?(?:usd|eur|krw)\b|\d[\d.,]{0,24}\s?(?:원|달러|유로)/i;
 // Commands count in code (a fenced block, a "$ " prompt or inline code), and are matched case-sensitively so prose
 // that starts with a product name ("Stripe uses rate limiting…") is not a command.
 const command = /^\s*(?:\$\s*)?(?:\d+\s*)?(?:npm|npx|pnpm|yarn|pip3?|pipx|brew|apt(?:-get)?|docker|curl|wget|git|wrangler|cf|supabase|vercel|netlify|aws|gcloud|az|kubectl|helm|cargo|deno|bun|uv|poetry|stripe|gh)\s+[a-z@./-]/;
@@ -52,7 +55,7 @@ const step = /^\s*(?:#{1,6}\s*)?(?:\d{1,2}\\?[.)]|step \d+[:.]?)\s+\**(?:create|
 // your endpoint"). It still needs a term of the clause on the same line.
 const imperative = /^\s*(?:[-*]\s+)?(?:create|register|open|go to|click|navigate to|install|run|add|configure|set up|enable|sign in|log in|select|copy|use\b[^.]{0,80}\bto (?:create|register|set up|configure|add|install|deploy))\b/i;
 // Headings or a title that say the text walks through setup.
-const setupContext = /get(?:ting)? started|quick ?start|install|set ?up\b|setup|tutorial|create (?:a|an|your)|your first|deploy|configur|how to/i;
+const setupContext = /get(?:ting)? started|quick ?start|install|set ?up\b|setup|tutorial|create (?:a|an|your)|your first|deploy|configur|how to|설치|설정|시작하기|빠른 시작|만들기/i;
 
 type Line = { text: string; context: string; fenced: boolean };
 type Has = ((text: string) => boolean) & { nearNumber?: (text: string) => boolean };
@@ -60,17 +63,17 @@ type Has = ((text: string) => boolean) & { nearNumber?: (text: string) => boolea
 const evidence: Record<Aspect, (line: Line, term: Has) => boolean> = {
   setup: ({ text, context, fenced }, term) => (((fenced || /^\s*\$\s/.test(text)) && command.test(text)) || inlineCommand.test(text)
     || step.test(text)) && (term(text) || setupContext.test(context)) || (imperative.test(text) && term(text)),
-  auth: ({ text }, term) => /\b(?:auth\w*|api[ -]?keys?|access tokens?|tokens?\b|bearer|oauth|credential|secret|x-api-key)/i.test(text)
+  auth: ({ text }, term) => /\b(?:auth\w*|api[ -]?keys?|access tokens?|tokens?\b|bearer|oauth|credential|secret|x-api-key)|인증|토큰|키를|키는|비밀/i.test(text)
     && term(text),
   limits: ({ text, context }, term) => term(text) && (((quantity.test(text) || !!term.nearNumber?.(text)) && (limitWord.test(text) || limitWord.test(context)))
     || /\b(?:unlimited|no limit|not limited)\b/i.test(text)),
   pricing: ({ text, context }, term) => term(text) && (money.test(text) || (figure.test(text) && priceWord.test(`${text}\n${context}`))
     || /\bfree (?:tier|plan|of charge)\b|\bno (?:additional )?(?:charge|cost)\b/i.test(text)),
-  prerequisites: ({ text, context }, term) => /\b(?:prerequisite|requirement|require[sd]?\b|you(?:'ll| will)? need|before you (?:begin|start)|must (?:have|be|install)|make sure)/i.test(text)
+  prerequisites: ({ text, context }, term) => /\b(?:prerequisite|requirement|require[sd]?\b|you(?:'ll| will)? need|before you (?:begin|start)|must (?:have|be|install)|make sure)|필요|사전 준비|먼저/i.test(text)
     && (term(text) || term(context)),
-  compatibility: ({ text }, term) => /\b(?:deprecat|compatib|supported|unsupported|version \d|v\d+\.|end[ -]of[ -]life|removed in|breaking|migrat|no longer|legacy)/i.test(text)
+  compatibility: ({ text }, term) => /\b(?:deprecat|compatib|supported|unsupported|version \d|v\d+\.|end[ -]of[ -]life|removed in|breaking|migrat|no longer|legacy)|호환|지원(?:하|되|합|중단)|버전|이전/i.test(text)
     && term(text),
-  errors: ({ text, context }, term) => /\b(?:error|troubleshoot|fail|exception|status code|retry)\w*|\b[45]\d\d\b/i.test(text)
+  errors: ({ text, context }, term) => /\b(?:error|troubleshoot|fail|exception|status code|retry)\w{0,20}|\b[45]\d\d\b|오류|에러|실패|재시도/i.test(text)
     && (term(text) || term(context)),
 };
 
@@ -80,8 +83,15 @@ const stem = (word: string) => word.length >= 7 ? word.slice(0, 6) : word;
 const aspectVocabulary = new Set(["rate", "limit", "limits", "maximum", "max", "quota", "price", "prices", "pricing", "cost", "costs",
   "set", "setup", "create", "make", "add", "deploy", "deploys", "instal", "config", "first", "new", "started", "authen", "auth",
   "enable", "regist", "much"].map(stem));
+// Korean particles and endings attached to a word ("요금은", "크기와", "얼마인가요"): page text has the bare word.
+const josa = /(?:인가요|인가|입니까|이에요|예요|에서|으로|에게|까지|부터|이나|이랑|하고|은|는|이|가|을|를|의|와|과|도|에|로|만|요)$/;
+const koreanStopWords = /^(?:얼마|어떻게|무엇|뭐|어떤|어디|언제|있나|있나요|하나|하나요|되나|되나요|방법|알려|주세요|그리고|또|및)$/;
+const hangul = /[\uac00-\ud7a3]/;
+const latin = /[a-z]/i;
 const termsOf = (text: string) => [...new Set((text.toLowerCase().match(/[\p{L}\p{N}_-]+/gu) ?? [])
-  .filter(word => word.length >= 3 && !stopWords.test(word)).map(stem))];
+  .map(word => hangul.test(word) && word.length > 1 ? word.replace(josa, "") || word : word)
+  .filter(word => (hangul.test(word) ? word.length >= 2 && !koreanStopWords.test(word) : word.length >= 3 && !stopWords.test(word)))
+  .map(word => hangul.test(word) ? word : stem(word)))];
 
 /**
  * Terms that tie a line to one aspect of the question: the words of the clauses that ask about it ("what is the
@@ -122,15 +132,26 @@ const termPattern = (term: string) => new RegExp(`(?<![\\p{L}\\p{N}])${term.repl
  * terms, or two of these when the clause has nothing else.
  */
 function matcher(terms: readonly string[], lines: Line[], title: string): Has {
-  if (!terms.length) return Object.assign(() => true, { nearNumber: (text: string) => /\d/.test(text) });
+  const any = () => Object.assign(() => true, { nearNumber: (text: string) => /\d/.test(text) });
+  if (!terms.length) return any();
+  // A Korean question about an English page (or the other way round): words in a script the text never uses
+  // cannot tie a line to the clause. Without them the clause is tied by its remaining terms, or by none.
+  const all = `${title}\n${lines.map(line => line.text).join("\n")}`;
+  const usable = terms.filter(term => !(hangul.test(term) && !hangul.test(all)) && !(latin.test(term) && !hangul.test(term) && !latin.test(all)));
+  const dropped = usable.length < terms.length;
+  if (!usable.length) return any();
+  terms = usable;
   // "up to 20 escalation rules": a number within three words of a term of the clause.
-  const near = new RegExp(`\\d[\\d,.]*\\s+(?:\\S+\\s+){0,2}?(?:${terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})|(?:${terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\S*\\s+(?:\\S+\\s+){0,2}?\\d`, "iu");
+  const alternatives = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const near = new RegExp(`\\d[\\d,.]{0,24}\\s{1,3}(?:\\S{1,40}\\s{1,3}){0,2}?(?:${alternatives})|(?:${alternatives})\\S{0,40}\\s{1,3}(?:\\S{1,40}\\s{1,3}){0,2}?\\d`, "iu");
   const nearNumber = (text: string) => near.test(text);
   const filled = lines.filter(line => line.text.trim());
   const patterns = terms.map(term => ({ term, pattern: termPattern(term) }));
   const weak = new Set(patterns.filter(({ pattern }) => pattern.test(title)
     || filled.filter(line => pattern.test(line.text)).length >= Math.max(3, 0.2 * filled.length)).map(p => p.term));
   const strong = patterns.filter(p => !weak.has(p.term));
+  // After dropping the question's own-language words, page-wide words (the product name) are all that is left.
+  if (dropped && !strong.length) return any();
   if (strong.length) return Object.assign((text: string) => strong.some(p => p.pattern.test(text)), { nearNumber });
   const need = Math.min(2, patterns.length);
   return Object.assign((text: string) => patterns.filter(p => p.pattern.test(text)).length >= need, { nearNumber });
@@ -151,7 +172,7 @@ function linesOf(text: string, title = ""): Line[] {
     }
     if (/^\s*\|/.test(raw)) { if (!header) header = raw; } else header = "";
     // Link targets ("](/docs/en/api/messages/…)") and HTML tags are not text a reader sees.
-    const text = raw.replace(/\]\([^)]*\)/g, "]").replace(/<[^>]+>/g, " ");
+    const text = raw.slice(0, maxLine).replace(/\]\([^)\s]{0,500}\)/g, "]").replace(/<[^<>]{1,500}>/g, " ");
     out.push({ text, context: [title, ...headings.filter(Boolean), header].join("\n"), fenced });
   }
   return out;
