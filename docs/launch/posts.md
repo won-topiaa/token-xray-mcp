@@ -241,3 +241,6 @@ it picks the sections that answer a question from a docs page, and measures answ
   Our reply (post #3) promised, with no date: (1) add this scenario to the evaluation cases, (2) look into a
   multi-page fallback (next ranked result while something is unanswered, max 3 pages), (3) a clearer signal
   in the receipt when part of the question is not covered by the returned sections.
+  **Delivered 2026-12-21** (e149abd, 5a996e3, 7e3f6ef, production): all three. Follow-up reply to Ricart posted as
+  post #4 (https://community.n8n.io/t/338621/4) with the eval numbers (top-1 15/35 facts, maxPages 3 31/35,
+  71k vs 144k tokens) and the n8n system-message line for read_pages.
