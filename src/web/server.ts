@@ -75,7 +75,8 @@ export function mcpUsage(request: unknown, response: unknown, pagesRead: XRayRep
   const delta: Partial<UsageCounts> & { byTool: Record<string, number> } = {
     mcpRequests: 1, toolCalls: 0, readCalls: 0, overheadCalls: 0, readTokens: 0, overheadTokens: 0, byTool: {},
   };
-  for (const message of [response].flat() as { id?: unknown; result?: { isError?: boolean } }[]) {
+  let pagesBaseline: { markdown: number; raw: number } | undefined;
+  for (const message of [response].flat() as { id?: unknown; result?: { isError?: boolean; content?: { text?: string }[] } }[]) {
     const tool = calls.get(message?.id);
     if (!tool || !message.result || message.result.isError) continue;
     const tokens = textTokens(message.result);
@@ -88,11 +89,24 @@ export function mcpUsage(request: unknown, response: unknown, pagesRead: XRayRep
       delta.overheadCalls! += 1;
       delta.overheadTokens! += tokens;
     }
+    // read_pages fetches every candidate to rank them: its baseline is the pages it read, from its receipt.
+    if (tool === "read_pages") {
+      try {
+        const receipt = JSON.parse(message.result.content?.at(-1)?.text ?? "{}") as { fullMarkdownTokens?: number; rawTokens?: number };
+        pagesBaseline = { markdown: (pagesBaseline?.markdown ?? 0) + (receipt.fullMarkdownTokens ?? 0),
+          raw: (pagesBaseline?.raw ?? 0) + (receipt.rawTokens ?? 0) };
+      } catch { /* a receipt that does not parse adds no baseline */ }
+    }
   }
-  if (delta.readCalls) {
+  const otherReads = Object.entries(delta.byTool).some(([tool, n]) => tool !== "read_pages" && readTools.has(tool) && n > 0);
+  if (pagesBaseline) {
+    delta.baselineMarkdownTokens = pagesBaseline.markdown;
+    delta.baselineRawTokens = pagesBaseline.raw;
+  }
+  if (delta.readCalls && (!pagesBaseline || otherReads)) {
     const pages = new Map(pagesRead.map(report => [`${report.url}\0${report.snapshotHash}`, report]));
-    delta.baselineMarkdownTokens = [...pages.values()].reduce((sum, r) => sum + r.markdownTokens, 0);
-    delta.baselineRawTokens = [...pages.values()].reduce((sum, r) => sum + r.rawTokens, 0);
+    delta.baselineMarkdownTokens = (delta.baselineMarkdownTokens ?? 0) + [...pages.values()].reduce((sum, r) => sum + r.markdownTokens, 0);
+    delta.baselineRawTokens = (delta.baselineRawTokens ?? 0) + [...pages.values()].reduce((sum, r) => sum + r.rawTokens, 0);
   }
   if (source) {
     delta.bySource = { [source]: {

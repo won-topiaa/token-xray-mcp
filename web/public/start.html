@@ -65,6 +65,8 @@
             </div>
             <div role="tabpanel" id="panel-n8n" aria-labelledby="tab-n8n" hidden>
               <p data-i18n-html="start.n8n.b">Add an <strong>AI Agent</strong> node, then attach an <strong>MCP Client Tool</strong> to it. Choose the <strong>HTTP Streamable</strong> transport, paste the server address as the endpoint, and leave authentication at None. The server keeps no sessions, so every call stands on its own.</p>
+              <p data-i18n="start.n8n.tip">For docs questions that span pages (“how do I set it up, and what are the limits?”), add this to the agent’s system message:</p>
+              <div class="copy"><pre id="n8n-prompt" class="example-pre" data-i18n="start.n8n.prompt">To answer from documentation, pass the candidate URLs to read_pages with the question and maxPages 3. Answer only from what it returns. If coverage.partial is true, say which of uncoveredAspects the pages did not state instead of guessing.</pre><button type="button" data-copy="n8n-prompt" data-i18n="copy">Copy</button></div>
             </div>
             <div role="tabpanel" id="panel-flowise" aria-labelledby="tab-flowise" hidden>
               <p data-i18n-html="start.flowise.b">Add a <strong>Custom MCP</strong> tool to your agent and paste this as its MCP server config:</p>

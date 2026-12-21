@@ -50,6 +50,10 @@ Question-aware tools cover cases where a client already has a question or severa
 4. `read_adaptive({url, query, intent?, maxSections?, maxTokens?, minSavedTokens?, snapshotHash?})` chooses full Markdown for position-critical questions. Summary questions return the full main content while omitting bibliography/reference and external-link sections; a query requesting sources retains the whole page. Set `intent: "summary"` when the wording may not be recognized automatically. For other questions it returns full Markdown when the ranked sections would save fewer than `minSavedTokens` (default 1,000), because a small saving is not worth the risk of leaving out the answer. The receipt reports the chosen `strategy`, `reason`, and any omitted section headings.
 5. `rank_pages({urls, query})` re-ranks up to ten candidate URLs (for example a search tool's results) by how well each page's best sections cover the question, without returning bodies. Each entry includes `snapshotHash` and its top section IDs for a follow-up `read_adaptive`.
 
+6. `read_pages({urls, query, maxPages?, maxTokensPerPage?, maxSections?})` answers a compound question across up to three pages in one call. It ranks the candidates, reads rank 1 the way `read_adaptive` does, and stops when that page covers every aspect the question asks about. Otherwise it reads the next candidate that covers a missing aspect, up to `maxPages` (default 1, hard cap 3). The receipt adds `pagesRead`, `stoppedReason` (`all-aspects-covered`, `no-aspects-in-question`, `max-pages`, `no-candidate-covers-rest`), `totalTokens` and one entry per page read.
+
+**Coverage signal.** When a question names one of seven aspects (`setup`, `auth`, `limits`, `pricing`, `prerequisites`, `compatibility`, `errors`), every question-aware read adds `coverage: {coveredAspects, uncoveredAspects, partial}` to its receipt. An aspect counts as covered only when a delivered line carries evidence tied to that part of the question: a command or numbered step for setup, a number with a limit word for limits, a price for pricing. Mentioning the word does not count. `partial: true` tells the agent the page did not state the rest, so it can say so or read another page instead of guessing. Questions that name no aspect get no `coverage` field, and coverage never changes which sections are sent.
+
 So the difference from every "URL → Markdown" tool is not a better extractor; it is **how much of the page is returned for the question**. `read_adaptive` makes that choice inside the MCP server, so any MCP client gets the same automatic routing.
 
 ```
@@ -93,6 +97,16 @@ Claude Desktop, Cursor and other clients take the same command as JSON:
 From a local checkout: `npm install` (builds `dist/`), then `claude mcp add token-xray -- node /abs/path/dist/src/mcp/server.js`.
 
 The hosted server needs nothing installed: `claude mcp add --transport http token-xray https://token-xray.amplify.app/mcp`.
+
+**n8n (MCP Client Tool).** Attach an MCP Client Tool to an AI Agent node, choose HTTP Streamable, set the endpoint to `https://token-xray.amplify.app/mcp` and leave authentication at None. For docs Q&A with questions like "how do I set up X and what are its limits?", give the agent this pattern in its system message:
+
+```
+To answer from documentation, pass the candidate URLs (for example from a search tool) to read_pages
+with the question and maxPages 3. Answer only from what it returns. If coverage.partial is true,
+say which of uncoveredAspects the pages did not state instead of guessing.
+```
+
+`read_pages` reads one page when that page covers the question and at most three when it does not, so the agent does not have to loop over `rank_pages` and `read_adaptive` itself.
 
 ### Beta sign-ups (owner)
 
@@ -486,6 +500,24 @@ Full Markdown answered 186/191 and adaptive 183/191 at **34.4% fewer tokens**, w
 
 Full Markdown answered 182/189 and adaptive 184/189 at **51.9% fewer tokens**, with **0 paired losses** and 2 gains (in both, the full-page answer added a false detail). The 160 fact questions were **159 vs 157 at 64.7% fewer tokens**. Section-position questions went to the full page (25/29 both arms). Savings are higher than v27's 34.4% mostly because these pages are longer (1.65 million full-Markdown tokens vs 1.05 million); guides again saved little (13.0%). Over v26–v28 (480 fact questions on 96 new pages), adaptive answered 473 and full Markdown 475.
 
+### Multi-page compound questions (coverage and `read_pages`)
+
+Real-world feedback (an n8n user, 2026-12-20): docs answers often span pages, for example the setup on a getting-started page and the limits on a separate limits page, so a top-1 read can answer half the question and look complete. Two changes followed. Read receipts carry the coverage signal above, and `read_pages` reads up to three candidates and stops as soon as every aspect is covered.
+
+`multipage-cases.json` holds 16 compound questions over 41 public docs pages (Cloudflare Workers, R2, D1, KV, Queues and Durable Objects; GitHub REST and Actions; Stripe; AWS Lambda; Vercel; Supabase; Docker Hub; Slack; Anthropic; Netlify). Each case lists 2–3 candidate URLs and one regex per fact the question asks for. One case (Netlify) asks for a limit that none of its pages states. `npm run eval:multipage -- freeze` stores the pages under `tmp/` (not committed), and `npm run eval:multipage -- run` replays them offline without any model call. A fact counts as found when its regex matches the text the tool sent. No page was blocked when frozen on 2026-12-21. Three fact regexes were narrowed after the first run, because they also matched passing mentions on other pages; the case file's note records each change.
+
+| | top-1 (`maxPages: 1`) | `read_pages` (`maxPages: 3`) |
+|---|---|---|
+| facts found (of 35) | 15 | 31 |
+| missing facts flagged in `uncoveredAspects` | 18 of 21 | 2 of 5 |
+| aspects flagged missing although the fact was sent | 0 | 0 |
+| pages read | 16 | 33 |
+| tokens sent | 35,602 | 71,307 |
+
+Reading every candidate in full would send 143,559 tokens, so `maxPages: 3` sent 49.7% of that. It read 2.1 pages per case on average. Of the facts still missing after three pages, two were flagged: GitHub's personal rate limit (the page has it, but the selected sections left it out) and the Netlify limit that no page states. Three were not. "How do I push an image" is not recognised as a setup question, so Docker Hub's push command was never asked for as an aspect. On the Slack webhooks page, step 4 counted as setup evidence although the selected sections left out step 1 ("Create a Slack app"). On the Anthropic API overview, a list line about the Messages API counted as limits evidence, so the second page with the RPM figure was not read. This measures fact recall in the payload, not answer accuracy; no model answered these questions.
+
+**Cost on single-page reads.** `npm run eval:coverage-overhead` replays the 576 questions of the v26–v28 developer-docs holdouts through `read_adaptive`. 86 questions name an aspect and get a `coverage` field (about 19 tokens each, at most 21), 0.09% of all tokens sent. On pages under 2,000 Markdown tokens the share is 0.17% (7 of 42 questions). Coverage is added after the full-page or sections decision, so no payload changed otherwise. 29 reads were marked partial. For 27 of them the reference answer says the page lacks the answer.
+
 ### Text-only image handling
 
 The analyzer now omits image URLs/embeds by default, while retaining descriptive alt text and captions; `includeImageLinks: true` opts back in. This project fetches HTML only and never downloads or submits image pixels, so these are metadata savings—not savings from visual tokens. Raw HTML token counts and bucket decomposition still use the original fetched HTML.
@@ -526,5 +558,6 @@ TBD — decided before submission.
 - **검증**: AWS Amplify에 **로그인 없이 바로 써보는 웹 X-Ray 시뮬레이터**를 배포해, Raw HTML vs 기존 마크다운 vs 2단계 추출의 토큰·비용 차이를 눈으로 비교합니다(브라우저에서 계산 → 서버비 $0).
 - **현재 상태**: 코어 분석 엔진, MCP 서버, 픽스처 테스트, 49개 실전 URL 벤치마크 스크립트가 구현됐으며 `npm test`와 `npm run benchmark`로 검증할 수 있습니다.
 - **추가 기능**: `read_relevant`는 "두 번째 항목", "마지막 섹션" 같은 위치 질문과 요약 질문을 감지합니다. `rank_pages`는 검색 결과 후보 URL을 본문 기준으로 다시 순위를 매깁니다(1위 적중률 95.0%, 페이지 전체 단어 일치 87.5%). 선택 설치하는 Playwright로 JS 렌더링 페이지와 차단 페이지를 읽고, `TOKEN_XRAY_AUTH_FILE`로 지정한 호스트에만 로그인 정보를 보냅니다.
+- **여러 페이지에 걸친 질문**: "설정은 어떻게 하고 한도는 얼마인가요?"처럼 여러 측면(setup·auth·limits·pricing·prerequisites·compatibility·errors)을 묻는 질문이면, 읽기 영수증에 `coverage`(답한 측면·빠진 측면·`partial`)가 붙습니다. `read_pages`는 후보 페이지를 순위대로 최대 3개까지(기본 1개) 읽고, 모든 측면이 채워지면 멈춥니다. 공개 문서 41페이지·16개 질문 오프라인 평가에서 찾은 사실이 1페이지 15/35 → 3페이지 31/35였고, 보낸 토큰은 후보 전체 143,559의 50%였습니다.
 - **위치·요약 정책**: 위치 항목은 페이지 전체를 읽고, 전체 요약은 참고문헌·외부 링크를 제외한 본문 전체를 읽습니다. 출처를 요청하면 참고문헌을 포함한 전체 Markdown을 반환합니다. 자동 감지가 놓치는 요약 질문은 `intent: "summary"`로 지정할 수 있습니다.
 - **잘라 읽기 비교(v9 125문항)**: 앞 5,000자만 읽으면 67개, 20,000자는 102개, 적응형 클라이언트는 123개를 맞혔습니다. 적응형은 20,000자 방식보다 토큰도 26% 적게 썼습니다.

@@ -1,0 +1,998 @@
+{
+  "frozen": "tmp/multipage-v1/pages",
+  "summary": {
+    "cases": 16,
+    "factsStated": 35,
+    "factsInCandidates": 35,
+    "maxPages1": {
+      "factsFound": 15,
+      "pagesRead": 16,
+      "totalTokens": 35602
+    },
+    "maxPages3": {
+      "factsFound": 31,
+      "pagesRead": 33,
+      "totalTokens": 71307
+    },
+    "allFullTokens": 143559,
+    "top1MissingFlagged": 18,
+    "top1Missing": 21,
+    "stillMissingAfter3": 5,
+    "stillMissingFlaggedAfter3": 2,
+    "falseFlags": {
+      "maxPages1": 0,
+      "maxPages3": 0
+    },
+    "blocked": []
+  },
+  "rows": [
+    {
+      "id": "cf-workers",
+      "question": "How do I create and deploy my first Cloudflare Worker, and what is the memory limit per Worker?",
+      "askedAspects": [
+        "setup",
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true
+      },
+      "candidates": 3,
+      "allFullTokens": 16151,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://developers.cloudflare.com/workers/platform/limits/"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "setup"
+        ],
+        "missingFlagged": [
+          "setup"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 1899
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true
+        },
+        "factsFound": 2,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://developers.cloudflare.com/workers/platform/limits/",
+          "https://developers.cloudflare.com/workers/get-started/guide/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 4034
+      }
+    },
+    {
+      "id": "cf-r2",
+      "question": "What is the maximum size of a single object in Cloudflare R2, and how much does Standard storage cost per GB-month (pricing)?",
+      "askedAspects": [
+        "limits",
+        "pricing"
+      ],
+      "factAspects": [
+        "limits",
+        "pricing"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "limits": true,
+        "pricing": true
+      },
+      "candidates": 3,
+      "allFullTokens": 5136,
+      "maxPages1": {
+        "found": {
+          "limits": false,
+          "pricing": true
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://developers.cloudflare.com/r2/pricing/"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "limits"
+        ],
+        "missingFlagged": [
+          "limits"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 1633
+      },
+      "maxPages3": {
+        "found": {
+          "limits": true,
+          "pricing": true
+        },
+        "factsFound": 2,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://developers.cloudflare.com/r2/pricing/",
+          "https://developers.cloudflare.com/r2/platform/limits/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 3116
+      }
+    },
+    {
+      "id": "cf-d1",
+      "question": "How do I create a D1 database, what is the maximum database size on Workers Paid, and what is the price of rows written?",
+      "askedAspects": [
+        "setup",
+        "limits",
+        "pricing"
+      ],
+      "factAspects": [
+        "setup",
+        "limits",
+        "pricing"
+      ],
+      "factsStated": 3,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true,
+        "pricing": true
+      },
+      "candidates": 3,
+      "allFullTokens": 12436,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true,
+          "pricing": false
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://developers.cloudflare.com/d1/platform/limits/"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "setup",
+          "pricing"
+        ],
+        "missingFlagged": [
+          "setup",
+          "pricing"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 2099
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true,
+          "pricing": true
+        },
+        "factsFound": 3,
+        "pagesRead": 3,
+        "urlsRead": [
+          "https://developers.cloudflare.com/d1/platform/limits/",
+          "https://developers.cloudflare.com/d1/platform/pricing/",
+          "https://developers.cloudflare.com/d1/get-started/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 9775
+      }
+    },
+    {
+      "id": "cf-kv",
+      "question": "How do I create a Workers KV namespace, and what is the maximum value size limit?",
+      "askedAspects": [
+        "setup",
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true
+      },
+      "candidates": 3,
+      "allFullTokens": 8468,
+      "maxPages1": {
+        "found": {
+          "setup": true,
+          "limits": false
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://developers.cloudflare.com/kv/get-started/"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "limits"
+        ],
+        "missingFlagged": [
+          "limits"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 3661
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true
+        },
+        "factsFound": 2,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://developers.cloudflare.com/kv/get-started/",
+          "https://developers.cloudflare.com/kv/platform/limits/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 4429
+      }
+    },
+    {
+      "id": "cf-queues",
+      "question": "How do I create a queue with Wrangler, what is the maximum message size, and what is the price per million operations?",
+      "askedAspects": [
+        "setup",
+        "limits",
+        "pricing"
+      ],
+      "factAspects": [
+        "setup",
+        "limits",
+        "pricing"
+      ],
+      "factsStated": 3,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true,
+        "pricing": true
+      },
+      "candidates": 3,
+      "allFullTokens": 4939,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true,
+          "pricing": false
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://developers.cloudflare.com/queues/platform/limits/"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "setup",
+          "pricing"
+        ],
+        "missingFlagged": [
+          "setup",
+          "pricing"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 1259
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true,
+          "pricing": true
+        },
+        "factsFound": 3,
+        "pagesRead": 3,
+        "urlsRead": [
+          "https://developers.cloudflare.com/queues/platform/limits/",
+          "https://developers.cloudflare.com/queues/platform/pricing/",
+          "https://developers.cloudflare.com/queues/get-started/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 4120
+      }
+    },
+    {
+      "id": "cf-durable-objects",
+      "question": "How do I set up a Durable Objects project, and what is the storage limit for a single Durable Object?",
+      "askedAspects": [
+        "setup",
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true
+      },
+      "candidates": 3,
+      "allFullTokens": 10881,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://developers.cloudflare.com/durable-objects/platform/limits/"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "setup"
+        ],
+        "missingFlagged": [
+          "setup"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 1414
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true
+        },
+        "factsFound": 2,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://developers.cloudflare.com/durable-objects/platform/limits/",
+          "https://developers.cloudflare.com/durable-objects/get-started/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 3771
+      }
+    },
+    {
+      "id": "github-rest",
+      "question": "How do I authenticate to the GitHub REST API with a token, and what is the rate limit for authenticated personal requests?",
+      "askedAspects": [
+        "auth",
+        "limits"
+      ],
+      "factAspects": [
+        "auth",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "auth": true,
+        "limits": true
+      },
+      "candidates": 3,
+      "allFullTokens": 10992,
+      "maxPages1": {
+        "found": {
+          "auth": true,
+          "limits": false
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "limits"
+        ],
+        "missingFlagged": [
+          "limits"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 1626
+      },
+      "maxPages3": {
+        "found": {
+          "auth": true,
+          "limits": false
+        },
+        "factsFound": 1,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api",
+          "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+        ],
+        "stoppedReason": "no-candidate-covers-rest",
+        "uncoveredAspects": [
+          "limits"
+        ],
+        "missingFlagged": [
+          "limits"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 3316
+      }
+    },
+    {
+      "id": "stripe",
+      "question": "How do I set up a webhook endpoint to receive Stripe events, and what is the default concurrency limit for API requests in live mode?",
+      "askedAspects": [
+        "setup",
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true
+      },
+      "candidates": 2,
+      "allFullTokens": 13159,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.stripe.com/rate-limits"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "setup"
+        ],
+        "missingFlagged": [
+          "setup"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 5979
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true
+        },
+        "factsFound": 2,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://docs.stripe.com/rate-limits",
+          "https://docs.stripe.com/webhooks"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 8302
+      }
+    },
+    {
+      "id": "aws-lambda",
+      "question": "How do I create my first AWS Lambda function, and what is the maximum function timeout limit?",
+      "askedAspects": [
+        "setup",
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true
+      },
+      "candidates": 2,
+      "allFullTokens": 10727,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "setup"
+        ],
+        "missingFlagged": [
+          "setup"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 2075
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true
+        },
+        "factsFound": 2,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+          "https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 7111
+      }
+    },
+    {
+      "id": "vercel",
+      "question": "How do I create a Vercel Function, what is the maximum memory limit on Pro, and how many GB-hrs of Provisioned Memory does the Hobby pricing include?",
+      "askedAspects": [
+        "setup",
+        "limits",
+        "pricing"
+      ],
+      "factAspects": [
+        "setup",
+        "limits",
+        "pricing"
+      ],
+      "factsStated": 3,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true,
+        "pricing": true
+      },
+      "candidates": 3,
+      "allFullTokens": 12315,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true,
+          "pricing": false
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://vercel.com/docs/functions/limitations"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "setup",
+          "pricing"
+        ],
+        "missingFlagged": [
+          "setup",
+          "pricing"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 1516
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true,
+          "pricing": true
+        },
+        "factsFound": 3,
+        "pagesRead": 3,
+        "urlsRead": [
+          "https://vercel.com/docs/functions/limitations",
+          "https://vercel.com/docs/functions/usage-and-pricing",
+          "https://vercel.com/docs/functions"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 4936
+      }
+    },
+    {
+      "id": "supabase",
+      "question": "How do I create and deploy a Supabase Edge Function, what is the maximum memory limit, and what is the price per million invocations?",
+      "askedAspects": [
+        "setup",
+        "limits",
+        "pricing"
+      ],
+      "factAspects": [
+        "setup",
+        "limits",
+        "pricing"
+      ],
+      "factsStated": 3,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true,
+        "pricing": true
+      },
+      "candidates": 3,
+      "allFullTokens": 3576,
+      "maxPages1": {
+        "found": {
+          "setup": true,
+          "limits": false,
+          "pricing": false
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://supabase.com/docs/guides/functions/quickstart"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "limits",
+          "pricing"
+        ],
+        "missingFlagged": [
+          "limits",
+          "pricing"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 929
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true,
+          "pricing": true
+        },
+        "factsFound": 3,
+        "pagesRead": 3,
+        "urlsRead": [
+          "https://supabase.com/docs/guides/functions/quickstart",
+          "https://supabase.com/docs/guides/functions/limits",
+          "https://supabase.com/docs/guides/functions/pricing"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 2510
+      }
+    },
+    {
+      "id": "docker-hub",
+      "question": "How do I push an image to Docker Hub, and what is the pull rate limit for unauthenticated users?",
+      "askedAspects": [
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true
+      },
+      "candidates": 2,
+      "allFullTokens": 5752,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.docker.com/docker-hub/usage/pulls/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [
+          "setup"
+        ],
+        "falseFlags": [],
+        "totalTokens": 2534
+      },
+      "maxPages3": {
+        "found": {
+          "setup": false,
+          "limits": true
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.docker.com/docker-hub/usage/pulls/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [
+          "setup"
+        ],
+        "falseFlags": [],
+        "totalTokens": 2534
+      }
+    },
+    {
+      "id": "slack",
+      "question": "How do I set up an incoming webhook in Slack, and what is the limit on how many messages per second I can post to a channel?",
+      "askedAspects": [
+        "setup",
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true
+      },
+      "candidates": 2,
+      "allFullTokens": 6483,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": false
+        },
+        "factsFound": 0,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "limits"
+        ],
+        "missingFlagged": [
+          "limits"
+        ],
+        "missingNotFlagged": [
+          "setup"
+        ],
+        "falseFlags": [],
+        "totalTokens": 2286
+      },
+      "maxPages3": {
+        "found": {
+          "setup": false,
+          "limits": true
+        },
+        "factsFound": 1,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/",
+          "https://docs.slack.dev/apis/web-api/rate-limits/"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [
+          "setup"
+        ],
+        "falseFlags": [],
+        "totalTokens": 4071
+      }
+    },
+    {
+      "id": "github-actions",
+      "question": "How do I set up my first GitHub Actions workflow, and what is the job execution time limit on GitHub-hosted runners?",
+      "askedAspects": [
+        "setup",
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": true
+      },
+      "candidates": 2,
+      "allFullTokens": 5534,
+      "maxPages1": {
+        "found": {
+          "setup": false,
+          "limits": true
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.github.com/en/actions/reference/limits"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "setup"
+        ],
+        "missingFlagged": [
+          "setup"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 3005
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": true
+        },
+        "factsFound": 2,
+        "pagesRead": 2,
+        "urlsRead": [
+          "https://docs.github.com/en/actions/reference/limits",
+          "https://docs.github.com/en/actions/get-started/quickstart"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 5595
+      }
+    },
+    {
+      "id": "anthropic",
+      "question": "How do I authenticate requests to the Claude API with an API key, and what are the rate limits measured in for the Messages API?",
+      "askedAspects": [
+        "auth",
+        "limits"
+      ],
+      "factAspects": [
+        "auth",
+        "limits"
+      ],
+      "factsStated": 2,
+      "factsInCandidates": {
+        "auth": true,
+        "limits": true
+      },
+      "candidates": 2,
+      "allFullTokens": 11389,
+      "maxPages1": {
+        "found": {
+          "auth": true,
+          "limits": false
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://platform.claude.com/docs/en/api/overview"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [
+          "limits"
+        ],
+        "falseFlags": [],
+        "totalTokens": 1962
+      },
+      "maxPages3": {
+        "found": {
+          "auth": true,
+          "limits": false
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://platform.claude.com/docs/en/api/overview"
+        ],
+        "stoppedReason": "all-aspects-covered",
+        "uncoveredAspects": [],
+        "missingFlagged": [],
+        "missingNotFlagged": [
+          "limits"
+        ],
+        "falseFlags": [],
+        "totalTokens": 1962
+      }
+    },
+    {
+      "id": "netlify-absent-limit",
+      "question": "How do I set up a Netlify Function, and what is the maximum execution time limit for a synchronous function?",
+      "askedAspects": [
+        "setup",
+        "limits"
+      ],
+      "factAspects": [
+        "setup",
+        "limits"
+      ],
+      "factsStated": 1,
+      "factsInCandidates": {
+        "setup": true,
+        "limits": null
+      },
+      "candidates": 2,
+      "allFullTokens": 5621,
+      "maxPages1": {
+        "found": {
+          "setup": true,
+          "limits": null
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.netlify.com/build/functions/get-started/"
+        ],
+        "stoppedReason": "max-pages",
+        "uncoveredAspects": [
+          "limits"
+        ],
+        "missingFlagged": [
+          "limits"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 1725
+      },
+      "maxPages3": {
+        "found": {
+          "setup": true,
+          "limits": null
+        },
+        "factsFound": 1,
+        "pagesRead": 1,
+        "urlsRead": [
+          "https://docs.netlify.com/build/functions/get-started/"
+        ],
+        "stoppedReason": "no-candidate-covers-rest",
+        "uncoveredAspects": [
+          "limits"
+        ],
+        "missingFlagged": [
+          "limits"
+        ],
+        "missingNotFlagged": [],
+        "falseFlags": [],
+        "totalTokens": 1725
+      }
+    }
+  ]
+}

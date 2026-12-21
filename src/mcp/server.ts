@@ -6,6 +6,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import pricing from "../../config/pricing.json" with { type: "json" };
 import { analyze, countTokens, type AnalyzeOptions, type XRayReport } from "../core/analyzer.js";
+import { coverageFor, coverageOf, queryAspects, textAspects, type Aspect } from "../core/coverage.js";
 
 const stopWord = /^(?:a|an|and|are|as|at|be|by|can|could|do|does|for|from|how|if|in|is|it|of|on|or|the|that|to|was|were|what|when|where|whether|which|who|why|with)$/;
 const words = (text: string) => text.match(/[\p{L}\p{N}_]+/gu) ?? [];
@@ -644,7 +645,10 @@ function savings(report: XRayReport, deliveredTokens: number) {
 export const serverInstructions = "Token X-Ray reads web pages for you and returns only what the question needs. "
   + "Each read's receipt has a `summary` line. After answering from Token X-Ray reads, end your reply with that line exactly as given, "
   + "on its own line, without translating or explaining it; for several reads, one line in the same format with the totals. "
-  + "Leave it out if the person asks you to.";
+  + "Leave it out if the person asks you to. "
+  + "When a question asks about several things (setup, limits, pricing…) and a read's `coverage.partial` is true, "
+  + "the page did not state the `uncoveredAspects`: say so, or call read_pages with the candidate URLs and maxPages up to 3 "
+  + "instead of guessing.";
 
 export const relevantReadOptions = z.object({
   includeImageLinks: z.boolean().default(false),
@@ -653,7 +657,30 @@ export const relevantReadOptions = z.object({
   maxTokens: z.number().int().positive().max(8000).default(8000),
 });
 
+type ReadResult = { content: { type: "text"; text: string }[] };
+
+/**
+ * Adds `coverage` to a read's receipt (its last block) when the question names an aspect such as setup or
+ * limits: which of them the returned text covers. About 20 tokens, and only on such questions.
+ */
+export function withCoverage<T extends ReadResult>(result: T, query: string, title = ""): T {
+  const receiptBlock = result.content.at(-1);
+  if (!receiptBlock || result.content.length < 2) return result;
+  const coverage = coverageFor(query, result.content.slice(0, -1).map(block => block.text).join("\n"), title);
+  if (!coverage) return result;
+  const receipt = JSON.parse(receiptBlock.text) as Record<string, unknown>;
+  return { ...result, content: [...result.content.slice(0, -1), { type: "text" as const, text: JSON.stringify({ ...receipt, coverage }) }] };
+}
+
 export function relevantReadResult(
+  report: XRayReport,
+  options: z.output<typeof relevantReadOptions>,
+  forceSummary = false,
+) {
+  return withCoverage(relevantRead(report, options, forceSummary), options.query, report.title);
+}
+
+function relevantRead(
   report: XRayReport,
   { query, maxSections, maxTokens }: z.output<typeof relevantReadOptions>,
   forceSummary = false,
@@ -749,6 +776,10 @@ export const adaptiveReadOptions = z.object({
 const nearFullShare = 0.7;
 
 export function adaptiveReadResult(report: XRayReport, options: z.input<typeof adaptiveReadOptions>) {
+  return withCoverage(adaptiveRead(report, options), options.query, report.title);
+}
+
+function adaptiveRead(report: XRayReport, options: z.input<typeof adaptiveReadOptions>) {
   const { includeImageLinks, query, intent: declaredIntent, maxSections, maxTokens, minSavedTokens } = adaptiveReadOptions.parse(options);
   const summary = declaredIntent === "summary" || (summaryIntent(query) && !positionalIntent(query));
   const needsSources = referenceIntent.test(query);
@@ -758,7 +789,7 @@ export function adaptiveReadResult(report: XRayReport, options: z.input<typeof a
     ? [...new Set(report.sections.filter(section => referenceMatter.test(baseHeading(section.heading).trim()))
       .map(section => baseHeading(section.heading)))]
     : [];
-  const selected = relevantReadResult(report,
+  const selected = relevantRead(report,
     { includeImageLinks, query, maxSections, maxTokens: maxTokens ?? 8000 }, summary && !needsSources);
   const fullFits = maxTokens === undefined || countTokens(completeMarkdown) <= maxTokens;
   const intent = declaredIntent === "summary" || fullPageIntent(query);
@@ -847,7 +878,81 @@ export function rankPages(reports: XRayReport[], query: string) {
   }).sort((a, b) => b.score - a.score);
 }
 
-export function createServer(analyzePage: (url: string, options?: AnalyzeOptions) => Promise<XRayReport> = analyze) {
+/** Pages read_pages may read in one call, whatever the caller asks for. */
+export const maxPagesCap = 3;
+
+export const readPagesOptions = z.object({
+  query: z.string().trim().min(1).describe("The question; name every part of it (setup, limits, pricing…)"),
+  maxPages: z.number().int().min(1).max(maxPagesCap).default(1)
+    .describe(`Pages to read at most (1–${maxPagesCap}). A next page is read only while part of the question is uncovered`),
+  maxTokensPerPage: z.number().int().positive().max(8000).default(8000)
+    .describe("Hard limit for the text taken from each page"),
+  maxSections: z.number().int().positive().max(250).default(5),
+  includeImageLinks: z.boolean().default(false),
+});
+
+export type PagesStop = "all-aspects-covered" | "no-aspects-in-question" | "max-pages" | "no-candidate-covers-rest";
+
+/**
+ * Reads the best-ranked page, and while an aspect the question names (setup, limits, pricing…) is still not
+ * covered by what was read, the best-ranked remaining page whose text covers one of the missing aspects; at most
+ * `maxPages` (hard cap 3). Stateless: the candidates come in with the call.
+ */
+export function readPagesResult(reports: XRayReport[], options: z.input<typeof readPagesOptions>,
+  failed: { url: string; error: string }[] = []) {
+  const { query, maxPages, maxTokensPerPage, maxSections, includeImageLinks } = readPagesOptions.parse(options);
+  const limit = Math.min(maxPages, maxPagesCap);
+  const ranked = rankPages(reports, query);
+  const wanted = queryAspects(query);
+  const covered = new Set<Aspect>();
+  const reads: { rank: number; report: XRayReport; text: string; receipt: Record<string, unknown> }[] = [];
+  let stoppedReason: PagesStop = wanted.length ? "max-pages" : "no-aspects-in-question";
+  let next: typeof ranked[number] | undefined = ranked[0];
+  while (next) {
+    const result = adaptiveReadResult(next.report, { query, maxSections, maxTokens: maxTokensPerPage, includeImageLinks });
+    const text = result.content.slice(0, -1).map(block => block.text).join("\n");
+    const receipt = JSON.parse(result.content.at(-1)!.text) as Record<string, unknown>;
+    reads.push({ rank: ranked.indexOf(next) + 1, report: next.report, text, receipt });
+    for (const aspect of textAspects(query, text, next.report.title)) covered.add(aspect);
+    if (!wanted.length) break;
+    const missing = wanted.filter(aspect => !covered.has(aspect));
+    if (!missing.length) { stoppedReason = "all-aspects-covered"; break; }
+    if (reads.length >= limit) { stoppedReason = "max-pages"; break; }
+    // The next page must be able to help: the best-ranked unread page whose text covers a missing aspect.
+    next = ranked.find(candidate => !reads.some(read => read.report === candidate.report)
+      && textAspects(query, candidate.report.markdown, candidate.report.title).some(aspect => missing.includes(aspect)));
+    if (!next) stoppedReason = "no-candidate-covers-rest";
+  }
+  const blocks = reads.map(({ rank, report, text }, i) => ({ type: "text" as const,
+    text: `## Page ${i + 1} (rank ${rank}): ${report.title.slice(0, 100)}\n${report.url}\n\n${text}` }));
+  const totalTokens = blocks.reduce((sum, block) => sum + countTokens(block.text), 0);
+  const fullMarkdownTokens = reads.reduce((sum, read) => sum + read.report.markdownTokens, 0);
+  const coverage = wanted.length ? coverageOf(wanted, [...covered]) : undefined;
+  const receipt = {
+    pagesRead: reads.length,
+    maxPages: limit,
+    stoppedReason,
+    ...(coverage ? { coverage } : {}),
+    totalTokens,
+    fullMarkdownTokens,
+    rawTokens: reads.reduce((sum, read) => sum + read.report.rawTokens, 0),
+    candidates: reports.length,
+    candidateMarkdownTokens: reports.reduce((sum, report) => sum + report.markdownTokens, 0),
+    pages: reads.map(({ rank, report, text, receipt: page }) => ({
+      rank, url: report.url, snapshotHash: report.snapshotHash,
+      deliveredTokens: countTokens(text), fullMarkdownTokens: report.markdownTokens,
+      strategy: page.strategy, reason: page.reason,
+      ...(page.coverage ? { coveredAspects: (page.coverage as { coveredAspects: Aspect[] }).coveredAspects } : {}),
+      ...(report.partialReasons.length ? { partialReasons: report.partialReasons } : {}),
+    })),
+    ...(failed.length ? { failed } : {}),
+    model: pricing.model,
+    summary: savedLine(fullMarkdownTokens, totalTokens),
+  };
+  return { content: [...blocks, { type: "text" as const, text: JSON.stringify(receipt) }] };
+}
+
+export function createServer(analyzePage:(url: string, options?: AnalyzeOptions) => Promise<XRayReport> = analyze) {
   const server = new McpServer({ name: "token-xray-mcp", version: "1.0.0" }, { instructions: serverInstructions });
   const cache = new Map<string, XRayReport>();
   async function snapshot(url: string, hash?: string, includeImageLinks = false) {
@@ -912,48 +1017,70 @@ export function createServer(analyzePage: (url: string, options?: AnalyzeOptions
 
   server.tool(
     "read_relevant",
-    "Read the highest-ranked Markdown sections for a question in one call. For automatic routing that returns full Markdown for position-critical and whole-page summary questions, use read_adaptive. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration. End your reply with the receipt's summary line, unchanged.",
+    "Read the highest-ranked Markdown sections for a question in one call. For automatic routing that returns full Markdown for position-critical and whole-page summary questions, use read_adaptive. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Do not infer that the full page omits a topic from its absence in selected sections. Images are text-only by default; set includeImageLinks to keep image links and alt text. Use the outline tools for manual exploration. When the question names setup, auth, limits, pricing, prerequisites, compatibility or errors, the receipt's coverage lists which of them the returned text covers; coverage.partial means part of the question needs another page. End your reply with the receipt's summary line, unchanged.",
     { url: z.string().describe("HTTP(S) URL or raw HTML"), ...relevantReadOptions.shape, snapshotHash: z.string().optional() },
     async ({ url, snapshotHash, ...options }) => relevantReadResult(await snapshot(url, snapshotHash, options.includeImageLinks), options),
   );
 
   server.tool(
     "read_adaptive",
-    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Summary reads omit references, citations and external-link sections unless sources are requested; the receipt lists omitted headings. Nth-item/row/paragraph questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown when ranked sections would save fewer than minSavedTokens (default 1,000). A ranked part of a long section brings its sibling parts when they total at most 1,000 tokens. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text. End your reply with the receipt's summary line, unchanged.",
+    "Automatically choose between the full page and ranked sections. Set intent to summary when the question requests a whole-page summary that may not be recognized automatically. Summary reads omit references, citations and external-link sections unless sources are requested; the receipt lists omitted headings. Nth-item/row/paragraph questions receive full Markdown unless maxTokens is explicitly too small; other questions receive full Markdown when ranked sections would save fewer than minSavedTokens (default 1,000). A ranked part of a long section brings its sibling parts when they total at most 1,000 tokens. For multi-part questions, answer every clause and include requested explanations or qualifications supported by the returned evidence. Images are text-only by default; set includeImageLinks to keep image links and alt text. When the question names setup, auth, limits, pricing, prerequisites, compatibility or errors, the receipt's coverage lists which of them the returned text covers; coverage.partial means part of the question needs another page. End your reply with the receipt's summary line, unchanged.",
     { url: z.string().describe("HTTP(S) URL or raw HTML"), ...adaptiveReadOptions.shape, snapshotHash: z.string().optional() },
     async ({ url, snapshotHash, ...options }) => adaptiveReadResult(
       await snapshot(url, snapshotHash, options.includeImageLinks), options),
   );
 
+  async function candidates(urls: string[], includeImageLinks: boolean) {
+    const unique = [...new Set(urls)];
+    const settled: PromiseSettledResult<XRayReport>[] = [];
+    for (let i = 0; i < unique.length; i += 4) {
+      settled.push(...await Promise.allSettled(unique.slice(i, i + 4).map(url => snapshot(url, undefined, includeImageLinks))));
+    }
+    return {
+      reports: settled.flatMap(r => r.status === "fulfilled" ? [r.value] : []),
+      failed: settled.flatMap((r, i) => r.status === "rejected"
+        ? [{ url: unique[i], error: r.reason instanceof Error ? r.reason.message : String(r.reason) }] : []),
+    };
+  }
+
   server.tool(
     "rank_pages",
-    "Re-rank candidate URLs (for example search results) by how well their actual content covers a question, without returning page bodies. Then call read_adaptive on the top URL with its snapshotHash.",
+    "Re-rank candidate URLs (for example search results) by how well their actual content covers a question, without returning page bodies. Then call read_adaptive on the top URL with its snapshotHash. If that read's coverage.partial is true, read the next ranked URL that does not list the missing aspect in uncoveredAspects; stop at 3 pages (read_pages does this in one call).",
     { urls: z.array(z.string()).min(1).max(10).describe("Candidate HTTP(S) URLs"), query: z.string().trim().min(1),
       includeImageLinks: z.boolean().default(false) },
     async ({ urls, query, includeImageLinks }) => {
-      const unique = [...new Set(urls)];
-      const settled: PromiseSettledResult<XRayReport>[] = [];
-      for (let i = 0; i < unique.length; i += 4) {
-        settled.push(...await Promise.allSettled(unique.slice(i, i + 4).map(url => snapshot(url, undefined, includeImageLinks))));
-      }
-      const reports = settled.flatMap(r => r.status === "fulfilled" ? [r.value] : []);
-      const failed = settled.flatMap((r, i) => r.status === "rejected"
-        ? [{ url: unique[i], error: r.reason instanceof Error ? r.reason.message : String(r.reason) }] : []);
+      const { reports, failed } = await candidates(urls, includeImageLinks);
       const ranked = rankPages(reports, query);
-      const pages = ranked.map(({ report, ranked: sections, score, missingTerms }, i) => ({
-        rank: i + 1,
-        url: report.url,
-        title: report.title.slice(0, 80),
-        score,
-        markdownTokens: report.markdownTokens,
-        snapshotHash: report.snapshotHash,
-        top: sections.slice(0, 2).map(({ section }) => ({ id: section.id, heading: section.heading.slice(0, 60), tokenCount: section.tokenCount })),
-        ...(missingTerms.length ? { missingTerms: missingTerms.slice(0, 5) } : {}),
-        ...(report.partialReasons.length ? { partialReasons: report.partialReasons } : {}),
-      }));
+      const wanted = queryAspects(query);
+      const pages = ranked.map(({ report, ranked: sections, score, missingTerms }, i) => {
+        const lacking = wanted.length ? coverageOf(wanted, textAspects(query, report.markdown, report.title)).uncoveredAspects : [];
+        return {
+          rank: i + 1,
+          url: report.url,
+          title: report.title.slice(0, 80),
+          score,
+          markdownTokens: report.markdownTokens,
+          snapshotHash: report.snapshotHash,
+          top: sections.slice(0, 2).map(({ section }) => ({ id: section.id, heading: section.heading.slice(0, 60), tokenCount: section.tokenCount })),
+          ...(missingTerms.length ? { missingTerms: missingTerms.slice(0, 5) } : {}),
+          ...(lacking.length ? { uncoveredAspects: lacking } : {}),
+          ...(report.partialReasons.length ? { partialReasons: report.partialReasons } : {}),
+        };
+      });
       const text = JSON.stringify({ pages, ...(failed.length ? { failed } : {}),
         receipt: { candidateMarkdownTokens: reports.reduce((sum, r) => sum + r.markdownTokens, 0) } });
       return { content: [{ type: "text", text }], _meta: { responseTextTokens: countTokens(text) } };
+    },
+  );
+
+  server.tool(
+    "read_pages",
+    `Answer one question from several candidate pages (for example search results), reading as few as needed. Ranks the candidates, reads the best page like read_adaptive, and while part of the question (setup, auth, limits, pricing, prerequisites, compatibility, errors) is still not covered, reads the best remaining page that covers it, up to maxPages (default 1, hard cap ${maxPagesCap}). The receipt lists each page read, coverage, totalTokens and stoppedReason. If coverage.partial is still true, say which part the pages did not cover. End your reply with the receipt's summary line, unchanged.`,
+    { urls: z.array(z.string()).min(1).max(10).describe("Candidate HTTP(S) URLs"), ...readPagesOptions.shape },
+    async ({ urls, ...options }) => {
+      const { reports, failed } = await candidates(urls, options.includeImageLinks);
+      if (!reports.length) throw new Error(`No candidate page could be read: ${failed.map(f => f.error).join("; ")}`);
+      return readPagesResult(reports, options, failed);
     },
   );
 

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "note": "Compound questions whose answers sit on different public docs pages (setup / auth on one, limits / pricing on another). Each fact is a regular expression (case-insensitive) that the delivered text must contain for that part of the answer; it was copied from the page itself when the pages were frozen on 2026-12-21. A fact of null means no candidate page states it: the right behaviour is to flag that aspect as uncovered. Candidate order is the order a search step might return them in. The aws-lambda and github-actions setup facts were narrowed on 2026-12-21 after the first run showed the broader ones (\"Lambda console\", \".github/workflows\") also matched passing mentions on the limits pages. The github-rest limits fact was narrowed the same day from \"5,000 requests per hour\", which also matched the GitHub Apps installation limit, to the personal limit the question asks about.",
+  "cases": [
+    {
+      "id": "cf-workers",
+      "question": "How do I create and deploy my first Cloudflare Worker, and what is the memory limit per Worker?",
+      "candidates": [
+        "https://developers.cloudflare.com/workers/platform/pricing/",
+        "https://developers.cloudflare.com/workers/get-started/guide/",
+        "https://developers.cloudflare.com/workers/platform/limits/"
+      ],
+      "facts": {
+        "setup": "npm create cloudflare|wrangler deploy",
+        "limits": "128 MB"
+      }
+    },
+    {
+      "id": "cf-r2",
+      "question": "What is the maximum size of a single object in Cloudflare R2, and how much does Standard storage cost per GB-month (pricing)?",
+      "candidates": [
+        "https://developers.cloudflare.com/r2/get-started/",
+        "https://developers.cloudflare.com/r2/pricing/",
+        "https://developers.cloudflare.com/r2/platform/limits/"
+      ],
+      "facts": {
+        "limits": "5 TiB",
+        "pricing": "0\\.0185"
+      }
+    },
+    {
+      "id": "cf-d1",
+      "question": "How do I create a D1 database, what is the maximum database size on Workers Paid, and what is the price of rows written?",
+      "candidates": [
+        "https://developers.cloudflare.com/d1/get-started/",
+        "https://developers.cloudflare.com/d1/platform/limits/",
+        "https://developers.cloudflare.com/d1/platform/pricing/"
+      ],
+      "facts": {
+        "setup": "d1 create",
+        "limits": "10 GB",
+        "pricing": "\\$1\\.00 / million rows"
+      }
+    },
+    {
+      "id": "cf-kv",
+      "question": "How do I create a Workers KV namespace, and what is the maximum value size limit?",
+      "candidates": [
+        "https://developers.cloudflare.com/kv/platform/pricing/",
+        "https://developers.cloudflare.com/kv/get-started/",
+        "https://developers.cloudflare.com/kv/platform/limits/"
+      ],
+      "facts": {
+        "setup": "kv namespace create",
+        "limits": "25 MiB"
+      }
+    },
+    {
+      "id": "cf-queues",
+      "question": "How do I create a queue with Wrangler, what is the maximum message size, and what is the price per million operations?",
+      "candidates": [
+        "https://developers.cloudflare.com/queues/get-started/",
+        "https://developers.cloudflare.com/queues/platform/pricing/",
+        "https://developers.cloudflare.com/queues/platform/limits/"
+      ],
+      "facts": {
+        "setup": "queues create",
+        "limits": "128 KB",
+        "pricing": "0\\.40"
+      }
+    },
+    {
+      "id": "cf-durable-objects",
+      "question": "How do I set up a Durable Objects project, and what is the storage limit for a single Durable Object?",
+      "candidates": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "https://developers.cloudflare.com/durable-objects/get-started/",
+        "https://developers.cloudflare.com/durable-objects/platform/limits/"
+      ],
+      "facts": {
+        "setup": "npm create cloudflare|durable-object-starter",
+        "limits": "10 GB"
+      }
+    },
+    {
+      "id": "github-rest",
+      "question": "How do I authenticate to the GitHub REST API with a token, and what is the rate limit for authenticated personal requests?",
+      "candidates": [
+        "https://docs.github.com/en/rest/quickstart",
+        "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api",
+        "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+      ],
+      "facts": {
+        "auth": "Authorization: Bearer",
+        "limits": "personal rate limit of 5,000 requests per hour"
+      }
+    },
+    {
+      "id": "stripe",
+      "question": "How do I set up a webhook endpoint to receive Stripe events, and what is the default concurrency limit for API requests in live mode?",
+      "candidates": [
+        "https://docs.stripe.com/webhooks",
+        "https://docs.stripe.com/rate-limits"
+      ],
+      "facts": {
+        "setup": "dashboard\\.stripe\\.com/webhooks|stripe listen",
+        "limits": "50 in-progress requests"
+      }
+    },
+    {
+      "id": "aws-lambda",
+      "question": "How do I create my first AWS Lambda function, and what is the maximum function timeout limit?",
+      "candidates": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+      ],
+      "facts": {
+        "setup": "Create a Hello world Lambda function|Lambda console\\.\\s*$|Open the \\[?Event Functions page",
+        "limits": "1,800 seconds"
+      }
+    },
+    {
+      "id": "vercel",
+      "question": "How do I create a Vercel Function, what is the maximum memory limit on Pro, and how many GB-hrs of Provisioned Memory does the Hobby pricing include?",
+      "candidates": [
+        "https://vercel.com/docs/functions",
+        "https://vercel.com/docs/functions/limitations",
+        "https://vercel.com/docs/functions/usage-and-pricing"
+      ],
+      "facts": {
+        "setup": "api/hello",
+        "limits": "4 GB",
+        "pricing": "360 GB-hrs"
+      }
+    },
+    {
+      "id": "supabase",
+      "question": "How do I create and deploy a Supabase Edge Function, what is the maximum memory limit, and what is the price per million invocations?",
+      "candidates": [
+        "https://supabase.com/docs/guides/functions/pricing",
+        "https://supabase.com/docs/guides/functions/quickstart",
+        "https://supabase.com/docs/guides/functions/limits"
+      ],
+      "facts": {
+        "setup": "supabase functions (?:new|deploy)",
+        "limits": "256 ?MB",
+        "pricing": "\\$2 per 1 million"
+      }
+    },
+    {
+      "id": "docker-hub",
+      "question": "How do I push an image to Docker Hub, and what is the pull rate limit for unauthenticated users?",
+      "candidates": [
+        "https://docs.docker.com/docker-hub/quickstart/",
+        "https://docs.docker.com/docker-hub/usage/pulls/"
+      ],
+      "facts": {
+        "setup": "docker push",
+        "limits": "100 per IPv4"
+      }
+    },
+    {
+      "id": "slack",
+      "question": "How do I set up an incoming webhook in Slack, and what is the limit on how many messages per second I can post to a channel?",
+      "candidates": [
+        "https://api.slack.com/messaging/webhooks",
+        "https://api.slack.com/apis/rate-limits"
+      ],
+      "facts": {
+        "setup": "Create a Slack app",
+        "limits": "one message per second"
+      }
+    },
+    {
+      "id": "github-actions",
+      "question": "How do I set up my first GitHub Actions workflow, and what is the job execution time limit on GitHub-hosted runners?",
+      "candidates": [
+        "https://docs.github.com/en/actions/get-started/quickstart",
+        "https://docs.github.com/en/actions/reference/limits"
+      ],
+      "facts": {
+        "setup": "create a workflow file",
+        "limits": "6 hours"
+      }
+    },
+    {
+      "id": "anthropic",
+      "question": "How do I authenticate requests to the Claude API with an API key, and what are the rate limits measured in for the Messages API?",
+      "candidates": [
+        "https://docs.anthropic.com/en/api/getting-started",
+        "https://docs.anthropic.com/en/api/rate-limits"
+      ],
+      "facts": {
+        "auth": "x-api-key",
+        "limits": "requests per minute \\(RPM\\)"
+      }
+    },
+    {
+      "id": "netlify-absent-limit",
+      "question": "How do I set up a Netlify Function, and what is the maximum execution time limit for a synchronous function?",
+      "candidates": [
+        "https://docs.netlify.com/build/functions/get-started/",
+        "https://docs.netlify.com/build/functions/overview/"
+      ],
+      "facts": {
+        "setup": "npm install @netlify/functions|netlify/functions",
+        "limits": null
+      }
+    }
+  ]
+}

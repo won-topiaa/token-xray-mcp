@@ -688,4 +688,71 @@ describe("section tools", () => {
     const read = await relevant(pages.abort, "How do I cancel a fetch request?", { snapshotHash: ranked.pages[0].snapshotHash });
     expect(read.text).toContain("calling abort()");
   });
+
+  it("reads a second page only while part of a compound question is uncovered, and never more than three", async () => {
+    const filler = (topic: string) => Array.from({ length: 30 }, (_, i) =>
+      `<h2>${topic} note ${i}</h2><p>${topic} background paragraph ${i} about queues and consumers in general terms.</p>`).join("");
+    const pages = {
+      setup: "<title>Queues: get started</title><main><h1>Get started with Queues</h1>"
+        + "<h2>Install the CLI</h2><p>Install the CLI, then create a queue:</p><pre><code>npm install queues-cli\nqueues create my-queue</code></pre>"
+        + filler("Setup") + "</main>",
+      limits: "<title>Queues limits</title><main><h1>Queues limits</h1>"
+        + "<h2>Message limits</h2><p>A message can be at most 128 KB. Each queue accepts up to 5,000 messages per second.</p>"
+        + filler("Limits") + "</main>",
+      pricing: "<title>Queues pricing</title><main><h1>Queues pricing</h1>"
+        + "<h2>Price</h2><p>Operations are billed at $0.40 per million.</p>" + filler("Pricing") + "</main>",
+    };
+    const urls = [pages.pricing, pages.limits, pages.setup];
+    const read = async (args: Record<string, unknown>) => {
+      const result = await client.callTool({ name: "read_pages", arguments: { urls, ...args } });
+      const blocks = (result.content as { text: string }[]).map(b => b.text);
+      if (result.isError) throw new Error(blocks[0]);
+      return { pages: blocks.slice(0, -1), receipt: JSON.parse(blocks.at(-1)!) };
+    };
+    const query = "How do I install queues and what is the maximum message size limit?";
+
+    // Default maxPages = 1: the top page only, with the missing aspect named.
+    const one = await read({ query });
+    expect(one.receipt).toMatchObject({ pagesRead: 1, maxPages: 1, stoppedReason: "max-pages",
+      coverage: { partial: true } });
+    expect(one.receipt.coverage.uncoveredAspects.length).toBe(1);
+
+    const three = await read({ query, maxPages: 3 });
+    expect(three.receipt).toMatchObject({ pagesRead: 2, stoppedReason: "all-aspects-covered",
+      coverage: { coveredAspects: ["setup", "limits"], uncoveredAspects: [], partial: false } });
+    const text = three.pages.join("\n");
+    expect(text).toContain("npm install queues-cli");
+    expect(text).toContain("at most 128 KB");
+    expect(text).not.toContain("$0.40");
+    expect(three.receipt.totalTokens).toBe(three.pages.reduce((n, page) => n + countTokens(page), 0));
+    expect(three.receipt.totalTokens).toBeLessThan(three.receipt.candidateMarkdownTokens);
+    expect(three.receipt.pages).toHaveLength(2);
+    expect(three.receipt.summary).toMatch(/^Token X-Ray: /);
+
+    // The cap holds whatever the caller asks for, and a question naming no aspect reads one page.
+    await expect(read({ query, maxPages: 4 })).rejects.toThrow();
+    const plain = await read({ query: "queues consumers", maxPages: 3 });
+    expect(plain.receipt).toMatchObject({ pagesRead: 1, stoppedReason: "no-aspects-in-question" });
+    expect(plain.receipt.coverage).toBeUndefined();
+
+    // rank_pages names the aspects a candidate page lacks altogether.
+    const ranked = await client.callTool({ name: "rank_pages", arguments: { urls, query } });
+    const list = JSON.parse((ranked.content as { text: string }[])[0].text).pages as { title: string; uncoveredAspects?: string[] }[];
+    expect(list.find(p => p.title === "Queues pricing")?.uncoveredAspects).toEqual(["setup", "limits"]);
+  });
+
+  it("adds coverage to a read only when the question names an aspect, and says what is missing", async () => {
+    const url = "<title>Webhooks</title><main><h1>Webhooks</h1><h2>Create a webhook</h2>"
+      + "<ol><li>Open the dashboard and create a webhook.</li><li>Enter the endpoint URL.</li></ol>"
+      + "<h2>Limits</h2><p>Each account can have up to 16 endpoints.</p></main>";
+    const asked = await relevant(url, "How do I set up a webhook and what is the rate limit?");
+    // The page states a limit, but on endpoints, not on the rate the question asks about.
+    expect(asked.receipt.coverage).toEqual({ coveredAspects: ["setup"], uncoveredAspects: ["limits"], partial: true });
+    const rate = await relevant(url.replace("Each account can have up to 16 endpoints.", "Each webhook accepts up to 100 requests per second."),
+      "How do I set up a webhook and what is the rate limit?");
+    expect(rate.receipt.coverage).toEqual({ coveredAspects: ["setup", "limits"], uncoveredAspects: [], partial: false });
+    const plain = await relevant(url, "Where is the endpoint URL entered?");
+    expect(plain.receipt.coverage).toBeUndefined();
+  });
 });
+

@@ -4,7 +4,8 @@ import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3
  * Aggregate usage counters. Only numbers are kept: no URL, page content, question or client address.
  *
  * Accounting is conservative. A read tool (read_sections, read_relevant, read_adaptive) is credited
- * with the full Markdown of the page it read as the baseline. Outline and ranking calls are pure
+ * with the full Markdown of the page it read as the baseline; read_pages with the full Markdown of the pages it
+ * read (from its receipt), not of every candidate it ranked. Outline and ranking calls are pure
  * overhead: they add delivered tokens and no baseline, so a two-step read is not counted twice.
  */
 export interface UsageCounts {
@@ -69,7 +70,7 @@ export function addCounts(into: UsageCounts, delta: Partial<UsageCounts>) {
   return into;
 }
 
-export const readTools = new Set(["read_sections", "read_relevant", "read_adaptive"]);
+export const readTools = new Set(["read_sections", "read_relevant", "read_adaptive", "read_pages"]);
 
 export interface UsageStore {
   add(day: string, delta: Partial<UsageCounts>): Promise<void>;
