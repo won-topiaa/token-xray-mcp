@@ -106,9 +106,9 @@
       <ul class="plain">
         <li data-i18n="start.n1">It reads public web pages only: pages behind a login or on a private network are refused.</li>
         <li data-i18n="start.n2">Pages that are drawn by JavaScript may show little content.</li>
-        <li data-i18n-html="start.n3">Tools: <code>inspect_outline</code> (outline), <code>read_adaptive</code> (read for a question), <code>read_sections</code>, <code>read_relevant</code>, <code>rank_pages</code> (pick among pages).</li>
+        <li data-i18n-html="start.n3">Tools: <code>inspect_outline</code> (outline), <code>read_adaptive</code> (read for a question), <code>read_sections</code>, <code>read_relevant</code>, <code>rank_pages</code> (pick among pages), <code>read_pages</code> (answer from up to 3 pages, reading the next one only while part of the question is still unanswered).</li>
         <li data-i18n="start.n4">Up to 120 requests a minute per address.</li>
-        <li data-i18n-html="start.n6">Building a support or docs bot? Tell it in its instructions to read your help-center pages with token-xray’s <code>read_adaptive</code> before answering.</li>
+        <li data-i18n-html="start.n6">Building a support or docs bot? Tell it in its instructions to read your help-center pages with token-xray’s <code>read_adaptive</code> before answering. When answers span several pages, have it pass the candidate pages to <code>read_pages</code>. If the reply says part of the question is not covered, the bot should say so instead of guessing.</li>
         <li data-i18n-html="start.n5">Using the beta means you agree to the <a href="/terms">terms of use</a>. Only send pages you are allowed to read, and nothing with personal information in it.</li>
       </ul>
     </section>

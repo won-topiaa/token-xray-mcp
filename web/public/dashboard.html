@@ -55,7 +55,7 @@
     <section class="card" aria-labelledby="how">
       <h2 id="how" data-i18n="dash.howTitle">How it is counted</h2>
       <ul class="plain">
-        <li data-i18n-html="dash.how1"><strong>Reads</strong> (<code>read_sections</code>, <code>read_relevant</code>, <code>read_adaptive</code>) are compared with the full Markdown of the page they read.</li>
+        <li data-i18n-html="dash.how1"><strong>Reads</strong> (<code>read_sections</code>, <code>read_relevant</code>, <code>read_adaptive</code>, <code>read_pages</code>) are compared with the full Markdown of the pages they read. For <code>read_pages</code> that is only the pages it actually read, not every candidate.</li>
         <li data-i18n-html="dash.how2"><strong>Outline and ranking calls</strong> (<code>inspect_outline</code>, <code>rank_pages</code>) are counted as pure cost: their tokens are added to what was sent and they bring no page of their own, so a two-step read is not counted twice.</li>
         <li data-i18n-html="dash.how3">The baseline is the page's full Markdown, not its raw HTML; against raw HTML the saving is larger (<span id="raw-note"></span>).</li>
         <li data-i18n-html="dash.how4">Demo runs on the home page are counted apart (<span id="web-count">0</span> so far) and are not in the totals above.</li>
