@@ -232,3 +232,12 @@ that asks for exactly this (token use when reading web pages).
 Also note **headroomlabs-ai/headroom** (≈82k stars): it compresses tool outputs, logs and RAG chunks before they
 reach the model ("20% fewer tokens"). It is the nearest well-known alternative; Token X-Ray's difference is that
 it picks the sections that answer a question from a docs page, and measures answers kept.
+
+## Feedback from the posts (and what we said we would do)
+
+- **2026-12-21, n8n topic 338621, Ricart_Juncadella**: ask how to set up a feature *and* its limits, with the
+  limits on a separate page. Reading only the top-ranked page gives a good setup guide and misses the
+  constraint. Suggested: read the next ranked page while part of the question is unanswered, capped at 3.
+  Our reply (post #3) promised, with no date: (1) add this scenario to the evaluation cases, (2) look into a
+  multi-page fallback (next ranked result while something is unanswered, max 3 pages), (3) a clearer signal
+  in the receipt when part of the question is not covered by the returned sections.
