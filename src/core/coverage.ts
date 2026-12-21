@@ -58,7 +58,21 @@ const imperative = /^\s*(?:[-*]\s+)?(?:create|register|open|go to|click|navigate
 const setupContext = /get(?:ting)? started|quick ?start|install|set ?up\b|setup|tutorial|create (?:a|an|your)|your first|deploy|configur|how to|설치|설정|시작하기|빠른 시작|만들기/i;
 
 type Line = { text: string; context: string; fenced: boolean };
-type Has = ((text: string) => boolean) & { nearNumber?: (text: string) => boolean };
+type Has = ((text: string) => boolean) & { nearNumber?: (text: string) => boolean; untied?: boolean };
+/**
+ * When no question word can tie a line to the clause (a Korean question about an English page), the line's
+ * headings, table header or page title must name the aspect instead: a bucket fee on a limits page is not the
+ * storage price that was asked for.
+ */
+const aspectContext: Record<Aspect, RegExp> = {
+  setup: setupContext,
+  auth: /auth|token|api[ -]?key|credential|인증|토큰/i,
+  limits: limitWord,
+  pricing: /pric|billing|cost|fee|요금|가격|비용/i,
+  prerequisites: /prerequisit|requirement|before you begin|필요|사전/i,
+  compatibility: /compatib|support|version|migrat|deprecat|호환|지원|버전/i,
+  errors: /error|troubleshoot|fail|오류|에러/i,
+};
 /** Answer-side evidence for one line, given the headings and table header above it and the clause's own terms. */
 const evidence: Record<Aspect, (line: Line, term: Has) => boolean> = {
   setup: ({ text, context, fenced }, term) => (((fenced || /^\s*\$\s/.test(text)) && command.test(text)) || inlineCommand.test(text)
@@ -132,14 +146,14 @@ const termPattern = (term: string) => new RegExp(`(?<![\\p{L}\\p{N}])${term.repl
  * terms, or two of these when the clause has nothing else.
  */
 function matcher(terms: readonly string[], lines: Line[], title: string): Has {
-  const any = () => Object.assign(() => true, { nearNumber: (text: string) => /\d/.test(text) });
+  const any = (untied = false) => Object.assign(() => true, { nearNumber: (text: string) => /\d/.test(text), untied });
   if (!terms.length) return any();
   // A Korean question about an English page (or the other way round): words in a script the text never uses
   // cannot tie a line to the clause. Without them the clause is tied by its remaining terms, or by none.
   const all = `${title}\n${lines.map(line => line.text).join("\n")}`;
   const usable = terms.filter(term => !(hangul.test(term) && !hangul.test(all)) && !(latin.test(term) && !hangul.test(term) && !latin.test(all)));
   const dropped = usable.length < terms.length;
-  if (!usable.length) return any();
+  if (!usable.length) return any(true);
   terms = usable;
   // "up to 20 escalation rules": a number within three words of a term of the clause.
   const alternatives = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
@@ -151,11 +165,14 @@ function matcher(terms: readonly string[], lines: Line[], title: string): Has {
     || filled.filter(line => pattern.test(line.text)).length >= Math.max(3, 0.2 * filled.length)).map(p => p.term));
   const strong = patterns.filter(p => !weak.has(p.term));
   // After dropping the question's own-language words, page-wide words (the product name) are all that is left.
-  if (dropped && !strong.length) return any();
+  if (dropped && !strong.length) return any(true);
   if (strong.length) return Object.assign((text: string) => strong.some(p => p.pattern.test(text)), { nearNumber });
   const need = Math.min(2, patterns.length);
   return Object.assign((text: string) => patterns.filter(p => p.pattern.test(text)).length >= need, { nearNumber });
 }
+
+const tied = (aspect: Aspect, line: Line, term: Has) =>
+  evidence[aspect](line, term) && (!term.untied || aspectContext[aspect].test(line.context));
 
 /** Lines with the headings above them (and a table's header row) as context. */
 function linesOf(text: string, title = ""): Line[] {
@@ -191,7 +208,7 @@ export function textAspects(query: string, text: string, title = ""): Aspect[] {
   const lines = linesOf(text, title);
   return wanted.filter(aspect => {
     const term = matcher(terms.get(aspect) ?? [], lines, title);
-    return lines.some(line => evidence[aspect](line, term));
+    return lines.some(line => tied(aspect, line, term));
   });
 }
 
@@ -202,7 +219,7 @@ export function evidenceLines(query: string, text: string, title = ""): Partial<
   const lines = linesOf(text, title);
   return Object.fromEntries(wanted.flatMap(aspect => {
     const term = matcher(terms.get(aspect) ?? [], lines, title);
-    const hit = lines.find(line => evidence[aspect](line, term));
+    const hit = lines.find(line => tied(aspect, line, term));
     return hit ? [[aspect, hit.text.trim().slice(0, 160)]] : [];
   }));
 }

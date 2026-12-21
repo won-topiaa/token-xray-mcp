@@ -10,7 +10,10 @@ import { coverageFor, coverageOf, queryAspects, textAspects, type Aspect } from 
 
 const stopWord = /^(?:a|an|and|are|as|at|be|by|can|could|do|does|for|from|how|if|in|is|it|of|on|or|the|that|to|was|were|what|when|where|whether|which|who|why|with)$/;
 const words = (text: string) => text.match(/[\p{L}\p{N}_]+/gu) ?? [];
-const queryWords = (text: string) => [...new Set(words(text))].filter(word => word.length > 1 && !stopWord.test(word));
+// A Korean particle or ending on a question word ("R2의", "크기와", "요금은") hides the word the page uses.
+const koreanEnding = /(?<=[\p{L}\p{N}])(?:인가요|인가|입니까|이에요|예요|에서|으로|에게|까지|부터|이나|하고|은|는|이|가|을|를|의|와|과|도|에|로|만|요)$/u;
+const queryWords = (text: string) => [...new Set(words(text).map(word => /[\uac00-\ud7a3]$/.test(word) ? word.replace(koreanEnding, "") : word))]
+  .filter(word => word.length > 1 && !stopWord.test(word));
 const querySynonyms = new Map<string, string[]>([
   ["accessibility", ["accessible"]],
   ["behavior", ["conduct", "reluctant"]],
@@ -826,8 +829,18 @@ function adaptiveRead(report: XRayReport, options: z.input<typeof adaptiveReadOp
   ];
   // A selection that saves only a few hundred tokens is not worth the risk of leaving out the answer.
   const extraTokens = countTokens(JSON.stringify(fullContent(fullReceipt))) - countTokens(JSON.stringify(selected.content));
-  const shouldReturnFull = fullFits && (intent || sectionOrder || nearFull || extraTokens <= minSavedTokens);
+  // No section matched the question (for example a Korean question about an English page): sending nothing would
+  // leave the agent with no page at all, so send the page, or a condensed page when maxTokens is too small for it.
+  const nothingMatched = !intent && selectedText.type === "text" && !selectedText.text.trim();
+  if (nothingMatched && !fullFits) {
+    const condensed = relevantRead(report, { includeImageLinks, query, maxSections, maxTokens: maxTokens ?? 8000 }, true);
+    const condensedReceipt = JSON.parse(condensed.content[1].text) as Record<string, unknown>;
+    return { content: [condensed.content[0], { type: "text" as const, text: JSON.stringify({ ...condensedReceipt,
+      strategy: "condensed", reason: "no-section-matches-query" }) }] };
+  }
+  const shouldReturnFull = fullFits && (intent || sectionOrder || nearFull || nothingMatched || extraTokens <= minSavedTokens);
   if (shouldReturnFull) {
+    if (nothingMatched) return { content: fullContent({ ...fullReceipt, reason: "no-section-matches-query" }) };
     const reason = fullReceipt.reason === "full-page-costs-no-more" && extraTokens > 0 ? "sections-save-too-little" : fullReceipt.reason;
     return { content: fullContent({ ...fullReceipt, reason }) };
   }

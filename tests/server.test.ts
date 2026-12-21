@@ -741,6 +741,23 @@ describe("section tools", () => {
     expect(list.find(p => p.title === "Queues pricing")?.uncoveredAspects).toEqual(["setup", "limits"]);
   });
 
+  it("never sends an empty read when no section matches the question, for example a Korean question", async () => {
+    type Result = { content: { text: string }[] };
+    const sections = Array.from({ length: 12 }, (_, i) => `<h2>Topic ${i}</h2><p>${"Plain words about the topic. ".repeat(40)}</p>`).join("");
+    const url = `<title>Objects</title><main><h1>Objects</h1>${sections}<h2>Limits</h2><p>An object can be up to 5 TiB.</p></main>`;
+    for (const query of ["zzz qqq", "객체의 최대 크기는 얼마인가요?"]) {
+      const result = await client.callTool({ name: "read_adaptive", arguments: { url, query, minSavedTokens: 0 } }) as Result;
+      const receipt = JSON.parse(result.content.at(-1)!.text);
+      expect(result.content[0].text).toContain("5 TiB");
+      expect(receipt.reason).toBe("no-section-matches-query");
+    }
+    const korean = await client.callTool({ name: "read_adaptive", arguments: { url, query: "객체의 최대 크기는 얼마인가요?" } }) as Result;
+    expect(JSON.parse(korean.content.at(-1)!.text).coverage).toEqual({ coveredAspects: ["limits"], uncoveredAspects: [], partial: false });
+    const capped = await client.callTool({ name: "read_adaptive", arguments: { url, query: "zzz qqq", maxTokens: 300 } }) as Result;
+    expect(JSON.parse(capped.content.at(-1)!.text)).toMatchObject({ strategy: "condensed", reason: "no-section-matches-query" });
+    expect(capped.content[0].text.trim()).not.toBe("");
+  });
+
   it("adds coverage to a read only when the question names an aspect, and says what is missing", async () => {
     const url = "<title>Webhooks</title><main><h1>Webhooks</h1><h2>Create a webhook</h2>"
       + "<ol><li>Open the dashboard and create a webhook.</li><li>Enter the endpoint URL.</li></ol>"
